@@ -183,11 +183,12 @@
   .mega__all { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--c-stone); font: var(--t-btn); }
   .mega__all .btn__arrow { transition: transform .2s ease-out; }
   .mega__all:hover .btn__arrow { transform: translateX(4px); }
-  .mega__grid { display: grid; grid-template-columns: repeat(2, clamp(76px, calc(var(--px) * 84), 112px)); gap: 14px 12px; }
-  .swatch { display: grid; gap: 8px; text-align: left; font: var(--t-caption); color: var(--c-grey); transition: color .2s ease-out; }
-  .swatch img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s ease-out; }
-  .swatch.is-on, .swatch:hover { color: var(--c-ink); }
-  .swatch.is-on img { outline-color: var(--c-ink); }
+  /* Выбор цвета — вариант 3 «пилюля с кругом» (утверждён 08.12). Архив плиток с обводкой — git 95aeefa */
+  .mega__grid { display: grid; gap: 6px; min-width: clamp(168px, calc(var(--px) * 180), 230px); }
+  .swatch { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 5px; border-radius: var(--r-btn); background: var(--c-milk); text-align: left; font: var(--t-menu); color: var(--c-ink); transition: background-color .2s ease-out, color .2s ease-out; }
+  .swatch img { width: 34px; height: 34px; flex: none; object-fit: cover; border-radius: 50%; }
+  .swatch:hover { background: var(--c-stone); }
+  .swatch.is-on { background: var(--c-ink); color: var(--c-list); }
   .mega__preview { position: relative; height: 100%; min-height: 260px; border-radius: var(--r-photo); overflow: hidden; background: var(--c-stone); }
   .mega__preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .35s ease-out, transform .6s ease-out; }
   .mega__preview img.is-on { opacity: 1; transform: none; }
