@@ -34,7 +34,7 @@ ul { list-style: none; }
 .circle--line:hover { background: var(--c-milk); }
 
 /* Бургер из двух палочек → крестик */
-.burger { position: relative; width: 16px; height: 8px; }
+.burger { position: relative; width: 18px; height: 8px; }
 .burger::before, .burger::after { content: ""; position: absolute; left: 0; right: 0; height: var(--icon-weight); border-radius: 0; background: currentColor; transition: transform .25s ease-out, top .25s ease-out; }
 .burger::before { top: 0; }
 .burger::after { top: 6.5px; }
@@ -77,9 +77,9 @@ ul { list-style: none; }
 .note { display: flex; align-items: baseline; gap: 12px; font: var(--t-caption); }
 
 /* ── Счётчик · микроквадраты (вместо точек слайдера) ── */
-.dots { display: flex; gap: 6px; align-items: center; }
-.dots i { width: var(--m-square); height: var(--m-square); border-radius: var(--r-square); box-shadow: inset 0 0 0 1px currentColor; transition: width .3s ease-out, background-color .3s ease-out; }
-.dots i.is-on { width: 20px; background: currentColor; box-shadow: none; }
+.dots { display: flex; gap: 5px; align-items: center; }
+.dots i { width: var(--m-square); height: var(--m-square); border-radius: var(--r-square); background: currentColor; opacity: .25; transition: width .3s ease-out, opacity .3s ease-out; }
+.dots i.is-on { width: 14px; opacity: 1; }
 
 /* ── Пуск ролика · стекло ── */
 .play { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--c-list); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out, transform .2s ease-out; }
@@ -208,3 +208,24 @@ ul { list-style: none; }
 .chat.is-open .chat__item:nth-child(2) { transition-delay: .05s; }
 .chat.is-open .chat__item:nth-child(1) { transition-delay: .1s; }
 @media (prefers-reduced-motion: reduce) { .chat__btn::before { animation: none; } }
+
+.chat__i--phone { position: absolute; inset: 0; margin: auto; display: none; transition: opacity .3s ease-out, transform .55s cubic-bezier(.3, 1.5, .5, 1); }
+
+/* ── Телефон, 08.12: тоньше мелочи, мессенджеры спрятаны за телефоном ── */
+@media (max-width: 899px) {
+  .ruler { border-bottom-color: rgba(18,18,18,.14); color: var(--c-grey); }
+  .on-dark .ruler { border-bottom-color: rgba(255,255,255,.16); color: rgba(255,255,255,.6); }
+  .slice { --slice: var(--slice-m); }
+  .slice__mark { right: 6px; bottom: 5px; width: 18px; height: 19px; }
+  .label { height: 24px; padding: 0 10px; font-size: 11px; }
+  .float__call { display: none; }                 /* звонок — в круге чата */
+  .msg--m { display: none; }                      /* мессенджеры — в круге чата */
+  .chat__btn { width: 56px; height: 56px; }
+  .chat__i[data-b] { display: none; }
+  .chat__i--phone { display: block; opacity: 1; transform: none; width: 20px; height: 20px; }
+  .chat.is-open .chat__i--phone { opacity: 0; transform: scale(.3) rotate(40deg); }
+  .chat__btn:hover { background: var(--c-ink) !important; }
+  .chat.is-dark .chat__btn:hover { background: var(--c-list) !important; color: var(--c-ink); }
+  .chat__item { height: 46px; font-size: 14px; }
+}
+@media (min-width: 900px) { .chat__i--phone, .chat__item--call { display: none; } }

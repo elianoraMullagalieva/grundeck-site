@@ -92,7 +92,7 @@
 .mmenu__item.is-on::before { background: var(--c-ink); box-shadow: none; }
 .mmenu__colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 0 16px 18px; border-bottom: 1px solid var(--c-stone); }
 .mmenu__colors a { display: grid; gap: 6px; font: var(--t-caption); color: var(--c-grey); }
-.mmenu__colors img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.mmenu__colors img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 .mmenu__bottom { display: grid; gap: 16px; margin-top: auto; padding-top: 28px; }
 .mmenu__phone { display: flex; justify-content: space-between; align-items: baseline; font: 500 20px/1.2 var(--f-ui); letter-spacing: -0.02em; }
 .mmenu__hint { font: var(--t-caption); color: var(--c-grey); }

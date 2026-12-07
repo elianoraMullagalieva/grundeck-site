@@ -21,8 +21,8 @@
 @media (min-width: 900px) { .gridview .grid12 i:nth-child(n+5) { display: block; } }
 
 /* ── Шапка блока: заголовок слева, описание и действие справа ── */
-.bhead { margin-top: 24px; }
-.bhead__side { margin-top: 24px; display: grid; gap: 24px; justify-items: start; }
+.bhead { margin-top: 32px; }
+.bhead__side { margin-top: 28px; display: grid; gap: 28px; justify-items: start; }
 .bhead__lead { font: var(--t-text); letter-spacing: -0.01em; color: var(--c-grey); }
 .on-dark .bhead__lead { color: var(--c-stone); }
 @media (min-width: 900px) {
@@ -41,14 +41,14 @@
 .num__sub { margin-top: 4px; padding-left: 16px; font: var(--t-text); letter-spacing: -0.01em; color: var(--c-grey); }
 
 /* Карточки со срезом (Г2 · 268:431): боковые — фото, текст на небе; центральная — чернила */
-.d2__cards { margin-top: 28px; }
-.d2c { --slice: 64px; width: 272px; height: 320px; padding: 22px; display: flex; flex-direction: column; }
+.d2__cards { margin-top: 40px; }
+.d2c { width: 268px; height: 300px; padding: 22px; display: flex; flex-direction: column; }
 .d2c__big { font: 500 48px/1 var(--f-ui); letter-spacing: -0.045em; }
 .d2c__cap { margin-top: 8px; font: 400 20px/1.2 var(--f-ui); letter-spacing: -0.015em; }
 .d2c__sub { margin-top: auto; max-width: 200px; font: var(--t-caption); }
 .d2c--photo .slice__bg img { object-position: 0% 0%; }
 .d2c--photo .d2c__sub { margin-top: 10px; }
-.d2__dots { margin-top: 18px; color: var(--c-ink); }
+.d2__dots { margin-top: 20px; color: var(--c-ink); }
 
 .d2__media { display: none; margin-top: 24px; }
 .d2-v1 .d2__media { display: block; }
@@ -100,17 +100,26 @@
 .ya__meta { display: grid; gap: 3px; }
 .ya__stars { display: flex; gap: 2px; color: var(--c-list); }
 .ya-color .ya__stars { color: #FFCC00; }
-.ya__stars svg { width: 11px; height: 11px; }
+.ya__stars svg { width: 9px; height: 9px; }
+@media (max-width: 899px) {
+  .ya { gap: 10px; padding: 7px 14px 7px 7px; }
+  .ya__pin { width: 30px; height: 30px; }
+  .ya__pin svg { width: 15px; height: 15px; }
+  .ya__score { font-weight: 400; font-size: 22px; letter-spacing: -0.02em; }
+  .ya__stars { gap: 1.5px; opacity: .9; }
+  .ya__stars svg { width: 8px; height: 8px; }
+  .ya__txt { font-size: 12px; }
+}
 .ya__txt { font: var(--t-caption); color: var(--c-stone); white-space: nowrap; }
 
 /* Карточки тестов: равные, умеренно компактные, срез с кнопкой пуска */
-.d3__list { margin-top: 28px; }
+.d3__list { margin-top: 40px; }
 .test { width: 272px; }
-.test__media { --slice: 72px; position: relative; aspect-ratio: 1 / 1.08; isolation: isolate; }
+.test__media { --slice: var(--slice-m); position: relative; aspect-ratio: 1 / 1.08; isolation: isolate; }
 .test__media img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-card); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slice)), calc(100% - var(--slice)) 100%, 0 100%); transition: transform .6s ease-out; }
 .test:hover .test__media img { transform: scale(1.02); }
 .test__media .label { position: absolute; left: 14px; top: 14px; }
-.test__media .play { position: absolute; right: 0; bottom: 0; width: 56px; height: 56px; background: var(--c-list); color: var(--c-ink); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.test__media .play { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; background: var(--c-list); color: var(--c-ink); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .test__media .play:hover { background: var(--c-stone); }
 .test__cap { display: flex; gap: 14px; margin-top: 18px; }
 .test__num { padding-top: 6px; font: var(--t-caps); letter-spacing: var(--t-caps-ls); color: var(--c-grey); }
@@ -119,12 +128,12 @@
 .d3__dots { margin-top: 18px; color: var(--c-list); }
 
 /* Образцы — плитки материала (реф lano) */
-.samples { margin-top: 40px; }
+.samples { margin-top: 64px; }
 .samples__title { font: var(--t-h4); letter-spacing: -0.02em; }
 .samples__title span { display: block; font-weight: 400; color: var(--c-grey); }
 .samples__row { margin-top: 18px; }
 .tile { width: 132px; }
-.tile img { width: 100%; aspect-ratio: 1.25; object-fit: cover; border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.35); transition: transform .3s ease-out; }
+.tile img { width: 100%; aspect-ratio: 1.25; object-fit: cover; border-radius: var(--r-small); box-shadow: 0 14px 30px rgba(0,0,0,.35); transition: transform .3s ease-out; }
 .tile:hover img { transform: translateY(-3px); }
 .tile span { display: block; margin-top: 10px; font: var(--t-caption); color: var(--c-stone); }
 
