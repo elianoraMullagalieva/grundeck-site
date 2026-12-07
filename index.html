@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRÜNDECK — террасная доска второго поколения</title>
+<meta name="description" content="Террасная доска из ДПК второго поколения со склада в Казани. Для дилеров, монтажных компаний и строительных магазинов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Д1 · Первый экран. Две версии: «Дизайн» (фото + слово за домом) и «Видео» (пока фото реального объекта вместо видео). -->
+<section class="hero" id="hero" data-mode="design" aria-label="Первый экран">
+
+  <!-- Медиа-слой: версия «Дизайн» -->
+  <div class="hero__media hero__media--design" aria-hidden="true">
+    <img class="hero__photo" src="assets/hero-house.jpg" alt="" width="1280" height="960" fetchpriority="high">
+    <div class="hero__word">GRÜNDECK</div>
+    <picture>
+      <source srcset="assets/house-cutout.webp" type="image/webp">
+      <img class="hero__cutout" src="assets/house-cutout.png" alt="" width="1280" height="960">
+    </picture>
+  </div>
+
+  <!-- Медиа-слой: версия «Видео». Пока видео нет — медленная смена двух кадров.
+       ЗАМЕНИТЬ: hero-stairs-2153.jpg → перегенерированный кадр 261:2153 (4 серые ступени, качели с подушками, гирлянда). Задача у фото-сессии.
+       ЗАМЕНИТЬ: когда будет видео — путь в data-src у <video>, кадры уберутся сами. -->
+  <div class="hero__media hero__media--video" aria-hidden="true">
+    <div class="reel">
+      <img class="reel__frame" src="assets/video-poster-378.jpg" alt="" width="2293" height="1285">
+      <img class="reel__frame" src="assets/hero-stairs-2153.jpg" alt="" width="1536" height="864" data-replace="261:2153">
+    </div>
+    <video class="hero__video" muted loop playsinline preload="none"
+           poster="assets/video-poster-378.jpg" data-src=""></video>
+    <div class="hero__word hero__word--front">GRÜNDECK</div>
+  </div>
+
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <header class="top">
+      <a class="top__logo" href="./" aria-label="GRÜNDECK — на главную">
+        <img src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510">
+      </a>
+      <nav class="top__nav" aria-label="Основное меню">
+        <a class="pill pill--solid" href="#catalog">Каталог</a>
+        <a class="pill" href="#dealers">Дистрибьюторы</a>
+        <a class="pill" href="#docs">Документы</a>
+        <a class="pill" href="#reviews">Отзывы</a>
+        <a class="pill" href="#contacts">Контакты</a>
+      </nav>
+      <a class="top__cta" href="#dealer">Стать дилером <span aria-hidden="true">→</span></a>
+      <button class="top__burger" type="button" aria-label="Открыть меню"><span></span><span></span></button>
+    </header>
+
+    <div class="meta">
+      <span>ДПК</span>
+      <span>Второе поколение</span>
+      <span class="meta__split"><span>Склад в</span><span>Казани</span></span>
+    </div>
+
+    <!-- Мобайл: слово и карточка медиа идут потоком -->
+    <div class="m-word" aria-hidden="true">GRÜNDECK</div>
+    <div class="m-card">
+      <img class="m-card__img m-card__img--design" src="assets/hero-house.jpg" alt="Дом с бассейном и террасой из доски GRÜNDECK" loading="lazy">
+      <div class="m-card__img m-card__img--video reel">
+        <img class="reel__frame" src="assets/video-poster-378.jpg" alt="Терраса из доски GRÜNDECK у дома" loading="lazy">
+        <img class="reel__frame" src="assets/hero-stairs-2153.jpg" alt="" loading="lazy" data-replace="261:2153">
+      </div>
+    </div>
+
+    <div class="hero__bottom">
+      <div class="lead">
+        <p class="lead__kicker">Поставщик террасной доски из ДПК</p>
+        <h1 class="lead__title">
+          <span class="l">Террасная доска</span>
+          <span class="l">второго поколения</span>
+          <span class="l l--for"><span class="for">для</span>вашего бизнеса</span>
+        </h1>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn--primary" href="#samples">Получить образцы <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#dealer">Стать дилером</a>
+      </div>
+
+      <p class="about">GRÜNDECK Co-Extrusion в четырёх цветах со склада в Казани. Поставляем дилерам, монтажным компаниям и строительным магазинам по всей России.</p>
+
+      <ul class="facts">
+        <li class="fact">
+          <span class="fact__num">01</span>
+          <span class="fact__title">Бесплатная доставка</span>
+          <span class="fact__text">От&nbsp;300&nbsp;000&nbsp;₽ по&nbsp;России, от&nbsp;150&nbsp;000&nbsp;₽ по&nbsp;Казани.</span>
+        </li>
+        <li class="fact">
+          <span class="fact__num">02</span>
+          <span class="fact__title">Спецусловия дилерам</span>
+          <span class="fact__text">Для монтажных компаний, строительных магазинов и&nbsp;дилеров.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Еле заметный переключатель версий -->
+    <div class="mode" role="group" aria-label="Версия первого экрана">
+      <button type="button" class="mode__btn" data-set="design" aria-pressed="true">фото</button>
+      <span class="mode__sep" aria-hidden="true">/</span>
+      <button type="button" class="mode__btn" data-set="video" aria-pressed="false">видео</button>
+    </div>
+  </div>
+</section>
+
+<script src="main.js"></script>
+</body>
+</html>
