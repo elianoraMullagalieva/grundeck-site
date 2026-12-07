@@ -133,7 +133,7 @@
   .top__right { position: absolute; right: 0; top: calc(var(--px) * 24); gap: 0; }
   .top__phone, .top__call, .top__burger, [data-head="b"] .top__call { display: none; }
   .top__cta, [data-head="b"] .top__cta { display: inline-flex; gap: 0.5rem; height: clamp(2.125rem, calc(var(--px) * 37), 3.25rem); padding: 0 clamp(1rem, calc(var(--px) * 16), 1.5rem); font-size: clamp(0.75rem, calc(var(--px) * 13), 1.25rem); }
-  .top__cta .btn__arrow { display: block; width: 12px; }
+  .top__cta .btn__arrow { display: block; --aw: 12px; }
   .top__cta:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,.18); }
 
   /* АРХИВ ?nav=center: логотип по центру, меню слева — текстом через микроквадраты (Г2.7 · вариант 5) */

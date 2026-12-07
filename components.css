@@ -15,7 +15,7 @@ ul { list-style: none; }
 
 /* ── Кнопка · на светлом / на фото ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--m-btn); padding: 0 28px; border-radius: var(--r-btn); font: var(--t-btn); letter-spacing: -0.01em; white-space: nowrap; transition: background-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
-.btn__arrow { width: 15px; height: 11px; flex: none; }
+.btn__arrow { width: var(--aw, 15px); height: calc(var(--aw, 15px) * var(--icon-arrow-ratio)); flex: none; }
 .btn--ink { background: var(--c-ink); color: var(--c-list); }
 .btn--ink:hover { background: var(--c-ink-hover); }
 .btn--white { background: var(--c-list); color: var(--c-ink); }
@@ -35,7 +35,7 @@ ul { list-style: none; }
 
 /* Бургер из двух палочек → крестик */
 .burger { position: relative; width: 16px; height: 8px; }
-.burger::before, .burger::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .25s ease-out, top .25s ease-out; }
+.burger::before, .burger::after { content: ""; position: absolute; left: 0; right: 0; height: var(--icon-weight); border-radius: 0; background: currentColor; transition: transform .25s ease-out, top .25s ease-out; }
 .burger::before { top: 0; }
 .burger::after { top: 6.5px; }
 [aria-expanded="true"] .burger::before { top: 3.25px; transform: rotate(45deg); }
@@ -45,7 +45,7 @@ ul { list-style: none; }
 .pill { display: inline-flex; align-items: center; gap: 6px; height: clamp(1.75rem, calc(var(--px) * 31), 2.75rem); padding: 0 clamp(0.75rem, calc(var(--px) * 14), 1.375rem); border-radius: var(--r-label); box-shadow: inset 0 0 0 1px var(--c-list); font: 500 clamp(0.75rem, calc(var(--px) * 13), 1.25rem)/1 var(--f-text); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out, color .2s ease-out; white-space: nowrap; }
 .pill:hover, .pill[aria-expanded="true"] { background: var(--glass-dark); }
 .pill--solid, .pill--solid:hover, .pill--solid[aria-expanded="true"] { background: var(--c-list); color: var(--c-ink); }
-.pill__caret { width: 8px; height: 8px; transition: transform .25s ease-out; }
+.pill__caret { width: 9px; height: 4.5px; transition: transform .25s ease-out; }
 .pill[aria-expanded="true"] .pill__caret { transform: rotate(180deg); }
 
 /* ── Метка-пилюля · на фото ── */
@@ -84,7 +84,7 @@ ul { list-style: none; }
 /* ── Пуск ролика · стекло ── */
 .play { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--c-list); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out, transform .2s ease-out; }
 .play:hover { background: var(--glass-dark-hover); transform: scale(1.04); }
-.play svg { width: 14px; height: 16px; margin-left: 3px; }
+.play svg { width: 12px; height: 16px; margin-left: 3px; }
 
 /* ── Горизонтальный скролл карточек (мобайл) ── */
 .hscroll { display: flex; gap: var(--gap); margin: 0 calc(var(--field) * -1); padding: 0 var(--field); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--field); scrollbar-width: none; }
@@ -142,7 +142,7 @@ ul { list-style: none; }
   .nav-center .mini__nav a:hover { background: none; color: var(--c-ink); opacity: .6; }
   .mini .msg { display: flex; }
   .mini__burger { display: none; }
-  .mini__cta .btn__arrow { display: block; width: 12px; }
+  .mini__cta .btn__arrow { display: block; --aw: 12px; }
 }
 
 /* Шапка ПК: мессенджеры рядом с «Стать дилером» */

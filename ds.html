@@ -30,12 +30,17 @@
   .card__stage--dark { background: var(--c-ink); color: var(--c-list); }
   .card.is-pick { box-shadow: inset 0 0 0 1px var(--c-ink); }
 
-  /* Стрелки */
-  .arr { width: 16px; height: 12px; flex: none; transition: transform .2s ease-out; }
-  .btn:hover .arr, .alink:hover .arr, .circle:hover .arr { transform: translateX(3px); }
+  /* Иконки */
   .alink { display: inline-flex; align-items: center; gap: 10px; font: var(--t-btn); }
-  .bigarr { width: 64px; height: 48px; color: var(--c-ink); }
-  .card__stage .circle { background: var(--c-ink); color: var(--c-list); box-shadow: none; width: 48px; height: 48px; }
+  .btn:hover .btn__arrow, .alink:hover .btn__arrow, .circle:hover .btn__arrow { transform: translateX(3px); }
+  .btn__arrow { transition: transform .2s ease-out; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 24px; }
+  .ic { padding: 14px 14px 16px; border-radius: var(--r-card); background: var(--c-list); }
+  .ic__big { display: grid; place-items: center; height: 96px; border-radius: 12px; background: var(--c-milk); }
+  .ic__big svg { width: 44px; height: 44px; }
+  .ic__row { display: flex; gap: 10px; align-items: center; margin: 12px 0 10px; }
+  .ic__dark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-ink); color: var(--c-list); }
+  .ic__dark svg, .ic__sm svg { width: 14px; height: 14px; }
 
   /* Выбор цвета */
   .pick { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -101,45 +106,52 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- Стрелки-кандидаты -->
-  <symbol id="a1" viewBox="0 0 16 12"><path d="M1 6H14.2M9.5 1.3L14.2 6L9.5 10.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
-  <symbol id="a2" viewBox="0 0 16 12"><rect x="0" y="5" width="2" height="2" fill="currentColor"/><path d="M4.6 6H14.2M9.5 1.3L14.2 6L9.5 10.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
-  <symbol id="a3" viewBox="0 0 16 12"><path d="M1 6H11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/><path d="M10 1.2L15.4 6L10 10.8V1.2Z" fill="currentColor"/></symbol>
-  <symbol id="a4" viewBox="0 0 16 12"><path d="M2 10.5L13 1.5M6 1.5H13V8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
-  <symbol id="a5" viewBox="0 0 16 12"><path d="M1 8.5H5.5V4H14M10 0.8L14 4L10 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
-  <symbol id="a6" viewBox="0 0 16 12"><path d="M1 6H13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/><path d="M9.2 1.2H11.4L15.4 6L11.4 10.8H9.2L12.6 6.8V5.2L9.2 1.2Z" fill="currentColor"/></symbol>
-  <!-- Иконки -->
+  <!-- Иконки GRÜNDECK: от фирменной стрелки (Figma 390:4068) -->
+  <symbol id="i-arrow" viewBox="0 0 16.226 13.339"><path d="M7.176 13.339 L13.846 6.648 L7.198 0 L9.578 0 L16.226 6.669 L9.557 13.339Z" fill="currentColor"/><path d="M0 5.79 L15.154 5.79 L15.154 7.549 L0 7.549Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 16.226 13.339"><path d="M9.05 13.339 L2.38 6.648 L9.028 0 L6.648 0 L0 6.669 L6.669 13.339Z" fill="currentColor"/><path d="M16.226 5.79 L1.072 5.79 L1.072 7.549 L16.226 7.549Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 12.096 12.111"><path d="M10.412 11.131 L10.397 1.683 L0.996 1.683 L2.679 0 L12.095 0.015 L12.096 9.447Z" fill="currentColor"/><path d="M0 10.867 L10.715 0.151 L11.959 1.395 L1.244 12.111Z" fill="currentColor"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 13.339 9.05"><path d="M0 0 L6.691 6.67 L13.339 0.022 L13.339 2.402 L6.67 9.05 L0 2.381Z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 13.339 13.339"><path d="M0 0 L2.38 0 L13.339 13.339 L10.959 13.339Z" fill="currentColor"/><path d="M10.959 0 L13.339 0 L2.38 13.339 L0 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 13.339 13.339"><path d="M0 5.79 L13.339 5.79 L13.339 7.549 L0 7.549Z" fill="currentColor"/><path d="M5.79 0 L7.549 0 L7.549 13.339 L5.79 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 10 13.339"><path d="M0 0 L10 6.67 L0 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 15.839 15.839"><path d="M0 4.384 L11.455 15.839 L15.839 11.455 L12.587 8.202 L9.97 10.819 L5.02 5.869 L7.637 3.253 L4.384 0Z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 13.339 10"><path d="M0 4.2 L2.38 4.2 L4.9 6.6 L11 0 L13.339 0 L4.9 9.1Z" fill="currentColor"/></symbol>
+  <!-- Логотипы и метки -->
+  <symbol id="i-star" viewBox="0 0 13.339 13.339"><path d="M6.67 0.231 L8.286 4.675 L13.013 4.839 L9.285 7.75 L10.59 12.296 L6.67 9.65 L2.749 12.296 L4.054 7.75 L0.326 4.839 L5.053 4.675Z" fill="currentColor"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/></symbol>
   <symbol id="i-max" viewBox="0 0 42 42"><path fill="currentColor" fill-rule="evenodd" d="M21.47 41.88c-4.11 0-6.02-.6-9.34-3-2.1 2.7-8.75 4.81-9.04 1.2 0-2.71-.6-5-1.28-7.5C1 29.5.08 26.07.08 21.1.08 9.230 9.82.3 21.36.3c11.55 0 20.6 9.37 20.6 20.91a20.6 20.6 0 0 1-20.49 20.67m.17-31.32c-5.62-.29-10 3.6-10.97 9.7-.8 5.05.62 11.2 1.83 11.52.58.14 2.04-1.04 2.950-1.95a10.4 10.4 0 0 0 5.08 1.81 10.7 10.7 0 0 0 11.19-9.97 10.7 10.7 0 0 0-10.08-11.1Z" clip-rule="evenodd"/></symbol>
   <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 1C4.6862 1 2 3.6862 2 7C2 8.6563 2.6711 10.156 3.7565 11.2417C4.8422 12.328 7.4 13.9 7.55 15.55C7.57249 15.7974 7.7516 16 8 16C8.2484 16 8.42751 15.7974 8.45 15.55C8.6 13.9 11.1578 12.328 12.2435 11.2417C13.3289 10.156 14 8.6563 14 7C14 3.6862 11.3138 1 8 1Z" fill="var(--pin, currentColor)"/><circle cx="8" cy="7" r="2.1" fill="var(--pin-dot, #fff)"/></symbol>
-  <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.7 2.7 10.6l.8-3.7L.7 4.4l3.7-.4L6 .6Z" fill="currentColor"/></symbol>
 </svg>
 
 <main class="page">
   <header class="page__head">
     <h1 class="page__title">Дизайн-система <span>на&nbsp;согласование · 08.12</span></h1>
-    <p class="page__lead">Варианты, которые выбираем на&nbsp;живой вёрстке. Выбранный вариант переезжает в&nbsp;сайт и&nbsp;в&nbsp;Figma (Г2 · UI-кит) одним шагом. Нажмите на&nbsp;карточку&nbsp;— она отметится.</p>
+    <p class="page__lead">Варианты, которые выбираем на&nbsp;живой вёрстке. Выбранный вариант переезжает в&nbsp;сайт и&nbsp;в&nbsp;Figma (Г2 · UI-кит) одним шагом. Утверждённое отмечено галочкой.</p>
   </header>
 
-  <!-- 1. Стрелки -->
+  <!-- 1. Иконки -->
   <section class="sec" id="arrows">
-    <div class="sec__head"><span>01 · Стрелка</span><span>6 вариантов</span></div>
-    <h2 class="sec__title">Угловатая стрелка с&nbsp;изюминкой</h2>
-    <p class="sec__note">Квадратные концы и&nbsp;острый угол, без лишних деталей. Каждая показана в&nbsp;кнопке, в&nbsp;круглой кнопке и&nbsp;ссылкой. Изюминка&nbsp;— из&nbsp;наших приёмов: микроквадрат, срез, ступень.</p>
-    <div class="cards" data-pick>
-      <div class="card"><div class="card__tag"><span>А</span><span>строгая</span></div><p class="card__name">Строгая</p><p class="card__desc">Прямой угол, квадратные концы</p>
-        <div class="card__stage"><svg class="bigarr"><use href="#a1"/></svg><a class="btn btn--ink" href="#arrows">Стать дилером <svg class="arr"><use href="#a1"/></svg></a><div style="display:flex;gap:12px;align-items:center"><a class="circle" href="#arrows"><svg class="arr"><use href="#a1"/></svg></a><a class="alink" href="#arrows">Весь каталог <svg class="arr"><use href="#a1"/></svg></a></div></div></div>
-      <div class="card"><div class="card__tag"><span>Б</span><span>микроквадрат</span></div><p class="card__name">С&nbsp;квадратом на&nbsp;хвосте</p><p class="card__desc">Наш микроквадрат вместо начала линии</p>
-        <div class="card__stage"><svg class="bigarr"><use href="#a2"/></svg><a class="btn btn--ink" href="#arrows">Стать дилером <svg class="arr"><use href="#a2"/></svg></a><div style="display:flex;gap:12px;align-items:center"><a class="circle" href="#arrows"><svg class="arr"><use href="#a2"/></svg></a><a class="alink" href="#arrows">Весь каталог <svg class="arr"><use href="#a2"/></svg></a></div></div></div>
-      <div class="card"><div class="card__tag"><span>В</span><span>клин</span></div><p class="card__name">Клин</p><p class="card__desc">Залитый острый наконечник</p>
-        <div class="card__stage"><svg class="bigarr"><use href="#a3"/></svg><a class="btn btn--ink" href="#arrows">Стать дилером <svg class="arr"><use href="#a3"/></svg></a><div style="display:flex;gap:12px;align-items:center"><a class="circle" href="#arrows"><svg class="arr"><use href="#a3"/></svg></a><a class="alink" href="#arrows">Весь каталог <svg class="arr"><use href="#a3"/></svg></a></div></div></div>
-      <div class="card"><div class="card__tag"><span>Г</span><span>уголок</span></div><p class="card__name">Уголок ↗</p><p class="card__desc">Диагональ с&nbsp;прямым углом, для&nbsp;ссылок наружу</p>
-        <div class="card__stage"><svg class="bigarr"><use href="#a4"/></svg><a class="btn btn--ink" href="#arrows">Стать дилером <svg class="arr"><use href="#a4"/></svg></a><div style="display:flex;gap:12px;align-items:center"><a class="circle" href="#arrows"><svg class="arr"><use href="#a4"/></svg></a><a class="alink" href="#arrows">Весь каталог <svg class="arr"><use href="#a4"/></svg></a></div></div></div>
-      <div class="card"><div class="card__tag"><span>Д</span><span>ступень</span></div><p class="card__name">Ступень</p><p class="card__desc">Линия со&nbsp;ступенькой&nbsp;— как терраса</p>
-        <div class="card__stage"><svg class="bigarr"><use href="#a5"/></svg><a class="btn btn--ink" href="#arrows">Стать дилером <svg class="arr"><use href="#a5"/></svg></a><div style="display:flex;gap:12px;align-items:center"><a class="circle" href="#arrows"><svg class="arr"><use href="#a5"/></svg></a><a class="alink" href="#arrows">Весь каталог <svg class="arr"><use href="#a5"/></svg></a></div></div></div>
-      <div class="card"><div class="card__tag"><span>Е</span><span>срез</span></div><p class="card__name">Срез</p><p class="card__desc">Наконечник со&nbsp;срезанной гранью, как&nbsp;у&nbsp;карточки</p>
-        <div class="card__stage"><svg class="bigarr"><use href="#a6"/></svg><a class="btn btn--ink" href="#arrows">Стать дилером <svg class="arr"><use href="#a6"/></svg></a><div style="display:flex;gap:12px;align-items:center"><a class="circle" href="#arrows"><svg class="arr"><use href="#a6"/></svg></a><a class="alink" href="#arrows">Весь каталог <svg class="arr"><use href="#a6"/></svg></a></div></div></div>
+    <div class="sec__head"><span>01 · Стрелка и&nbsp;иконки</span><span>✓ утверждено 08.12</span></div>
+    <h2 class="sec__title">Фирменная стрелка GRÜNDECK</h2>
+    <p class="sec__note">Стрелка из&nbsp;Figma 390:4068&nbsp;— единственная на&nbsp;сайте. Остальные иконки нарисованы от&nbsp;неё: толщина 1,76 при&nbsp;высоте 13,34, углы 45°, острые стыки, концы срезаны вдоль направления. Логотипы мессенджеров и&nbsp;Яндекса остаются как у&nbsp;брендов.</p>
+    <div class="row">
+      <a class="btn btn--ink" href="#arrows">Стать дилером <svg class="btn__arrow"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--white" href="#arrows" style="box-shadow:var(--shadow-card)">Получить образцы <svg class="btn__arrow"><use href="#i-arrow"/></svg></a>
+      <a class="circle" href="#arrows" style="background:var(--c-ink);color:var(--c-list);width:48px;height:48px"><svg class="btn__arrow" style="--aw:15px"><use href="#i-arrow"/></svg></a>
+      <a class="alink" href="#arrows">Весь каталог <svg class="btn__arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="icons">
+      <div class="ic"><div class="ic__big"><svg><use href="#i-arrow"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-arrow"/></svg></span><span class="ic__sm"><svg><use href="#i-arrow"/></svg></span></div><p class="card__name">Стрелка</p><p class="card__desc">i-arrow · кнопки, ссылки</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-arrow-l"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-arrow-l"/></svg></span><span class="ic__sm"><svg><use href="#i-arrow-l"/></svg></span></div><p class="card__name">Назад</p><p class="card__desc">i-arrow-l · листалки</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-arrow-ur"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-arrow-ur"/></svg></span><span class="ic__sm"><svg><use href="#i-arrow-ur"/></svg></span></div><p class="card__name">Наружу</p><p class="card__desc">i-arrow-ur · ссылки на сайты</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-caret"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-caret"/></svg></span><span class="ic__sm"><svg><use href="#i-caret"/></svg></span></div><p class="card__name">Раскрыть</p><p class="card__desc">i-caret · меню каталога</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-close"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-close"/></svg></span><span class="ic__sm"><svg><use href="#i-close"/></svg></span></div><p class="card__name">Закрыть</p><p class="card__desc">i-close · меню, окна</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-plus"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-plus"/></svg></span><span class="ic__sm"><svg><use href="#i-plus"/></svg></span></div><p class="card__name">Добавить</p><p class="card__desc">i-plus · аккордеоны, FAQ</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-play"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-play"/></svg></span><span class="ic__sm"><svg><use href="#i-play"/></svg></span></div><p class="card__name">Ролик</p><p class="card__desc">i-play · стресс-тесты</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-phone"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-phone"/></svg></span><span class="ic__sm"><svg><use href="#i-phone"/></svg></span></div><p class="card__name">Позвонить</p><p class="card__desc">i-phone · шапка</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-star"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-star"/></svg></span><span class="ic__sm"><svg><use href="#i-star"/></svg></span></div><p class="card__name">Рейтинг</p><p class="card__desc">i-star · Яндекс Карты</p></div>
+      <div class="ic"><div class="ic__big"><svg><use href="#i-check"/></svg></div><div class="ic__row"><span class="ic__dark"><svg><use href="#i-check"/></svg></span><span class="ic__sm"><svg><use href="#i-check"/></svg></span></div><p class="card__name">Галочка</p><p class="card__desc">i-check · чекбоксы</p></div>
     </div>
   </section>
 
