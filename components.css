@@ -148,3 +148,63 @@ ul { list-style: none; }
 /* Шапка ПК: мессенджеры рядом с «Стать дилером» */
 .top .msg { display: none; }
 @media (min-width: 900px) { .top .msg { display: flex; margin-right: 6px; } }
+
+/* ── Закреплённые кнопки после первого экрана: «Позвонить» + меню (08.12) ── */
+.mini { display: none; }
+.mini-v1 .mini { display: flex; }
+.float { position: fixed; z-index: 50; top: 10px; right: var(--field); display: flex; gap: 6px; opacity: 0; transform: translateY(-140%); transition: opacity .3s ease-out, transform .35s ease-out; }
+.float.is-on { opacity: 1; transform: none; }
+.mini-v1 .float { display: none; }
+.float__call { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 15px; border-radius: var(--r-btn); background: var(--c-list); color: var(--c-ink); font: var(--t-btn); box-shadow: 0 10px 28px rgba(18,18,18,.14), inset 0 0 0 1px rgba(18,18,18,.06); transition: transform .2s ease-out, box-shadow .2s ease-out; }
+.float__call svg { width: 15px; height: 15px; }
+.float__menu { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-ink); color: var(--c-list); box-shadow: 0 10px 28px rgba(18,18,18,.24); transition: transform .2s ease-out; }
+.float__call:hover, .float__menu:hover { transform: translateY(-2px); }
+@media (min-width: 900px) {
+  .float { top: 20px; gap: 8px; }
+  .float__call, .float__menu { height: 48px; }
+  .float__menu { width: 48px; }
+}
+
+/* ── Быстрый чат ── круг меняет иконку: MAX → Telegram → WhatsApp. Наведение — цвет бренда, клик — список */
+.chat { position: fixed; z-index: 55; right: var(--field); bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0; transform: translateY(20px) scale(.9); pointer-events: none; transition: opacity .3s ease-out, transform .35s ease-out, bottom .35s ease-out; }
+.chat.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.has-dock .chat { bottom: calc(24px + var(--m-btn-m) + env(safe-area-inset-bottom)); }
+.chat__btn { position: relative; width: 60px; height: 60px; border-radius: 50%; background: var(--c-ink); color: var(--c-list); box-shadow: 0 14px 34px rgba(18,18,18,.3); transition: background-color .35s ease-out, transform .2s ease-out; }
+.chat__btn::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(18,18,18,.28); animation: chat-ring 2.4s ease-out infinite; }
+@keyframes chat-ring { 0% { box-shadow: 0 0 0 0 rgba(18,18,18,.26); } 70%, 100% { box-shadow: 0 0 0 14px rgba(18,18,18,0); } }
+.chat__btn:hover { transform: scale(1.05); }
+.chat__btn[data-b="max"]:hover { background: var(--max, #6A4CFF); }
+.chat__btn[data-b="tg"]:hover { background: var(--tg, #26A5E4); }
+.chat__btn[data-b="wa"]:hover { background: var(--wa, #25D366); }
+.chat__i, .chat__x { position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; opacity: 0; transform: scale(.3) rotate(-40deg); transition: opacity .3s ease-out, transform .55s cubic-bezier(.3, 1.5, .5, 1); }
+.chat__x { width: 16px; height: 16px; }
+.chat__i.is-on { opacity: 1; transform: none; }
+.chat.is-open .chat__i { opacity: 0; transform: scale(.3) rotate(40deg); }
+.chat.is-open .chat__x { opacity: 1; transform: none; }
+.chat.is-open .chat__btn { background: var(--c-ink); }
+.chat.is-open .chat__btn::before { animation: none; }
+.chat__hint { position: absolute; right: 72px; bottom: 11px; padding: 11px 16px; border-radius: var(--r-btn); background: var(--c-list); color: var(--c-ink); font: var(--t-btn); white-space: nowrap; box-shadow: 0 10px 28px rgba(18,18,18,.14); opacity: 0; transform: translateX(10px); pointer-events: none; transition: opacity .25s ease-out, transform .3s ease-out; }
+.chat.is-hint .chat__hint { opacity: 1; transform: none; }
+@media (hover: hover) { .chat:hover .chat__hint { opacity: 1; transform: none; } }
+.chat.is-open .chat__hint { opacity: 0; }
+.chat__hint-pc { display: none; }
+@media (min-width: 900px) { .chat__hint-pc { display: inline; } .chat__hint-m { display: none; } }
+/* Над тёмным блоком кнопки инвертируются (класс ставит main.js) */
+.float.is-dark .float__menu { background: var(--c-list); color: var(--c-ink); }
+.chat.is-dark .chat__btn { background: var(--c-list); color: var(--c-ink); box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+.chat.is-dark .chat__btn::before { animation-name: chat-ring-light; }
+.chat.is-dark .chat__btn:hover { color: #fff; }
+.chat.is-dark.is-open .chat__btn { background: var(--c-list); color: var(--c-ink); }
+@keyframes chat-ring-light { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.3); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
+.chat__list { display: grid; gap: 8px; justify-items: end; }
+.chat__item { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 6px; border-radius: var(--r-btn); background: var(--c-list); color: var(--c-ink); font: var(--t-btn); box-shadow: 0 10px 28px rgba(18,18,18,.14); opacity: 0; transform: translateY(14px) scale(.92); pointer-events: none; transition: opacity .25s ease-out, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.chat__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-milk); transition: background-color .2s ease-out, color .2s ease-out; }
+.chat__ico svg { width: 18px; height: 18px; }
+.chat__item--max:hover .chat__ico { background: var(--max, #6A4CFF); color: #fff; }
+.chat__item--tg:hover .chat__ico { background: var(--tg, #26A5E4); color: #fff; }
+.chat__item--wa:hover .chat__ico { background: var(--wa, #25D366); color: #fff; }
+.chat.is-open .chat__item { opacity: 1; transform: none; pointer-events: auto; }
+.chat.is-open .chat__item:nth-child(3) { transition-delay: 0s; }
+.chat.is-open .chat__item:nth-child(2) { transition-delay: .05s; }
+.chat.is-open .chat__item:nth-child(1) { transition-delay: .1s; }
+@media (prefers-reduced-motion: reduce) { .chat__btn::before { animation: none; } }

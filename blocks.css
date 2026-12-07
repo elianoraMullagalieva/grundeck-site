@@ -40,18 +40,19 @@
 .num__cap::before { content: ""; flex: none; width: var(--m-square); height: var(--m-square); border-radius: var(--r-square); background: currentColor; transform: translateY(-0.2em); }
 .num__sub { margin-top: 4px; padding-left: 16px; font: var(--t-text); letter-spacing: -0.01em; color: var(--c-grey); }
 
-/* Телефон: карточки со срезом, умеренно компактные */
+/* Карточки со срезом (Г2 · 268:431): боковые — фото, текст на небе; центральная — чернила */
 .d2__cards { margin-top: 28px; }
 .d2c { --slice: 64px; width: 272px; height: 320px; padding: 22px; display: flex; flex-direction: column; }
-.d2c__big { font: 500 40px/1 var(--f-ui); letter-spacing: -0.035em; }
-.d2c__cap { margin-top: 6px; font: 400 20px/1.2 var(--f-ui); letter-spacing: -0.015em; }
-.d2c__sub { margin-top: auto; max-width: 180px; font: var(--t-caption); }
-.d2c--photo { color: var(--c-ink); }
-.d2c--photo .slice__bg img { object-position: 60% 100%; }
+.d2c__big { font: 500 48px/1 var(--f-ui); letter-spacing: -0.045em; }
+.d2c__cap { margin-top: 8px; font: 400 20px/1.2 var(--f-ui); letter-spacing: -0.015em; }
+.d2c__sub { margin-top: auto; max-width: 200px; font: var(--t-caption); }
+.d2c--photo .slice__bg img { object-position: 0% 0%; }
 .d2c--photo .d2c__sub { margin-top: 10px; }
 .d2__dots { margin-top: 18px; color: var(--c-ink); }
 
-.d2__media { margin-top: 24px; }
+.d2__media { display: none; margin-top: 24px; }
+.d2-v1 .d2__media { display: block; }
+.d2-v1 .d2__cards, .d2-v1 .d2__dots { display: none; }
 .d2__photo { position: relative; aspect-ratio: 358 / 240; border-radius: var(--r-card); overflow: hidden; }
 .d2__photo img { width: 100%; height: 100%; object-fit: cover; }
 .d2__photo .label { position: absolute; left: 16px; top: 16px; }
@@ -61,13 +62,21 @@
 
 @media (min-width: 900px) {
   .d2__btn { margin-top: 0; }
-  .d2__cards, .d2__dots { display: none; }
-  .d2__nums { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--px) * 64); }
+  .d2__dots { display: none; }
+  .d2__cards { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap); margin: calc(var(--px) * 64) 0 0; padding: 0; overflow: visible; }
+  .d2c { --slice: calc(var(--px) * 84); width: auto; height: clamp(340px, calc(var(--px) * 400), 600px); padding: calc(var(--px) * 30); }
+  .d2c__big { font-size: clamp(3.5rem, calc(var(--px) * 88), 7.5rem); letter-spacing: -0.055em; }
+  .d2c__cap { margin-top: calc(var(--px) * 10); font-size: clamp(1.25rem, calc(var(--px) * 24), 2rem); }
+  .d2c__sub { max-width: 60%; font: var(--t-text); letter-spacing: -0.01em; }
+  .d2c--photo .d2c__sub { margin-top: calc(var(--px) * 12); max-width: 70%; }
+  .d2c .slice__mark { right: calc(var(--px) * 12); bottom: calc(var(--px) * 12); width: calc(var(--px) * 28); height: calc(var(--px) * 29); min-width: 20px; min-height: 21px; }
+  .d2__nums { display: none; }
+  .d2-v1 .d2__nums { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--px) * 64); }
   .num { grid-column: span 3; }
   .num:nth-child(2) { margin-top: calc(var(--px) * 48); }
   .num--wide { grid-column: span 6; margin-top: calc(var(--px) * 96); }
 
-  .d2__media { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--px) * 72); height: clamp(320px, calc(var(--px) * 380), 600px); }
+  .d2-v1 .d2__media { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--px) * 72); height: clamp(320px, calc(var(--px) * 380), 600px); }
   .d2__photo { grid-column: 1 / span 9; aspect-ratio: auto; height: 100%; }
   .d2__photo .label { left: calc(var(--px) * 20); top: calc(var(--px) * 20); }
   .d2__go { right: calc(var(--px) * 20); bottom: calc(var(--px) * 20); background: var(--glass-dark); }
@@ -124,7 +133,9 @@
 .d3__btn--pc { display: none; }
 
 @media (min-width: 900px) {
-  .d3__btn--pc { display: inline-flex; }
+  .d3__btn--pc { display: none; }
+  .d3 .bhead { align-items: end; }
+  .d3 .bhead__side { margin-top: 0; gap: calc(var(--px) * 20); padding-bottom: calc(var(--px) * 6); }
   .d3__btn--m, .d3__dots { display: none; }
   .ya { padding: calc(var(--px) * 10) calc(var(--px) * 18) calc(var(--px) * 10) calc(var(--px) * 10); }
 

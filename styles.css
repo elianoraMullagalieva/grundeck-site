@@ -166,7 +166,10 @@
 
   .mode { left: auto; right: var(--field); bottom: calc(var(--px) * 6); opacity: 0.35; }
 
-  .mfacts, .mmenu { display: none !important; }
+  .mfacts { display: none !important; }
+  /* Меню на ПК — правая панель (открывается закреплённой кнопкой) */
+  .mmenu { left: auto; width: 440px; padding: 20px 36px 28px; box-shadow: -30px 0 80px rgba(18,18,18,.22); }
+  .is-locked::after { content: ""; position: fixed; inset: 0; z-index: 59; background: rgba(18,18,18,.28); }
 
   /* ── Меню каталога (наведение на «Каталог») ── */
   .cat { position: relative; }

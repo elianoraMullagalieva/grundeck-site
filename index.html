@@ -204,11 +204,12 @@
       <div class="num num--wide"><p class="num__big" data-count="5000" data-suffix="+">5&nbsp;000+</p><p class="num__cap">м² материала на&nbsp;складе</p><p class="num__sub">Отгружаем со&nbsp;склада в&nbsp;Казани.</p></div>
     </div>
 
-    <!-- Мобайл: карточки со срезом, листаются -->
+    <!-- Карточки со срезом (Г2 · 268:431): боковые с фото, центральная однотонная. ПК — в ряд, телефон — листаются.
+         Архив ?d2=v1 — гигантские цифры лесенкой + фото с карточкой «2 дня» -->
     <div class="d2__cards hscroll" data-dots="d2-dots">
-      <article class="slice d2c"><div class="slice__bg"></div><p class="d2c__big">8 лет</p><p class="d2c__cap">на&nbsp;рынке ДПК</p><p class="d2c__sub">Производство по&nbsp;технологии Co-Extrusion</p><i class="slice__mark" aria-hidden="true"></i></article>
-      <article class="slice d2c d2c--photo"><div class="slice__bg"><img src="assets/hero-house.jpg" alt="" loading="lazy"></div><p class="d2c__big">15 лет</p><p class="d2c__cap">гарантии</p><p class="d2c__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p><i class="slice__mark" aria-hidden="true"></i></article>
-      <article class="slice d2c"><div class="slice__bg"></div><p class="d2c__big">5&nbsp;000+</p><p class="d2c__cap">м² на&nbsp;складе</p><p class="d2c__sub">Отгружаем со&nbsp;склада в&nbsp;Казани</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c d2c--photo"><div class="slice__bg"><img src="assets/video-poster-378.jpg" alt="" loading="lazy"></div><p class="d2c__big"><span data-count="8">8</span> лет</p><p class="d2c__cap">на&nbsp;рынке ДПК</p><p class="d2c__sub">Производство по&nbsp;технологии Co&#8209;Extrusion</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c"><div class="slice__bg"></div><p class="d2c__big"><span data-count="15">15</span> лет</p><p class="d2c__cap">гарантии на&nbsp;материал</p><p class="d2c__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит&nbsp;цвет</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c d2c--photo d2c--photo2"><div class="slice__bg"><img src="assets/blocks/d2-house.jpg" alt="" loading="lazy"></div><p class="d2c__big"><span data-count="5000" data-suffix="+">5&nbsp;000+</span></p><p class="d2c__cap">м² на&nbsp;складе в&nbsp;Казани</p><p class="d2c__sub">Отгружаем за&nbsp;2&nbsp;дня, без&nbsp;ожидания поставки</p><i class="slice__mark" aria-hidden="true"></i></article>
     </div>
     <div class="dots d2__dots" id="d2-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
 
@@ -327,6 +328,28 @@
     <a class="btn btn--ink mini__cta" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <button class="mini__burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mmenu"><span class="burger"></span></button>
   </div>
+</div>
+
+<!-- Закреплено после первого экрана: только «Позвонить» и меню (утверждено 08.12). Мини-меню выше — архив ?mini=1 -->
+<div class="float" aria-label="Быстрые действия">
+  <a class="float__call" href="tel:+79539994296"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Позвонить</span></a>
+  <button class="float__menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mmenu"><span class="burger"></span></button>
+</div>
+
+<!-- Быстрый чат: круг в правом нижнем углу, иконка сменяется MAX → Telegram → WhatsApp -->
+<div class="chat" data-chat>
+  <div class="chat__list" id="chat-list">
+    <a class="chat__item chat__item--max" href="#max"><span class="chat__ico"><svg aria-hidden="true"><use href="#i-max"/></svg></span>MAX</a>
+    <a class="chat__item chat__item--tg" href="https://t.me/"><span class="chat__ico"><svg aria-hidden="true"><use href="#i-tg"/></svg></span>Telegram</a>
+    <a class="chat__item chat__item--wa" href="https://wa.me/79539994296"><span class="chat__ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>WhatsApp</a>
+  </div>
+  <span class="chat__hint" aria-hidden="true"><span class="chat__hint-pc">Напишите в&nbsp;любой удобный мессенджер</span><span class="chat__hint-m">Напишите нам</span></span>
+  <button class="chat__btn" type="button" data-b="max" aria-expanded="false" aria-controls="chat-list" aria-label="Написать нам: MAX, Telegram или WhatsApp">
+    <svg class="chat__i is-on" data-b="max" aria-hidden="true"><use href="#i-max"/></svg>
+    <svg class="chat__i" data-b="tg" aria-hidden="true"><use href="#i-tg"/></svg>
+    <svg class="chat__i" data-b="wa" aria-hidden="true"><use href="#i-wa"/></svg>
+    <svg class="chat__x" aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
 </div>
 
 <!-- Сетка 12 колонок: ?grid=1 или клавиша G -->

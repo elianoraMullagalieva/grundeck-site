@@ -107,15 +107,58 @@
   if (params.get('open') === 'cat' && cat) { cat.classList.add('is-open'); }
   if (params.get('open') === 'menu') setMenu(true);
 
-  /* ── Мини-меню и нижняя панель — после первого экрана ── */
+  /* ── После первого экрана: «Позвонить» + меню справа сверху, чат справа снизу, нижняя панель (шапка Б) ── */
+  if (params.get('mini') === '1') body.classList.add('mini-v1');
+  if (params.get('d2') === 'v1') body.classList.add('d2-v1');
   var mini = document.querySelector('.mini');
+  var float = document.querySelector('.float');
   var dock = document.querySelector('.dock');
+  var chat = document.querySelector('[data-chat]');
+  var hinted = false;
+  function past(on) {
+    if (mini) mini.classList.toggle('is-on', on);
+    if (float) float.classList.toggle('is-on', on);
+    if (chat) chat.classList.toggle('is-on', on);
+    var d = on && body.getAttribute('data-head') === 'b';
+    if (dock) dock.classList.toggle('is-on', d);
+    body.classList.toggle('has-dock', d && innerWidth < 900);
+    if (on && chat && !hinted) { hinted = true; chat.classList.add('is-hint'); setTimeout(function () { chat.classList.remove('is-hint'); }, 3200); }
+  }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      var past = !es[0].isIntersecting;
-      if (mini) mini.classList.toggle('is-on', past);
-      if (dock) dock.classList.toggle('is-on', past && body.getAttribute('data-head') === 'b');
-    }, { threshold: 0.12 }).observe(hero);
+    new IntersectionObserver(function (es) { past(!es[0].isIntersecting); }, { threshold: 0.12 }).observe(hero);
+  }
+  if (params.get('open') === 'chat') { past(true); }
+
+  /* Над тёмными блоками (.on-dark) меню и чат инвертируются */
+  var darks = document.querySelectorAll('section.on-dark');
+  function overDark(y) { for (var k = 0; k < darks.length; k++) { var r = darks[k].getBoundingClientRect(); if (r.top <= y && r.bottom >= y) return true; } return false; }
+  var tick = false;
+  function tone() {
+    tick = false;
+    if (float) float.classList.toggle('is-dark', overDark(innerWidth < 900 ? 32 : 44));
+    if (chat) chat.classList.toggle('is-dark', overDark(innerHeight - 44));
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(tone); } }, { passive: true });
+  addEventListener('resize', tone); tone(); setTimeout(tone, 300);
+
+  /* Чат: иконка сменяется MAX → Telegram → WhatsApp, клик открывает список */
+  if (chat) {
+    var cbtn = chat.querySelector('.chat__btn');
+    var icons = chat.querySelectorAll('.chat__i');
+    var ci = 0;
+    setInterval(function () {
+      if (chat.classList.contains('is-open') || document.hidden) return;
+      icons[ci].classList.remove('is-on');
+      ci = (ci + 1) % icons.length;
+      icons[ci].classList.add('is-on');
+      cbtn.setAttribute('data-b', icons[ci].dataset.b);
+    }, 2200);
+    function setChat(on) { chat.classList.toggle('is-open', on); cbtn.setAttribute('aria-expanded', String(on)); }
+    cbtn.addEventListener('click', function () { setChat(!chat.classList.contains('is-open')); });
+    document.addEventListener('click', function (e) { if (!chat.contains(e.target)) setChat(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setChat(false); });
+    if (params.get('open') === 'chat') setChat(true);
+    if (params.get('open') === 'chathint') { past(true); chat.classList.add('is-hint'); }
   }
 
   /* ── Счётчики-микроквадраты у горизонтальных лент ── */
