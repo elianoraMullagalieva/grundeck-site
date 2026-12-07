@@ -27,7 +27,9 @@
     }
   }
 
-  var fromUrl = new URLSearchParams(location.search).get('v');
+  var params = new URLSearchParams(location.search);
+  if (params.get('glass') === '0') hero.classList.add('glass-off');
+  var fromUrl = params.get('v');
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   setMode(fromUrl || saved || 'design', false);
 

@@ -100,7 +100,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ───────── ДЕСКТОП ≥ 900 ───────── */
 
 @media (min-width: 900px) {
-  :root { --field: calc(var(--px) * 40); }
+  :root { --field: calc(var(--px) * 40); --word-size: min(calc(var(--px) * 266), 27svh); --word-top: min(calc(var(--px) * 151), 15.5svh); }
 
   .hero { height: max(100svh, 42rem); max-height: calc(min(100vw, 150rem) * 1026 / 1440 + 10rem); overflow: hidden; background: #2a2e33; color: var(--white); }
 
@@ -114,8 +114,31 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero.has-video .hero__video { opacity: 1; }
 
   /* Гигантское слово: в «Дизайне» за домом (вырезка сверху), в «Видео» — поверх */
-  .hero__word { position: absolute; z-index: 1; left: 50%; top: calc(var(--px) * 151); transform: translateX(-50%); font: 600 calc(var(--px) * 266)/1 var(--f-display); letter-spacing: -0.06em; color: var(--white); white-space: nowrap; user-select: none; }
+  .hero__word { position: absolute; z-index: 1; left: 50%; top: var(--word-top); transform: translateX(-50%); font: 600 var(--word-size)/1 var(--f-display); letter-spacing: -0.06em; color: var(--white); white-space: nowrap; user-select: none; }
   .hero__word--front { z-index: 3; }
+
+  /* Стеклянное слово (версия «Видео»). Слои на весь экран, чтобы размытый кадр совпал с медиа под ним.
+     ЗАМЕНИТЬ glass-2153.jpg вместе с hero-stairs-2153.jpg после перегенерации. */
+  .hero__word--solid { display: none; }
+  .hero.glass-off .hero__word--solid { display: block; }
+  .hero.glass-off .glassword { display: none; }
+  .glassword { position: absolute; inset: 0; z-index: 3; pointer-events: none; user-select: none; }
+  .glassword__fill, .glassword__edge {
+    position: absolute; inset: 0; padding-top: var(--word-top); text-align: center; white-space: nowrap;
+    font: 600 var(--word-size)/1 var(--f-display); letter-spacing: -0.06em; text-indent: 0.06em;
+  }
+  .glassword__fill {
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-position: center; background-size: cover; background-repeat: no-repeat;
+  }
+  .glassword__fill--a { background-image: linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 55%, rgba(255,255,255,.2) 100%), url("assets/glass-378.jpg"); }
+  .glassword__fill--b { background-image: linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 55%, rgba(255,255,255,.2) 100%), url("assets/glass-2153.jpg"); opacity: 0; animation: glass-swap 16s ease-in-out infinite; }
+  .glassword__edge { color: transparent; -webkit-text-stroke: max(1px, calc(var(--px) * 1.5)) rgba(255,255,255,.78); }
+  @keyframes glass-swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  /* Когда пойдёт настоящее видео — матовая заливка без кадра */
+  .hero.has-video .glassword__fill--a { background-image: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.16)); }
+  .hero.has-video .glassword__fill--b { display: none; }
+  @media (prefers-reduced-motion: reduce) { .glassword__fill--b { animation: none; } }
 
   .hero__shade { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(180deg, rgba(77,102,140,.15) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.6) 100%); }
