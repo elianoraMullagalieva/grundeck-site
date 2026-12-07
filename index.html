@@ -3,20 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRÜNDECK — террасная доска второго поколения</title>
-<meta name="description" content="Террасная доска из ДПК второго поколения со склада в Казани. Для дилеров, монтажных компаний и строительных магазинов.">
+<title>GRÜNDECK — террасная доска ДПК второго поколения для дилеров</title>
+<meta name="description" content="Поставщик террасной доски Co-Extrusion в четырёх цветах. Склад в Казани, бесплатная доставка, условия для дилеров, монтажных компаний и строительных магазинов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blocks.css">
 </head>
-<body>
+<body data-head="a">
 
-<!-- Д1 · Первый экран. Две версии: «Дизайн» (фото + слово за домом) и «Видео» (пока фото реального объекта вместо видео). -->
+<!-- Иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 15.6 11.6"><path d="M0.8 5.8H14.8M9.8 10.8L14.8 5.8L9.8 0.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.6 1.5H3.2c-.9 0-1.7.8-1.6 1.7.6 6 5.3 10.6 11.2 11.2.9.1 1.7-.7 1.7-1.6v-2.4c0-.4-.3-.8-.7-.9l-2.5-.8c-.3-.1-.7 0-.9.2l-1.2 1.2A9 9 0 0 1 5 6.9l1.2-1.2c.2-.2.3-.6.2-.9l-.8-2.5c-.1-.4-.5-.8-1-.8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 14 16"><path d="M0 0L14 8L0 16V0Z" fill="currentColor"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/></symbol>
+  <symbol id="i-max" viewBox="0 0 42 42"><path fill="currentColor" fill-rule="evenodd" d="M21.47 41.88c-4.11 0-6.02-.6-9.34-3-2.1 2.7-8.75 4.81-9.04 1.2 0-2.71-.6-5-1.28-7.5C1 29.5.08 26.07.08 21.1.08 9.23 9.82.3 21.36.3c11.55 0 20.6 9.37 20.6 20.91a20.6 20.6 0 0 1-20.49 20.67m.17-31.32c-5.62-.29-10 3.6-10.97 9.7-.8 5.05.62 11.2 1.83 11.52.58.14 2.04-1.04 2.95-1.95a10.4 10.4 0 0 0 5.08 1.81 10.7 10.7 0 0 0 11.19-9.97 10.7 10.7 0 0 0-10.08-11.1Z" clip-rule="evenodd"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 1C4.6862 1 2 3.6862 2 7C2 8.6563 2.6711 10.156 3.7565 11.2417C4.8422 12.328 7.4 13.9 7.55 15.55C7.57249 15.7974 7.7516 16 8 16C8.2484 16 8.42751 15.7974 8.45 15.55C8.6 13.9 11.1578 12.328 12.2435 11.2417C13.3289 10.156 14 8.6563 14 7C14 3.6862 11.3138 1 8 1Z" fill="var(--pin, currentColor)"/><circle cx="8" cy="7" r="2.1" fill="var(--pin-dot, #fff)"/></symbol>
+  <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.7 2.7 10.6l.8-3.7L.7 4.4l3.7-.4L6 .6Z" fill="currentColor"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 8 8"><path d="M1 2.5L4 5.5L7 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Д1 · Первый экран. Версии: «фото» — слово за домом; «видео» — без слова, логотип по центру, меню слева. -->
 <section class="hero" id="hero" data-mode="design" aria-label="Первый экран">
 
-  <!-- Медиа-слой: версия «Дизайн» -->
   <div class="hero__media hero__media--design" aria-hidden="true">
     <img class="hero__photo" src="assets/hero-house.jpg" alt="" width="1280" height="960" fetchpriority="high">
     <div class="hero__word">GRÜNDECK</div>
@@ -26,18 +41,15 @@
     </picture>
   </div>
 
-  <!-- Медиа-слой: версия «Видео». Пока видео нет — медленная смена двух кадров.
-       ЗАМЕНИТЬ: hero-stairs-2153.jpg → перегенерированный кадр 261:2153 (4 серые ступени, качели с подушками, гирлянда). Задача у фото-сессии.
+  <!-- ЗАМЕНИТЬ: hero-stairs-2153.jpg → перегенерированный кадр 261:2153 (задача у фото-сессии).
        ЗАМЕНИТЬ: когда будет видео — путь в data-src у <video>, кадры уберутся сами. -->
   <div class="hero__media hero__media--video" aria-hidden="true">
     <div class="reel">
       <img class="reel__frame" src="assets/video-poster-378.jpg" alt="" width="2293" height="1285">
       <img class="reel__frame" src="assets/hero-stairs-2153.jpg" alt="" width="1536" height="864" data-replace="261:2153">
     </div>
-    <video class="hero__video" muted loop playsinline preload="none"
-           poster="assets/video-poster-378.jpg" data-src=""></video>
-    <!-- Стеклянное слово: матовое стекло по кадру, без обводки — мягкое свечение под буквами, шире разрядка.
-         Прежний вариант (белое слово) открывается по ?glass=0 -->
+    <video class="hero__video" muted loop playsinline preload="none" poster="assets/video-poster-378.jpg" data-src=""></video>
+    <!-- Архив вариантов слова: ?word=glass — стекло, ?word=solid — белое слово -->
     <div class="glassword">
       <div class="glassword__glow">GRÜNDECK</div>
       <div class="glassword__fill glassword__fill--a">GRÜNDECK</div>
@@ -53,15 +65,55 @@
       <a class="top__logo" href="./" aria-label="GRÜNDECK — на главную">
         <img src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510">
       </a>
+
       <nav class="top__nav" aria-label="Основное меню">
-        <a class="pill pill--solid" href="#catalog">Каталог</a>
+        <div class="cat" data-cat>
+          <button class="pill pill--solid" type="button" aria-expanded="false" aria-controls="mega">Каталог <svg class="pill__caret" aria-hidden="true"><use href="#i-caret"/></svg></button>
+          <!-- Меню каталога: открывается наведением -->
+          <div class="mega" id="mega" aria-label="Каталог">
+            <div class="mega__types">
+              <p class="mega__cap">Продукция</p>
+              <a class="mega__type" href="#catalog"><span class="mega__name">Террасная доска</span><span class="mega__spec">Co-Extrusion · 22&nbsp;×&nbsp;142&nbsp;мм · 3 и&nbsp;4&nbsp;м</span></a>
+              <a class="mega__type" href="#catalog"><span class="mega__name">Завершающая доска</span><span class="mega__spec">Co-Extrusion · 22&nbsp;×&nbsp;142&nbsp;×&nbsp;4000&nbsp;мм</span></a>
+              <a class="mega__type" href="#catalog"><span class="mega__name">Кляймеры</span><span class="mega__spec">Стартовый и&nbsp;рядовой · скрытый крепёж</span></a>
+              <a class="mega__all" href="#catalog">Весь каталог <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="mega__colors">
+              <p class="mega__cap">4 цвета</p>
+              <div class="mega__grid">
+                <button class="swatch is-on" type="button" data-c="walnut"><img src="assets/cat/sw-walnut.jpg" alt="" width="240" height="240"><span>Орех</span></button>
+                <button class="swatch" type="button" data-c="chocolate"><img src="assets/cat/sw-chocolate.jpg" alt="" width="240" height="240"><span>Шоколад</span></button>
+                <button class="swatch" type="button" data-c="graphite"><img src="assets/cat/sw-graphite.jpg" alt="" width="240" height="240"><span>Графит</span></button>
+                <button class="swatch" type="button" data-c="ash"><img src="assets/cat/sw-ash.jpg" alt="" width="240" height="240"><span>Пепел</span></button>
+              </div>
+            </div>
+            <figure class="mega__preview">
+              <img class="is-on" data-c="walnut" src="assets/cat/obj-walnut.jpg" alt="Терраса из доски GRÜNDECK цвета Орех">
+              <img data-c="chocolate" src="assets/cat/obj-chocolate.jpg" alt="Терраса из доски GRÜNDECK цвета Шоколад">
+              <img data-c="graphite" src="assets/cat/obj-graphite.jpg" alt="Ступени из доски GRÜNDECK цвета Графит">
+              <img data-c="ash" src="assets/cat/obj-ash.jpg" alt="Терраса из доски GRÜNDECK цвета Пепел">
+              <figcaption class="label" data-mega-label>Объект · Орех</figcaption>
+            </figure>
+          </div>
+        </div>
         <a class="pill" href="#dealers">Дистрибьюторы</a>
         <a class="pill" href="#docs">Документы</a>
+        <a class="pill" href="#cases">Кейсы</a>
         <a class="pill" href="#reviews">Отзывы</a>
         <a class="pill" href="#contacts">Контакты</a>
       </nav>
-      <a class="top__cta" href="#dealer">Стать дилером <span aria-hidden="true">→</span></a>
-      <button class="top__burger" type="button" aria-label="Открыть меню"><span></span><span></span></button>
+
+      <div class="top__right">
+        <a class="circle top__phone" href="tel:+79539994296" aria-label="Позвонить: +7 953 999-42-96"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+        <a class="top__call" href="tel:+79539994296"><svg aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+        <div class="msg" aria-label="Мессенджеры">
+          <a class="msg__a msg__a--tg" href="https://t.me/" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+          <a class="msg__a msg__a--wa" href="https://wa.me/79539994296" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+          <a class="msg__a msg__a--max" href="#max" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a>
+        </div>
+        <a class="top__cta" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="circle top__burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mmenu"><span class="burger"></span></button>
+      </div>
     </header>
 
     <div class="meta">
@@ -69,48 +121,36 @@
       <span>Склад в&nbsp;Казани</span>
     </div>
 
-    <!-- Мобайл: слово и карточка медиа идут потоком -->
-    <div class="m-word" aria-hidden="true">GRÜNDECK</div>
-    <div class="m-card">
-      <img class="m-card__img m-card__img--design" src="assets/hero-house.jpg" alt="Дом с бассейном и террасой из доски GRÜNDECK" loading="lazy">
-      <div class="m-card__img m-card__img--video reel">
-        <img class="reel__frame" src="assets/video-poster-378.jpg" alt="Терраса из доски GRÜNDECK у дома" loading="lazy">
-        <img class="reel__frame" src="assets/hero-stairs-2153.jpg" alt="" loading="lazy" data-replace="261:2153">
-      </div>
-    </div>
+    <div class="dots hero__dots" aria-hidden="true"><i class="is-on"></i><i></i></div>
 
     <div class="hero__bottom">
-      <div class="lead">
-        <p class="lead__kicker">Поставщик террасной доски из ДПК</p>
-        <h1 class="lead__title">
-          <span class="l">Террасная доска</span>
-          <span class="l">второго поколения</span>
-          <span class="l l--for"><span class="for">для</span>вашего бизнеса</span>
-        </h1>
-      </div>
+      <h1 class="lead__title">
+        <span class="l">Террасная доска</span>
+        <span class="l">второго поколения</span>
+        <span class="l l--for"><span class="for">для</span>вашего бизнеса</span>
+      </h1>
+
+      <p class="about">Co-Extrusion в&nbsp;четырёх цветах со&nbsp;склада в&nbsp;Казани. По&nbsp;России&nbsp;— за&nbsp;3&nbsp;дня, по&nbsp;Казани&nbsp;— за&nbsp;1&nbsp;день.</p>
 
       <div class="actions">
-        <a class="btn btn--primary" href="#samples">Получить образцы <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="#dealer">Стать дилером</a>
+        <a class="btn btn--white" href="#samples">Получить образцы <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--glass" href="#catalog">Каталог цветов <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-
-      <p class="about">GRÜNDECK Co-Extrusion в четырёх цветах со склада в Казани. Поставляем дилерам, монтажным компаниям и строительным магазинам по всей России.</p>
 
       <ul class="facts">
         <li class="fact">
           <span class="fact__num">01</span>
           <span class="fact__title">Бесплатная доставка</span>
-          <span class="fact__text">От&nbsp;300&nbsp;000&nbsp;₽ по&nbsp;России, от&nbsp;150&nbsp;000&nbsp;₽ по&nbsp;Казани.</span>
+          <span class="fact__text">От&nbsp;300&nbsp;000&nbsp;₽ по&nbsp;России за&nbsp;3&nbsp;дня, от&nbsp;150&nbsp;000&nbsp;₽ по&nbsp;Казани за&nbsp;1&nbsp;день.</span>
         </li>
         <li class="fact">
           <span class="fact__num">02</span>
           <span class="fact__title">Спецусловия дилерам</span>
-          <span class="fact__text">Для монтажных компаний, строительных магазинов и&nbsp;дилеров.</span>
+          <span class="fact__text">Дилерская цена до&nbsp;30% ниже рыночной&nbsp;— для монтажников, магазинов и&nbsp;дилеров.</span>
         </li>
       </ul>
     </div>
 
-    <!-- Еле заметный переключатель версий -->
     <div class="mode" role="group" aria-label="Версия первого экрана">
       <button type="button" class="mode__btn" data-set="design" aria-pressed="true">фото</button>
       <span class="mode__sep" aria-hidden="true">/</span>
@@ -118,6 +158,176 @@
     </div>
   </div>
 </section>
+
+<!-- Мобайл: факты под первым экраном, чтобы низ экрана был чистым -->
+<section class="mfacts" id="facts" aria-label="Условия">
+  <ul>
+    <li><span class="mfacts__num">01</span><div><p class="mfacts__title">Бесплатная доставка</p><p class="mfacts__text">От&nbsp;300&nbsp;000&nbsp;₽ по&nbsp;России за&nbsp;3&nbsp;дня, от&nbsp;150&nbsp;000&nbsp;₽ по&nbsp;Казани за&nbsp;1&nbsp;день.</p></div></li>
+    <li><span class="mfacts__num">02</span><div><p class="mfacts__title">Спецусловия дилерам</p><p class="mfacts__text">Дилерская цена до&nbsp;30% ниже рыночной&nbsp;— для монтажников, магазинов и&nbsp;дилеров.</p></div></li>
+  </ul>
+</section>
+
+<!-- Д2 · О компании · Figma 374:3574 (ПК) / 374:3641 (моб) -->
+<section class="block d2" id="about" aria-labelledby="d2-title">
+  <div class="block__in">
+    <div class="ruler">
+      <span class="ruler__w--m">02 · О&nbsp;компании</span>
+      <span class="ruler__w--pc">02</span>
+      <span class="ruler__w--pc">О&nbsp;компании</span>
+      <span class="ruler__w--pc">Восемь лет с&nbsp;ДПК</span>
+      <span>Казань</span>
+    </div>
+
+    <div class="bhead">
+      <h2 class="h2" id="d2-title">Поставщик, на&nbsp;которого <span class="h2__tone">можно опереться</span></h2>
+      <div class="bhead__side">
+        <p class="bhead__lead">Доска GRÜNDECK Co-Extrusion в&nbsp;четырёх цветах лежит на&nbsp;собственном складе в&nbsp;Казани, поэтому отгружаем без&nbsp;ожидания поставки.</p>
+        <ul class="ticks">
+          <li>Срок отгрузки&nbsp;— 2&nbsp;дня</li>
+          <li>Образцы четырёх цветов&nbsp;— бесплатно</li>
+          <li>По&nbsp;договору с&nbsp;дилерами и&nbsp;монтажниками</li>
+        </ul>
+        <a class="btn btn--ink d2__btn" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <!-- ПК: гигантские цифры лесенкой, прокручиваются при появлении -->
+    <div class="d2__nums">
+      <div class="num"><p class="num__big" data-count="8">8</p><p class="num__cap">лет на&nbsp;рынке ДПК</p><p class="num__sub">Производство по&nbsp;технологии Co&#8209;Extrusion.</p></div>
+      <div class="num"><p class="num__big" data-count="15">15</p><p class="num__cap">лет гарантии на&nbsp;материал</p><p class="num__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит&nbsp;цвет.</p></div>
+      <div class="num num--wide"><p class="num__big" data-count="5000" data-suffix="+">5&nbsp;000+</p><p class="num__cap">м² материала на&nbsp;складе</p><p class="num__sub">Отгружаем со&nbsp;склада в&nbsp;Казани.</p></div>
+    </div>
+
+    <!-- Мобайл: карточки со срезом, листаются -->
+    <div class="d2__cards hscroll" data-dots="d2-dots">
+      <article class="slice d2c"><div class="slice__bg"></div><p class="d2c__big">8 лет</p><p class="d2c__cap">на&nbsp;рынке ДПК</p><p class="d2c__sub">Производство по&nbsp;технологии Co-Extrusion</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c d2c--photo"><div class="slice__bg"><img src="assets/hero-house.jpg" alt="" loading="lazy"></div><p class="d2c__big">15 лет</p><p class="d2c__cap">гарантии</p><p class="d2c__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c"><div class="slice__bg"></div><p class="d2c__big">5&nbsp;000+</p><p class="d2c__cap">м² на&nbsp;складе</p><p class="d2c__sub">Отгружаем со&nbsp;склада в&nbsp;Казани</p><i class="slice__mark" aria-hidden="true"></i></article>
+    </div>
+    <div class="dots d2__dots" id="d2-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+
+    <div class="d2__media">
+      <figure class="d2__photo">
+        <img src="assets/blocks/d2-house.jpg" alt="Дом с бассейном и террасой из доски GRÜNDECK цвета Орех, Казань" width="1800" height="1013" loading="lazy">
+        <figcaption class="label">Объект · Казань · Орех</figcaption>
+        <a class="circle d2__go" href="#cases" aria-label="Смотреть кейсы"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </figure>
+      <article class="slice d2__card"><div class="slice__bg"></div><p class="d2__card-big">2 дня</p><p class="d2__card-cap">срок отгрузки</p><p class="d2__card-sub">Материал на&nbsp;своём складе&nbsp;— без&nbsp;ожидания поставки</p><i class="slice__mark" aria-hidden="true"></i></article>
+    </div>
+  </div>
+</section>
+
+<!-- Д3 · Тест на прочность · Figma 374:3597 (ПК) / 374:3670 (моб). ЗАМЕНИТЬ кадры роликами, когда контентмейкер снимет. Результаты тестов подтвердить после съёмки. -->
+<section class="block d3 on-dark" id="test" aria-labelledby="d3-title">
+  <div class="block__in">
+    <div class="ruler">
+      <span class="ruler__w--m">03 · Тест на&nbsp;прочность</span>
+      <span class="ruler__w--pc">03</span>
+      <span class="ruler__w--pc">Тест на&nbsp;прочность</span>
+      <span class="ruler__w--pc">Три ролика</span>
+      <span class="ruler__w--pc">Серийная доска</span>
+      <span class="ruler__w--m">3 ролика</span>
+    </div>
+
+    <div class="bhead">
+      <h2 class="h2" id="d3-title">Проверили доску так, <span class="h2__tone">как её&nbsp;проверит ваш клиент</span></h2>
+      <div class="bhead__side">
+        <p class="bhead__lead">Три теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</p>
+        <a class="ya" href="#reviews" aria-label="Рейтинг 4,9 на Яндекс Картах, 150 отзывов">
+          <span class="ya__pin"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span class="ya__score">4,9</span>
+          <span class="ya__meta"><span class="ya__stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="ya__txt">150 отзывов на&nbsp;Яндекс Картах</span></span>
+        </a>
+        <a class="btn btn--white d3__btn--pc" href="#samples">Получить образцы <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="d3__list hscroll" data-dots="d3-dots">
+      <article class="test">
+        <div class="test__media"><img src="assets/blocks/d3-walnut.jpg" alt="Доска GRÜNDECK цвета Орех, кадр ролика с кипятком" width="1024" height="1024" loading="lazy"><span class="label">0:12 · Орех</span><button class="play" type="button" aria-label="Смотреть ролик «Кипяток»"><svg aria-hidden="true"><use href="#i-play"/></svg></button></div>
+        <div class="test__cap"><span class="test__num">01</span><div><h3 class="test__title">Кипяток</h3><p class="test__text">Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></div>
+      </article>
+      <article class="test">
+        <div class="test__media"><img src="assets/blocks/d3-graphite.jpg" alt="Доска GRÜNDECK цвета Графит, кадр ролика с ключом" width="1024" height="1024" loading="lazy"><span class="label">0:09 · Графит</span><button class="play" type="button" aria-label="Смотреть ролик «Ключ»"><svg aria-hidden="true"><use href="#i-play"/></svg></button></div>
+        <div class="test__cap"><span class="test__num">02</span><div><h3 class="test__title">Ключ</h3><p class="test__text">Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></div>
+      </article>
+      <article class="test">
+        <div class="test__media"><img src="assets/blocks/d3-ash.jpg" alt="Доска GRÜNDECK цвета Пепел, кадр ролика с вином" width="1024" height="1024" loading="lazy"><span class="label">0:15 · Пепел</span><button class="play" type="button" aria-label="Смотреть ролик «Вино»"><svg aria-hidden="true"><use href="#i-play"/></svg></button></div>
+        <div class="test__cap"><span class="test__num">03</span><div><h3 class="test__title">Вино</h3><p class="test__text">Проливаем красное вино и&nbsp;вытираем. Пятна не&nbsp;остаётся.</p></div></div>
+      </article>
+    </div>
+    <div class="dots d3__dots" id="d3-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+
+    <div class="samples" id="samples">
+      <p class="samples__title">Проверьте сами&nbsp;— <span>пришлём образцы бесплатно</span></p>
+      <div class="samples__row hscroll">
+        <a class="tile" href="#samples"><img src="assets/cat/sw-walnut.jpg" alt="" loading="lazy"><span>Орех</span></a>
+        <a class="tile" href="#samples"><img src="assets/cat/sw-chocolate.jpg" alt="" loading="lazy"><span>Шоколад</span></a>
+        <a class="tile" href="#samples"><img src="assets/cat/sw-graphite.jpg" alt="" loading="lazy"><span>Графит</span></a>
+        <a class="tile" href="#samples"><img src="assets/cat/sw-ash.jpg" alt="" loading="lazy"><span>Пепел</span></a>
+      </div>
+      <a class="btn btn--white samples__btn" href="#samples">Получить образцы <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <p class="note d3__note">Все тесты сняты на&nbsp;серийной доске GRÜNDECK без&nbsp;монтажа и&nbsp;обработки.</p>
+    <a class="btn btn--white btn--block d3__btn--m" href="#samples">Получить образцы <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- Мобильное меню -->
+<div class="mmenu" id="mmenu" hidden>
+  <div class="mmenu__top">
+    <img class="mmenu__logo" src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510">
+    <button class="circle circle--line mmenu__close" type="button" aria-label="Закрыть меню" aria-expanded="true" data-close><span class="burger"></span></button>
+  </div>
+  <nav class="mmenu__nav" aria-label="Меню">
+    <a class="mmenu__item is-on" href="#catalog">Каталог</a>
+    <div class="mmenu__colors">
+      <a href="#catalog"><img src="assets/cat/sw-walnut.jpg" alt="" width="240" height="240" loading="lazy"><span>Орех</span></a>
+      <a href="#catalog"><img src="assets/cat/sw-chocolate.jpg" alt="" width="240" height="240" loading="lazy"><span>Шоколад</span></a>
+      <a href="#catalog"><img src="assets/cat/sw-graphite.jpg" alt="" width="240" height="240" loading="lazy"><span>Графит</span></a>
+      <a href="#catalog"><img src="assets/cat/sw-ash.jpg" alt="" width="240" height="240" loading="lazy"><span>Пепел</span></a>
+    </div>
+    <a class="mmenu__item" href="#dealers">Дистрибьюторы</a>
+    <a class="mmenu__item" href="#docs">Документы</a>
+    <a class="mmenu__item" href="#cases">Кейсы</a>
+    <a class="mmenu__item" href="#reviews">Отзывы</a>
+    <a class="mmenu__item" href="#contacts">Контакты</a>
+  </nav>
+  <div class="mmenu__bottom">
+    <div class="msg msg--m" aria-label="Мессенджеры">
+      <a class="msg__a msg__a--tg" href="https://t.me/" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+      <a class="msg__a msg__a--wa" href="https://wa.me/79539994296" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="msg__a msg__a--max" href="#max" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a>
+    </div>
+    <a class="mmenu__phone" href="tel:+79539994296"><span>+7&nbsp;(953)&nbsp;999-42-96</span><span class="mmenu__hint">Позвонить</span></a>
+    <a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="mmenu__meta"><span>ДПК второго поколения</span><span>Склад в&nbsp;Казани</span></div>
+  </div>
+</div>
+
+<!-- Закреплённое мини-меню: появляется после первого экрана -->
+<div class="mini" aria-label="Быстрое меню">
+  <a class="mini__logo" href="#hero" aria-label="GRÜNDECK — наверх"><img src="assets/logo.png" alt="" width="1832" height="510"></a>
+  <nav class="mini__nav" aria-label="Разделы">
+    <a href="#catalog">Каталог</a><a href="#dealers">Дистрибьюторы</a><a href="#docs">Документы</a><a href="#cases">Кейсы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+  </nav>
+  <div class="mini__right">
+    <div class="msg msg--dark" aria-label="Мессенджеры">
+      <a class="msg__a msg__a--tg" href="https://t.me/" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+      <a class="msg__a msg__a--wa" href="https://wa.me/79539994296" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="msg__a msg__a--max" href="#max" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a>
+    </div>
+    <a class="btn btn--ink mini__cta" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <button class="mini__burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mmenu"><span class="burger"></span></button>
+  </div>
+</div>
+
+<!-- Сетка 12 колонок: ?grid=1 или клавиша G -->
+<div class="gridview" aria-hidden="true"><div class="block__in"><div class="grid12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+<!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
+<div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
 <script src="main.js"></script>
 </body>

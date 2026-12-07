@@ -1,0 +1,150 @@
+/* GRÜNDECK · дизайн-система · компоненты
+   Каждый компонент — отдельный класс, без привязки к странице. Новые страницы собираются из них.
+   Имена в комментариях — как в Figma, Г2 · UI-кит (261:2180). */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--c-list); color: var(--c-ink); font-family: var(--f-ui); -webkit-font-smoothing: antialiased; }
+body.is-locked { overflow: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Кнопка · на светлом / на фото ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--m-btn); padding: 0 28px; border-radius: var(--r-btn); font: var(--t-btn); letter-spacing: -0.01em; white-space: nowrap; transition: background-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
+.btn__arrow { width: 15px; height: 11px; flex: none; }
+.btn--ink { background: var(--c-ink); color: var(--c-list); }
+.btn--ink:hover { background: var(--c-ink-hover); }
+.btn--white { background: var(--c-list); color: var(--c-ink); }
+.btn--glass { background: var(--glass-dark); color: var(--c-list); box-shadow: inset 0 0 0 1px var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
+.btn--glass:hover { background: var(--glass-dark-hover); }
+.btn--block { display: flex; width: 100%; }
+/* Наведение: подъём на 2 px и мягкая тень, без смены цвета */
+@media (hover: hover) { .btn--white:hover, .btn--ink:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); } }
+.btn:active { transform: scale(.98); }
+
+/* ── Круглая кнопка шапки (бургер, телефон) · стекло на фото ── */
+.circle { display: inline-grid; place-items: center; width: var(--m-circle); height: var(--m-circle); flex: none; border-radius: 50%; background: var(--on-photo-hover); box-shadow: inset 0 0 0 1px var(--c-list); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out; }
+.circle:hover { background: rgba(255,255,255,.32); }
+.circle svg { width: 16px; height: 16px; }
+.circle--line { background: transparent; box-shadow: inset 0 0 0 1px var(--c-ink); color: var(--c-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.circle--line:hover { background: var(--c-milk); }
+
+/* Бургер из двух палочек → крестик */
+.burger { position: relative; width: 16px; height: 8px; }
+.burger::before, .burger::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .25s ease-out, top .25s ease-out; }
+.burger::before { top: 0; }
+.burger::after { top: 6.5px; }
+[aria-expanded="true"] .burger::before { top: 3.25px; transform: rotate(45deg); }
+[aria-expanded="true"] .burger::after { top: 3.25px; transform: rotate(-45deg); }
+
+/* ── Пункт меню · пилюля на фото ── */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: clamp(1.75rem, calc(var(--px) * 31), 2.75rem); padding: 0 clamp(0.75rem, calc(var(--px) * 14), 1.375rem); border-radius: var(--r-label); box-shadow: inset 0 0 0 1px var(--c-list); font: 500 clamp(0.75rem, calc(var(--px) * 13), 1.25rem)/1 var(--f-text); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out, color .2s ease-out; white-space: nowrap; }
+.pill:hover, .pill[aria-expanded="true"] { background: var(--glass-dark); }
+.pill--solid, .pill--solid:hover, .pill--solid[aria-expanded="true"] { background: var(--c-list); color: var(--c-ink); }
+.pill__caret { width: 8px; height: 8px; transition: transform .25s ease-out; }
+.pill[aria-expanded="true"] .pill__caret { transform: rotate(180deg); }
+
+/* ── Метка-пилюля · на фото ── */
+.label { display: inline-flex; align-items: center; height: 27px; padding: 0 12px; border-radius: var(--r-label); background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); color: var(--c-list); font: 500 13px/1 var(--f-ui); white-space: nowrap; -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
+
+/* ── Линейка блока: номер · слова · линия ── */
+.ruler { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid currentColor; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; }
+.ruler__w--pc { display: none; }
+@media (min-width: 900px) {
+  .ruler { display: grid; grid-template-columns: calc(var(--px) * 360) calc(var(--px) * 470) 1fr auto; padding-bottom: calc(var(--px) * 12); }
+  .ruler__w--pc { display: block; }
+  .ruler__w--m { display: none; }
+}
+.on-dark .ruler { border-bottom-color: var(--on-photo-line); }
+@media (min-width: 900px) { .on-dark .ruler { border-bottom-color: var(--c-list); } }
+
+/* ── Заголовок в два тона: чёрная строка + серая ── */
+.h2 { font: var(--t-h2); letter-spacing: var(--t-h2-ls); }
+.h2__tone { display: block; font-weight: 400; color: var(--c-grey); }
+.on-dark .h2 { color: var(--c-list); }
+.on-dark .h2__tone { color: var(--c-list); }
+
+/* ── Пункты с микроквадратом ── */
+.ticks { display: grid; gap: 10px; }
+.ticks li { display: flex; align-items: baseline; gap: 12px; font: var(--t-text); letter-spacing: -0.01em; }
+.ticks li::before, .note::before { content: ""; flex: none; width: var(--m-square); height: var(--m-square); border-radius: var(--r-square); background: currentColor; transform: translateY(-0.18em); }
+
+/* ── Сноска с микроквадратом ── */
+.note { display: flex; align-items: baseline; gap: 12px; font: var(--t-caption); }
+
+/* ── Счётчик · микроквадраты (вместо точек слайдера) ── */
+.dots { display: flex; gap: 6px; align-items: center; }
+.dots i { width: var(--m-square); height: var(--m-square); border-radius: var(--r-square); box-shadow: inset 0 0 0 1px currentColor; transition: width .3s ease-out, background-color .3s ease-out; }
+.dots i.is-on { width: 20px; background: currentColor; box-shadow: none; }
+
+/* ── Пуск ролика · стекло ── */
+.play { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--c-list); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out, transform .2s ease-out; }
+.play:hover { background: var(--glass-dark-hover); transform: scale(1.04); }
+.play svg { width: 14px; height: 16px; margin-left: 3px; }
+
+/* ── Горизонтальный скролл карточек (мобайл) ── */
+.hscroll { display: flex; gap: var(--gap); margin: 0 calc(var(--field) * -1); padding: 0 var(--field); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--field); scrollbar-width: none; }
+.hscroll::-webkit-scrollbar { display: none; }
+.hscroll > * { flex: none; scroll-snap-align: start; }
+
+/* ── Карточка со срезом: срезанный угол справа снизу, в срезе — знак ── */
+.slice { position: relative; color: var(--c-list); isolation: isolate; }
+.slice__bg { position: absolute; inset: 0; z-index: -1; border-radius: var(--r-card); background: var(--c-ink); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slice, 80px)), calc(100% - var(--slice, 80px)) 100%, 0 100%); overflow: hidden; }
+.slice__bg img { width: 100%; height: 100%; object-fit: cover; }
+.slice__mark { position: absolute; right: 8px; bottom: 6px; width: 23px; height: 24px; background: var(--c-ink); -webkit-mask: url("assets/mark.png") center / contain no-repeat; mask: url("assets/mark.png") center / contain no-repeat; }
+.on-dark .slice__mark { background: var(--c-list); }
+
+/* ── Нижняя панель «Стать дилером» (мобайл, вариант шапки Б) ── */
+.dock { position: fixed; left: var(--field); right: var(--field); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; transform: translateY(140%); transition: transform .35s ease-out; }
+.dock .btn { height: var(--m-btn-m); box-shadow: var(--shadow-card); }
+.dock.is-on { transform: none; }
+@media (min-width: 900px) { .dock { display: none; } }
+
+/* ── Мессенджеры: в покое монохром, при наведении — цвет бренда ── */
+.msg { display: flex; align-items: center; gap: 6px; }
+.msg__a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: rgba(255,255,255,.78); transition: color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
+.msg__a svg { width: 18px; height: 18px; }
+.msg__a:hover { background: var(--c-list); transform: translateY(-2px); }
+.msg__a--tg:hover { color: #26A5E4; }
+.msg__a--wa:hover { color: #25D366; }
+.msg__a--max:hover { color: #6A4CFF; }
+.msg--dark .msg__a, .msg--m .msg__a { color: var(--c-grey); }
+.msg--dark .msg__a:hover, .msg--m .msg__a:hover { background: var(--c-milk); }
+.msg--m { gap: 4px; margin-left: -8px; }
+.msg--m .msg__a { width: 44px; height: 44px; }
+.msg--m .msg__a svg { width: 22px; height: 22px; }
+
+/* ── Закреплённое мини-меню (после первого экрана) ── */
+.mini { position: fixed; z-index: 50; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding: 0 6px 0 16px; border-radius: var(--r-btn); background: rgba(255,255,255,.86); color: var(--c-ink); box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(18,18,18,.06); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+  opacity: 0; transform: translateY(-140%); transition: transform .35s ease-out, opacity .35s ease-out; }
+.mini.is-on { opacity: 1; transform: none; }
+.mini__logo img { width: 92px; height: auto; filter: brightness(0); }
+.mini__nav, .mini .msg { display: none; }
+.mini__right { display: flex; align-items: center; gap: 6px; }
+.mini__cta { height: 40px; padding: 0 16px; font-size: 13px; }
+.mini__cta .btn__arrow { display: none; }
+.mini__burger { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-milk); color: var(--c-ink); }
+@media (min-width: 900px) {
+  .mini { left: 50%; right: auto; transform: translate(-50%, -140%); width: min(calc(100% - 2 * var(--field)), 1120px); height: 56px; padding: 0 8px 0 22px; }
+  .mini.is-on { transform: translate(-50%, 0); }
+  /* Меню — пилюли, как в шапке первого экрана (вариант 1, утверждён 08.12) */
+  .mini__nav { display: flex; gap: 4px; font: var(--t-menu); }
+  .mini__nav a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--r-btn); background: var(--c-milk); color: var(--c-ink); transition: background-color .2s ease-out, color .2s ease-out; }
+  .mini__nav a:hover { background: var(--c-ink); color: var(--c-list); }
+  /* АРХИВ ?nav=center: текст через микроквадраты */
+  .nav-center .mini__nav { gap: 22px; }
+  .nav-center .mini__nav a { height: auto; padding: 0; gap: 8px; background: none; }
+  .nav-center .mini__nav a::before { content: ""; width: 6px; height: 6px; border-radius: var(--r-square); box-shadow: inset 0 0 0 1px currentColor; }
+  .nav-center .mini__nav a:hover { background: none; color: var(--c-ink); opacity: .6; }
+  .mini .msg { display: flex; }
+  .mini__burger { display: none; }
+  .mini__cta .btn__arrow { display: block; width: 12px; }
+}
+
+/* Шапка ПК: мессенджеры рядом с «Стать дилером» */
+.top .msg { display: none; }
+@media (min-width: 900px) { .top .msg { display: flex; margin-right: 6px; } }

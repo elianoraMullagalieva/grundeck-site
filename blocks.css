@@ -1,0 +1,145 @@
+/* GRÜNDECK · блоки главной: Д2 «О компании», Д3 «Тест на прочность»
+   Сетка ПК: 12 колонок, поле 40, зазор 16 (Г2.3). Телефон: поле 16, между блоками 48.
+   Правило линий: одна линия — у линейки блока. Внутри блока линий нет, разделяем воздухом и микроквадратами. */
+
+.block { padding: 24px 0 var(--block-y); }
+.block__in { padding: 0 var(--field); max-width: 150rem; margin: 0 auto; }
+.on-dark { background: var(--c-ink); color: var(--c-list); }
+
+/* Сетка 12 колонок — включается ?grid=1 или клавишей G */
+.grid12 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px; }
+@media (min-width: 900px) {
+  .block { padding: calc(var(--px) * 40) 0 var(--block-y); }
+  .grid12 { grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+}
+.gridview { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; }
+.show-grid .gridview { display: block; }
+.gridview .block__in { height: 100%; }
+.gridview .grid12 { height: 100%; }
+.gridview .grid12 i { background: rgba(255, 64, 64, .08); box-shadow: inset 1px 0 rgba(255,64,64,.35), inset -1px 0 rgba(255,64,64,.35); }
+.gridview .grid12 i:nth-child(n+5) { display: none; }
+@media (min-width: 900px) { .gridview .grid12 i:nth-child(n+5) { display: block; } }
+
+/* ── Шапка блока: заголовок слева, описание и действие справа ── */
+.bhead { margin-top: 24px; }
+.bhead__side { margin-top: 24px; display: grid; gap: 24px; justify-items: start; }
+.bhead__lead { font: var(--t-text); letter-spacing: -0.01em; color: var(--c-grey); }
+.on-dark .bhead__lead { color: var(--c-stone); }
+@media (min-width: 900px) {
+  .bhead { margin-top: calc(var(--px) * 70); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: start; }
+  .bhead .h2 { grid-column: 1 / span 8; }
+  .bhead__side { grid-column: 9 / span 4; margin-top: calc(var(--px) * 12); }
+}
+
+/* ───────── Д2 · О компании ───────── */
+
+/* ПК: гигантские цифры лесенкой (без линий — подпись с микроквадратом) */
+.d2__nums { display: none; }
+.num__big { font: var(--t-giant); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.num__cap { display: flex; align-items: baseline; gap: 10px; margin-top: calc(var(--px) * 20); font: var(--t-text-m); letter-spacing: -0.015em; }
+.num__cap::before { content: ""; flex: none; width: var(--m-square); height: var(--m-square); border-radius: var(--r-square); background: currentColor; transform: translateY(-0.2em); }
+.num__sub { margin-top: 4px; padding-left: 16px; font: var(--t-text); letter-spacing: -0.01em; color: var(--c-grey); }
+
+/* Телефон: карточки со срезом, умеренно компактные */
+.d2__cards { margin-top: 28px; }
+.d2c { --slice: 64px; width: 272px; height: 320px; padding: 22px; display: flex; flex-direction: column; }
+.d2c__big { font: 500 40px/1 var(--f-ui); letter-spacing: -0.035em; }
+.d2c__cap { margin-top: 6px; font: 400 20px/1.2 var(--f-ui); letter-spacing: -0.015em; }
+.d2c__sub { margin-top: auto; max-width: 180px; font: var(--t-caption); }
+.d2c--photo { color: var(--c-ink); }
+.d2c--photo .slice__bg img { object-position: 60% 100%; }
+.d2c--photo .d2c__sub { margin-top: 10px; }
+.d2__dots { margin-top: 18px; color: var(--c-ink); }
+
+.d2__media { margin-top: 24px; }
+.d2__photo { position: relative; aspect-ratio: 358 / 240; border-radius: var(--r-card); overflow: hidden; }
+.d2__photo img { width: 100%; height: 100%; object-fit: cover; }
+.d2__photo .label { position: absolute; left: 16px; top: 16px; }
+.d2__go { position: absolute; right: 16px; bottom: 16px; }
+.d2__go .btn__arrow { width: 14px; }
+.d2__card { display: none; }
+
+@media (min-width: 900px) {
+  .d2__btn { margin-top: 0; }
+  .d2__cards, .d2__dots { display: none; }
+  .d2__nums { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--px) * 64); }
+  .num { grid-column: span 3; }
+  .num:nth-child(2) { margin-top: calc(var(--px) * 48); }
+  .num--wide { grid-column: span 6; margin-top: calc(var(--px) * 96); }
+
+  .d2__media { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--px) * 72); height: clamp(320px, calc(var(--px) * 380), 600px); }
+  .d2__photo { grid-column: 1 / span 9; aspect-ratio: auto; height: 100%; }
+  .d2__photo .label { left: calc(var(--px) * 20); top: calc(var(--px) * 20); }
+  .d2__go { right: calc(var(--px) * 20); bottom: calc(var(--px) * 20); background: var(--glass-dark); }
+  .d2__card { --slice: calc(var(--px) * 80); grid-column: 10 / span 3; display: flex; flex-direction: column; padding: calc(var(--px) * 28); }
+  .d2__card-big { font: 500 clamp(2rem, calc(var(--px) * 46), 4rem)/1 var(--f-ui); letter-spacing: -0.035em; }
+  .d2__card-cap { margin-top: 6px; font: 400 clamp(1.125rem, calc(var(--px) * 23), 2rem)/1.2 var(--f-ui); letter-spacing: -0.015em; }
+  .d2__card-sub { margin-top: auto; max-width: 75%; font: var(--t-caption); }
+  .d2__card .slice__mark { right: calc(var(--px) * 10); bottom: calc(var(--px) * 10); width: calc(var(--px) * 26); height: calc(var(--px) * 27); min-width: 20px; min-height: 21px; }
+}
+
+/* ───────── Д3 · Тест на прочность ───────── */
+
+/* Плашка «Яндекс Отзывы»: монохром по умолчанию, цвет — ?ya=color */
+.ya { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: var(--r-btn); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); color: var(--c-list); transition: background-color .2s ease-out; }
+.ya:hover { background: rgba(255,255,255,.1); }
+.ya__pin { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-list); color: var(--c-ink); }
+.ya__pin svg { width: 18px; height: 18px; }
+.ya__pin { --pin-dot: var(--c-list); }
+.ya-color .ya__pin { --pin: #FF4433; --pin-dot: #fff; }
+.ya__score { font: 500 28px/1 var(--f-ui); letter-spacing: -0.03em; }
+.ya__meta { display: grid; gap: 3px; }
+.ya__stars { display: flex; gap: 2px; color: var(--c-list); }
+.ya-color .ya__stars { color: #FFCC00; }
+.ya__stars svg { width: 11px; height: 11px; }
+.ya__txt { font: var(--t-caption); color: var(--c-stone); white-space: nowrap; }
+
+/* Карточки тестов: равные, умеренно компактные, срез с кнопкой пуска */
+.d3__list { margin-top: 28px; }
+.test { width: 272px; }
+.test__media { --slice: 72px; position: relative; aspect-ratio: 1 / 1.08; isolation: isolate; }
+.test__media img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-card); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slice)), calc(100% - var(--slice)) 100%, 0 100%); transition: transform .6s ease-out; }
+.test:hover .test__media img { transform: scale(1.02); }
+.test__media .label { position: absolute; left: 14px; top: 14px; }
+.test__media .play { position: absolute; right: 0; bottom: 0; width: 56px; height: 56px; background: var(--c-list); color: var(--c-ink); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.test__media .play:hover { background: var(--c-stone); }
+.test__cap { display: flex; gap: 14px; margin-top: 18px; }
+.test__num { padding-top: 6px; font: var(--t-caps); letter-spacing: var(--t-caps-ls); color: var(--c-grey); }
+.test__title { font: var(--t-h4); letter-spacing: -0.02em; }
+.test__text { margin-top: 6px; font: var(--t-text); letter-spacing: -0.01em; color: var(--c-stone); }
+.d3__dots { margin-top: 18px; color: var(--c-list); }
+
+/* Образцы — плитки материала (реф lano) */
+.samples { margin-top: 40px; }
+.samples__title { font: var(--t-h4); letter-spacing: -0.02em; }
+.samples__title span { display: block; font-weight: 400; color: var(--c-grey); }
+.samples__row { margin-top: 18px; }
+.tile { width: 132px; }
+.tile img { width: 100%; aspect-ratio: 1.25; object-fit: cover; border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.35); transition: transform .3s ease-out; }
+.tile:hover img { transform: translateY(-3px); }
+.tile span { display: block; margin-top: 10px; font: var(--t-caption); color: var(--c-stone); }
+
+.d3__note { margin-top: 32px; color: var(--c-stone); }
+.d3__btn--m { margin-top: 20px; }
+.d3__btn--pc { display: none; }
+
+@media (min-width: 900px) {
+  .d3__btn--pc { display: inline-flex; }
+  .d3__btn--m, .d3__dots { display: none; }
+  .ya { padding: calc(var(--px) * 10) calc(var(--px) * 18) calc(var(--px) * 10) calc(var(--px) * 10); }
+
+  .d3__list { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap); margin: calc(var(--px) * 72) 0 0; padding: 0; overflow: visible; }
+  .test { width: auto; }
+  .test__media { --slice: calc(var(--px) * 84); aspect-ratio: 1 / 0.92; }
+  .test__media .label { left: calc(var(--px) * 20); top: calc(var(--px) * 20); }
+  .test__media .play { width: calc(var(--px) * 68); height: calc(var(--px) * 68); min-width: 52px; min-height: 52px; }
+  .test__cap { margin-top: calc(var(--px) * 22); gap: calc(var(--px) * 24); }
+
+  .samples { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: end; margin-top: calc(var(--px) * 96); }
+  .samples__title { grid-column: 1 / span 3; align-self: start; }
+  .samples__row { grid-column: 4 / span 7; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin: 0; padding: 0; overflow: visible; }
+  .tile { width: auto; }
+  .samples__btn { grid-column: 11 / span 2; justify-self: end; }
+  .d3__note { margin-top: calc(var(--px) * 56); }
+}
+@media (max-width: 899px) { .samples__btn { display: none; } }
