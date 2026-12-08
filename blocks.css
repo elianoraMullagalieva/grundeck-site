@@ -186,3 +186,12 @@ body:not(.d2-v2) .d2c--photo2 .slice__bg img { object-position: 30% 0%; }
   body:not(.d2-v2) .d2c__sub,
   body:not(.d2-v2) .d2c--photo .d2c__sub { max-width: 58%; font: var(--t-text); letter-spacing: -0.005em; }
 }
+
+/* 08.12 · Д2 на ПК — целиком в один экран: карточки прежней высоты, шапка над ними плотнее */
+@media (min-width: 900px) {
+  .d2 .bhead { margin-top: calc(var(--px) * 40); }
+  .d2 .bhead__side { gap: calc(var(--px) * 20); }
+  body:not(.d2-v2) .d2 .d2__cards { margin-top: calc(var(--px) * 44); }
+}
+/* Повторы убраны: пункты «2 дня / образцы / договор» есть в карточках и блоках 06–10. Архив — ?ticks=1 */
+body:not(.show-ticks) .d2 .ticks { display: none; }

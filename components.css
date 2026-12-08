@@ -105,18 +105,17 @@ ul { list-style: none; }
 @media (min-width: 900px) { .dock { display: none; } }
 
 /* ── Мессенджеры: в покое монохром, при наведении — цвет бренда ── */
-.msg { display: flex; align-items: center; gap: 4px; }
-.msg__a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: rgba(255,255,255,.78); transition: color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
+/* Мессенджеры · компонент (08.12 вечер): круги, при наведении — цвет бренда. Один компонент для шапки, мини-меню и меню */
+.msg { display: flex; align-items: center; gap: 8px; }
+.msg__a { --msg-bg: var(--on-photo-hover); --msg-fg: var(--c-list); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--msg-bg); color: var(--msg-fg); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
 .msg__a svg { width: 22px; height: 22px; }
-@media (min-width: 1700px) { .msg__a { width: 44px; height: 44px; } .msg__a svg { width: 24px; height: 24px; } }
-.msg__a:hover { background: var(--c-list); transform: translateY(-2px); }
-.msg__a--tg:hover { color: #26A5E4; }
-.msg__a--wa:hover { color: #25D366; }
-.msg__a--max:hover { color: #6A4CFF; }
-.msg--dark .msg__a, .msg--m .msg__a { color: var(--c-grey); }
-.msg--dark .msg__a:hover, .msg--m .msg__a:hover { background: var(--c-milk); }
-.msg--m { gap: 4px; margin-left: -8px; }
-.msg--m .msg__a { width: 44px; height: 44px; }
+@media (min-width: 1700px) { .msg__a { width: 48px; height: 48px; } .msg__a svg { width: 24px; height: 24px; } }
+.msg__a:hover, .msg__a:focus-visible { color: #fff; transform: translateY(-2px); }
+.msg__a--tg:hover, .msg__a--tg:focus-visible { background: #26A5E4; }
+.msg__a--wa:hover, .msg__a--wa:focus-visible { background: #25D366; }
+.msg__a--max:hover, .msg__a--max:focus-visible { background: #6A4CFF; }
+.msg--dark .msg__a, .msg--m .msg__a { --msg-bg: var(--c-milk); --msg-fg: var(--c-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.msg--m .msg__a { width: 48px; height: 48px; }
 .msg--m .msg__a svg { width: 22px; height: 22px; }
 
 /* ── Закреплённое мини-меню (после первого экрана) ── */
@@ -221,6 +220,7 @@ ul { list-style: none; }
   .label { height: 24px; padding: 0 10px; font-size: 11px; }
   .float__call { display: none; }                 /* звонок — в круге чата */
   .msg--m { display: none; }                      /* мессенджеры — в круге чата */
+  .msg--menu { display: flex; }                   /* …но в открытом меню остаются рядом с телефоном */
   .chat__btn { width: 56px; height: 56px; }
   .chat__i[data-b] { display: none; }
   .chat__i--phone { display: block; opacity: 1; transform: none; width: 20px; height: 20px; }
