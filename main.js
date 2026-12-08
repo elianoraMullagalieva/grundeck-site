@@ -214,6 +214,21 @@
   if (params.get('d2') === 'v2') body.classList.add('d2-v2'); // архив: карточки 08.12 до разбора
   if (params.get('ticks') === '1') body.classList.add('show-ticks'); // архив: пункты под описанием Д2
   if (params.get('tone') === 'stone') body.classList.add('d2-stone'); // средняя карточка Камнем вместо Молока
+  /* 09.12: варианты закреплённой шапки. ?top=a — логотип + «Стать дилером» (+ мессенджеры на ПК), ?top=b — только маленькое меню */
+  var heads = document.querySelector('.heads');
+  function setTop(t) {
+    body.classList.toggle('top-a', t === 'a');
+    body.classList.toggle('top-b', t === 'b');
+    if (heads) heads.querySelectorAll('[data-top]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.top === (t === 'a' || t === 'b' ? t : '0'))); });
+  }
+  setTop(params.get('top'));
+  if (heads) heads.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-top]'); if (!b) return;
+    setTop(b.dataset.top);
+    var u = new URL(location.href);
+    if (b.dataset.top === '0') u.searchParams.delete('top'); else u.searchParams.set('top', b.dataset.top);
+    history.replaceState(null, '', u);
+  });
   var mini = document.querySelector('.mini');
   var float = document.querySelector('.float');
   var dock = document.querySelector('.dock');
@@ -223,6 +238,7 @@
     if (mini) mini.classList.toggle('is-on', on);
     if (float) float.classList.toggle('is-on', on);
     if (chat) chat.classList.toggle('is-on', on);
+    if (heads) heads.classList.toggle('is-on', on);
     var d = on && body.getAttribute('data-head') === 'b';
     if (dock) dock.classList.toggle('is-on', d);
     body.classList.toggle('has-dock', d && innerWidth < 900);
@@ -241,6 +257,8 @@
     tick = false;
     if (float) float.classList.toggle('is-dark', overDark(innerWidth < 900 ? 32 : 44));
     if (chat) chat.classList.toggle('is-dark', overDark(innerHeight - 44));
+    if (mini) mini.classList.toggle('is-dark', overDark(innerWidth < 900 ? 32 : 44));
+    if (heads) heads.classList.toggle('is-dark', overDark(innerHeight - 20));
   }
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(tone); } }, { passive: true });
   addEventListener('resize', tone); tone(); setTimeout(tone, 300);
