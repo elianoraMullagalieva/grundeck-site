@@ -17,10 +17,10 @@ ul { list-style: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--m-btn); padding: 0 28px; border-radius: var(--r-btn); font: var(--t-btn); letter-spacing: -0.01em; white-space: nowrap; transition: background-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
 .btn__arrow { width: var(--aw, 15px); height: calc(var(--aw, 15px) * var(--icon-arrow-ratio)); flex: none; }
 .btn--ink { background: var(--c-ink); color: var(--c-list); }
-.btn--ink:hover { background: var(--c-ink-hover); }
+.btn--ink:hover, .btn--ink.is-hover { background: var(--c-ink-hover); }
 .btn--white { background: var(--c-list); color: var(--c-ink); }
 .btn--glass { background: var(--glass-dark); color: var(--c-list); box-shadow: inset 0 0 0 1px var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
-.btn--glass:hover { background: var(--glass-dark-hover); }
+.btn--glass:hover, .btn--glass.is-hover { background: var(--glass-dark-hover); }
 .btn--block { display: flex; width: 100%; }
 /* Наведение: подъём на 2 px и мягкая тень, без смены цвета */
 @media (hover: hover) { .btn--white:hover, .btn--ink:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); } }
@@ -28,10 +28,10 @@ ul { list-style: none; }
 
 /* ── Круглая кнопка шапки (бургер, телефон) · стекло на фото ── */
 .circle { display: inline-grid; place-items: center; width: var(--m-circle); height: var(--m-circle); flex: none; border-radius: 50%; background: var(--on-photo-hover); box-shadow: inset 0 0 0 1px var(--c-list); color: var(--c-list); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: background-color .2s ease-out; }
-.circle:hover { background: rgba(255,255,255,.32); }
+.circle:hover, .circle.is-hover { background: rgba(255,255,255,.32); }
 .circle svg { width: 16px; height: 16px; }
 .circle--line { background: transparent; box-shadow: inset 0 0 0 1px var(--c-ink); color: var(--c-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.circle--line:hover { background: var(--c-milk); }
+.circle--line:hover, .circle--line.is-hover { background: var(--c-milk); }
 
 /* Бургер из двух палочек → крестик */
 .burger { position: relative; width: 18px; height: 8px; }
@@ -107,14 +107,14 @@ ul { list-style: none; }
 /* ── Мессенджеры: в покое монохром, при наведении — цвет бренда ── */
 /* Мессенджеры · компонент (08.12 вечер): круги, при наведении — цвет бренда. Один компонент для шапки, мини-меню и меню */
 .msg { display: flex; align-items: center; gap: 8px; }
-.msg__a { --msg-bg: var(--on-photo-hover); --msg-fg: var(--c-list); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--msg-bg); color: var(--msg-fg); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); transition: color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
+.msg__a { --msg-line: rgba(255,255,255,.6); --msg-fg: var(--c-list); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1px var(--msg-line); color: var(--msg-fg); transition: color .2s ease-out, background-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
 .msg__a svg { width: 22px; height: 22px; }
 @media (min-width: 1700px) { .msg__a { width: 48px; height: 48px; } .msg__a svg { width: 24px; height: 24px; } }
-.msg__a:hover, .msg__a:focus-visible { color: #fff; transform: translateY(-2px); }
-.msg__a--tg:hover, .msg__a--tg:focus-visible { background: #26A5E4; }
-.msg__a--wa:hover, .msg__a--wa:focus-visible { background: #25D366; }
-.msg__a--max:hover, .msg__a--max:focus-visible { background: #6A4CFF; }
-.msg--dark .msg__a, .msg--m .msg__a { --msg-bg: var(--c-milk); --msg-fg: var(--c-ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.msg__a:hover, .msg__a:focus-visible, .msg__a.is-hover { color: #fff; box-shadow: none; transform: translateY(-2px); }   /* макет «Кнопка / Мессенджер» 385:3954: покой — обводка, наведение — цвет бренда */
+.msg__a--tg:hover, .msg__a--tg:focus-visible, .msg__a--tg.is-hover { background: #26A5E4; }
+.msg__a--wa:hover, .msg__a--wa:focus-visible, .msg__a--wa.is-hover { background: #25D366; }
+.msg__a--max:hover, .msg__a--max:focus-visible, .msg__a--max.is-hover { background: #6A4CFF; }
+.msg--dark .msg__a, .msg--m .msg__a { --msg-line: var(--c-stone); --msg-fg: var(--c-ink); }
 .msg--m .msg__a { width: 48px; height: 48px; }
 .msg--m .msg__a svg { width: 22px; height: 22px; }
 
@@ -158,7 +158,7 @@ ul { list-style: none; }
 .float__call { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 15px; border-radius: var(--r-btn); background: var(--c-list); color: var(--c-ink); font: var(--t-btn); box-shadow: 0 10px 28px rgba(18,18,18,.14), inset 0 0 0 1px rgba(18,18,18,.06); transition: transform .2s ease-out, box-shadow .2s ease-out; }
 .float__call svg { width: 15px; height: 15px; }
 .float__menu { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-ink); color: var(--c-list); box-shadow: 0 10px 28px rgba(18,18,18,.24); transition: transform .2s ease-out; }
-.float__call:hover, .float__menu:hover { transform: translateY(-2px); }
+.float__call:hover, .float__menu:hover, .float__call.is-hover { transform: translateY(-2px); }
 @media (min-width: 900px) {
   .float { top: 20px; gap: 8px; }
   .float__call, .float__menu { height: 48px; }

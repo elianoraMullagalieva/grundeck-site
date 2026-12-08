@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRÜNDECK · свёрстанные компоненты · 08.12</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blocks.css">
+<style>
+  /* Только раскладка доски. Сами компоненты — классы сайта из components.css, styles.css, blocks.css */
+  body { background: var(--c-milk); }
+  .k { max-width: 1600px; margin: 0 auto; padding: 56px 40px 96px; }
+  .k__cap { font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
+  .k h1 { margin: 10px 0 8px; font: 500 48px/1.05 var(--f-ui); letter-spacing: -0.035em; }
+  .k h1 span { color: var(--c-grey); font-weight: 400; }
+  .k__lead { max-width: 720px; margin: 0; font: var(--t-text); color: var(--c-grey); }
+  .k__sec { margin-top: 64px; }
+  .k__sec > h2 { margin: 0 0 6px; font: 500 28px/1.1 var(--f-ui); letter-spacing: -0.03em; }
+  .k__sec > p { margin: 0 0 24px; font: var(--t-caption); color: var(--c-grey); max-width: 760px; }
+  .k__row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .k__cell { display: grid; gap: 10px; align-content: start; }
+  .k__st { font: var(--t-caption); font-size: 12px; color: var(--c-grey); }
+  .k__pad { display: flex; align-items: center; gap: 12px; min-height: 96px; padding: 24px 28px; border-radius: var(--r-card); background: var(--c-list); }
+  .k__pad--photo { background: url(assets/blocks/d2-house.jpg) center 30%/cover; }
+  .k__pad--ink { background: var(--c-ink); }
+  .k__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .k__cards .d2c { height: 460px !important; width: auto !important; }
+  .k__frames { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .k__f { border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--c-stone); }
+  .k__f iframe { display: block; border: 0; }
+  .k__f--pc iframe { width: 1440px; height: 900px; transform: scale(.5); transform-origin: 0 0; }
+  .k__f--pc { width: 720px; height: 450px; }
+  .k__f--m iframe { width: 390px; height: 844px; transform: scale(.62); transform-origin: 0 0; }
+  .k__f--m { width: 242px; height: 523px; border-radius: 28px; }
+  .k .float { position: static; opacity: 1; transform: none; }
+  .k__mm .mmenu__contact { width: 408px; }
+  .k .btn--glass { display: inline-flex; }           /* на сайте скрыта в первом экране ПК — здесь показываем компонент */
+  .k__panel { padding: 24px; border-radius: 24px; background: var(--c-list); }
+</style>
+</head>
+<body>
+<!-- Иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16.226 13.339"><path d="M7.176 13.339 L13.846 6.648 L7.198 0 L9.578 0 L16.226 6.669 L9.557 13.339Z" fill="currentColor"/><path d="M0 5.79 L15.154 5.79 L15.154 7.549 L0 7.549Z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-phone-brand" viewBox="0 0 14.354 14.354"><path d="M0 2.899 L11.455 14.354 L14.354 11.455 L14.354 9.758 L12.587 7.99 L9.935 10.642 L3.712 4.419 L6.364 1.768 L4.596 0 L2.899 0Z" fill="currentColor"/></symbol>  <!-- архив: угловатая трубка до 08.12 вечер -->
+  <symbol id="i-play" viewBox="0 0 10 13.339"><path d="M0 0 L10 6.67 L0 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/></symbol>
+  <symbol id="i-max" viewBox="0 0 42 42"><path fill="currentColor" fill-rule="evenodd" d="M21.47 41.88c-4.11 0-6.02-.6-9.34-3-2.1 2.7-8.75 4.81-9.04 1.2 0-2.71-.6-5-1.28-7.5C1 29.5.08 26.07.08 21.1.08 9.23 9.82.3 21.36.3c11.55 0 20.6 9.37 20.6 20.91a20.6 20.6 0 0 1-20.49 20.67m.17-31.32c-5.62-.29-10 3.6-10.97 9.7-.8 5.05.62 11.2 1.83 11.52.58.14 2.04-1.04 2.95-1.95a10.4 10.4 0 0 0 5.08 1.81 10.7 10.7 0 0 0 11.19-9.97 10.7 10.7 0 0 0-10.08-11.1Z" clip-rule="evenodd"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 1C4.6862 1 2 3.6862 2 7C2 8.6563 2.6711 10.156 3.7565 11.2417C4.8422 12.328 7.4 13.9 7.55 15.55C7.57249 15.7974 7.7516 16 8 16C8.2484 16 8.42751 15.7974 8.45 15.55C8.6 13.9 11.1578 12.328 12.2435 11.2417C13.3289 10.156 14 8.6563 14 7C14 3.6862 11.3138 1 8 1Z" fill="var(--pin, currentColor)"/><circle cx="8" cy="7" r="2.1" fill="var(--pin-dot, #fff)"/></symbol>
+  <symbol id="i-star" viewBox="0 0 13.339 13.339"><path d="M6.67 0.231 L8.286 4.675 L13.013 4.839 L9.285 7.75 L10.59 12.296 L6.67 9.65 L2.749 12.296 L4.054 7.75 L0.326 4.839 L5.053 4.675Z" fill="currentColor"/></symbol>
+  <!-- Иконки GRÜNDECK: от фирменной стрелки (Figma 390:4068) — толщина 1.76, углы 45°, острые стыки -->
+  <symbol id="i-caret" viewBox="0 0 13.339 9.05"><path d="M0 0 L6.691 6.67 L13.339 0.022 L13.339 2.402 L6.67 9.05 L0 2.381Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 16.226 13.339"><path d="M9.05 13.339 L2.38 6.648 L9.028 0 L6.648 0 L0 6.669 L6.669 13.339Z" fill="currentColor"/><path d="M16.226 5.79 L1.072 5.79 L1.072 7.549 L16.226 7.549Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 12.096 12.111"><path d="M10.412 11.131 L10.397 1.683 L0.996 1.683 L2.679 0 L12.095 0.015 L12.096 9.447Z" fill="currentColor"/><path d="M0 10.867 L10.715 0.151 L11.959 1.395 L1.244 12.111Z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 13.339 13.339"><path d="M0 0 L2.38 0 L13.339 13.339 L10.959 13.339Z" fill="currentColor"/><path d="M10.959 0 L13.339 0 L2.38 13.339 L0 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 13.339 13.339"><path d="M0 5.79 L13.339 5.79 L13.339 7.549 L0 7.549Z" fill="currentColor"/><path d="M5.79 0 L7.549 0 L7.549 13.339 L5.79 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 13.339 10"><path d="M0 4.2 L2.38 4.2 L4.9 6.6 L11 0 L13.339 0 L4.9 9.1Z" fill="currentColor"/></symbol>
+</svg>
+<main class="k">
+  <p class="k__cap">Г3 · свёрстанные компоненты · 08.12 вечер</p>
+  <h1>Компоненты сайта <span>вживую, из&nbsp;кода</span></h1>
+  <p class="k__lead">Каждый элемент ниже&nbsp;— тот же класс, что на&nbsp;сайте. Поправили компонент&nbsp;— он&nbsp;меняется и&nbsp;здесь, и&nbsp;во&nbsp;всех блоках разом. Наведите мышку: состояния живые, рядом показаны и&nbsp;зафиксированные.</p>
+
+  <section class="k__sec">
+    <h2>Мессенджеры</h2>
+    <p>Покой&nbsp;— тонкая обводка, наведение&nbsp;— заливка цветом бренда и&nbsp;белая иконка (макет «Кнопка / Мессенджер»). Один компонент: шапка на&nbsp;фото, короткая шапка и&nbsp;меню на&nbsp;светлом.</p>
+    <div class="k__row">
+      <div class="k__cell"><span class="k__st">На фото · покой</span><div class="k__pad k__pad--photo"><div class="msg "><a class="msg__a msg__a--tg" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div>
+      <div class="k__cell"><span class="k__st">На фото · наведение Telegram</span><div class="k__pad k__pad--photo"><div class="msg "><a class="msg__a msg__a--tg is-hover" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div>
+      <div class="k__cell"><span class="k__st">На светлом · покой</span><div class="k__pad"><div class="msg msg--m msg--menu"><a class="msg__a msg__a--tg" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div>
+      <div class="k__cell"><span class="k__st">На светлом · наведение WhatsApp</span><div class="k__pad"><div class="msg msg--m msg--menu"><a class="msg__a msg__a--tg" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa is-hover" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div>
+      <div class="k__cell"><span class="k__st">На светлом · наведение MAX</span><div class="k__pad"><div class="msg msg--m msg--menu"><a class="msg__a msg__a--tg" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max is-hover" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div>
+    </div>
+  </section>
+
+  <section class="k__sec">
+    <h2>Телефон и мессенджеры · строка меню</h2>
+    <p>Номер 20 (на мобилке 16–18), тонкая трубка, кружки справа; зазор 24 между номером и&nbsp;кружками, 6 между кружками.</p>
+    <div class="k__row k__mm">
+      <div class="k__cell"><span class="k__st">Покой</span><div class="k__pad"><div class="mmenu__contact"><a class="mmenu__phone" href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+7&nbsp;(953)&nbsp;999-42-96</span></a><div class="msg msg--m msg--menu"><a class="msg__a msg__a--tg" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div></div>
+      <div class="k__cell"><span class="k__st">Наведение WhatsApp</span><div class="k__pad"><div class="mmenu__contact"><a class="mmenu__phone" href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+7&nbsp;(953)&nbsp;999-42-96</span></a><div class="msg msg--m msg--menu"><a class="msg__a msg__a--tg" href="#" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="msg__a msg__a--wa is-hover" href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a><a class="msg__a msg__a--max" href="#" aria-label="MAX"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="k__sec">
+    <h2>Кнопки</h2>
+    <p>Пилюля с&nbsp;фирменной стрелкой. Чернила&nbsp;— главное действие на&nbsp;светлом, белая и&nbsp;стекло&nbsp;— на&nbsp;фото.</p>
+    <div class="k__row">
+      <div class="k__cell"><span class="k__st">Чернила · покой</span><div class="k__pad"><a class="btn btn--ink" href="#">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="k__cell"><span class="k__st">Чернила · наведение</span><div class="k__pad"><a class="btn btn--ink is-hover" href="#">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="k__cell"><span class="k__st">Белая · на фото</span><div class="k__pad k__pad--photo"><a class="btn btn--white" href="#">Получить образцы <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="k__cell"><span class="k__st">Стекло · на фото · покой / наведение</span><div class="k__pad k__pad--photo"><a class="btn btn--glass" href="#">Каталог цветов <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--glass is-hover" href="#">Каталог цветов <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    </div>
+  </section>
+
+  <section class="k__sec">
+    <h2>Круги и метки</h2>
+    <div class="k__row">
+      <div class="k__cell"><span class="k__st">Круг · на фото · покой / наведение</span><div class="k__pad k__pad--photo"><a class="circle" href="#"><svg class="btn__arrow"><use href="#i-arrow"/></svg></a><a class="circle is-hover" href="#"><svg class="btn__arrow"><use href="#i-arrow"/></svg></a><a class="circle" href="#"><svg><use href="#i-phone"/></svg></a></div></div>
+      <div class="k__cell"><span class="k__st">Круг · обводка · покой / наведение</span><div class="k__pad"><a class="circle circle--line" href="#"><svg><use href="#i-close"/></svg></a><a class="circle circle--line is-hover" href="#"><svg><use href="#i-close"/></svg></a></div></div>
+      <div class="k__cell"><span class="k__st">Метка на фото</span><div class="k__pad k__pad--photo"><span class="label">Объект · Казань · Орех</span></div></div>
+    </div>
+  </section>
+
+  <section class="k__sec">
+    <h2>Короткая шапка · после первого экрана</h2>
+    <p>«Позвонить» + круг меню справа сверху; над тёмными блоками инвертируется.</p>
+    <div class="k__row">
+      <div class="k__cell"><span class="k__st">На светлом</span><div class="k__pad"><div class="float is-on"><a class="float__call" href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Позвонить</span></a><button class="float__menu" type="button" aria-label="Меню"><span class="burger"></span></button></div></div></div>
+      <div class="k__cell"><span class="k__st">Над тёмным блоком</span><div class="k__pad k__pad--ink"><div class="float is-on is-dark"><a class="float__call" href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Позвонить</span></a><button class="float__menu" type="button" aria-label="Меню"><span class="burger"></span></button></div></div></div>
+    </div>
+  </section>
+
+  <section class="k__sec">
+    <h2>Меню · полная и короткая версия</h2>
+    <p>Полная&nbsp;— шапка первого экрана и&nbsp;открытая панель; короткая&nbsp;— после первого экрана. Живые страницы сайта.</p>
+    <div class="k__frames">
+      <div class="k__cell"><span class="k__st">ПК · полная · меню открыто</span><div class="k__f k__f--pc"><iframe src="index.html?open=menu" loading="lazy" title="ПК меню"></iframe></div></div>
+      <div class="k__cell"><span class="k__st">ПК · короткая · после первого экрана</span><div class="k__f k__f--pc"><iframe src="index.html#about" loading="lazy" title="ПК короткая шапка"></iframe></div></div>
+      <div class="k__cell"><span class="k__st">Мобилка · меню</span><div class="k__f k__f--m"><iframe src="index.html?open=menu" loading="lazy" title="Мобильное меню"></iframe></div></div>
+      <div class="k__cell"><span class="k__st">Мобилка · короткая</span><div class="k__f k__f--m"><iframe src="index.html#about" loading="lazy" title="Мобильная короткая шапка"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="k__sec">
+    <h2>Карточки со&nbsp;срезом</h2>
+    <p>Цифра, подпись вплотную, мелкий текст по&nbsp;низу, знак в&nbsp;срезе. Варианты: фото (текст на&nbsp;тёмной зоне&nbsp;— небо или крыша), Молоко.</p>
+    <div class="k__panel"><div class="k__cards">
+      <article class="slice d2c d2c--photo d2c--near"><div class="slice__bg"><img src="assets/blocks/d2-closeup.jpg" alt=""></div><p class="d2c__big">8 лет</p><p class="d2c__cap">на&nbsp;рынке ДПК</p><p class="d2c__sub">Производство по&nbsp;технологии Co&#8209;Extrusion</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c"><div class="slice__bg"></div><p class="d2c__big">15 лет</p><p class="d2c__cap">гарантии на&nbsp;материал</p><p class="d2c__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c d2c--photo d2c--photo2"><div class="slice__bg"><img src="assets/blocks/d2-house.jpg" alt=""></div><p class="d2c__big">5&nbsp;000+</p><p class="d2c__cap">м² на&nbsp;складе в&nbsp;Казани</p><p class="d2c__sub">Всё в&nbsp;наличии, без&nbsp;предзаказа</p><i class="slice__mark" aria-hidden="true"></i></article>
+    </div></div>
+  </section>
+</main>
+</body>
+</html>
