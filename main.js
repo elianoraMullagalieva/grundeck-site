@@ -36,6 +36,7 @@
   if (params.get('head') === 'b') body.setAttribute('data-head', 'b');
   if (params.get('ya') === 'color') body.classList.add('ya-color');
   if (params.get('ya') === 'old') body.classList.add('ya-old');   // архив: плашка со звёздами до 08.12 вечер
+  if (params.get('hero') === 'old') body.classList.add('hero-old'); // архив первого экрана до 08.12 ночь (размеры по ширине экрана)
   if (params.get('blocks') === '3') body.classList.add('only3'); // короткая версия: первые 3 блока (первый экран, «О компании», «Тест»)
   if (params.get('s3d') === '2') body.classList.add('s3d-v2'); // Образцы 3D · версия 2: всё по центру (08.12 ночь). Версия 1 — по умолчанию
   if (params.get('samples') === 'old') body.classList.add('samples-old'); // архив: образцы плитками внутри Д3
