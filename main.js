@@ -1,6 +1,7 @@
 // GRÜNDECK · главная: версии первого экрана, меню каталога, мобильное меню, мини-меню, счётчики.
 // Адрес: ?v=video|design — версия первого экрана; ?head=b — шапка «Позвонить» + нижняя панель;
-// ?nav=center — архив шапки; ?word=glass|solid — архив вариантов слова; ?ya=color — цветная плашка Яндекса; ?grid=1 — сетка.
+// ?nav=center — архив шапки; ?lines=1 — факты с линиями; ?snap=0 — без доведения скролла; ?intro=0 — без интро;
+// ?warranty=1 — архив карточки «15 лет»; ?ruler=1 — архив линеек над блоками; ?word=glass|solid — архив вариантов слова; ?ya=color — цветная плашка Яндекса; ?grid=1 — сетка.
 (function () {
   var params = new URLSearchParams(location.search);
   var body = document.body;
@@ -42,6 +43,96 @@
   if (params.get('s3d') === '2') body.classList.add('s3d-v2'); // Образцы 3D · версия 2: всё по центру (08.12 ночь). Версия 1 — по умолчанию
   if (params.get('samples') === 'old') body.classList.add('samples-old'); // архив: образцы плитками внутри Д3
   if (params.get('grid') === '1') body.classList.add('show-grid');
+  // 09.12 разбор: архивы и форматы
+  if (params.get('warranty') === '1') body.classList.add('warranty'); // архив: карточка «15 лет гарантии» (в брифе не подтверждено)
+  if (params.get('ruler') === '1') body.classList.add('ruler-on');    // архив: линейки-шапки над блоками
+  if (params.get('lines') === '1') body.classList.add('hero-lines');  // первый экран: факты с верхней и нижней линией
+
+  /* Кнопка «линии» в первом экране: факты с внешними линиями / без них */
+  var linesBtn = hero.querySelector('[data-lines]');
+  if (linesBtn) {
+    linesBtn.setAttribute('aria-pressed', String(body.classList.contains('hero-lines')));
+    linesBtn.addEventListener('click', function () {
+      var on = body.classList.toggle('hero-lines');
+      linesBtn.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  /* ── Интро первого экрана (09.12): буквы слова — по отдельности, старт после загрузки фото ── */
+  (function intro() {
+    var root = document.documentElement;
+    if (!root.classList.contains('intro-wait')) return;
+    hero.querySelectorAll('.hero__word').forEach(function (w) {
+      var t = w.textContent.trim();
+      w.setAttribute('aria-label', t);
+      w.textContent = '';
+      Array.from(t).forEach(function (c, i) {
+        var s = document.createElement('span');
+        s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c;
+        w.appendChild(s);
+      });
+    });
+    var img = hero.querySelector(hero.getAttribute('data-mode') === 'video' ? '.reel__frame' : '.hero__photo');
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      root.classList.add('intro-go');
+      root.classList.remove('intro-wait');
+      setTimeout(function () { root.classList.remove('intro-go'); }, 4200);
+    }
+    if (!img || img.complete) requestAnimationFrame(go);
+    else { img.addEventListener('load', go); img.addEventListener('error', go); }
+    setTimeout(go, 1800);
+  })();
+
+  /* ── Плавное доведение скролла (09.12) ──
+     Остановилась посреди первого экрана — мягко доезжаем до второго блока (вверх — к началу);
+     остановилась рядом с 3D-образцами — блок дозакрепляется ровно по верху. Только мышь/трекпад. ?snap=0 — выключить. */
+  (function snap() {
+    if (params.get('snap') === '0' || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var next = hero.nextElementSibling;
+    while (next && next.tagName !== 'SECTION') next = next.nextElementSibling;
+    var s3d = document.getElementById('samples');
+    var lastY = scrollY, dir = 0, timer, anim = null;
+    function top(el) { return el.getBoundingClientRect().top + scrollY; }
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function cancel() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+    function glide(to) {
+      var from = scrollY, d = to - from;
+      if (Math.abs(d) < 4) return;
+      var dur = Math.min(1100, Math.max(650, Math.abs(d) * 0.9)), t0 = performance.now();
+      cancel();
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / dur);
+        scrollTo(0, from + d * ease(k));
+        anim = k < 1 ? requestAnimationFrame(step) : null;
+      })(t0);
+    }
+    function settle() {
+      if (anim) return;
+      var y = scrollY, vh = innerHeight;
+      if (next) {
+        var nTop = top(next);
+        if (y > 0 && y < nTop - 2) {
+          if (dir > 0 && y > vh * 0.04) return glide(nTop);
+          if (dir < 0 && y < nTop - vh * 0.04) return glide(0);
+        }
+      }
+      if (s3d && getComputedStyle(s3d).display !== 'none') {
+        var sTop = top(s3d);
+        if (Math.abs(y - sTop) > 2 && Math.abs(y - sTop) < vh * 0.28) return glide(sTop);
+      }
+    }
+    addEventListener('scroll', function () {
+      var y = scrollY;
+      if (!anim) dir = y > lastY ? 1 : y < lastY ? -1 : dir;
+      lastY = y;
+      clearTimeout(timer);
+      timer = setTimeout(settle, 170);
+    }, { passive: true });
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, cancel, { passive: true }); });
+  })();
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'g' || e.key === 'п') && !/input|textarea/i.test(e.target.tagName)) body.classList.toggle('show-grid');
   });

@@ -367,3 +367,21 @@ body:not(.samples-old) .samples--old { display: none; }
 
 /* ?blocks=3 — короткая версия страницы: только первые 3 блока */
 .only3 #samples, .only3 #catalog, .only3 #partners, .only3 #calc { display: none; }
+
+/* ── 09.12 · разбор ──
+   «15 лет гарантии» в брифе не подтверждено — карточка «50 000+ м² смонтировано» из созвона; архив ?warranty=1.
+   Линейки-шапки над блоками («02 · О компании · Восемь лет с ДПК…») дублируют тему — скрыты; архив ?ruler=1. */
+body:not(.warranty) .d2c--warranty { display: none; }
+body.warranty .d2c--mounted { display: none; }
+body:not(.ruler-on) .ruler { display: none; }
+
+/* Образцы · 3D: техника доски — микро-интерфейс слева, как HUD в игре */
+.s3d__hud { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin: 20px 0 0; max-width: 22rem; }
+.s3d__hud > div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(18, 18, 18, .12); }
+.s3d__hud dt { font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
+.s3d__hud dd { margin: 0; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-ink); white-space: nowrap; }
+@media (min-width: 900px) {
+  .s3d__hud { margin-top: calc(var(--px) * 28); max-width: calc(var(--px) * 360); gap: 0 calc(var(--px) * 20); }
+  .s3d__hud > div { padding: calc(var(--px) * 7) 0; }
+}
+.s3d-v2 .s3d__hud { display: none; }

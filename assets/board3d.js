@@ -130,7 +130,7 @@ async function boot(root, ui) {
     cam.aspect = w / h;
     const wide = w >= 900;
     const center = document.body.classList.contains('s3d-v2');
-    cam.fov = wide ? (center ? 26 : 22) : (center ? 27 : 29);
+    cam.fov = wide ? (center ? 29 : 25.5) : (center ? 28 : 30);   // 09.12: доска компактнее (было 26/22, 27/29)
     if (wide) cam.setViewOffset(w, h, center ? 0 : -w * 0.17, center ? h * 0.03 : -h * 0.02, w, h); else cam.setViewOffset(w, h, 0, h * (center ? 0.03 : 0.02), w, h);
     cam.updateProjectionMatrix();
   }
