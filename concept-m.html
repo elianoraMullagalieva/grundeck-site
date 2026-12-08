@@ -69,11 +69,12 @@
   .hero__tags { position: absolute; z-index: 3; left: var(--field); right: var(--field); bottom: calc(var(--sheet) + 14px); display: flex; gap: 6px; align-items: center; }
   .hero__count { margin-left: auto; }
 
-  .sheet { position: relative; z-index: 4; margin-top: calc(var(--sheet) * -1); background: var(--c-list); border-radius: var(--sheet) var(--sheet) 0 0; padding: 26px var(--field) calc(20px + env(safe-area-inset-bottom)); }
+  .sheet { position: relative; z-index: 4; margin-top: calc(var(--sheet) * -1); background: var(--c-list); border-radius: var(--sheet) var(--sheet) 0 0; padding: 36px var(--field) calc(20px + env(safe-area-inset-bottom)); }
   .sheet__h1 { font: var(--t-h1c); letter-spacing: -0.04em; text-transform: uppercase; }
   .sheet__p { margin-top: 12px; color: var(--c-grey); max-width: 32ch; }
   .sheet__p b { font-weight: 400; color: var(--c-ink); }
-  .colors { display: flex; gap: 6px; margin: 18px calc(var(--field) * -1) 0; padding: 0 var(--field); overflow-x: auto; scrollbar-width: none; }
+  .colors { display: none; gap: 6px; margin: 18px calc(var(--field) * -1) 0; padding: 0 var(--field); overflow-x: auto; scrollbar-width: none; }
+  body.show-colors .colors { display: flex; }
   .colors::-webkit-scrollbar { display: none; }
   .colors .tag { height: 34px; padding: 0 14px 0 12px; font-size: 13px; }
   .colors .tag--on { background: var(--c-ink); color: var(--c-list); }
@@ -119,14 +120,22 @@
   .obj__s { padding: 4px 8px 0; font: var(--t-caption); color: var(--c-grey); }
   .obj__tags { display: flex; gap: 6px; flex-wrap: wrap; padding: 14px 8px 0; }
 
-  /* Цифры — строки в одной карточке: цифра слева, подзаголовок и мелкий текст справа */
-  .nums { margin-top: var(--gap); background: var(--c-milk); border-radius: var(--tile); padding: 4px 18px; }
-  .num { display: grid; grid-template-columns: 142px 1fr; align-items: start; gap: 12px; padding: 18px 0; }
-  .num + .num { border-top: 1px solid var(--c-stone); }
-  .num__big { font: var(--t-num-m); letter-spacing: -0.035em; white-space: nowrap; }
-  .num__big small { font: 400 18px/1 var(--f-display); letter-spacing: -0.02em; margin-left: 4px; }
-  .num__cap { padding-top: 3px; font: 500 15px/1.2 var(--f-ui); letter-spacing: -0.015em; }
-  .num__sub { margin-top: 4px; font: var(--t-caption); color: var(--c-grey); }
+  /* Цифры — карточки с прокруткой вбок: фото внутри, цифра, к ней вплотную подзаголовок, мелкий текст по низу */
+  .nums { margin: var(--gap) calc(var(--field) * -1) 0; padding: 0 var(--field); display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--field); scrollbar-width: none; }
+  .nums::-webkit-scrollbar { display: none; }
+  .num { flex: none; width: 252px; min-height: 352px; scroll-snap-align: start; display: flex; flex-direction: column; padding: 8px 8px 18px; border-radius: var(--tile); background: var(--c-milk); }
+  .num__ph { height: 150px; border-radius: var(--inner); overflow: hidden; margin-bottom: 20px; }
+  .num__ph img { width: 100%; height: 100%; object-fit: cover; }
+  .num > p { padding: 0 10px; }
+  .num__big { font: var(--t-num-l); letter-spacing: -0.04em; white-space: nowrap; }
+  .num__big small { font: 400 20px/1 var(--f-display); letter-spacing: -0.02em; margin-left: 4px; }
+  .num__cap { margin-top: 6px; font: 500 15px/1.2 var(--f-ui); letter-spacing: -0.015em; }
+  .num__sub { margin-top: auto; padding-top: 14px; font: var(--t-caption); color: var(--c-grey); max-width: 26ch; }
+  .num--ink { background: var(--c-ink); color: var(--c-list); }
+  .num--ink .num__sub { color: rgba(255,255,255,.55); }
+  .mdots { display: flex; gap: 5px; margin-top: 14px; }
+  .mdots i { width: 5px; height: 5px; border-radius: 1px; background: var(--c-ink); opacity: .2; transition: width .3s, opacity .3s; }
+  .mdots i.is-on { width: 14px; opacity: 1; }
 
   .d2__ticks { margin-top: 20px; display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -233,12 +242,12 @@
     </div>
   </article>
 
-  <div class="nums">
-    <div class="num"><p class="num__big">8<small>лет</small></p><div><p class="num__cap">на&nbsp;рынке ДПК</p><p class="num__sub">Производство по&nbsp;технологии Co&#8209;Extrusion</p></div></div>
-    <div class="num"><p class="num__big">15<small>лет</small></p><div><p class="num__cap">гарантии на&nbsp;материал</p><p class="num__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p></div></div>
-    <div class="num"><p class="num__big">5&nbsp;000<small>м²</small></p><div><p class="num__cap">на&nbsp;складе в&nbsp;Казани</p><p class="num__sub">Всё в&nbsp;наличии, без&nbsp;предзаказа</p></div></div>
-    <div class="num"><p class="num__big">2<small>дня</small></p><div><p class="num__cap">срок отгрузки</p><p class="num__sub">Без&nbsp;ожидания поставки с&nbsp;завода</p></div></div>
+  <div class="nums" data-dots="nums-dots">
+    <article class="num"><div class="num__ph"><img src="assets/blocks/d2-closeup.jpg" alt="" loading="lazy"></div><p class="num__big">8<small>лет</small></p><p class="num__cap">на&nbsp;рынке ДПК</p><p class="num__sub">Производство по&nbsp;технологии Co&#8209;Extrusion</p></article>
+    <article class="num num--ink"><div class="num__ph"><img src="assets/blocks/d4-board.jpg" alt="" loading="lazy"></div><p class="num__big">15<small>лет</small></p><p class="num__cap">гарантии на&nbsp;материал</p><p class="num__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p></article>
+    <article class="num"><div class="num__ph"><img src="assets/blocks/d5-sample.jpg" alt="" loading="lazy"></div><p class="num__big">5&nbsp;000<small>м²</small></p><p class="num__cap">на&nbsp;складе в&nbsp;Казани</p><p class="num__sub">Всё в&nbsp;наличии, без&nbsp;предзаказа</p></article>
   </div>
+  <div class="mdots" id="nums-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
 
   <div class="d2__ticks">
     <span class="tag tag--line"><svg class="ic ic--s"><use href="#i-check"/></svg>Образцы бесплатно</span>
@@ -257,6 +266,9 @@
 <script>
   // ?at=терм|s2 — для доски согласования: открыть на нужном месте
   var q = new URLSearchParams(location.search), at = q.get('at');
+  if (q.get('colors') === '1') document.body.classList.add('show-colors');
+  var row = document.querySelector('[data-dots]');
+  if (row) row.addEventListener('scroll', function () { var m = document.getElementById(row.dataset.dots).children, w = row.children[0].offsetWidth + 10, i = Math.min(m.length - 1, Math.round(row.scrollLeft / w)); for (var k = 0; k < m.length; k++) m[k].classList.toggle('is-on', k === i); }, { passive: true });
   function upd() { document.body.classList.toggle('at-top', scrollY < innerHeight * 0.6); }
   addEventListener('scroll', upd, { passive: true });
   addEventListener('load', function () {
