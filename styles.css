@@ -159,8 +159,11 @@
 
   /* Факты: плотнее, без нижней линии */
   .facts { display: block; grid-column: 1 / -1; margin-top: calc(var(--px) * 34); }
-  .fact { display: grid; grid-template-columns: calc(var(--px) * 260) 1fr calc(var(--px) * 340); align-items: start; padding: calc(var(--px) * 11) 0 calc(var(--px) * 9); border-top: 1px solid var(--on-photo-line); }
-  .fact__num { padding-top: calc(var(--px) * 6); font: 500 clamp(0.625rem, calc(var(--px) * 11), 1rem)/1 var(--f-text); }
+  .fact { display: grid; grid-template-columns: calc(var(--px) * 260) 1fr auto; align-items: center; padding: calc(var(--px) * 18) 0; border-top: 1px solid var(--on-photo-line); }
+  .fact:last-child { padding-bottom: calc(var(--px) * 22); }
+  .fact__line { display: block; white-space: nowrap; }
+  .fact__text { text-align: left; width: 21.5em; }
+  .fact__num { font: 500 clamp(0.625rem, calc(var(--px) * 11), 1rem)/1 var(--f-text); }
   .fact__title { font: 400 clamp(1.125rem, calc(var(--px) * 22), 2rem)/1 var(--f-text); }
   .fact__text { font: 400 clamp(0.75rem, calc(var(--px) * 14), 1.25rem)/1.3 var(--f-text); }
 

@@ -105,9 +105,10 @@ ul { list-style: none; }
 @media (min-width: 900px) { .dock { display: none; } }
 
 /* ── Мессенджеры: в покое монохром, при наведении — цвет бренда ── */
-.msg { display: flex; align-items: center; gap: 6px; }
-.msg__a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: rgba(255,255,255,.78); transition: color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
-.msg__a svg { width: 18px; height: 18px; }
+.msg { display: flex; align-items: center; gap: 4px; }
+.msg__a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: rgba(255,255,255,.78); transition: color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
+.msg__a svg { width: 22px; height: 22px; }
+@media (min-width: 1700px) { .msg__a { width: 44px; height: 44px; } .msg__a svg { width: 24px; height: 24px; } }
 .msg__a:hover { background: var(--c-list); transform: translateY(-2px); }
 .msg__a--tg:hover { color: #26A5E4; }
 .msg__a--wa:hover { color: #25D366; }
