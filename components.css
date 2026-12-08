@@ -230,3 +230,88 @@ ul { list-style: none; }
   .chat__item { height: 46px; font-size: 14px; }
 }
 @media (min-width: 900px) { .chat__i--phone, .chat__item--call { display: none; } }
+
+/* ═════ 08.12 ночь · компоненты для блоков 04–06 и образцов 3D. Один компонент — везде одинаково ═════ */
+
+/* ── Метка капс: подпись над контролом («Цвет · Графит», «Регион») ── */
+.cap { font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
+.cap b { font-weight: inherit; color: var(--c-ink); }
+
+/* ── Переключатель-пилюли (сегменты) · Молоко, выбранный — Чернила ── */
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-btn); background: var(--c-milk); }
+.seg button { height: 40px; padding: 0 18px; border-radius: var(--r-btn); font: var(--t-menu); letter-spacing: -0.005em; color: var(--c-ink); white-space: nowrap; transition: background-color .25s ease-out, color .25s ease-out; }
+.seg button:hover { background: var(--c-stone); }
+.seg button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-list); }
+.seg--fill { display: flex; }
+.seg--fill button { flex: 1; }
+.seg--white { background: var(--c-list); }
+@media (min-width: 900px) { .seg button { height: clamp(40px, calc(var(--px) * 44), 60px); padding: 0 clamp(16px, calc(var(--px) * 20), 28px); font-size: clamp(13px, calc(var(--px) * 14), 19px); } }
+
+/* ── Выбор цвета доски · плитка образца + подпись. Выбранная — тонкое кольцо Чернилами ── */
+.cpick { display: flex; gap: 10px; }
+.cpick button { display: grid; gap: 8px; justify-items: center; width: 64px; font: var(--t-caption); color: var(--c-grey); transition: color .2s ease-out; }
+.cpick img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-small); box-shadow: 0 0 0 1px rgba(18,18,18,.06); transition: box-shadow .25s ease-out, transform .25s ease-out; }
+.cpick button:hover img { transform: translateY(-2px); }
+.cpick button[aria-pressed="true"] { color: var(--c-ink); }
+.cpick button[aria-pressed="true"] img { box-shadow: 0 0 0 2px var(--c-list), 0 0 0 3px var(--c-ink); }
+.cpick--s button { width: 52px; }
+.cpick--s span { display: none; }
+@media (min-width: 900px) {
+  .cpick { gap: clamp(10px, calc(var(--px) * 12), 18px); }
+  .cpick button { width: clamp(64px, calc(var(--px) * 76), 108px); }
+  .cpick--s button { width: clamp(48px, calc(var(--px) * 56), 80px); }
+}
+
+/* ── Ползунок · линия 2 px, заполненная часть Чернилами, ручка — круг Лист с кольцом ── */
+.range { position: relative; height: 28px; --p: 50%; }
+.range::before, .range::after { content: ""; position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; pointer-events: none; }
+.range::before { right: 0; background: var(--c-stone); }
+.range::after { width: var(--p); background: var(--c-ink); }
+.range input { position: absolute; inset: 0; z-index: 2; width: 100%; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c-list); box-shadow: inset 0 0 0 1.5px var(--c-ink), 0 6px 16px rgba(18,18,18,.12); transition: transform .2s ease-out; }
+.range input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--c-list); box-shadow: inset 0 0 0 1.5px var(--c-ink), 0 6px 16px rgba(18,18,18,.12); }
+.range input:active::-webkit-slider-thumb { transform: scale(1.1); }
+.range input::-webkit-slider-runnable-track { background: none; }
+.range input::-moz-range-track { background: none; }
+.range__mark { position: absolute; left: var(--mark); top: 50%; z-index: 1; pointer-events: none; }
+.range__mark i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: var(--r-square); background: var(--c-list); box-shadow: inset 0 0 0 1px var(--c-ink); }
+.range__mark em { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); font: var(--t-caption); font-style: normal; color: var(--c-grey); white-space: nowrap; }
+.range__ticks { display: flex; justify-content: space-between; margin-top: 8px; font: var(--t-caption); color: var(--c-grey); font-variant-numeric: tabular-nums; }
+
+/* ── Поле ввода · пилюля Молоко, фокус — кольцо Чернилами ── */
+.field { display: grid; gap: 10px; }
+.field input { height: var(--m-btn); padding: 0 22px; border: 0; border-radius: var(--r-field); background: var(--c-milk); font: var(--t-text); color: var(--c-ink); outline: none; transition: box-shadow .2s ease-out, background-color .2s ease-out; }
+.field input::placeholder { color: var(--c-grey); }
+.field input:hover { background: var(--c-stone); }
+.field input:focus { background: var(--c-list); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+@media (min-width: 900px) { .field input { height: clamp(48px, calc(var(--px) * 56), 76px); padding: 0 calc(var(--px) * 26); } }
+
+/* ── Шкала микроквадратов · прогресс (до бесплатной доставки) ── */
+.sqbar { display: grid; grid-template-columns: repeat(var(--n, 24), 1fr); gap: 3px; height: 10px; }
+.sqbar i { border-radius: var(--r-square); background: currentColor; opacity: .18; transition: opacity .3s ease-out; }
+.sqbar i.is-on { opacity: 1; }
+
+/* ── Карточка партнёра · Лист на Молоке: фото внутри с концентричным радиусом, номер, круг-стрелка ── */
+.pcard { --pad: 8px; display: flex; flex-direction: column; width: 292px; padding: var(--pad); border-radius: var(--r-modal); background: var(--c-list); color: var(--c-ink); transition: box-shadow .3s ease-out, transform .3s ease-out; }
+.pcard__ph { position: relative; aspect-ratio: 4 / 3.1; overflow: hidden; border-radius: calc(var(--r-modal) - var(--pad)); }
+.pcard__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.pcard__ph .label { position: absolute; left: 12px; top: 12px; }
+.pcard__body { display: flex; flex-direction: column; flex: 1; padding: 18px 12px 14px; }
+.pcard__top { display: flex; align-items: center; justify-content: space-between; }
+.pcard__n { font: var(--t-caps); letter-spacing: var(--t-caps-ls); color: var(--c-grey); }
+.pcard__go { width: 40px; height: 40px; box-shadow: inset 0 0 0 1px var(--c-stone); transition: background-color .25s ease-out, color .25s ease-out, box-shadow .25s ease-out, transform .25s ease-out; }
+.pcard__go .btn__arrow { --aw: 13px; }
+.pcard__t { margin-top: 28px; font: var(--t-h4); letter-spacing: -0.02em; }
+.pcard__d { margin-top: 10px; font: var(--t-text); letter-spacing: -0.01em; color: var(--c-grey); }
+@media (hover: hover) {
+  .pcard:hover { box-shadow: var(--shadow-card); transform: translateY(-4px); }
+  .pcard:hover .pcard__ph img { transform: scale(1.04); }
+  .pcard:hover .pcard__go { background: var(--c-ink); color: var(--c-list); box-shadow: none; transform: rotate(-45deg); }
+}
+@media (min-width: 900px) {
+  .pcard { --pad: calc(var(--px) * 10); width: auto; }
+  .pcard__ph .label { left: calc(var(--px) * 16); top: calc(var(--px) * 16); }
+  .pcard__body { padding: calc(var(--px) * 26) calc(var(--px) * 18) calc(var(--px) * 18); }
+  .pcard__go { width: calc(var(--px) * 48); height: calc(var(--px) * 48); min-width: 40px; min-height: 40px; }
+  .pcard__t { margin-top: calc(var(--px) * 56); }
+}

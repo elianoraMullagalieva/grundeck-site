@@ -195,3 +195,175 @@ body:not(.d2-v2) .d2c--photo2 .slice__bg img { object-position: 30% 0%; }
 }
 /* Повторы убраны: пункты «2 дня / образцы / договор» есть в карточках и блоках 06–10. Архив — ?ticks=1 */
 body:not(.show-ticks) .d2 .ticks { display: none; }
+
+/* 08.12 вечер · Отзывы · Яндекс — утверждённый знак (Figma 443:1704): оценка + знак и надпись Яндекс Карт, одним цветом. Архив плашки со звёздами — ?ya=old */
+.ya2 { display: inline-flex; align-items: center; gap: 11px; color: inherit; transition: opacity .2s ease-out; }
+.ya2:hover { opacity: .75; }
+.ya2__score { font: 500 clamp(18px, calc(var(--px) * 22), 28px)/1 var(--f-ui); letter-spacing: -0.02em; }
+.ya2__logo { width: auto; height: clamp(24px, calc(var(--px) * 28), 36px); aspect-ratio: 140 / 24; }
+body:not(.ya-old) .ya--old { display: none; }
+.ya-old .ya2 { display: none; }
+
+/* ═════ 08.12 ночь · Образцы 3D, Д4 «Второе поколение», Д5 «Три типа компаний», Д6 «Калькулятор» ═════
+   Фоны чередуются: Молоко → Лист → Молоко → Лист. Линия — только у линейки. Всё из компонентов: .seg .cpick .range .field .sqbar .pcard .slice */
+
+/* Архив: образцы плитками внутри Д3 — ?samples=old */
+body:not(.samples-old) .samples--old { display: none; }
+
+/* ── Образцы · 3D-доска во весь экран ── */
+.s3d { position: relative; background: var(--c-milk); color: var(--c-ink); overflow: hidden; }
+.s3d__stage { position: relative; height: 56svh; min-height: 360px; touch-action: pan-y; cursor: grab; }
+.s3d__stage:active { cursor: grabbing; }
+.s3d__stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity .8s ease-out; }
+.s3d__stage.is-ready canvas { opacity: 1; }
+.s3d__poster { position: absolute; left: 50%; top: 50%; width: min(70%, 520px); transform: translate(-50%, -50%); border-radius: var(--r-card); mix-blend-mode: multiply; opacity: 0; transition: opacity .6s ease-out; }   /* фото доски — только если 3D недоступно */
+.s3d__stage.is-ready .s3d__poster { opacity: 0; pointer-events: none; }
+.s3d__ui { display: contents; }
+.s3d__ui > * { padding-left: var(--field); padding-right: var(--field); }
+.s3d .ruler { order: 0; margin: 24px var(--field) 0; padding-left: 0; padding-right: 0; }
+.s3d__head { order: 1; margin-top: 32px; }
+.s3d__lead { margin-top: 16px; max-width: 34em; }
+.s3d__stage { order: 2; }
+.s3d__hint { order: 3; }
+.s3d__bar { order: 4; }
+.s3d { display: flex; flex-direction: column; padding-bottom: var(--block-y); }
+.s3d__hint { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: -24px; position: relative; z-index: 2; font: var(--t-caption); color: var(--c-grey); pointer-events: none; transition: opacity .4s ease-out; }
+.s3d__hint i { position: relative; width: 34px; height: 18px; border-radius: 9px; box-shadow: inset 0 0 0 1px currentColor; }
+.s3d__hint i::after { content: ""; position: absolute; top: 5px; left: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-ink); animation: s3d-drag 2.2s ease-in-out infinite; }
+@keyframes s3d-drag { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+.s3d:has(.is-touched) .s3d__hint, .s3d:has(.is-fallback) .s3d__hint { opacity: 0; }
+.s3d__bar { display: grid; gap: 22px; margin-top: 28px; }
+.s3d__group { display: grid; gap: 12px; justify-items: start; }
+.s3d__btn { justify-self: stretch; }
+@media (max-width: 899px) {
+  .s3d .seg { display: flex; width: 100%; }
+  .s3d .seg button { flex: 1; }
+  .s3d .cpick { width: 100%; justify-content: space-between; }
+  .s3d .cpick button { width: 22%; }
+}
+@media (min-width: 900px) {
+  .s3d { display: block; height: clamp(680px, 100svh, 1240px); padding: 0; }
+  .s3d__stage { position: absolute; inset: 0; height: auto; }
+  .s3d__poster { left: 58%; width: min(40%, 640px); }
+  .s3d__ui { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding-top: calc(var(--px) * 40); padding-bottom: calc(var(--px) * 48); pointer-events: none; }
+  .s3d__ui > * { padding: 0; }
+  .s3d__ui a, .s3d__ui button { pointer-events: auto; }
+  .s3d .ruler { margin: 0; }
+  .s3d__head { margin-top: calc(var(--px) * 70); max-width: calc(var(--px) * 620); }
+  .s3d__head .h2__tone { display: block; }
+  .s3d__lead { margin-top: calc(var(--px) * 24); max-width: calc(var(--px) * 400); }
+  .s3d__hint { position: absolute; left: 58%; bottom: calc(var(--px) * 190); margin: 0; transform: translateX(-50%); }
+  .s3d__bar { margin-top: auto; display: flex; align-items: flex-end; gap: calc(var(--px) * 48); }
+  .s3d__btn { margin-left: auto; justify-self: auto; height: clamp(48px, calc(var(--px) * 56), 76px); padding: 0 calc(var(--px) * 32); }
+}
+/* без WebGL: остаётся фото доски, подсказка прячется */
+.s3d__stage.is-fallback .s3d__poster { opacity: 1; }
+
+/* ── Д4 · Второе поколение: шторка «через 5 лет» ── */
+.d4__grid { margin-top: 32px; display: grid; gap: 32px; }
+.gen { position: relative; aspect-ratio: 4 / 4.6; overflow: hidden; border-radius: var(--r-card); --cut: 50%; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.gen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s ease-out; }
+.gen__b { clip-path: inset(0 0 0 var(--cut)); filter: saturate(.45) sepia(.22) brightness(1.1) contrast(.82); }   /* 1-е поколение через 5 лет: выцвело, посерело */
+.gen.is-anim .gen__b { transition: clip-path .7s cubic-bezier(.6, 0, .2, 1), opacity .45s ease-out; }
+.gen.is-anim .gen__line { transition: left .7s cubic-bezier(.6, 0, .2, 1); }
+.gen__la, .gen__lb { position: absolute; top: 14px; z-index: 2; transition: opacity .3s ease-out; }
+.gen__la { left: 14px; }
+.gen__lb { right: 14px; }
+.gen__line { position: absolute; top: 0; bottom: 0; left: var(--cut); z-index: 2; width: 2px; margin-left: -1px; background: var(--c-list); pointer-events: none; }
+.gen__line b { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; gap: 6px; width: 56px; height: 56px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c-list); color: var(--c-ink); box-shadow: 0 10px 30px rgba(18,18,18,.18); }
+.gen__line svg { width: 10px; height: calc(10px * var(--icon-arrow-ratio)); }
+.gen__range { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+.gen__cap { position: absolute; left: 14px; bottom: 14px; z-index: 2; padding: 8px 12px; border-radius: var(--r-label); background: var(--glass-dark); color: var(--c-list); font: var(--t-caption); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
+.d4__txt .bhead__lead { margin-top: 20px; }
+.d4__txt .seg { margin-top: 28px; }
+.specs { margin-top: 24px; display: grid; }
+.specs > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 14px 0; }
+.specs > div + div { box-shadow: 0 -1px 0 var(--c-milk); }
+.specs dt { font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); padding-top: .25em; }
+.specs dd { font: var(--t-text); letter-spacing: -0.01em; transition: opacity .2s ease-out; }
+.specs dd.is-swap { opacity: 0; }
+.d4__foot { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+@media (min-width: 900px) {
+  .d4__grid { margin-top: calc(var(--px) * 56); grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: stretch; }
+  .gen { grid-column: 1 / span 6; aspect-ratio: auto; height: clamp(540px, calc(var(--px) * 660), 1040px); }
+  .gen__la { left: calc(var(--px) * 20); top: calc(var(--px) * 20); }
+  .gen__lb { right: calc(var(--px) * 20); top: calc(var(--px) * 20); }
+  .gen__cap { left: calc(var(--px) * 20); bottom: calc(var(--px) * 20); padding: calc(var(--px) * 10) calc(var(--px) * 16); }
+  .gen__line b { width: calc(var(--px) * 72); height: calc(var(--px) * 72); min-width: 56px; min-height: 56px; }
+  .d4__txt { grid-column: 7 / span 6; padding-left: calc(var(--px) * 64); display: flex; flex-direction: column; }
+  .d4__txt .bhead__lead { margin-top: calc(var(--px) * 28); }
+  .d4__txt .seg { margin-top: calc(var(--px) * 40); }
+  .specs { margin-top: calc(var(--px) * 24); }
+  .specs > div { padding: calc(var(--px) * 18) 0; }
+  .d4__foot { margin-top: auto; padding-top: calc(var(--px) * 32); }
+}
+
+/* ── Д5 · Три типа компаний ── */
+.d5 { background: var(--c-milk); }
+.pcards { margin-top: 40px; }
+.blk__dots { margin-top: 18px; color: var(--c-ink); }
+@media (min-width: 900px) {
+  .pcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: calc(var(--px) * 72) 0 0; padding: 0; overflow: visible; }
+  .d5 .blk__dots { display: none; }
+}
+
+/* ── Д6 · Калькулятор ── */
+.d6__grid { margin-top: 32px; display: grid; gap: 40px; }
+.d6__ctrl .bhead__lead { margin-top: 20px; max-width: 30em; }
+.d6__row { margin-top: 32px; display: grid; gap: 14px; }
+.d6__row .seg { justify-self: start; max-width: 100%; }
+.d6__vol { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.d6__out { font: var(--t-h4); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.d6__row .range { margin-top: 26px; }
+.d6__inn { margin-top: 32px; }
+.d6__card { --slice: var(--slice-m); display: flex; flex-direction: column; padding: 24px 22px 22px; min-height: 440px; }
+.d6__ccap { color: var(--c-stone); }
+.d6__big { margin-top: 18px; font: var(--t-num-m); letter-spacing: var(--t-num-m-ls); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.d6__csub { margin-top: 12px; max-width: 26em; font: var(--t-caption); color: var(--c-grey); }
+.d6__ship { margin-top: auto; padding-top: 32px; display: grid; gap: 12px; color: var(--c-list); }
+.d6__srow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.d6__srow .cap { color: var(--c-stone); }
+.d6__srow b { font: var(--t-text); font-weight: 500; }
+.d6__shint { font: var(--t-caption); color: var(--c-grey); }
+.d6__btn { margin-top: 24px; align-self: flex-start; }
+@media (max-width: 899px) {
+  .d6__row .seg { display: flex; width: 100%; }
+  .d6__row .seg button { flex: 1; padding: 0 8px; }
+  .d6__btn { margin-right: 40px; }
+}
+@media (min-width: 900px) {
+  .d6__grid { margin-top: calc(var(--px) * 56); grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: stretch; }
+  .d6__ctrl { grid-column: 1 / span 6; }
+  .d6__ctrl .bhead__lead { margin-top: calc(var(--px) * 28); }
+  .d6__row { margin-top: calc(var(--px) * 48); gap: calc(var(--px) * 16); }
+  .d6__inn { margin-top: calc(var(--px) * 48); max-width: calc(var(--px) * 440); }
+  .d6__card { --slice: calc(var(--px) * 96); grid-column: 8 / span 5; min-height: clamp(520px, calc(var(--px) * 620), 900px); padding: calc(var(--px) * 40) calc(var(--px) * 40) calc(var(--px) * 36); }
+  .d6__big { margin-top: calc(var(--px) * 24); font: var(--t-giant); font-size: clamp(4rem, calc(var(--px) * 92), 8.5rem); letter-spacing: -0.05em; }
+  .d6__csub { margin-top: calc(var(--px) * 16); }
+  .d6__btn { margin-top: calc(var(--px) * 36); height: clamp(48px, calc(var(--px) * 56), 76px); padding: 0 calc(var(--px) * 32); }
+  .d6 .slice__mark { right: calc(var(--px) * 18); bottom: calc(var(--px) * 16); width: calc(var(--px) * 32); height: calc(var(--px) * 33); min-width: 22px; min-height: 23px; }
+}
+
+/* ── Образцы 3D · версия 2 (?s3d=2): заголовок, доска и настройки по центру, без подзаголовка ── */
+.s3d-v2 .s3d__lead { display: none; }
+.s3d-v2 .s3d__head { text-align: center; }
+.s3d-v2 .s3d__group { justify-items: center; }
+@media (max-width: 899px) {
+  .s3d-v2 .s3d__head { margin-top: 28px; }
+  .s3d-v2 .s3d__dash { display: none; }                 /* тире в конце строки уводило центр — на телефоне без него */
+  .s3d-v2 .s3d__head .h2 { text-wrap: balance; }
+  .s3d-v2 .s3d__stage { height: 40svh; min-height: 290px; margin-top: 8px; }
+  .s3d-v2 .s3d__bar { justify-items: center; }
+}
+@media (min-width: 900px) {
+  .s3d-v2 .s3d__ui { align-items: center; }
+  .s3d-v2 .s3d .ruler { align-self: stretch; }
+  .s3d-v2 .s3d__head { max-width: none; margin-top: calc(var(--px) * 48); }
+  .s3d-v2 .s3d__poster { left: 50%; }
+  .s3d-v2 .s3d__hint { left: 50%; bottom: calc(var(--px) * 176); }
+  .s3d-v2 .s3d__bar { justify-content: center; gap: calc(var(--px) * 40); }
+  .s3d-v2 .s3d__btn { margin-left: 0; }
+}
+
+/* ?blocks=3 — короткая версия страницы: только первые 3 блока */
+.only3 #samples, .only3 #catalog, .only3 #partners, .only3 #calc { display: none; }
