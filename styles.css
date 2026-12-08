@@ -308,3 +308,22 @@
 .intro-go .hero .fact + .fact { animation-delay: 1.75s; }
 .intro-go .hero .mode, .intro-go .hero .hero__dots { animation: i-fade .8s ease 2.1s both; }
 @media (max-width: 899px) { .mode [data-lines], .mode__sep--gap { display: none; } }   /* на телефоне фактов нет — и кнопки «линии» нет */
+
+/* ── 09.12 вечер: первый экран лаконичнее ──
+   линейка — три слова (ДПК · Второе поколение · Склад в Казани), без висячего «в», бледнее, чтобы не спорить с меню;
+   факты — вокруг центральной оси: заголовок справа к оси, условия слева от неё; линии бледнее (средняя −40%, крайние −60%).
+   Архив раскладки фактов — ?facts=old */
+@media (min-width: 900px) {
+  body:not(.hero-old) .meta { grid-template-columns: 1fr auto 1fr; border-bottom-color: rgba(255,255,255,.4); color: rgba(255,255,255,.82); }
+  body:not(.hero-old) .meta > :nth-child(2) { justify-self: center; }
+  body:not(.hero-old) .meta > :last-child { justify-self: end; }
+  body:not(.hero-old) .meta__in { display: inline; }
+
+  body:not(.hero-old):not(.facts-old) .fact { position: relative; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 40); border-top-color: rgba(255,255,255,.21); }
+  body:not(.hero-old):not(.facts-old) .fact__num { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+  body:not(.hero-old):not(.facts-old) .fact__title { justify-self: end; text-align: right; }
+  body:not(.hero-old):not(.facts-old) .fact__text { width: auto; }
+  body:not(.hero-old).hero-lines .fact:first-child { border-top-color: rgba(255,255,255,.14); }
+  body:not(.hero-old).hero-lines .fact:last-child { border-bottom-color: rgba(255,255,255,.14); }
+  body:not(.hero-old):not(.hero-lines) .fact:first-child { border-top: 0; }
+}

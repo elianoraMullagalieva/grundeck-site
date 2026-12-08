@@ -385,3 +385,19 @@ body:not(.ruler-on) .ruler { display: none; }
   .s3d__hud > div { padding: calc(var(--px) * 7) 0; }
 }
 .s3d-v2 .s3d__hud { display: none; }
+
+/* ── 09.12 вечер: Д2 компактнее — карточки ниже, поля меньше; дом с бассейном в «8 лет», в «складе» будет фото склада ── */
+@media (min-width: 900px) {
+  body:not(.d2-v2) .d2c { height: clamp(360px, calc(var(--px) * 430), 620px); padding: calc(var(--px) * 26); }
+  body:not(.d2-v2) .d2c__cap { font-size: clamp(0.9375rem, calc(var(--px) * 16), 1.375rem); }
+  body:not(.d2-v2) .d2c__sub, body:not(.d2-v2) .d2c--photo .d2c__sub { font: var(--t-caption); }
+  body:not(.d2-v2) .d2 .d2__cards { margin-top: calc(var(--px) * 36); }
+}
+body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 60% 50%; }
+
+/* Яндекс Карты тоньше и мельче; в покое монохром, при наведении знак красный (идея со страницы согласования) */
+.ya2 { gap: 9px; }
+.ya2:hover { opacity: 1; --ya-pin: #FC3F1D; }
+.ya2__score { font: 400 clamp(15px, calc(var(--px) * 17), 22px)/1 var(--f-ui); letter-spacing: -0.01em; }
+.ya2__logo { height: clamp(18px, calc(var(--px) * 20), 26px); transition: color .2s ease-out; }
+@media (max-width: 899px) { body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 55% 0%; } }  /* текст на небе, не на стене дома */
