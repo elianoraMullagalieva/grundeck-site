@@ -110,6 +110,8 @@
   /* ── После первого экрана: «Позвонить» + меню справа сверху, чат справа снизу, нижняя панель (шапка Б) ── */
   if (params.get('mini') === '1') body.classList.add('mini-v1');
   if (params.get('d2') === 'v1') body.classList.add('d2-v1');
+  if (params.get('d2') === 'v2') body.classList.add('d2-v2'); // архив: карточки 08.12 до разбора
+  if (params.get('tone') === 'stone') body.classList.add('d2-stone'); // средняя карточка Камнем вместо Молока
   var mini = document.querySelector('.mini');
   var float = document.querySelector('.float');
   var dock = document.querySelector('.dock');

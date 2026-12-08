@@ -163,3 +163,26 @@
   .d3__note { margin-top: calc(var(--px) * 56); }
 }
 @media (max-width: 899px) { .samples__btn { display: none; } }
+
+/* ── Д2 · карточки v3 (разбор 08.12): цифра M вторым шрифтом + подзаголовок вплотную, мелкий текст по низу,
+      средняя карточка Молоком (?tone=stone — Камнем), фото: крупный план слева, дальний справа. ?d2=v2 — как было ── */
+body:not(.d2-v2) .d2c__img-v2 { display: none; }
+.d2-v2 .d2c__img-v3 { display: none; }
+body:not(.d2-v2) .d2c { width: 260px; height: 340px; }
+body:not(.d2-v2) .d2c__big { font: var(--t-num-m); letter-spacing: var(--t-num-m-ls); }
+body:not(.d2-v2) .d2c__cap { margin-top: 6px; font: 400 17px/1.25 var(--f-ui); letter-spacing: -0.01em; }
+body:not(.d2-v2) .d2c__sub,
+body:not(.d2-v2) .d2c--photo .d2c__sub { margin-top: auto; max-width: 68%; font: var(--t-caption); }
+body:not(.d2-v2) .d2c:not(.d2c--photo) { color: var(--c-ink); }
+body:not(.d2-v2) .d2c:not(.d2c--photo) .slice__bg { background: var(--c-milk); }
+body.d2-stone:not(.d2-v2) .d2c:not(.d2c--photo) .slice__bg { background: var(--c-stone); }
+body:not(.d2-v2) .d2c:not(.d2c--photo) .d2c__sub { color: var(--c-grey); }
+body:not(.d2-v2) .d2c:not(.d2c--photo) .slice__mark { background: var(--c-ink); }
+body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 50% 50%; }
+body:not(.d2-v2) .d2c--photo2 .slice__bg img { object-position: 30% 0%; }
+@media (min-width: 900px) {
+  body:not(.d2-v2) .d2c { width: auto; height: clamp(420px, calc(var(--px) * 540), 800px); padding: calc(var(--px) * 32); }
+  body:not(.d2-v2) .d2c__cap { margin-top: calc(var(--px) * 8); font: var(--t-text-m); line-height: 1.2; letter-spacing: -0.01em; }
+  body:not(.d2-v2) .d2c__sub,
+  body:not(.d2-v2) .d2c--photo .d2c__sub { max-width: 58%; font: var(--t-text); letter-spacing: -0.005em; }
+}
