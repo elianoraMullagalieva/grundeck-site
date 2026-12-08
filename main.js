@@ -26,8 +26,9 @@
     }
   }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  setMode(params.get('v') || saved || 'design', false);
-  btns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.set, true); }); });
+  // 08.12 ночь: по умолчанию всегда фото; видео — переключателем «фото / видео» или ?v=video (выбор больше не запоминается между визитами)
+  setMode(params.get('v') || 'design', false);
+  btns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.set, false); }); });
 
   // Шапка: везде вариант 1 (логотип слева, пилюли по центру). ?nav=center — архив «логотип по центру, меню слева»
   if (params.get('nav') === 'center') { hero.classList.add('nav-center'); body.classList.add('nav-center'); }

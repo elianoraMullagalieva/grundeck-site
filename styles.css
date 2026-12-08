@@ -220,9 +220,12 @@
    Архив прежних размеров — ?hero=old */
 .meta__new { display: none; }
 @media (min-width: 900px) {
-  body:not(.hero-old) .hero { --u: min(var(--px), calc(100svh / 1026)); --word-size: min(calc(var(--px) * 266), calc(var(--u) * 300)); --word-top: calc(var(--u) * 151); }
+  /* --hh — высота экрана (не ниже 34rem и не выше пропорции макета), --u — единица макета по меньшей стороне */
+  body:not(.hero-old) .hero { --hh: min(max(100svh, 34rem), calc(min(100vw, 150rem) * 1026 / 1440 + 10rem)); --u: min(var(--px), calc(var(--hh) / 1026)); height: var(--hh); max-height: none;
+    --word-size: min(calc(var(--px) * 266), calc(var(--u) * 300)); --word-top: calc(var(--u) * 151); }
+  /* Фото: основание дома (57% высоты кадра) ставим ровно над заголовком (низ − 393u). Кадр не отрывается от краёв */
   body:not(.hero-old) .hero__media--design .hero__photo,
-  body:not(.hero-old) .hero__media--design .hero__cutout { object-position: 50% var(--house-y, 46%); }
+  body:not(.hero-old) .hero__media--design .hero__cutout { object-position: 50% min(0px, max(calc(var(--hh) - 75vw), calc(var(--hh) - var(--u) * 393 - 42.6vw))); }
 
   /* Шапка: как в макете — меню капсулами по центру, справа мессенджеры и «Стать дилером» одной высоты */
   body:not(.hero-old) .top { padding-top: calc(var(--u) * 30); }
@@ -244,10 +247,11 @@
   body:not(.hero-old) .hero__inner { padding-bottom: calc(var(--u) * 31); }
   body:not(.hero-old) .hero__bottom { padding-bottom: 0; }
   body:not(.hero-old) .lead__title { max-width: calc(var(--u) * 700); font-size: clamp(2.25rem, calc(var(--u) * 64), 6.5rem); line-height: 0.97; }
-  body:not(.hero-old) .lead__title .for { width: calc(var(--u) * 80); padding-left: calc(var(--u) * 37); font-size: clamp(0.6875rem, calc(var(--u) * 13), 1.25rem); }
+  body:not(.hero-old) .lead__title .for { width: max(3.4em, calc(var(--u) * 80)); padding-left: calc(var(--u) * 37); font-size: clamp(0.6875rem, calc(var(--u) * 13), 1.25rem); }
   body:not(.hero-old) .actions { margin-right: calc(var(--u) * 38); }
   body:not(.hero-old) .actions .btn { height: clamp(2.75rem, calc(var(--u) * 49), 4.25rem); padding: 0 clamp(1.5rem, calc(var(--u) * 28), 2.5rem); font-size: clamp(0.875rem, calc(var(--u) * 15), 1.375rem); }
   body:not(.hero-old) .facts { margin-top: calc(var(--u) * 52); }
+  body:not(.hero-old) .mode { opacity: .6; font-size: clamp(10px, calc(var(--u) * 11), 14px); }
   body:not(.hero-old) .fact { grid-template-columns: calc(var(--u) * 260) 1fr auto; padding: calc(var(--u) * 13) 0; min-height: calc(var(--u) * 62); }
   body:not(.hero-old) .fact:last-child { padding-bottom: calc(var(--u) * 13); border-bottom: 1px solid var(--on-photo-line); }
   body:not(.hero-old) .fact__num { font-size: clamp(0.625rem, calc(var(--u) * 11), 1rem); }
