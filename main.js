@@ -41,7 +41,7 @@
   if (params.get('facts') === 'old') body.classList.add('facts-old'); // архив: факты по колонкам до 09.12 вечер
   if (params.get('hero') === 'old') body.classList.add('hero-old'); // архив первого экрана до 08.12 ночь (размеры по ширине экрана)
   if (params.get('blocks') === '3') body.classList.add('only3'); // короткая версия: первые 3 блока (первый экран, «О компании», «Тест»)
-  if (params.get('s3d') === '2') body.classList.add('s3d-v2'); // Образцы 3D · версия 2: всё по центру (08.12 ночь). Версия 1 — по умолчанию
+  if (params.get('s3d') !== '1') body.classList.add('s3d-v2'); // 09.12: версия 2 по макету Figma 482:1426 — основная; ?s3d=1 — архив (заголовок слева) // Образцы 3D · версия 2: всё по центру (08.12 ночь). Версия 1 — по умолчанию
   if (params.get('samples') === 'old') body.classList.add('samples-old'); // архив: образцы плитками внутри Д3
   if (params.get('grid') === '1') body.classList.add('show-grid');
   // 09.12 разбор: архивы и форматы
@@ -218,16 +218,17 @@
   /* 09.12: варианты закреплённой шапки. ?top=a — логотип + «Стать дилером» (+ мессенджеры на ПК), ?top=b — только маленькое меню */
   var heads = document.querySelector('.heads');
   function setTop(t) {
+    if (t !== 'a' && t !== 'old') t = 'b';   // 09.12: утверждена Б — только меню, «Позвонить» внизу в круге чата
     body.classList.toggle('top-a', t === 'a');
     body.classList.toggle('top-b', t === 'b');
-    if (heads) heads.querySelectorAll('[data-top]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.top === (t === 'a' || t === 'b' ? t : '0'))); });
+    if (heads) heads.querySelectorAll('[data-top]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.top === t)); });
   }
   setTop(params.get('top'));
   if (heads) heads.addEventListener('click', function (e) {
     var b = e.target.closest('[data-top]'); if (!b) return;
     setTop(b.dataset.top);
     var u = new URL(location.href);
-    if (b.dataset.top === '0') u.searchParams.delete('top'); else u.searchParams.set('top', b.dataset.top);
+    if (b.dataset.top === 'b') u.searchParams.delete('top'); else u.searchParams.set('top', b.dataset.top);
     history.replaceState(null, '', u);
   });
   var mini = document.querySelector('.mini');

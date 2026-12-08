@@ -401,3 +401,24 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 60% 50%; }
 .ya2__score { font: 400 clamp(15px, calc(var(--px) * 17), 22px)/1 var(--f-ui); letter-spacing: -0.01em; }
 .ya2__logo { height: clamp(18px, calc(var(--px) * 20), 26px); transition: color .2s ease-out; }
 @media (max-width: 899px) { body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 55% 0%; } }  /* текст на небе, не на стене дома */
+
+/* ── 09.12 · Образцы 3D, версия 2 по макету Figma 482:1426 — основная (?s3d=1 — архив) ──
+   заголовок по центру, доска по центру, внизу: свет слева · цвет (круги) по центру · кнопка справа;
+   подсказка «потяните» слева над светом; характеристики — микро-HUD у правого края */
+.s3d-v2 .cpick img { border-radius: 50%; }
+.s3d-v2 .cpick button[aria-pressed="true"] img { box-shadow: 0 0 0 4px var(--c-milk), 0 0 0 5px var(--c-ink); }
+@media (min-width: 900px) {
+  .s3d-v2 .s3d__head { margin-top: calc(var(--px) * 56); }
+  .s3d-v2 .s3d__bar { align-self: stretch; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: calc(var(--px) * 40); }
+  .s3d-v2 .s3d__bar > .s3d__group:first-child { grid-column: 2; grid-row: 1; }        /* цвет — по центру */
+  .s3d-v2 .s3d__bar > .s3d__group:nth-child(2) { grid-column: 1; grid-row: 1; justify-self: start; padding-bottom: calc(var(--px) * 30); }
+  .s3d-v2 .s3d__btn { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 0 calc(var(--px) * 32); height: clamp(48px, calc(var(--px) * 48), 64px); padding: 0 calc(var(--px) * 28); }
+  .s3d-v2 .cpick button { width: clamp(56px, calc(var(--px) * 60), 84px); }
+  .s3d-v2 .cpick img { width: 80%; }
+  .s3d-v2 .s3d__hint { left: var(--field); bottom: calc(var(--px) * 194); transform: none; }
+  .s3d-v2 .s3d__hud { display: grid; position: absolute; right: var(--field); top: 50%; transform: translateY(-50%); grid-template-columns: 1fr; width: clamp(150px, calc(var(--px) * 180), 260px); margin: 0; }
+}
+@media (max-width: 899px) {
+  .s3d-v2 .s3d__hud { display: grid; margin: 18px auto 0; max-width: 20rem; text-align: left; }
+  .s3d-v2 .cpick img { width: 70%; }
+}
