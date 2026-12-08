@@ -100,7 +100,7 @@
   .agent .btn { flex: none; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--c-ink); color: var(--c-list); font: var(--t-btn); display: inline-flex; align-items: center; }
 
   /* ═════════ 2 · О КОМПАНИИ ═════════ */
-  .d2 { padding: var(--block-y) var(--field) 120px; }
+  .d2 { padding: var(--block-y) var(--field) 64px; }
   .ruler { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--c-stone); font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
   .d2__h { margin-top: 22px; font: var(--t-h3); letter-spacing: -0.035em; }
   .d2__h span { font-weight: 400; color: var(--c-grey); }
@@ -119,27 +119,27 @@
   .obj__s { padding: 4px 8px 0; font: var(--t-caption); color: var(--c-grey); }
   .obj__tags { display: flex; gap: 6px; flex-wrap: wrap; padding: 14px 8px 0; }
 
-  /* Цифры — плитки 2 × 2 по рефу «3 Beds / 2 Baths»: цифра, к ней вплотную подзаголовок, мелкий текст по низу */
-  .nums { margin-top: var(--gap); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-  .num { display: flex; flex-direction: column; min-height: 176px; padding: 16px; border-radius: var(--tile); background: var(--c-milk); }
-  .num__ic { width: 36px; height: 36px; border-radius: 50%; background: var(--c-list); display: grid; place-items: center; margin-bottom: 18px; }
+  /* Цифры — строки в одной карточке: цифра слева, подзаголовок и мелкий текст справа */
+  .nums { margin-top: var(--gap); background: var(--c-milk); border-radius: var(--tile); padding: 4px 18px; }
+  .num { display: grid; grid-template-columns: 142px 1fr; align-items: start; gap: 12px; padding: 18px 0; }
+  .num + .num { border-top: 1px solid var(--c-stone); }
   .num__big { font: var(--t-num-m); letter-spacing: -0.035em; white-space: nowrap; }
-  .num__big small { font: 400 20px/1 var(--f-display); letter-spacing: -0.02em; margin-left: 3px; }
-  .num__cap { margin-top: 6px; font: 500 14px/1.2 var(--f-ui); letter-spacing: -0.01em; }
-  .num__sub { margin-top: auto; padding-top: 14px; font: 400 12px/1.35 var(--f-ui); color: var(--c-grey); }
-  .num--ink { background: var(--c-ink); color: var(--c-list); }
-  .num--ink .num__ic { background: rgba(255,255,255,.12); color: var(--c-list); }
-  .num--ink .num__sub { color: rgba(255,255,255,.55); }
+  .num__big small { font: 400 18px/1 var(--f-display); letter-spacing: -0.02em; margin-left: 4px; }
+  .num__cap { padding-top: 3px; font: 500 15px/1.2 var(--f-ui); letter-spacing: -0.015em; }
+  .num__sub { margin-top: 4px; font: var(--t-caption); color: var(--c-grey); }
 
   .d2__ticks { margin-top: 20px; display: flex; gap: 6px; flex-wrap: wrap; }
 
-  /* ═════════ Нижняя панель — тёмная пилюля по рефу ═════════ */
-  .dock { position: fixed; z-index: 20; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: var(--c-ink); box-shadow: 0 12px 30px rgba(18,18,18,.18); transition: opacity .3s, transform .3s; }
-  .dock a { height: 46px; min-width: 46px; border-radius: 999px; display: grid; place-items: center; color: var(--c-list); }
-  .dock .dock__on { display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 16px; background: var(--c-list); color: var(--c-ink); font: var(--t-btn); }
+  /* ═════════ Кнопки сверху: «Каталог», телефон, меню ═════════ */
+  .ic--ph { width: 17px; height: 17px; }
+  .cat { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 15px; border-radius: 999px; background: var(--c-list); color: var(--c-ink); font: var(--t-btn); letter-spacing: -0.01em; }
+  .cat--ink { background: var(--c-ink); color: var(--c-list); }
   .grid4 { display: grid; grid-template-columns: 5px 5px; gap: 3px; }
   .grid4 i { width: 5px; height: 5px; border-radius: 1px; background: currentColor; }
-  body.at-top .dock { opacity: 0; transform: translate(-50%, 20px); pointer-events: none; }
+  .fly { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 10px var(--field); background: rgba(255,255,255,.86); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); transition: opacity .3s, transform .3s; }
+  .fly__logo { margin-right: auto; }
+  .fly__logo img { height: 24px; width: auto; filter: brightness(0); }
+  body.at-top .fly { opacity: 0; transform: translateY(-100%); pointer-events: none; }
 </style>
 </head>
 <body class="at-top">
@@ -147,7 +147,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 16.226 13.339"><path d="M7.176 13.339 L13.846 6.648 L7.198 0 L9.578 0 L16.226 6.669 L9.557 13.339Z" fill="currentColor"/><path d="M0 5.79 L15.154 5.79 L15.154 7.549 L0 7.549Z" fill="currentColor"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 12.096 12.111"><path d="M10.412 11.131 L10.397 1.683 L0.996 1.683 L2.679 0 L12.095 0.015 L12.096 9.447Z" fill="currentColor"/><path d="M0 10.867 L10.715 0.151 L11.959 1.395 L1.244 12.111Z" fill="currentColor"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 14.354 14.354"><path d="M0 2.899 L11.455 14.354 L14.354 11.455 L14.354 9.758 L12.587 7.99 L9.935 10.642 L3.712 4.419 L6.364 1.768 L4.596 0 L2.899 0Z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 13.339 10"><path d="M0 4.2 L2.38 4.2 L4.9 6.6 L11 0 L13.339 0 L4.9 9.1Z" fill="currentColor"/></symbol>
   <symbol id="i-star" viewBox="0 0 13.339 13.339"><path d="M6.67 0.231 L8.286 4.675 L13.013 4.839 L9.285 7.75 L10.59 12.296 L6.67 9.65 L2.749 12.296 L4.054 7.75 L0.326 4.839 L5.053 4.675Z" fill="currentColor"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></symbol>
@@ -167,7 +167,8 @@
 
     <header class="top">
       <a class="top__logo" href="./"><img src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510"></a>
-      <a class="rnd" href="tel:+79539994296" aria-label="Позвонить"><svg class="ic"><use href="#i-phone"/></svg></a>
+      <a class="cat" href="#catalog"><span class="grid4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Каталог</a>
+      <a class="rnd" href="tel:+79539994296" aria-label="Позвонить"><svg class="ic ic--ph"><use href="#i-phone"/></svg></a>
       <button class="rnd" type="button" aria-label="Меню" style="border:0"><span class="burger"></span></button>
     </header>
 
@@ -218,7 +219,7 @@
   <h2 class="d2__h" id="d2-h">Поставщик, на&nbsp;которого <span>можно опереться</span></h2>
   <p class="d2__lead">Доска Co-Extrusion в&nbsp;четырёх цветах лежит на&nbsp;своём складе в&nbsp;Казани&nbsp;— отгружаем без&nbsp;ожидания поставки.</p>
 
-  <article class="obj">
+  <article class="obj" id="s-obj">
     <div class="obj__ph">
       <img src="assets/blocks/d2-house.jpg" alt="Дом с бассейном и террасой из доски GRÜNDECK цвета Орех" width="1800" height="1013">
       <span class="tag tag--white"><i class="sq" style="background:var(--c-walnut)"></i>Орех</span>
@@ -233,10 +234,10 @@
   </article>
 
   <div class="nums">
-    <div class="num"><span class="num__ic"><svg class="ic ic--s"><use href="#i-cal"/></svg></span><p class="num__big">8<small>лет</small></p><p class="num__cap">на&nbsp;рынке ДПК</p><p class="num__sub">Производство по&nbsp;технологии Co&#8209;Extrusion</p></div>
-    <div class="num num--ink"><span class="num__ic"><svg class="ic ic--s"><use href="#i-shield"/></svg></span><p class="num__big">15<small>лет</small></p><p class="num__cap">гарантии на&nbsp;материал</p><p class="num__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p></div>
-    <div class="num"><span class="num__ic"><svg class="ic ic--s"><use href="#i-box"/></svg></span><p class="num__big">5&nbsp;000+</p><p class="num__cap">м² на&nbsp;складе</p><p class="num__sub">Всё в&nbsp;наличии в&nbsp;Казани</p></div>
-    <div class="num"><span class="num__ic"><svg class="ic ic--s"><use href="#i-truck"/></svg></span><p class="num__big">2<small>дня</small></p><p class="num__cap">срок отгрузки</p><p class="num__sub">Без&nbsp;ожидания поставки с&nbsp;завода</p></div>
+    <div class="num"><p class="num__big">8<small>лет</small></p><div><p class="num__cap">на&nbsp;рынке ДПК</p><p class="num__sub">Производство по&nbsp;технологии Co&#8209;Extrusion</p></div></div>
+    <div class="num"><p class="num__big">15<small>лет</small></p><div><p class="num__cap">гарантии на&nbsp;материал</p><p class="num__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит цвет</p></div></div>
+    <div class="num"><p class="num__big">5&nbsp;000<small>м²</small></p><div><p class="num__cap">на&nbsp;складе в&nbsp;Казани</p><p class="num__sub">Всё в&nbsp;наличии, без&nbsp;предзаказа</p></div></div>
+    <div class="num"><p class="num__big">2<small>дня</small></p><div><p class="num__cap">срок отгрузки</p><p class="num__sub">Без&nbsp;ожидания поставки с&nbsp;завода</p></div></div>
   </div>
 
   <div class="d2__ticks">
@@ -245,13 +246,13 @@
   </div>
 </section>
 
-<!-- Нижняя панель: появляется после первого экрана -->
-<nav class="dock" aria-label="Быстрые действия">
-  <a class="dock__on" href="#catalog"><span class="grid4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Каталог</a>
-  <a href="tel:+79539994296" aria-label="Позвонить"><svg class="ic"><use href="#i-phone"/></svg></a>
-  <a href="https://t.me/" aria-label="Telegram"><svg class="ic" style="width:18px;height:18px"><use href="#i-tg"/></svg></a>
-  <a href="#samples" aria-label="Образцы"><svg class="ic"><use href="#i-arrow-ur"/></svg></a>
-</nav>
+<!-- После первого экрана: те же кнопки, что в шапке, висят сверху справа -->
+<div class="fly" aria-label="Быстрые действия">
+  <a class="fly__logo" href="#s1"><img src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510"></a>
+  <a class="cat cat--ink" href="#catalog"><span class="grid4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Каталог</a>
+  <a class="rnd rnd--milk" href="tel:+79539994296" aria-label="Позвонить"><svg class="ic ic--ph"><use href="#i-phone"/></svg></a>
+  <button class="rnd rnd--milk" type="button" aria-label="Меню" style="border:0"><span class="burger"></span></button>
+</div>
 
 <script>
   // ?at=терм|s2 — для доски согласования: открыть на нужном месте
