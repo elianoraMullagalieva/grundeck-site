@@ -91,8 +91,11 @@
      остановилась рядом с 3D-образцами — блок дозакрепляется ровно по верху. Только мышь/трекпад. ?snap=0 — выключить. */
   (function snap() {
     if (params.get('snap') === '0' || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var next = hero.nextElementSibling;
-    while (next && next.tagName !== 'SECTION') next = next.nextElementSibling;
+    function nextBlock() {   // следующий видимый блок (скрытые на этой ширине пропускаем — например, факты для телефона)
+      var n = hero.nextElementSibling;
+      while (n && (n.tagName !== 'SECTION' || !n.offsetHeight)) n = n.nextElementSibling;
+      return n;
+    }
     var s3d = document.getElementById('samples');
     var lastY = scrollY, dir = 0, timer, anim = null;
     function top(el) { return el.getBoundingClientRect().top + scrollY; }
@@ -112,6 +115,7 @@
     function settle() {
       if (anim) return;
       var y = scrollY, vh = innerHeight;
+      var next = nextBlock();
       if (next) {
         var nTop = top(next);
         if (y > 0 && y < nTop - 2) {
