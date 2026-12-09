@@ -326,8 +326,11 @@
   }, { threshold: 0.35 }).observe(v);
 })();
 
-// 09.12 ночь · Д2: форма превью в плашке кейса — ?tag=square | stack | wide (по умолчанию круг)
+// 09.12 ночь · Д2: форма превью в плашке кейса — по умолчанию широкое (её выбор), ?tag=circle | square
 (function () {
   var t = new URLSearchParams(location.search).get('tag');
-  if (t === 'square' || t === 'stack' || t === 'wide' || t === 'petal') document.body.classList.add('tag-' + t);
+  document.body.classList.add(t === 'circle' ? 'tag-circle' : t === 'square' ? 'tag-square' : 'tag-wide');
 })();
+
+// 09.12 ночь · палитра из фото первого экрана: ?pal=sky
+if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');

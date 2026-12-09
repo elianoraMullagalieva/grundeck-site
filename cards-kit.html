@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRÜNDECK — микроэлементы карточек · черновик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="tokens.css?v=0912n">
+<style>
+/* Микро-кит карточек GRÜNDECK · 09.12 ночь. Из трёх рефов взяли: тег и пилюля-пара в верхних углах (Discovering peace),
+   стопка кружков и счётчик в нижних (Rooms), тултип, сегментная шкала, тумблер, дата с волосяной линией (Time tracker),
+   таймер с точкой и матовая круглая кнопка (Water Lily). Цвет — только наш монохром, оттенки — только на фото. */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--c-milk); color: var(--c-ink); font: 400 15px/1.4 var(--f-ui); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 56px 40px 96px; }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 40px; }
+h1 { font: 500 44px/1.02 var(--f-ui); letter-spacing: -0.035em; }
+h1 span { color: var(--c-grey); }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 200px)); gap: 20px; font-size: 13px; color: var(--c-grey); }
+.rules b { display: block; color: var(--c-ink); font-weight: 500; margin-bottom: 4px; }
+h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; text-transform: uppercase; margin: 56px 0 18px; }
+
+/* ── 1. Набор элементов */
+.set { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.tile { position: relative; min-height: 150px; padding: 18px; border-radius: var(--r-card); background: var(--c-list); display: grid; place-items: center; }
+.tile--ink { background: var(--c-ink); }
+.tile--photo { background: url(assets/blocks/d2-house.jpg) center/cover; }
+.tile__n { position: absolute; left: 14px; top: 12px; font: 500 11px/1 "JetBrains Mono", monospace; color: var(--c-grey); }
+.tile__name { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--c-grey); }
+.tile--ink .tile__name, .tile--photo .tile__name, .tile--photo .tile__n { color: rgba(255,255,255,.7); }
+
+/* элементы */
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--c-ink); color: var(--c-list); font: 500 12px/1 var(--f-ui); white-space: nowrap; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 2px 6px rgba(18,18,18,.18); }
+.tag--glass { background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.tag--line { background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-stone); }
+.pair { display: inline-flex; align-items: center; height: 26px; padding: 2px 2px 2px 10px; gap: 8px; border-radius: 999px; background: var(--c-ink); color: rgba(255,255,255,.7); font: 500 11px/1 var(--f-ui); white-space: nowrap; box-shadow: 0 2px 6px rgba(18,18,18,.18); }
+.pair b { display: grid; place-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--c-list); color: var(--c-ink); font-weight: 500; }
+.pair--glass { background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.count { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c-milk); font: 500 13px/1 var(--f-ui); color: var(--c-ink); }
+.tile--ink .count, .on-ink .count { background: rgba(255,255,255,.1); color: var(--c-list); }
+.stack { display: flex; align-items: center; }
+.stack i { width: 30px; height: 30px; border-radius: 50%; background-size: cover; box-shadow: 0 0 0 2.5px var(--ring, var(--c-list)); }
+.stack i + i { margin-left: -9px; }
+.stack em { margin-left: 8px; font: 400 12px/1 var(--f-ui); font-style: normal; color: var(--c-grey); }
+.btnc { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c-ink); color: var(--c-list); flex: none; }
+.btnc svg { width: 14px; height: 14px; }
+.btnc--white { background: var(--c-list); color: var(--c-ink); box-shadow: 0 2px 8px rgba(18,18,18,.12); }
+.btnc--glass { background: rgba(255,255,255,.16); color: var(--c-list); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.btnc--sq { border-radius: 10px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.timer { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px 0 8px; border-radius: 999px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--c-list); font: 500 12px/1 "JetBrains Mono", monospace; }
+.timer::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c-list); box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.seg { width: 100%; display: grid; grid-template-columns: var(--cols, 5fr 3fr 2fr); gap: 3px; }
+.seg span { position: relative; height: 6px; border-radius: 999px; background: var(--c-ink); }
+.seg span:nth-child(2) { background: var(--c-graphite); }
+.seg span:nth-child(3) { background: var(--c-stone); }
+.seg span em { position: absolute; left: 0; bottom: 12px; font: 400 11px/1 var(--f-ui); font-style: normal; color: var(--c-grey); white-space: nowrap; padding-left: 6px; border-left: 1px solid var(--c-stone); padding-bottom: 2px; }
+.on-ink .seg span { background: var(--c-list); } .on-ink .seg span:nth-child(2) { background: rgba(255,255,255,.45); } .on-ink .seg span:nth-child(3) { background: rgba(255,255,255,.14); }
+.on-ink .seg span em { color: rgba(255,255,255,.55); border-color: rgba(255,255,255,.18); }
+.tip { position: relative; display: inline-block; padding: 5px 8px; border-radius: 6px; background: var(--c-list); color: var(--c-ink); font: 500 11px/1 var(--f-ui); box-shadow: 0 2px 8px rgba(18,18,18,.14); white-space: nowrap; }
+.tip::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 1px; }
+.tg { position: relative; width: 44px; height: 26px; border-radius: 999px; background: var(--c-ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.tg::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--c-list); }
+.tg--off { background: var(--c-stone); } .tg--off::after { right: auto; left: 3px; box-shadow: 0 1px 3px rgba(18,18,18,.2); }
+.glyph { display: inline-flex; gap: 3px; align-items: end; height: 12px; color: var(--c-grey); }
+.glyph i { width: 3px; border-radius: 1px; background: currentColor; }
+.glyph--dots i { width: 4px; height: 4px; border-radius: 1px; }
+.pin { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; color: var(--c-list); font: 500 13px/1.25 var(--f-ui); }
+.pin svg { width: 13px; height: 13px; margin-top: 2px; }
+.pin small { grid-column: 2; font-weight: 400; font-size: 12px; color: rgba(255,255,255,.72); }
+.datec { display: flex; align-items: center; gap: 14px; }
+.datec__d { padding-right: 14px; border-right: 1px solid var(--c-stone); font: 400 11px/1.2 var(--f-ui); color: var(--c-grey); }
+.datec__d b { display: block; font: 400 26px/1 var(--f-display); letter-spacing: -0.03em; color: var(--c-ink); margin-top: 3px; }
+.datec__t { font: 500 13px/1.25 var(--f-ui); } .datec__t small { display: block; font-weight: 400; color: var(--c-grey); font-size: 12px; }
+
+/* ── 2. Карточки */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { position: relative; display: flex; flex-direction: column; min-height: 470px; padding: 18px; border-radius: 22px; background: var(--c-list); overflow: hidden; }
+.card--ink { background: var(--c-ink); color: var(--c-list); }
+.card--photo { color: var(--c-list); background: #222 center/cover; }
+.card__top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+.card__num { margin-top: 26px; font: 400 64px/0.92 var(--f-display); letter-spacing: -0.04em; }
+.card__sub { margin-top: 6px; font-size: 15px; color: var(--c-grey); }
+.card--ink .card__sub, .card--photo .card__sub { color: rgba(255,255,255,.72); }
+.card__in { position: relative; margin: auto -10px -10px; height: 236px; border-radius: 14px; overflow: hidden; background: center/cover; }   /* фото — карточка в карточке: отступ 8, радиус 22 − 8 = 14 */
+.card__in .pin { position: absolute; left: 14px; bottom: 14px; }
+.card__in .btnc { position: absolute; right: 10px; bottom: 10px; }
+.card__bot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 12px; position: relative; z-index: 2; }
+.card--photo::before { content: none; }
+.card__fill { margin-top: auto; display: grid; gap: 22px; }
+.tipwrap { display: grid; justify-items: end; gap: 8px; }
+
+.minis { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+.mini { border-radius: 22px; background: var(--c-list); padding: 18px; }
+.test { display: flex; flex-direction: column; gap: 14px; }
+.test__in { position: relative; height: 250px; border-radius: 14px; margin: -10px -10px 0; overflow: hidden; background: center/cover; }
+.test__in .timer { position: absolute; left: 12px; top: 12px; }
+.test__in .tag { position: absolute; right: 12px; top: 12px; }
+.test__in .btnc { position: absolute; right: 12px; bottom: 12px; width: 46px; height: 46px; }
+.test__meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; }
+.test__meta .n { font: 500 11px/1 "JetBrains Mono", monospace; color: var(--c-grey); padding-right: 12px; border-right: 1px solid var(--c-stone); align-self: stretch; display: grid; align-items: center; }
+.test__meta b { font: 500 22px/1.1 var(--f-ui); letter-spacing: -0.02em; } .test__meta p { grid-column: 2; color: var(--c-grey); font-size: 14px; }
+.ship { display: grid; gap: 18px; align-content: start; }
+.ship__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--c-milk); }
+.ship__row:first-of-type { border-top: 0; padding-top: 6px; }
+.ship__h { display: flex; justify-content: space-between; align-items: center; }
+.ship__h b { font: 500 15px/1 var(--f-ui); }
+.cap { font: 400 11px/1 var(--f-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--c-grey); }
+.pal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.pal div { display: grid; gap: 4px; padding: 10px 10px 14px; border-radius: var(--r-card); background: var(--c-list); font-size: 13px; }
+.pal i { height: 84px; border-radius: 10px; margin-bottom: 8px; }
+.pal small { color: var(--c-grey); font-size: 12px; }
+.pal-sky .card__num--board { color: var(--c-board); }
+.foot a { color: inherit; }
+.foot { margin-top: 40px; font-size: 13px; color: var(--c-grey); max-width: 720px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16.226 13.339"><path d="M7.176 13.339 L13.846 6.648 L7.198 0 L9.578 0 L16.226 6.669 L9.557 13.339Z" fill="currentColor"/><path d="M0 5.79 L15.154 5.79 L15.154 7.549 L0 7.549Z" fill="currentColor"/></symbol>
+  <symbol id="i-yamaps" viewBox="0 0 140 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5C7.0293 1.5 3 5.5293 3 10.5C3 12.9845 4.00665 15.234 5.63475 16.8626C7.2633 18.492 11.1 20.85 11.325 23.325C11.3587 23.6961 11.6274 24 12 24C12.3726 24 12.6413 23.6961 12.675 23.325C12.9 20.85 16.7367 18.492 18.3652 16.8626C19.9933 15.234 21 12.9845 21 10.5C21 5.5293 16.9707 1.5 12 1.5ZM12 13.6502C13.7397 13.6502 15.15 12.2399 15.15 10.5002C15.15 8.76053 13.7397 7.35022 12 7.35022C10.2603 7.35022 8.85003 8.76053 8.85003 10.5002C8.85003 12.2399 10.2603 13.6502 12 13.6502Z" fill="var(--ya-pin, currentColor)"/><path d="M38.6764 18.552H40.9744V5.33398H37.6264C34.2604 5.33398 32.4964 7.06198 32.4964 9.61198C32.4964 11.646 33.4624 12.846 35.1964 14.082L32.1904 18.552H34.6804L38.0284 13.548L36.8704 12.768C35.4604 11.82 34.7764 11.076 34.7764 9.47998C34.7764 8.06998 35.7664 7.12198 37.6504 7.12198H38.6764V18.552ZM83.0464 18.738C84.0964 18.738 84.8344 18.552 85.3864 18.15V16.308C84.8164 16.704 84.1324 16.95 83.1844 16.95C81.5644 16.95 80.8984 15.696 80.8984 13.722C80.8984 11.646 81.7204 10.584 83.2024 10.584C84.0784 10.584 84.9304 10.884 85.3864 11.172V9.25198C84.9124 8.98198 84.0784 8.79598 82.9564 8.79598C80.0644 8.79598 78.5584 10.866 78.5584 13.776C78.5584 16.974 80.0224 18.738 83.0464 18.738ZM68.8984 17.904V16.056C68.1964 16.536 67.0144 16.95 65.9104 16.95C64.2544 16.95 63.6304 16.176 63.5344 14.574H68.9944V13.38C68.9944 10.05 67.5304 8.79598 65.2624 8.79598C62.5084 8.79598 61.1944 10.902 61.1944 13.794C61.1944 17.124 62.8324 18.738 65.7244 18.738C67.1644 18.738 68.2324 18.36 68.8984 17.904ZM76.1284 18.552H78.6904L75.0604 13.47L78.2584 8.98198H75.9724L72.7804 13.47V8.98198H70.5124V18.552H72.7804V13.926L76.1284 18.552ZM60.6424 16.764H59.6344V8.98198H53.0344V9.80398C53.0344 12.138 52.8844 15.162 52.0864 16.764H51.3784V20.736H53.4724V18.552H58.5484V20.736H60.6424V16.764ZM48.1684 8.98198V12.768H45.1444V8.98198H42.8764V18.552H45.1444V14.556H48.1684V18.552H50.4304V8.98198H48.1684ZM65.2264 10.584C66.3484 10.584 66.6904 11.514 66.6904 12.714V12.9H63.5344C63.5944 11.382 64.1404 10.584 65.2264 10.584ZM57.3724 16.764H54.1744C54.8044 15.318 54.9784 12.714 54.9784 11.058V10.77H57.3724V16.764ZM97.2004 18.552H99.8824L95.1844 11.61L99.4444 5.33398H97.1044L93.0124 11.418V5.33398H90.7144V18.552H93.0124V12.348L97.2004 18.552ZM107.604 12.024C107.604 9.70798 106.422 8.83198 104.028 8.83198C102.528 8.83198 101.346 9.30598 100.662 9.70798V11.592C101.268 11.13 102.6 10.638 103.764 10.638C104.844 10.638 105.342 11.016 105.342 12.048V12.576H104.976C101.514 12.576 99.9784 13.722 99.9784 15.66C99.9784 17.598 101.154 18.684 102.906 18.684C104.238 18.684 104.808 18.246 105.246 17.79H105.342C105.36 18.036 105.438 18.36 105.51 18.552H107.718C107.64 17.772 107.604 16.992 107.604 16.212V12.024ZM105.342 16.266C105.054 16.686 104.52 17.028 103.722 17.028C102.774 17.028 102.294 16.494 102.294 15.678C102.294 14.592 103.074 14.196 105.018 14.196H105.342V16.266ZM111.522 8.98198H109.428V21.306H111.69V17.43C112.266 18.282 113.1 18.738 114.072 18.738C116.274 18.738 117.798 16.974 117.798 13.758C117.798 10.56 116.316 8.79598 114.186 8.79598C113.118 8.79598 112.242 9.28798 111.636 10.218L111.522 8.98198ZM113.502 16.95C112.302 16.95 111.69 15.984 111.69 13.776C111.69 11.55 112.338 10.584 113.616 10.584C114.852 10.584 115.458 11.55 115.458 13.758C115.458 15.984 114.81 16.95 113.502 16.95ZM125.766 10.77V8.98198H118.176V10.77H120.84V18.552H123.102V10.77H125.766ZM127.098 8.98198V18.552H130.542C132.768 18.552 134.346 17.412 134.346 15.162C134.346 13.032 132.936 11.91 130.578 11.91H129.36V8.98198H127.098ZM135.18 8.98198V18.552H137.448V8.98198H135.18ZM130.41 16.764H129.36V13.698H130.464C131.436 13.698 132.006 14.136 132.006 15.24C132.006 16.344 131.376 16.764 130.41 16.764Z" fill="currentColor"/></symbol>  <!-- Яндекс Карты · знак и надпись · утверждено, Figma 443:1704 -->
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-phone-brand" viewBox="0 0 14.354 14.354"><path d="M0 2.899 L11.455 14.354 L14.354 11.455 L14.354 9.758 L12.587 7.99 L9.935 10.642 L3.712 4.419 L6.364 1.768 L4.596 0 L2.899 0Z" fill="currentColor"/></symbol>  <!-- архив: угловатая трубка до 08.12 вечер -->
+  <symbol id="i-play" viewBox="0 0 10 13.339"><path d="M0 0 L10 6.67 L0 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/></symbol>
+  <symbol id="i-max" viewBox="0 0 42 42"><path fill="currentColor" fill-rule="evenodd" d="M21.47 41.88c-4.11 0-6.02-.6-9.34-3-2.1 2.7-8.75 4.81-9.04 1.2 0-2.71-.6-5-1.28-7.5C1 29.5.08 26.07.08 21.1.08 9.23 9.82.3 21.36.3c11.55 0 20.6 9.37 20.6 20.91a20.6 20.6 0 0 1-20.49 20.67m.17-31.32c-5.62-.29-10 3.6-10.97 9.7-.8 5.05.62 11.2 1.83 11.52.58.14 2.04-1.04 2.95-1.95a10.4 10.4 0 0 0 5.08 1.81 10.7 10.7 0 0 0 11.19-9.97 10.7 10.7 0 0 0-10.08-11.1Z" clip-rule="evenodd"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 1C4.6862 1 2 3.6862 2 7C2 8.6563 2.6711 10.156 3.7565 11.2417C4.8422 12.328 7.4 13.9 7.55 15.55C7.57249 15.7974 7.7516 16 8 16C8.2484 16 8.42751 15.7974 8.45 15.55C8.6 13.9 11.1578 12.328 12.2435 11.2417C13.3289 10.156 14 8.6563 14 7C14 3.6862 11.3138 1 8 1Z" fill="var(--pin, currentColor)"/><circle cx="8" cy="7" r="2.1" fill="var(--pin-dot, #fff)"/></symbol>
+  <symbol id="i-star" viewBox="0 0 13.339 13.339"><path d="M6.67 0.231 L8.286 4.675 L13.013 4.839 L9.285 7.75 L10.59 12.296 L6.67 9.65 L2.749 12.296 L4.054 7.75 L0.326 4.839 L5.053 4.675Z" fill="currentColor"/></symbol>
+  <!-- Иконки GRÜNDECK: от фирменной стрелки (Figma 390:4068) — толщина 1.76, углы 45°, острые стыки -->
+  <symbol id="i-caret" viewBox="0 0 13.339 9.05"><path d="M0 0 L6.691 6.67 L13.339 0.022 L13.339 2.402 L6.67 9.05 L0 2.381Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 16.226 13.339"><path d="M9.05 13.339 L2.38 6.648 L9.028 0 L6.648 0 L0 6.669 L6.669 13.339Z" fill="currentColor"/><path d="M16.226 5.79 L1.072 5.79 L1.072 7.549 L16.226 7.549Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 12.096 12.111"><path d="M10.412 11.131 L10.397 1.683 L0.996 1.683 L2.679 0 L12.095 0.015 L12.096 9.447Z" fill="currentColor"/><path d="M0 10.867 L10.715 0.151 L11.959 1.395 L1.244 12.111Z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 13.339 13.339"><path d="M0 0 L2.38 0 L13.339 13.339 L10.959 13.339Z" fill="currentColor"/><path d="M10.959 0 L13.339 0 L2.38 13.339 L0 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 13.339 13.339"><path d="M0 5.79 L13.339 5.79 L13.339 7.549 L0 7.549Z" fill="currentColor"/><path d="M5.79 0 L7.549 0 L7.549 13.339 L5.79 13.339Z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 13.339 10"><path d="M0 4.2 L2.38 4.2 L4.9 6.6 L11 0 L13.339 0 L4.9 9.1Z" fill="currentColor"/></symbol>
+</svg>
+<div class="wrap">
+  <div class="top">
+    <h1>Микроэлементы карточек <span><br>черновик системы</span></h1>
+    <div class="rules">
+      <p><b>Четыре угла — четыре роли</b>Слева сверху тег, справа сверху пилюля-пара или глиф, слева снизу стопка или&nbsp;пин, справа снизу круглая кнопка или&nbsp;счётчик.</p>
+      <p><b>Карточка в&nbsp;карточке</b>Фото вложено с&nbsp;отступом 8&nbsp;px, радиус 22&nbsp;−&nbsp;8&nbsp;=&nbsp;14. Внешняя форма и&nbsp;скругление — наши.</p>
+      <p><b>Монохром</b>Чёрный, белый, молоко, камень. Цвет приходит только из&nbsp;фото и&nbsp;образцов доски.</p>
+      <p><b>Квадраты, не&nbsp;точки</b>Маркеры, таймер, глифы — квадратики со&nbsp;скруглением 1–2&nbsp;px, как в&nbsp;линейке.</p>
+    </div>
+  </div>
+
+
+  <h2>0 · Оттенки из фото первого экрана</h2>
+  <div class="pal">
+    <div><i style="background:#daeaf6"></i><b>Небо светлое</b><small>#daeaf6 · фоны блоков</small></div>
+    <div><i style="background:#aed3f7"></i><b>Небо</b><small>#aed3f7 · плашки, выделение</small></div>
+    <div><i style="background:#947164"></i><b>Доска</b><small>#947164 · акцент, маркеры</small></div>
+    <div><i style="background:#5b4b40"></i><b>Доска в тени</b><small>#5b4b40 · текст на светлом акценте</small></div>
+    <div><i style="background:#2a2216"></i><b>Тёплая тень</b><small>#2a2216 · тёмные блоки вместо чёрного</small></div>
+    <div><i style="background:#5e6e2a"></i><b>Трава</b><small>#5e6e2a · только на фото</small></div>
+  </div>
+  <p class="foot" style="margin-top:14px">Раньше договорились о&nbsp;монохроме без хвои и&nbsp;бежа&nbsp;— поэтому палитра включается отдельно: <a href="?pal=sky">эта страница в&nbsp;оттенках фото</a> · <a href="?">монохром</a>. На&nbsp;главной то&nbsp;же: <a href="index.html?pal=sky">index.html?pal=sky</a>.</p>
+
+  <h2>1 · Набор</h2>
+  <div class="set">
+    <div class="tile"><span class="tile__n">01</span><div class="row"><span class="tag">О компании</span><span class="tag tag--line">Монтаж</span></div><span class="tile__name">Тег</span></div>
+    <div class="tile"><span class="tile__n">02</span><span class="pair">Цвет <b>Орех</b></span><span class="tile__name">Пилюля-пара</span></div>
+    <div class="tile"><span class="tile__n">03</span><div class="row"><span class="stack"><i style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i style="background-image:url(assets/cat/sw-ash.jpg)"></i></span><span class="count">4</span></div><span class="tile__name">Стопка образцов + счётчик</span></div>
+    <div class="tile"><span class="tile__n">04</span><div class="row"><span class="btnc"><svg><use href="#i-arrow"/></svg></span><span class="btnc btnc--white"><svg><use href="#i-play"/></svg></span><span class="btnc btnc--sq"><svg><use href="#i-plus"/></svg></span></div><span class="tile__name">Круглая кнопка</span></div>
+    <div class="tile tile--photo"><span class="tile__n">05</span><div class="row"><span class="timer">0:15</span><span class="btnc btnc--glass"><svg><use href="#i-arrow"/></svg></span></div><span class="tile__name">Таймер и стекло</span></div>
+    <div class="tile tile--photo"><span class="tile__n">06</span><span class="pin"><svg><use href="#i-pin"/></svg>Бассейн и&nbsp;дом<small>Кейс · Шоколад</small></span><span class="tile__name">Пин на фото</span></div>
+    <div class="tile"><span class="tile__n">07</span><div class="seg" style="padding-top:22px"><span><em>Террасы ХХ%</em></span><span><em>Крыльца ХХ%</em></span><span><em>ХХ%</em></span></div><span class="tile__name">Сегментная шкала</span></div>
+    <div class="tile"><span class="tile__n">08</span><div class="tipwrap" style="justify-items:center"><span class="tip">Образец бесплатно</span><span class="btnc btnc--sq"><svg><use href="#i-plus"/></svg></span></div><span class="tile__name">Подсказка</span></div>
+    <div class="tile"><span class="tile__n">09</span><div class="row"><span class="tg"></span><span class="tg tg--off"></span></div><span class="tile__name">Тумблер</span></div>
+    <div class="tile"><span class="tile__n">10</span><div class="row" style="gap:18px"><span class="glyph"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="glyph glyph--dots"><i></i><i></i></span></div><span class="tile__name">Глиф-намёк</span></div>
+    <div class="tile"><span class="tile__n">11</span><div class="datec"><span class="datec__d">Казань<b>1</b></span><span class="datec__t">день до&nbsp;отгрузки<small>со&nbsp;склада</small></span></div><span class="tile__name">Цифра с волосяной линией</span></div>
+    <div class="tile tile--ink"><span class="tile__n">12</span><div class="row"><span class="tag tag--glass">Склад</span><span class="pair pair--glass">В наличии <b>4 цвета</b></span></div><span class="tile__name">То же на тёмном</span></div>
+  </div>
+
+  <h2>2 · На наших карточках — «Поставщик»</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="card__top"><span class="tag">О компании</span><span class="glyph glyph--dots"><i></i><i></i></span></div>
+      <p class="card__num">8 лет</p>
+      <p class="card__sub">на рынке ДПК</p>
+      <div class="card__in" style="background-image:url(assets/blocks/d2-house.jpg)">
+        <span class="pin"><svg><use href="#i-pin"/></svg>Бассейн и&nbsp;дом<small>Кейс · смотреть объект</small></span>
+        <span class="btnc btnc--glass"><svg><use href="#i-arrow"/></svg></span>
+      </div>
+    </article>
+    <article class="card card--ink on-ink">
+      <div class="card__top"><span class="tag tag--glass">Монтаж</span><span class="pair pair--glass">Co-Extrusion <b>22×142</b></span></div>
+      <p class="card__num">50&nbsp;000+</p>
+      <p class="card__sub">м² смонтировано</p>
+      <div class="card__fill">
+        <div class="seg"><span><em>Террасы ХХ%</em></span><span><em>Крыльца ХХ%</em></span><span><em>Бассейны</em></span></div>
+        <div class="card__bot"><span class="stack" style="--ring:var(--c-ink)"><i style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i style="background-image:url(assets/cat/sw-ash.jpg)"></i><em style="color:rgba(255,255,255,.55)">4 цвета</em></span><span class="btnc btnc--white"><svg><use href="#i-arrow"/></svg></span></div>
+      </div>
+    </article>
+    <article class="card card--photo" style="background-image:url(assets/blocks/d2-closeup-v4.jpg)">
+      <div class="card__top"><span class="tag tag--glass">Склад</span><span class="pair pair--glass">Казань <b>в наличии</b></span></div>
+      <p class="card__num">5&nbsp;000+</p>
+      <p class="card__sub">м² на складе в&nbsp;Казани</p>
+      <div class="card__bot"><span class="pin"><svg><use href="#i-pin"/></svg>Без предзаказа<small>отгрузка за&nbsp;1&nbsp;день</small></span><span class="tipwrap"><span class="tip">О компании</span><span class="btnc btnc--white"><svg><use href="#i-arrow"/></svg></span></span></div>
+    </article>
+  </div>
+
+  <h2>3 · Тест, доставка, ролик</h2>
+  <div class="minis">
+    <article class="mini test">
+      <div class="test__in" style="background-image:url(assets/blocks/d3-vino.jpg)"><span class="timer">0:15</span><span class="tag tag--glass">Пепел</span><span class="btnc btnc--white"><svg><use href="#i-play"/></svg></span></div>
+      <div class="test__meta"><span class="n">01</span><b>Вино</b><p>Проливаем красное вино. Вытираем&nbsp;— пятна нет.</p></div>
+    </article>
+    <article class="mini ship">
+      <div class="ship__h"><b>Доставка</b><span class="pair">Регион <b>Казань</b></span></div>
+      <div class="ship__row"><span class="datec"><span class="datec__d">Казань<b>1</b></span><span class="datec__t">день<small>от&nbsp;150&nbsp;000&nbsp;₽ — бесплатно</small></span></span><span class="tg"></span></div>
+      <div class="ship__row"><span class="datec"><span class="datec__d">Россия<b>3</b></span><span class="datec__t">дня<small>от&nbsp;300&nbsp;000&nbsp;₽ — бесплатно</small></span></span><span class="tg tg--off"></span></div>
+      <div class="seg" style="--cols:7fr 3fr;padding-top:20px"><span><em>200&nbsp;000&nbsp;₽</em></span><span style="background:var(--c-stone)"><em>порог пройден</em></span></div>
+    </article>
+    <article class="mini test">
+      <div class="test__in" style="background-image:url(assets/reels/tg-2676.jpg);height:250px"><span class="timer">0:12</span><span class="glyph" style="position:absolute;right:16px;top:19px;color:#fff"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="btnc btnc--white"><svg><use href="#i-play"/></svg></span></div>
+      <div class="test__meta"><span class="n">TG</span><b>Сочетания цветов</b><p>Ролик из&nbsp;канала @terrasa_nomer1</p></div>
+    </article>
+  </div>
+  <p class="foot">ХХ — проценты не&nbsp;из&nbsp;брифа, уточнить у&nbsp;клиента. Это черновик системы: после выбора элементов переносим их в&nbsp;компоненты (kit.html) и&nbsp;на&nbsp;главную.</p>
+</div>
+<script>if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');</script>
+</body>
+</html>
