@@ -441,7 +441,7 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 82% 50%; }
 .d6 .sqbar i { border-radius: 0; opacity: 0; }
 .d6 .sqbar i.is-on { opacity: 1; }
 
-/* 09.12 ночь · Д7 «Ролики»: как перепост рилсов — светлая панель, телефон по центру, карточки веером, плавающие квадратики-образцы */
+/* 09.12 ночь · Д7 «Ролики»: как перепост рилсов — светлая панель, телефон по центру, карточки веером (квадратики убраны 09.12 поздно) */
 .d7 { background: var(--c-milk); }
 .rl { position: relative; overflow: hidden; border-radius: 24px; background: var(--c-list); padding: 40px 16px 0; }
 .rl__head { position: relative; z-index: 2; display: grid; justify-items: center; gap: 14px; text-align: center; max-width: 560px; margin: 0 auto; }
@@ -457,7 +457,6 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 82% 50%; }
 .rl__card--phone video { inset: 6px 6px 0; width: calc(100% - 12px); height: calc(100% - 6px); border-radius: 24px 24px 0 0; }
 .rl__card--phone .rl__cap { left: 18px; top: 34px; }
 .rl__notch { position: absolute; z-index: 3; top: 14px; left: 50%; width: 30%; height: 14px; border-radius: 999px; background: var(--c-ink); transform: translateX(-50%); }
-.rl__sq { display: none; }
 @media (hover: hover) { .rl__card:hover { transform: translateY(-10px); } }
 
 @media (min-width: 900px) {
@@ -471,15 +470,7 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 82% 50%; }
   .rl__card--edge:last-child { --fade: left; }
   .rl__cap { left: calc(var(--px) * 12); top: calc(var(--px) * 12); }
   .rl__card--phone .rl__cap { left: calc(var(--px) * 20); top: calc(var(--px) * 40); }
-  /* плавающие квадратики — образцы четырёх цветов доски */
-  .rl__sq { display: block; position: absolute; z-index: 1; width: calc(var(--px) * 40); height: calc(var(--px) * 40); border-radius: calc(var(--px) * 8); background-size: cover; box-shadow: 0 0 0 calc(var(--px) * 5) var(--c-list), 0 calc(var(--px) * 8) calc(var(--px) * 24) rgba(18,18,18,.08); animation: rl-float 6s ease-in-out infinite alternate; }
-  .rl__sq--1 { left: 17%; top: calc(var(--px) * 70); }
-  .rl__sq--2 { right: 19%; top: calc(var(--px) * 120); animation-delay: -2s; }
-  .rl__sq--3 { left: 9%; top: calc(var(--px) * 250); animation-delay: -4s; }
-  .rl__sq--4 { right: 11%; top: calc(var(--px) * 300); animation-delay: -1s; }
 }
-@keyframes rl-float { to { transform: translateY(calc(var(--px, 1px) * -12)) rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .rl__sq { animation: none; } }
 
 /* 09.12 ночь · Д2: плашка кейса — минималистичный виджет на тёмном стекле: превью + «Кейс / Бассейн и дом» + круглая стрелка.
    Формы превью: широкое (по умолчанию, выбрано 09.12) · ?tag=circle · ?tag=square */
@@ -515,3 +506,57 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 82% 50%; }
 .d2c__go { background: rgba(255,255,255,.16); color: var(--c-list); box-shadow: inset 0 0 0 1px rgba(255,255,255,.26); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s ease-out; }
 .d2c__go .btn__arrow { --aw: 10px; opacity: .92; }
 .d2c__case:hover .d2c__go { background: rgba(255,255,255,.28); }
+
+/* 09.12 поздно · Д2: на карточке «8 лет» — маленькая пилюля «Кейс · Шигали» с крошечным превью, как «Склад · о компании».
+   Большая плашка .d2c__case — только по ?case=card (архив) и в kit.html как компонент */
+body:not(.case-card) .d2c__case { display: none; }
+.case-card .d2c__pill { display: none; }
+.d2c__pill { padding-left: 3px; }
+.d2c__pill img { width: 21px; height: 21px; margin-right: 7px; flex: none; object-fit: cover; border-radius: 50%; }
+
+/* 09.12 поздно · Д7: ролики открываются прямо на сайте — просмотрщик со свайпом/стрелками, звук включается по клику */
+.rl__card { cursor: pointer; }
+.rl__play { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); color: var(--c-list); transition: transform .25s ease-out; }
+.rl__play svg { width: 10px; height: 13px; margin-left: 2px; }
+.rl__card:hover .rl__play { transform: scale(1.08); }
+.rl__card--phone .rl__play { right: 16px; bottom: 16px; }
+@media (min-width: 900px) {
+  .rl__play { right: calc(var(--px) * 12); bottom: calc(var(--px) * 12); width: clamp(34px, calc(var(--px) * 40), 56px); height: clamp(34px, calc(var(--px) * 40), 56px); }
+  .rl__card--phone .rl__play { right: calc(var(--px) * 20); bottom: calc(var(--px) * 20); }
+}
+
+.rv { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto 1fr auto; background: rgba(18,18,18,.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--c-list); opacity: 0; visibility: hidden; transition: opacity .3s ease-out, visibility 0s linear .3s; }
+.rv.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease-out; }
+.rv__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+.rv__count { font: 500 13px/1 var(--f-ui); color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+.rv__btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); color: var(--c-list); transition: background-color .2s ease-out, opacity .2s ease-out; }
+.rv__btn:hover { background: rgba(255,255,255,.22); }
+.rv__btn:disabled { opacity: .3; pointer-events: none; }
+.rv__btn svg { width: 14px; height: 12px; }
+.rv__btn--prev svg { transform: scaleX(-1); }
+.rv__x { position: relative; }
+.rv__x::before, .rv__x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
+.rv__x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.rv__track { --w: min(calc((100dvh - 150px) * 9 / 16), 88vw); display: flex; align-items: center; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50% - var(--w) / 2); scrollbar-width: none; overscroll-behavior: contain; }
+.rv__track::-webkit-scrollbar { display: none; }
+.rv__slide { position: relative; flex: 0 0 var(--w); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000; scroll-snap-align: center; scroll-snap-stop: always; opacity: .35; transform: scale(.92); transition: opacity .35s ease-out, transform .35s cubic-bezier(.2,.7,.2,1); }
+.rv__slide.is-on { opacity: 1; transform: none; }
+.rv__slide video, .rv__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rv__cap { position: absolute; left: 12px; top: 12px; z-index: 2; }
+.rv__tg { position: absolute; left: 50%; bottom: 18px; z-index: 2; transform: translateX(-50%); gap: 8px; text-decoration: none; }
+.rv__tg svg { width: 14px; height: 14px; }
+.rv__bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 16px 18px; }
+.rv__bar .rv__dots { display: flex; gap: 6px; }
+.rv__dots i { width: 6px; height: 6px; border-radius: 2px; background: rgba(255,255,255,.3); transition: background-color .2s ease-out, width .25s ease-out; }
+.rv__dots i.is-on { width: 18px; background: var(--c-list); }
+@media (min-width: 900px) {
+  .rv__top { padding: 20px 28px; }
+  .rv__track { gap: 20px; }
+  .rv__bar { padding-bottom: 24px; gap: 20px; }
+  .rv__btn { width: 52px; height: 52px; }
+}
+html.rv-lock, html.rv-lock body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .rv, .rv__slide { transition: none; } }
+
+/* 09.12 поздно · Д4: подпись «Цвет · …» и образцы — по левому краю, как весь текст колонки (центрирование из .s3d-v2 сюда не тянем) */
+.d4 .s3d__group { justify-items: start; }

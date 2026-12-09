@@ -326,11 +326,97 @@
   }, { threshold: 0.35 }).observe(v);
 })();
 
+// 09.12 поздно · Д7: ролики открываются прямо на сайте — листаются свайпом, стрелками и клавишами, звук по клику
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.rl__card[data-rv-poster]'));
+  if (!cards.length) return;
+  var rv, track, dotsBox, count, btnPrev, btnNext, slides = [], dots = [], cur = -1, lastFocus, raf;
+  function vid(i) { return slides[i] && slides[i].querySelector('video'); }
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1; }
+  function setActive(i) {
+    if (i === cur) return;
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === i); var v = vid(k); if (v && k !== i) v.pause(); });
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    cur = i;
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    btnPrev.disabled = i === 0; btnNext.disabled = i === slides.length - 1;
+    var v = vid(i); if (v && rv.classList.contains('is-open')) { v.muted = false; play(v); }
+  }
+  function go(i, instant) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: i * step(), behavior: instant ? 'auto' : 'smooth' });
+    if (instant) setActive(i);
+  }
+  function build() {
+    rv = document.createElement('div');
+    rv.className = 'rv'; rv.setAttribute('role', 'dialog'); rv.setAttribute('aria-modal', 'true'); rv.setAttribute('aria-label', 'Ролики GRÜNDECK');
+    rv.innerHTML = '<div class="rv__top"><span class="rv__count"></span><button class="rv__btn rv__x" type="button" aria-label="Закрыть"></button></div>' +
+      '<div class="rv__track"></div>' +
+      '<div class="rv__bar"><button class="rv__btn rv__btn--prev" type="button" aria-label="Предыдущий ролик"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="rv__dots"></span><button class="rv__btn rv__btn--next" type="button" aria-label="Следующий ролик"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>';
+    track = rv.querySelector('.rv__track'); dotsBox = rv.querySelector('.rv__dots'); count = rv.querySelector('.rv__count');
+    btnPrev = rv.querySelector('.rv__btn--prev'); btnNext = rv.querySelector('.rv__btn--next');
+    cards.forEach(function (c, i) {
+      var src = c.getAttribute('data-rv'), poster = c.getAttribute('data-rv-poster'), cap = c.querySelector('.rl__cap');
+      var s = document.createElement('div'); s.className = 'rv__slide';
+      s.innerHTML = (src ? '<video playsinline loop preload="none" poster="' + poster + '" src="' + src + '"></video>' : '<img src="' + poster + '" alt="">') +
+        '<span class="label rv__cap">' + (cap ? cap.innerHTML : '') + '</span>' +
+        (src ? '' : '<a class="label rv__tg" href="' + c.href + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Смотреть в&nbsp;Telegram</a>');
+      s.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        if (i !== cur) { go(i); return; }
+        var v = vid(i); if (v) { if (v.paused) play(v); else v.pause(); }
+      });
+      track.appendChild(s); slides.push(s);
+      var d = document.createElement('i'); dotsBox.appendChild(d); dots.push(d);
+    });
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { setActive(Math.round(track.scrollLeft / step())); });
+    }, { passive: true });
+    btnPrev.addEventListener('click', function () { go(cur - 1); });
+    btnNext.addEventListener('click', function () { go(cur + 1); });
+    rv.querySelector('.rv__x').addEventListener('click', close);
+    rv.addEventListener('click', function (e) { if (e.target === rv || e.target === track) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!rv.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') go(cur + 1);
+      else if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+    document.body.appendChild(rv);
+  }
+  function open(i) {
+    if (!rv) build();
+    lastFocus = document.activeElement;
+    var inline = document.querySelector('[data-rl-video]'); if (inline) inline.pause();
+    document.documentElement.classList.add('rv-lock');
+    rv.classList.add('is-open');
+    cur = -1; go(i, true);
+    rv.querySelector('.rv__x').focus({ preventScroll: true });
+  }
+  function close() {
+    slides.forEach(function (s, k) { var v = vid(k); if (v) v.pause(); });
+    rv.classList.remove('is-open');
+    document.documentElement.classList.remove('rv-lock');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault(); open(i);
+    });
+  });
+})();
+
 // 09.12 ночь · Д2: форма превью в плашке кейса — по умолчанию широкое (её выбор), ?tag=circle | square
 (function () {
   var t = new URLSearchParams(location.search).get('tag');
   document.body.classList.add(t === 'circle' ? 'tag-circle' : t === 'square' ? 'tag-square' : 'tag-wide');
 })();
+
+// 09.12 поздно · Д2: большая плашка кейса вместо пилюли — ?case=card (архив)
+if (new URLSearchParams(location.search).get('case') === 'card') document.body.classList.add('case-card');
 
 // 09.12 ночь · палитра из фото первого экрана: ?pal=sky
 if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');
