@@ -327,3 +327,4 @@
   body:not(.hero-old).hero-lines .fact:last-child { border-bottom-color: rgba(255,255,255,.14); }
   body:not(.hero-old):not(.hero-lines) .fact:first-child { border-top: 0; }
 }
+.st3-spec { display: none; }

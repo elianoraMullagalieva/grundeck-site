@@ -1,0 +1,115 @@
+/* ─────────────────────────────────────────────────────────────
+   Вариант 3 · 09.12 — первые три блока GRÜNDECK в стиле
+   «полевая наука под стеклом»: лесная сцена, Geist + Geist Mono,
+   лайм только в мелочах (метки, диски, клавиши стрелок).
+   Подключается только при ?style=3 (скрипт в <head>), всё под html.st3.
+   ───────────────────────────────────────────────────────────── */
+html.st3 {
+  --st-lime: #c6f19d;
+  --st-leaf: #d5eebc;
+  --st-forest: #0f1f10;
+  --st-glass: #1d2c1e;
+  --st-paper: #f5f4f2;
+  --st-black: #000;
+  --st-line: rgba(245, 244, 242, .16);
+  --st-sans: "Geist", system-ui, sans-serif;
+  --st-mono: "Geist Mono", ui-monospace, monospace;
+  --st-rail: 28px;
+}
+html.st3 body { font-family: var(--st-sans); font-feature-settings: "ss03", "ss04"; color: var(--st-forest); }
+
+/* ── Общие компоненты ── */
+/* Кнопка: прямоугольник 58 px, угол 8, моно капсом, отдельная квадратная клавиша-стрелка 26 px */
+html.st3 .btn { height: 58px; gap: 18px; padding: 0 16px 0 18px; border-radius: 8px; font: 600 15px/0.9 var(--st-mono); letter-spacing: 0; text-transform: uppercase; box-shadow: none; }
+html.st3 .btn .btn__arrow { --aw: 26px; width: 26px; height: 26px; padding: 8px; box-sizing: border-box; border-radius: 4px; background: var(--st-lime); color: var(--st-forest); }
+html.st3 .btn--white, html.st3 .btn--glass { background: transparent; color: var(--st-paper); box-shadow: inset 0 0 0 1px rgba(245, 244, 242, .24); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.st3 .btn--white:hover, html.st3 .btn--glass:hover { background: rgba(245, 244, 242, .06); transform: none; }
+html.st3 .btn--ink { background: var(--st-forest); color: var(--st-paper); }
+html.st3 .btn--ink:hover { background: #1b311c; transform: none; }
+/* Метка-наклейка: моно капсом 14 px, поле 6, угол 3, лайм */
+html.st3 .label { height: auto; padding: 6px; border-radius: 3px; background: var(--st-lime); color: var(--st-forest); box-shadow: none; font: 500 14px/0.9 var(--st-mono); letter-spacing: 0; text-transform: uppercase; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* Заголовки глав */
+html.st3 .h2 { font: 500 56px/0.95 var(--st-sans); letter-spacing: -0.05em; }
+html.st3 .h2__tone { font-weight: 500; color: rgba(15, 31, 16, .42); }
+html.st3 .on-dark .h2, html.st3 .on-dark .h2__tone { color: var(--st-paper); }
+html.st3 .on-dark .h2__tone { color: rgba(245, 244, 242, .45); }
+html.st3 .bhead__lead { font: 400 20px/1.2 var(--st-sans); letter-spacing: -0.02em; color: rgba(15, 31, 16, .72); }
+html.st3 .on-dark .bhead__lead { color: rgba(245, 244, 242, .66); }
+/* Тег главы над заголовком: наклейка + 48 px до заголовка */
+html.st3 .d2 .bhead::before, html.st3 .d3 .bhead::before { grid-column: 1 / -1; justify-self: start; display: inline-block; margin-bottom: 48px; padding: 6px; border-radius: 3px; background: var(--st-lime); color: var(--st-forest); font: 500 14px/0.9 var(--st-mono); text-transform: uppercase; }
+html.st3 .d2 .bhead::before { content: "02 · О компании"; }
+html.st3 .d3 .bhead::before { content: "03 · Тест на прочность"; }
+html.st3 .ruler { display: none; }
+
+/* ── Д1 · Первый экран: образец в тёмном поле ── */
+html.st3 .hero { background: var(--st-forest); }
+html.st3 .hero__photo, html.st3 .hero__video, html.st3 .hero__media--video, html.st3 .hero__shade, html.st3 .mode, html.st3 .hero__dots { display: none !important; }
+html.st3 .hero__word { color: rgba(198, 241, 157, .07); }
+html.st3 .hero__cutout { filter: saturate(.92) contrast(1.04); }
+/* Прицел и замер на доске — как отметка прибора */
+html.st3 .st3-spec { display: block; position: absolute; z-index: 3; left: 61%; top: 70%; width: 175px; height: 175px; pointer-events: none; }
+html.st3 .st3-spec__a, html.st3 .st3-spec__b { position: absolute; border: 1px solid rgba(245, 244, 242, .42); }
+html.st3 .st3-spec__a { left: 0; top: 0; width: 140px; height: 140px; }
+html.st3 .st3-spec__b { left: 22px; top: 18px; width: 175px; height: 175px; border-color: rgba(245, 244, 242, .26); }
+html.st3 .st3-spec__tab { position: absolute; left: 22px; top: calc(100% + 30px); padding: 6px; border-radius: 3px; background: var(--st-paper); color: rgba(15, 31, 16, .85); font: 500 10px/0.9 var(--st-mono); white-space: nowrap; }
+/* Шапка: моно капсом, без капсул; контакт — белый прямоугольник с тёмной клавишей */
+html.st3 .top__nav .pill { height: auto; padding: 10px; border-radius: 5px; background: transparent !important; box-shadow: none !important; color: var(--st-paper) !important; font: 600 15px/0.9 var(--st-mono) !important; letter-spacing: 0; text-transform: uppercase; }
+html.st3 .top__nav .pill:hover { background: rgba(245, 244, 242, .08) !important; }
+html.st3 .top__cta { height: 44px; gap: 14px; padding: 0 9px 0 14px; border-radius: 8px; background: var(--st-paper); color: var(--st-forest); font: 600 14px/0.9 var(--st-mono); text-transform: uppercase; }
+html.st3 .top__cta .btn__arrow { --aw: 26px; width: 26px; height: 26px; padding: 8px; box-sizing: border-box; border-radius: 4px; background: var(--st-forest); color: var(--st-paper); }
+html.st3 .top .msg__a { --msg-line: rgba(245, 244, 242, .24); }
+html.st3 .meta { border-bottom-color: var(--st-line) !important; color: rgba(245, 244, 242, .6) !important; font: 500 12px/0.9 var(--st-mono) !important; letter-spacing: 0 !important; }
+/* Заголовок: Geist 500, плотный, без капса; «для» — лаймовой наклейкой */
+html.st3 .lead__title { font: 500 72px/0.95 var(--st-sans) !important; letter-spacing: -0.05em !important; text-transform: none; color: var(--st-paper); max-width: 760px !important; }
+html.st3 .lead__title .l { display: block; }
+html.st3 .lead__title .for { display: inline-block; width: auto !important; margin-right: 14px; padding: 6px !important; border-radius: 3px; background: var(--st-lime); color: var(--st-forest); font: 500 14px/0.9 var(--st-mono) !important; letter-spacing: 0; text-transform: uppercase; vertical-align: 0.9em; }
+html.st3 .about { font: 400 20px/1.2 var(--st-sans); letter-spacing: -0.02em; color: rgba(245, 244, 242, .72); }
+/* Условия — строками с лаймовыми дисками */
+html.st3 .fact { border-top-color: var(--st-line) !important; }
+html.st3 .fact:last-child { border-bottom-color: var(--st-line) !important; }
+html.st3 .fact__num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--st-lime); color: var(--st-forest); font: 400 15px/1 var(--st-sans) !important; letter-spacing: -0.02em; }
+html.st3 .fact__title { font: 500 24px/1 var(--st-sans) !important; letter-spacing: -0.04em; color: var(--st-paper); }
+html.st3 .fact__text { font: 400 16px/1.25 var(--st-sans) !important; letter-spacing: -0.02em; color: rgba(245, 244, 242, .66); }
+
+/* ── Д2 · О компании: белая глава, карточки-двери ── */
+html.st3 .d2 { background: #fff; }
+html.st3 .d2 .slice__bg { clip-path: none; border-radius: 24px; }
+html.st3 .slice__mark { display: none; }
+html.st3 .d2c__big { font: 500 64px/0.95 var(--st-sans) !important; letter-spacing: -0.05em !important; }
+html.st3 .d2c__cap { font: 400 20px/1.1 var(--st-sans) !important; letter-spacing: -0.03em !important; }
+html.st3 .d2c__sub { font: 500 13px/1.25 var(--st-mono) !important; letter-spacing: 0 !important; text-transform: uppercase; }
+/* Средняя карточка — лесная, цифра лаймом */
+html.st3 .d2c:not(.d2c--photo) .slice__bg { background: var(--st-forest) !important; }
+html.st3 .d2c:not(.d2c--photo) { color: var(--st-paper) !important; }
+html.st3 .d2c:not(.d2c--photo) .d2c__big { color: var(--st-lime); }
+html.st3 .d2c:not(.d2c--photo) .d2c__sub { color: rgba(245, 244, 242, .55) !important; }
+
+/* ── Д3 · Тест на прочность: чёрный зал, наклейки и диски ── */
+html.st3 .d3 { background: var(--st-black); }
+html.st3 .test__media img { clip-path: none !important; border-radius: 24px; }
+html.st3 .test__num { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--st-lime); color: var(--st-forest); font: 400 15px/1 var(--st-sans); letter-spacing: -0.02em; }
+html.st3 .test__title { font: 500 32px/0.95 var(--st-sans); letter-spacing: -0.03em; color: var(--st-paper); }
+html.st3 .test__text { font: 400 18px/1.2 var(--st-sans); letter-spacing: -0.01em; color: rgba(245, 244, 242, .62); }
+html.st3 .note { font: 500 13px/1.3 var(--st-mono); text-transform: uppercase; color: rgba(245, 244, 242, .45); }
+html.st3 .ya2 { color: var(--st-paper); }
+
+/* ── ПК ── */
+@media (min-width: 900px) {
+  html.st3 .st3-spec { left: 60%; top: 47%; }
+  html.st3 .d2 .bhead, html.st3 .d3 .bhead { row-gap: 0; }
+}
+/* ── Телефон ── */
+@media (max-width: 899px) {
+  html.st3 .h2 { font-size: 36px; }
+  html.st3 .lead__title { font-size: 38px !important; }
+  html.st3 .lead__title .for { font-size: 11px !important; margin-right: 8px; }
+  html.st3 .bhead__lead, html.st3 .about { font-size: 17px; }
+  html.st3 .st3-spec { display: none; }   /* на телефоне прицел спорит с заголовком */
+  html.st3 .d2c__big { font-size: 46px !important; }
+  html.st3 .test__title { font-size: 26px; }
+  html.st3 .d2 .bhead::before, html.st3 .d3 .bhead::before { margin-bottom: 28px; }
+  html.st3 .mfacts { background: var(--st-forest); color: var(--st-paper); }
+}
+
+/* Кнопка ролика — лаймовый диск с тёмным знаком */
+html.st3 .test__media button { background: var(--st-lime) !important; color: var(--st-forest) !important; box-shadow: none !important; }

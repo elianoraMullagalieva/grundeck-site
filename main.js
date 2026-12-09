@@ -40,7 +40,7 @@
   if (params.get('ya') === 'old') body.classList.add('ya-old');   // архив: плашка со звёздами до 08.12 вечер
   if (params.get('facts') === 'old') body.classList.add('facts-old'); // архив: факты по колонкам до 09.12 вечер
   if (params.get('hero') === 'old') body.classList.add('hero-old'); // архив первого экрана до 08.12 ночь (размеры по ширине экрана)
-  if (params.get('blocks') === '3') body.classList.add('only3'); // короткая версия: первые 3 блока (первый экран, «О компании», «Тест»)
+  if (params.get('blocks') === '3' || params.get('style') === '3') body.classList.add('only3'); // ?style=3 — вариант 3, тоже первые три блока // короткая версия: первые 3 блока (первый экран, «О компании», «Тест»)
   if (params.get('s3d') !== '1') body.classList.add('s3d-v2'); // 09.12: версия 2 по макету Figma 482:1426 — основная; ?s3d=1 — архив (заголовок слева) // Образцы 3D · версия 2: всё по центру (08.12 ночь). Версия 1 — по умолчанию
   if (params.get('samples') === 'old') body.classList.add('samples-old'); // архив: образцы плитками внутри Д3
   if (params.get('grid') === '1') body.classList.add('show-grid');
