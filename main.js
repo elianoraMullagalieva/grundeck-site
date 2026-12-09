@@ -486,6 +486,8 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
 (function () {
   var rl = document.querySelector('.rl'); if (!rl) return;
   if (/[?&]rl=old/.test(location.search)) { rl.classList.add('rl--old'); return; }
+  // 10.12: по умолчанию — тёмный блок с 3D-кольцом роликов (assets/rlring.js); эта лента — ?rl=flow
+  if (!/[?&]rl=flow/.test(location.search)) { rl.classList.add('rl--ring'); return; }
   rl.classList.add('rl--flow');
   var row = rl.querySelector('.rl__row'), cards = [].slice.call(row.querySelectorAll('.rl__card'));
   var dotsBox = rl.querySelector('.rl__dots'), prev = rl.querySelector('.rl__arr--prev'), next = rl.querySelector('.rl__arr--next');

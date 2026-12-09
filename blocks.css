@@ -655,3 +655,46 @@ body:not(.sw-ring) .d4 .cpick button, body.s3d-v2:not(.sw-ring) .s3d .cpick butt
   .rl__arr { width: clamp(44px, calc(var(--px) * 48), 64px); height: clamp(44px, calc(var(--px) * 48), 64px); }
 }
 @media (max-width: 899px) { .rl__ln { display: inline; } .rl--flow .rl__row { --h: min(56svh, 118vw); } }   /* на телефоне подзаголовок течёт сплошным текстом с балансом строк */
+
+/* ── 10.12 · Д7 тёмный: 3D-кольцо роликов (порт её red-ring). Единственный тёмный блок среди светлых.
+   Монохром: чернила, точечная сетка, серый для второстепенного. Лента-карусель — ?rl=flow, прежняя — ?rl=old ── */
+.rl--ring { background: var(--c-ink); color: var(--c-list); padding-bottom: 28px; isolation: isolate; }
+.rl--ring::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.1) 1px, transparent 1.3px), linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px, 120px 120px; background-position: 12px 12px, 0 0, 0 0;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 55%, #000 30%, transparent 100%); mask-image: radial-gradient(120% 90% at 50% 55%, #000 30%, transparent 100%); }
+.rl--ring .h2 { color: var(--c-list); }
+.rl--ring .h2__tone, .rl--ring .rl__head .bhead__lead, .rl--ring .rl__kicker { color: var(--c-grey); }
+.rl--ring .rl__kicker:hover { color: var(--c-list); }
+.rl--ring .rl__head > .btn, .rl--ring .rl__row, .rl--ring .rl__dots { display: none; }
+.rl--ring .rl__head .bhead__lead { text-wrap: balance; }
+.rl--ring .rl__ln { display: inline; }
+.rlr { position: relative; width: 100%; margin-top: 20px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.rlr:active { cursor: grabbing; }
+.rlr__tilt, .rlr__arc { transform-style: preserve-3d; }
+.rlr__arc { position: relative; }
+.rlr__card { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; background: #1e1e1d; --gx: 50%; --gy: 50%; will-change: opacity, filter, transform;
+  box-shadow: 0 40px 70px -30px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.08); transition: box-shadow .6s cubic-bezier(.16,1,.3,1); }
+.rlr__card img, .rlr__card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.rlr__card .rl__cap { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 12px; }
+.rlr__card .rl__play { opacity: 0; transition: opacity .3s ease, transform .25s ease-out; }
+.rlr__card.is-front .rl__play { opacity: 1; }
+.rlr__card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .5s cubic-bezier(.16,1,.3,1);
+  background: radial-gradient(60% 50% at var(--gx) var(--gy), rgba(255,255,255,.3), rgba(255,255,255,0) 70%); mix-blend-mode: soft-light; }
+.rlr__card.is-hover::after { opacity: 1; }
+.rlr__card.is-hover { box-shadow: 0 60px 90px -36px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.14); }
+.rlr__card.is-hover .rl__play { transform: scale(1.08); }
+.rl--ring .rl__nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; margin-top: 8px; }
+.rl--ring .rl__arr { background: rgba(255,255,255,.08); color: var(--c-list); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.rl--ring .rl__arr:hover { background: var(--c-list); color: var(--c-ink); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.rl--ring .rl__tgbtn { background: var(--c-list); color: var(--c-ink); }
+.rl--ring .rl__tgbtn:hover { background: var(--c-list); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+@media (max-width: 899px) { .rl--ring .rl__tgbtn { flex-basis: 100%; justify-content: center; } }
+@media (min-width: 900px) {
+  .rl--ring { padding: calc(var(--px) * 64) calc(var(--px) * 40) calc(var(--px) * 40); }
+  .rlr { margin-top: calc(var(--px) * 28); }
+  .rlr__card { border-radius: calc(var(--px) * 22); }
+  .rlr__card .rl__cap { left: calc(var(--px) * 12); top: calc(var(--px) * 12); }
+  .rl--ring .rl__nav { margin-top: calc(var(--px) * 8); }
+  .rl--ring .rl__arr { width: clamp(44px, calc(var(--px) * 48), 64px); height: clamp(44px, calc(var(--px) * 48), 64px); }
+}
