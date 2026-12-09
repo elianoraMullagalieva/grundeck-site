@@ -69,7 +69,7 @@
       w.textContent = '';
       Array.from(t).forEach(function (c, i) {
         var s = document.createElement('span');
-        s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c;
+        s.className = 'ch'; s.style.setProperty('--i', i); s.style.setProperty('--d', (i - (t.length - 1) / 2).toFixed(1)); s.textContent = c;
         w.appendChild(s);
       });
     });
@@ -82,6 +82,8 @@
       root.classList.remove('intro-wait');
       setTimeout(function () { root.classList.remove('intro-go'); }, 4200);
     }
+    // 09.12 ночь: с прелоадером интро стартует, когда шторка прелоадера поехала вверх
+    if (root.classList.contains('pl-on')) { document.addEventListener('pl:done', function () { setTimeout(go, 150); }); setTimeout(go, 7000); return; }
     if (!img || img.complete) requestAnimationFrame(go);
     else { img.addEventListener('load', go); img.addEventListener('error', go); }
     setTimeout(go, 1800);
@@ -326,6 +328,40 @@
     if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
   }, { threshold: 0.35 }).observe(v);
 })();
+
+// 09.12 ночь · Почти квадратные углы (её реф: craft.gustavofior.com — внешний радиус большой карточки 1–2 px,
+// внутренний = внешний − отступ, т.е. 0–1 px). Включено в версии 2; в версии 1 — ?rad=2, вернуть круглые в v2 — ?rad=round.
+// Пилюли (кнопки, теги) и круги (свотчи, точки) не трогаем: правим только то, у кого радиус меньше половины стороны.
+(function () {
+  var q = new URLSearchParams(location.search).get('rad');
+  var on = q === '2' || (document.documentElement.classList.contains('ver2') && q !== 'round');
+  if (!on) return;
+  document.documentElement.classList.add('rad-sharp');
+  function px(v) { return parseFloat(v) || 0; }
+  function run() {
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (el.closest('.pl, svg')) return;
+      var cs = getComputedStyle(el), r = Math.max(px(cs.borderTopLeftRadius), px(cs.borderTopRightRadius), px(cs.borderBottomLeftRadius), px(cs.borderBottomRightRadius));
+      if (r <= 2) return;
+      var w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h || r >= Math.min(w, h) / 2 - 1) return;          // пилюля или круг
+      var big = Math.min(w, h) >= 160;
+      var par = el.parentElement && el.parentElement.closest('[data-rad]');
+      var v = par ? 0 : (big ? 2 : 1);                                 // концентрично: внутри скруглённого — 0
+      var keep = function (x) { return px(x) > 0 ? v + 'px' : '0px'; };   // срезанные углы (0) оставляем срезанными
+      el.style.borderRadius = [keep(cs.borderTopLeftRadius), keep(cs.borderTopRightRadius), keep(cs.borderBottomRightRadius), keep(cs.borderBottomLeftRadius)].join(' ');
+      el.setAttribute('data-rad', v);
+    });
+  }
+  if (document.readyState === 'complete') run(); else addEventListener('load', run);
+  setTimeout(run, 2500);
+})();
+
+// 09.12 ночь · первый экран: «Второе поколение» по центру — ?meta=center
+if (new URLSearchParams(location.search).get('meta') === 'center') document.body.classList.add('meta-center');
+
+// 09.12 ночь · свотчи: выделение пилюлей; кольцо-обводка — ?sw=ring
+if (new URLSearchParams(location.search).get('sw') === 'ring') document.body.classList.add('sw-ring');
 
 // 09.12 поздно · калькулятор: поле ИНН скрыто, ?inn=1 — вернуть
 if (new URLSearchParams(location.search).get('inn') === '1') document.body.classList.add('show-inn');

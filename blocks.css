@@ -596,3 +596,12 @@ body .d4 .cpick button[aria-pressed="true"] img, body.s3d-v2 .s3d .cpick button[
   body .d4 .cpick button, body.s3d-v2 .s3d .cpick button { font-size: clamp(13px, calc(var(--px) * 13), 17px); }
 }
 @media (max-width: 899px) { body.s3d-v2 .s3d .cpick button { width: auto; } }
+
+/* 09.12 ночь · Свотчи без линии-обводки (её правка): выбранный цвет — подпись в чёрной пилюле (как тег из микроэлементов)
+   и мягкая тень под кругом; круг — сам img 48×48 без padding, чтобы не подрезался. Кольцо-обводка — архив ?sw=ring */
+body:not(.sw-ring) .d4 .cpick img, body.s3d-v2:not(.sw-ring) .s3d .cpick img { width: calc(var(--sw) - var(--sw-pad) * 2); height: calc(var(--sw) - var(--sw-pad) * 2); padding: 0; margin: var(--sw-pad); object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 1px rgba(18,18,18,.06); transition: box-shadow .25s ease-out, translate .25s ease-out; }
+body:not(.sw-ring) .d4 .cpick button:hover img, body.s3d-v2:not(.sw-ring) .s3d .cpick button:hover img { box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 6px 14px rgba(18,18,18,.14); translate: 0 -2px; }
+body:not(.sw-ring) .d4 .cpick button[aria-pressed="true"] img, body.s3d-v2:not(.sw-ring) .s3d .cpick button[aria-pressed="true"] img { box-shadow: 0 0 0 1px rgba(18,18,18,.06), 0 8px 18px rgba(18,18,18,.22); translate: 0 -2px; }
+body:not(.sw-ring) .d4 .cpick button span, body.s3d-v2:not(.sw-ring) .s3d .cpick button span { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; transition: background-color .25s ease-out, color .25s ease-out; }
+body:not(.sw-ring) .d4 .cpick button[aria-pressed="true"] span, body.s3d-v2:not(.sw-ring) .s3d .cpick button[aria-pressed="true"] span { background: var(--c-ink); color: var(--c-list); font-weight: 500; }
+body:not(.sw-ring) .d4 .cpick button, body.s3d-v2:not(.sw-ring) .s3d .cpick button { gap: 4px; }

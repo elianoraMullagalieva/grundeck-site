@@ -9,19 +9,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=0912p">
-<link rel="stylesheet" href="components.css?v=0912p">
-<link rel="stylesheet" href="styles.css?v=0912p">
-<link rel="stylesheet" href="blocks.css?v=0912p">
-<link rel="stylesheet" href="v2.css?v=0912p">
+<link rel="stylesheet" href="tokens.css?v=0912q">
+<link rel="stylesheet" href="components.css?v=0912q">
+<link rel="stylesheet" href="styles.css?v=0912q">
+<link rel="stylesheet" href="blocks.css?v=0912q">
+<link rel="stylesheet" href="v2.css?v=0912q">
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
 <script>if(/[?&]ver=2/.test(location.search))document.documentElement.classList.add('ver2')</script>
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
-<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912p';document.head.appendChild(b)})(document.documentElement)</script>
+<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912q';document.head.appendChild(b)})(document.documentElement)</script>
+<link rel="stylesheet" href="preloader.css?v=0912q">
+<!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
+<script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pl-on')</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
-<script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]intro=0/.test(location.search))return;d.classList.add('intro-wait');setTimeout(function(){d.classList.remove('intro-wait')},4000)})(document.documentElement)</script>
+<script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]intro=0/.test(location.search))return;d.classList.add('intro-wait');if(/[?&]intro=old/.test(location.search))d.classList.add('intro-old');setTimeout(function(){d.classList.remove('intro-wait')},d.classList.contains('pl-on')?9500:4000)})(document.documentElement)</script>
 </head>
 <body data-head="a">
+
+<!-- 09.12 ночь · Прелоадер (preloader.css / preloader.js). Архив без него — ?pl=0 -->
+<div class="pl" aria-hidden="true">
+  <div class="pl__top"><span class="pl__logo">GRÜNDECK</span><span>Профиль 22 × 142 мм · 7 камер</span></div>
+  <div class="pl__stage">
+    <div class="pl__shadow"></div>
+    <div class="pl__board">
+      <div class="pl__f pl__top-f"><i class="pl__tex" style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-ash.jpg)"></i></div>
+      <div class="pl__f pl__bot-f"></div>
+      <div class="pl__f pl__side pl__s1"></div><div class="pl__f pl__side pl__s2"></div>
+      <div class="pl__f pl__end pl__e1"></div><div class="pl__f pl__end pl__e2"></div>
+    </div>
+  </div>
+  <div class="pl__bot">
+    <div class="pl__num"><span>0</span><small>%</small></div>
+    <div class="pl__color">4 цвета<b><i></i><span>Орех</span></b></div>
+  </div>
+  <div class="pl__bar"><i></i></div>
+</div>
+<script src="preloader.js?v=0912q"></script>
 
 <!-- Иконки -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -626,8 +649,8 @@
 <!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
-<script src="main.js?v=0912p"></script>
+<script src="main.js?v=0912q"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
-<script type="module" src="assets/blocks.js?v=0912p"></script>
+<script type="module" src="assets/blocks.js?v=0912q"></script>
 </body>
 </html>

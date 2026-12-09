@@ -1,0 +1,42 @@
+// 09.12 ночь · Прелоадер GRÜNDECK: счётчик честный — фото первого экрана, вырезка дома и шрифт; минимум 1,8 с, максимум 4,5 с.
+(function () {
+  var root = document.documentElement, pl = document.querySelector('.pl');
+  if (!pl || !root.classList.contains('pl-on')) return;
+  var C = [
+    { n: 'Орех', dk: '#6c5541', core: '#5e4a3a', sw: '#8d745d' },
+    { n: 'Шоколад', dk: '#4f4136', core: '#4a3d33', sw: '#6d5b4d' },
+    { n: 'Графит', dk: '#52514d', core: '#4b4a47', sw: '#6e6d69' },
+    { n: 'Пепел', dk: '#857c72', core: '#7d756c', sw: '#a29990' }
+  ];
+  var board = pl.querySelector('.pl__board'), tex = pl.querySelectorAll('.pl__tex'),
+      num = pl.querySelector('.pl__num span'), name = pl.querySelector('.pl__color b span'), bar = pl.querySelector('.pl__bar');
+  var urls = ['assets/hero-house.jpg', 'assets/house-cutout.png'], loaded = 0, total = urls.length + 1;
+  urls.forEach(function (u) { var im = new Image(); im.onload = im.onerror = function () { loaded++; }; im.src = u; });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { loaded++; });
+  var t0 = performance.now(), shown = 0, ci = -1, done = false;
+  function setColor(i) {
+    if (i === ci) return; ci = i;
+    board.style.setProperty('--dk', C[i].dk); board.style.setProperty('--core', C[i].core);
+    pl.style.setProperty('--sw', C[i].sw); name.textContent = C[i].n;
+    tex.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+  }
+  setColor(0);
+  function tick(now) {
+    var el = now - t0, real = loaded / total, timeCap = Math.min(1, el / 1800);
+    var target = Math.min(real, timeCap) * 100;
+    if (el > 4500) target = 100;
+    shown += (target - shown) * 0.08; if (target - shown < 0.4) shown = target;
+    var v = Math.round(shown);
+    num.textContent = String(v); bar.style.setProperty('--p', v);
+    setColor(Math.min(3, Math.floor(v / 25)));
+    if (v >= 100 && !done) { done = true; setTimeout(finish, 320); return; }
+    requestAnimationFrame(tick);
+  }
+  function finish() {
+    pl.classList.add('is-out');
+    root.classList.remove('pl-on-hold');
+    document.dispatchEvent(new CustomEvent('pl:done'));
+    setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on'); }, 1050);
+  }
+  requestAnimationFrame(tick);
+})();

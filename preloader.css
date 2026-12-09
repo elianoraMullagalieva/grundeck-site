@@ -1,0 +1,47 @@
+/* 09.12 ночь · Прелоадер: 3D-кусок доски GRÜNDECK (профиль 22 × 142, кусок 500 мм — как в блоке «Образцы»)
+   крутится на месте и по ходу загрузки меняет цвет: Орех → Шоколад → Графит → Пепел; счётчик 0–100.
+   Чистый CSS 3D, без three.js — грузится мгновенно. Выключить — ?pl=0 (и «уменьшить движение» в системе). */
+.pl { display: none; }
+.pl-on .pl { position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(20px, calc(100vw / 1440 * 40), 56px); background: #f4f4f2; color: #121212; font-family: "Medeo Sans", Onest, system-ui, sans-serif; transition: clip-path 1s cubic-bezier(.76, 0, .24, 1); clip-path: inset(0 0 0 0); }
+.pl.is-out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.pl.is-gone { display: none !important; }
+.pl__top, .pl__bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.pl__top { align-items: flex-start; font-size: 13px; letter-spacing: .02em; color: #7d7d79; }
+.pl__logo { font-weight: 600; letter-spacing: .08em; color: #121212; }
+.pl__stage { display: grid; place-items: center; perspective: 1100px; perspective-origin: 50% 35%; }
+
+/* Доска: L × W × T в пропорции 500 : 142 : 22 */
+.pl__board { --L: clamp(220px, 34vw, 420px); --W: calc(var(--L) * .284); --T: calc(var(--L) * .044);
+  position: relative; width: var(--L); height: var(--W); transform-style: preserve-3d;
+  animation: pl-spin 3.2s cubic-bezier(.45, .05, .25, 1) infinite, pl-bob 3.2s ease-in-out infinite; }
+.pl__f { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+.pl__top-f, .pl__bot-f { width: var(--L); height: var(--W); }
+.pl__top-f { transform: translateZ(calc(var(--T) / 2)); overflow: hidden; border-radius: 2px; }
+.pl__bot-f { transform: rotateX(180deg) translateZ(calc(var(--T) / 2)); background: var(--dk); }
+.pl__side { width: var(--L); height: var(--T); top: calc((var(--W) - var(--T)) / 2); background: linear-gradient(var(--dk) 0 38%, rgba(0,0,0,.45) 38% 62%, var(--dk) 62%); }   /* паз под кляммер по длине */
+.pl__s1 { transform: rotateX(90deg) translateZ(calc(var(--W) / 2)); }
+.pl__s2 { transform: rotateX(-90deg) translateZ(calc(var(--W) / 2)); }
+.pl__end { width: var(--W); height: var(--T); left: calc((var(--L) - var(--W)) / 2); top: calc((var(--W) - var(--T)) / 2); background: var(--core);
+  /* семь камер пустотелого ядра */
+  -webkit-mask: radial-gradient(closest-side, transparent 0 92%, #000 100%) 0 50% / calc(100% / 7) 52% repeat-x, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.pl__e1 { transform: rotateY(90deg) translateZ(calc(var(--L) / 2)); }
+.pl__e2 { transform: rotateY(-90deg) translateZ(calc(var(--L) / 2)); }
+.pl__tex { position: absolute; inset: 0; background-size: auto 140%; background-position: center; opacity: 0; transition: opacity .5s ease; }
+.pl__tex.is-on { opacity: 1; }
+.pl__shadow { position: absolute; width: calc(var(--L, 360px) * 1.0); height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(18,18,18,.16), transparent); transform: translateY(clamp(90px, 12vw, 150px)); animation: pl-shadow 3.2s ease-in-out infinite; }
+.pl__stage > * { grid-area: 1 / 1; }
+
+@keyframes pl-spin { from { transform: rotateX(64deg) rotateZ(-20deg); } to { transform: rotateX(64deg) rotateZ(340deg); } }
+@keyframes pl-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes pl-shadow { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .9; opacity: .7; } }
+
+/* Счётчик и подпись цвета */
+.pl__num { font-size: clamp(64px, calc(100vw / 1440 * 168), 220px); line-height: .8; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.pl__num small { font-size: .28em; letter-spacing: 0; margin-left: .12em; vertical-align: top; color: #7d7d79; }
+.pl__color { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-size: 13px; color: #7d7d79; }
+.pl__color b { font-weight: 500; font-size: clamp(18px, calc(100vw / 1440 * 22), 28px); color: #121212; display: inline-flex; align-items: center; gap: 10px; }
+.pl__color b i { width: 12px; height: 12px; border-radius: 3px; background: var(--sw, #8d745d); transition: background-color .5s ease; }
+.pl__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(18,18,18,.08); }
+.pl__bar i { display: block; height: 100%; width: calc(var(--p, 0) * 1%); background: #121212; }
+@media (max-width: 899px) { .pl__top span:last-child { display: none; } }

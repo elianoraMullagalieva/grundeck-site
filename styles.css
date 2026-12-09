@@ -330,3 +330,12 @@
   body:not(.hero-old):not(.hero-lines) .fact:first-child { border-top: 0; }
 }
 .st3-spec { display: none; }
+
+/* 09.12 ночь · интро v2 (её правка: «зум с домом точно убрать», «GRÜNDECK как-то по-другому»). Архив прежнего — ?intro=old
+   Фото и вырезка — без увеличения: проявляются из лёгкой дымки. Слово не «печатается» по букве, а собирается целиком:
+   буквы сходятся к центру из размытия одновременно. */
+@keyframes i-photo2 { from { opacity: 0; filter: blur(14px) brightness(1.08); } 60% { opacity: 1; } to { opacity: 1; filter: none; } }
+@keyframes i-track { from { opacity: 0; translate: calc(var(--d, 0) * .16em) 0; filter: blur(12px); } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; filter: none; } }
+html:not(.intro-old).intro-go .hero__photo, html:not(.intro-old).intro-go .hero__cutout, html:not(.intro-old).intro-go .hero .reel { animation: i-photo2 1.8s cubic-bezier(.25, .6, .2, 1) both; }
+html:not(.intro-old).intro-go .hero__word .ch { animation: i-track 1.9s cubic-bezier(.16, .8, .2, 1) .35s both; }
+@media (min-width: 900px) { body.meta-center:not(.hero-old) .meta > :nth-child(2) { justify-self: center; } }   /* 09.12 ночь: «Второе поколение» по центру линейки — ?meta=center */
