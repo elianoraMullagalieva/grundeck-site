@@ -114,3 +114,7 @@ a:hover > .k-btn, a.k-btn:hover, .kc__in:hover .k-btn { transform: scale(1.06); 
   .ver3 .k-case b { font-size: clamp(13px, calc(var(--px) * 14), 19px); }
   .ver3 .k-case small { font-size: clamp(12px, calc(var(--px) * 13), 17px); }
 }
+/* 10.12 поздно · v3: центральная по умолчанию тёмная (светлая — ?mid=light); склад — фото крупнее, чан ниже, «5 000+ м² на складе» стоит ровно на крыше, в тёмном небе */
+@media (min-width: 900px) {
+  .ver3 .d2k .kc--photo { background-size: 140% auto; background-position: 0% 6%; }
+}

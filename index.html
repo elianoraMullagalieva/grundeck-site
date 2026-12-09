@@ -9,17 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=1012c">
-<link rel="stylesheet" href="components.css?v=1012c">
-<link rel="stylesheet" href="styles.css?v=1012c">
-<link rel="stylesheet" href="blocks.css?v=1012c">
-<link rel="stylesheet" href="v2.css?v=1012c">
+<link rel="stylesheet" href="tokens.css?v=1012i">
+<link rel="stylesheet" href="components.css?v=1012i">
+<link rel="stylesheet" href="styles.css?v=1012i">
+<link rel="stylesheet" href="blocks.css?v=1012i">
+<link rel="stylesheet" href="v2.css?v=1012i">
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
 <script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]==='3')c.add('ver3')})(location.search.match(/[?&]ver=([23])/))</script>
 <!-- 09.12 ночь: ВЕРСИЯ 3 — ?ver=3: версия 2 + почти квадратные углы (2/1/0 px). Версия 2 снова с круглыми углами -->
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
-<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=1012c';document.head.appendChild(b)})(document.documentElement)</script>
-<link rel="stylesheet" href="preloader.css?v=1012c">
+<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=1012i';document.head.appendChild(b)})(document.documentElement)</script>
+<link rel="stylesheet" href="preloader.css?v=1012i">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
 <script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pl-on')</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
@@ -45,7 +45,7 @@
   </div>
   <div class="pl__bar"><i></i></div>
 </div>
-<script src="preloader.js?v=1012c"></script>
+<script src="preloader.js?v=1012i"></script>
 
 <!-- Иконки -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -543,6 +543,84 @@
 </section>
 
 
+<!-- 10.12 поздно · Д8 «Доставка» по текстовому прототипу (блок 7). Пороги — как на первом экране и в калькуляторе (08.12):
+     Казань — бесплатно от 150 000 ₽ за 1 день, Россия — от 300 000 ₽ за 3 дня. Транспортные компании — ХХ, ждём от клиента -->
+<section class="block dlv" id="delivery" aria-labelledby="dlv-title">
+  <div class="block__in">
+    <div class="ruler">
+      <span class="ruler__w--m">07 · Доставка</span>
+      <span class="ruler__w--pc">07</span>
+      <span class="ruler__w--pc">Доставка</span>
+      <span class="ruler__w--pc">От&nbsp;порога закупки</span>
+      <span>Склад в&nbsp;Казани</span>
+    </div>
+    <div class="bhead">
+      <h2 class="h2" id="dlv-title">Бесплатная доставка <span class="h2__tone">от&nbsp;порога закупки</span></h2>
+      <div class="bhead__side">
+        <p class="bhead__lead">Отгружаем со&nbsp;своего склада в&nbsp;Казани. Прошли порог своего региона&nbsp;— доставка за&nbsp;наш счёт.</p>
+      </div>
+    </div>
+    <div class="dlv__cards hscroll">
+      <article class="kc">
+        <div class="kc__top"><span class="k-tag k-tag--line">Казань</span><span class="k-pair k-pair--soft">Порог <b>150&nbsp;000&nbsp;₽</b></span></div>
+        <p class="kc__num">1 день</p>
+        <p class="kc__sub">бесплатная доставка по&nbsp;Казани</p>
+        <div class="dlv__route" aria-hidden="true"><i></i><span></span><i></i></div>
+        <div class="kc__bot"><span class="dlv__pts"><b>Склад</b><b>Ваш объект</b></span><a class="k-btn" href="#calc" aria-label="Посчитать в калькуляторе"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="kc kc--ink">
+        <div class="kc__top"><span class="k-tag k-tag--glass">Россия</span><span class="k-pair k-pair--glass">Порог <b>300&nbsp;000&nbsp;₽</b></span></div>
+        <p class="kc__num">3 дня</p>
+        <p class="kc__sub">бесплатная доставка по&nbsp;России</p>
+        <div class="dlv__rings" aria-hidden="true"><i></i><i></i><i></i><b></b><span>Казань</span></div>
+        <div class="kc__bot"><span class="dlv__note">Отгрузка со&nbsp;склада, без&nbsp;предзаказа</span><a class="k-btn k-btn--white" href="#calc" aria-label="Посчитать в калькуляторе"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="kc">
+        <div class="kc__top"><span class="k-tag k-tag--line">Ниже порога</span></div>
+        <p class="kc__num kc__num--word">Под&nbsp;ваш объём</p>
+        <p class="kc__sub">Рассчитаем доставку, если закупка меньше порога или&nbsp;регион далеко.</p>
+        <div class="kc__bot"><a class="btn btn--ink" href="#calc">Посчитать <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 10.12 поздно · Д9 «Карта дилеров» по прототипу (блок 8). Точки городов — по реальным координатам;
+     КТО где уже партнёр — ЗАГЛУШКА: списка дилеров от клиента нет, поэтому все города показаны свободными, число занятых — ХХ -->
+<section class="block dmap" id="dealers" aria-labelledby="dmap-title">
+  <div class="block__in">
+    <div class="ruler">
+      <span class="ruler__w--m">08 · Дилеры</span>
+      <span class="ruler__w--pc">08</span>
+      <span class="ruler__w--pc">Дилеры</span>
+      <span class="ruler__w--pc">Карта городов</span>
+      <span>Без&nbsp;розницы</span>
+    </div>
+    <div class="bhead">
+      <h2 class="h2" id="dmap-title">Займите свой город <span class="h2__tone">первым</span></h2>
+      <div class="bhead__side">
+        <p class="bhead__lead">Мы&nbsp;не&nbsp;продаём в&nbsp;розницу. Заявки покупателей из&nbsp;вашего региона передаём вам.</p>
+      </div>
+    </div>
+    <div class="dm">
+      <div class="dm__map kc kc--ink">
+        <div class="kc__top"><span class="k-tag k-tag--glass">Карта дилеров</span><span class="dm__legend"><span><i class="is-free"></i>Свободно</span><span><i class="is-busy"></i>Есть партнёр</span></span></div>
+        <div class="dm__field" aria-label="Города на карте"><button class="dm__pt" type="button" style="--x:5.5%;--y:11.1%" data-city="Санкт-Петербург"><i></i><span>Санкт-Петербург</span></button><button class="dm__pt" type="button" style="--x:14.9%;--y:32.9%" data-city="Москва"><i></i><span>Москва</span></button><button class="dm__pt is-quiet" type="button" style="--x:23.1%;--y:30.0%" data-city="Нижний Новгород"><i></i><span>Нижний&nbsp;Новгород</span></button><button class="dm__pt is-home" type="button" style="--x:29.6%;--y:32.6%" data-city="Казань"><i></i><span>Казань</span></button><button class="dm__pt" type="button" style="--x:30.9%;--y:46.3%" data-city="Самара"><i></i><span>Самара</span></button><button class="dm__pt" type="button" style="--x:38.5%;--y:38.4%" data-city="Уфа"><i></i><span>Уфа</span></button><button class="dm__pt" type="button" style="--x:38.7%;--y:21.1%" data-city="Пермь"><i></i><span>Пермь</span></button><button class="dm__pt is-left" type="button" style="--x:44.4%;--y:27.4%" data-city="Екатеринбург"><i></i><span>Екатеринбург</span></button><button class="dm__pt" type="button" style="--x:50.6%;--y:25.3%" data-city="Тюмень"><i></i><span>Тюмень</span></button><button class="dm__pt" type="button" style="--x:60.8%;--y:36.8%" data-city="Омск"><i></i><span>Омск</span></button><button class="dm__pt" type="button" style="--x:72.9%;--y:36.8%" data-city="Новосибирск"><i></i><span>Новосибирск</span></button><button class="dm__pt" type="button" style="--x:85.8%;--y:31.6%" data-city="Красноярск"><i></i><span>Красноярск</span></button><button class="dm__pt" type="button" style="--x:16.9%;--y:54.2%" data-city="Воронеж"><i></i><span>Воронеж</span></button><button class="dm__pt" type="button" style="--x:23.7%;--y:70.0%" data-city="Волгоград"><i></i><span>Волгоград</span></button><button class="dm__pt" type="button" style="--x:17.6%;--y:77.9%" data-city="Ростов-на-Дону"><i></i><span>Ростов-на-Дону</span></button><button class="dm__pt" type="button" style="--x:16.7%;--y:89.5%" data-city="Краснодар"><i></i><span>Краснодар</span></button></div>
+      </div>
+      <div class="dm__side kc">
+        <div class="kc__top"><span class="k-tag k-tag--line">Ваш город</span></div>
+        <div class="dm__chips"><button class="dm__chip" type="button" data-city="Санкт-Петербург">Санкт-Петербург</button><button class="dm__chip" type="button" data-city="Москва">Москва</button><button class="dm__chip" type="button" data-city="Нижний Новгород">Нижний&nbsp;Новгород</button><button class="dm__chip" type="button" data-city="Казань">Казань</button><button class="dm__chip" type="button" data-city="Самара">Самара</button><button class="dm__chip" type="button" data-city="Уфа">Уфа</button><button class="dm__chip" type="button" data-city="Пермь">Пермь</button><button class="dm__chip" type="button" data-city="Екатеринбург">Екатеринбург</button><button class="dm__chip" type="button" data-city="Тюмень">Тюмень</button><button class="dm__chip" type="button" data-city="Омск">Омск</button><button class="dm__chip" type="button" data-city="Новосибирск">Новосибирск</button><button class="dm__chip" type="button" data-city="Красноярск">Красноярск</button><button class="dm__chip" type="button" data-city="Воронеж">Воронеж</button><button class="dm__chip" type="button" data-city="Волгоград">Волгоград</button><button class="dm__chip" type="button" data-city="Ростов-на-Дону">Ростов-на-Дону</button><button class="dm__chip" type="button" data-city="Краснодар">Краснодар</button></div>
+        <div class="dm__res" aria-live="polite">
+          <p class="dm__city">Казань</p>
+          <p class="dm__status"><i class="is-free"></i><span>Свободно</span></p>
+          <p class="kc__sub dm__text">Партнёра GRÜNDECK здесь пока нет. Займите город первым.</p>
+        </div>
+        <div class="kc__bot"><a class="btn btn--ink" href="#dealer">Занять город <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block d7" id="reels" aria-labelledby="d7-title">
   <div class="block__in">
     <div class="rl">
@@ -659,9 +737,9 @@
 <!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
-<script src="main.js?v=1012c"></script>
-<script src="assets/rlring.js?v=1012c"></script>
+<script src="main.js?v=1012i"></script>
+<script src="assets/rlring.js?v=1012i"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
-<script type="module" src="assets/blocks.js?v=1012c"></script>
+<script type="module" src="assets/blocks.js?v=1012i"></script>
 </body>
 </html>

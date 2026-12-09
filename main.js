@@ -476,10 +476,10 @@ if (new URLSearchParams(location.search).get('inn') === '1') document.body.class
 // 09.12 поздно · Д2: большая плашка кейса вместо пилюли — ?case=card (архив)
 if (new URLSearchParams(location.search).get('case') === 'card') document.body.classList.add('case-card');
 
-// 10.12 · версия 3, «Поставщик»: центральная карточка светлая, тёмная — ?mid=dark; «Объекты» ведут на кейс Шигали (в v2 — на все кейсы)
+// 10.12 · версия 3, «Поставщик»: центральная карточка тёмная, светлая — ?mid=light; «Объекты» ведут на кейс Шигали (в v2 — на все кейсы)
 (function () {
   var h = document.documentElement; if (!h.classList.contains('ver3')) return;
-  if (new URLSearchParams(location.search).get('mid') === 'dark') h.classList.add('mid-dark');
+  if (new URLSearchParams(location.search).get('mid') !== 'light') h.classList.add('mid-dark');   // 10.12 поздно: тёмная центральная по умолчанию (её выбор), светлая — ?mid=light
   document.querySelectorAll('[data-v3-href]').forEach(function (a) { a.href = a.getAttribute('data-v3-href'); });
 })();
 
@@ -554,4 +554,17 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
   new MutationObserver(function () { var open = document.documentElement.classList.contains('rv-lock'); if (open) cards.forEach(function (c) { var v = c.querySelector('video'); if (v) v.pause(); }); else layout(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   layout();
+})();
+
+// 10.12 поздно · Д9 карта дилеров: выбор города чипом или точкой на карте. Статусы — заглушка (все свободны), пока нет списка дилеров
+(function () {
+  var dm = document.querySelector('.dm'); if (!dm) return;
+  var city = dm.querySelector('.dm__city');
+  var els = [].slice.call(dm.querySelectorAll('[data-city]'));
+  function pick(n) {
+    els.forEach(function (e) { e.classList.toggle('is-on', e.getAttribute('data-city') === n); });
+    city.textContent = n;
+  }
+  els.forEach(function (e) { e.addEventListener('click', function () { pick(e.getAttribute('data-city')); }); });
+  pick('Казань');
 })();

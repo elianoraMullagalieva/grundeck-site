@@ -1,3 +1,5 @@
+// 10.12 поздно: убраны все покачивания — кольцо плывёт с ровной скоростью, шаг между карточками постоянный;
+// наведение — играет ролик под курсором, кольцо плавно останавливается.
 // 10.12 · Д7 «Объекты и монтаж»: 3D-кольцо роликов — порт её блока red-ring (src/ring.ts) под вертикальные карточки.
 // Кольцо само медленно плывёт, крутится мышью и пальцем, после броска докручивается до ближайшего ролика.
 // Передний ролик играет сам без звука; клик по нему — полноэкранный просмотр со звуком (вьювер в main.js),
@@ -14,7 +16,7 @@
   var GAP = small ? 12 : Math.round(CW * .12);
   var count = n * 3, step = 360 / count;            // 5 роликов × 3: спереди читаются пять, края тают
   var R = Math.round((CW + GAP) / (2 * Math.sin(Math.PI / count)));
-  var speed = 2.2, breath = .2, clearArc = 46, haze = small ? 0 : 12, tilt = -4;
+  var speed = 2.2, clearArc = 46, haze = small ? 0 : 10, tilt = -4;   // 10.12 поздно: без «дыхания» скорости, без наклона за мышью и подъёма карточек — крутится ровно
 
   var host = document.createElement('div'); host.className = 'rlr';
   host.style.height = (CH + 60) + 'px'; host.style.perspective = (small ? 1600 : 2200) + 'px';
@@ -36,8 +38,7 @@
 
   var rot = 0, vel = 0, last = 0, visible = false, snapTarget = null, holdUntil = 0, dragged = false, front = -1;
   var grab = { on: false, x: 0, x0: 0, card: null };
-  var mouse = { tx: 0, ty: 0, x: 0, y: 0 }, hoverIdx = -1, lift = [];
-  for (i = 0; i < count; i++) lift.push(0);
+  var hoverIdx = -1, spin = 1;   // spin: 1 — плывёт, 0 — стоит (плавно гасим при наведении)
 
   function norm(f) { f %= 360; if (f < 0) f += 360; return f; }
   function frontIndex() { var best = 0, bt = 999; for (var i = 0; i < count; i++) { var f = norm(rot + i * step), t = f > 180 ? 360 - f : f; if (t < bt) { bt = t; best = i; } } return best; }
@@ -50,13 +51,14 @@
   }
   function syncVideo() {
     var open = document.documentElement.classList.contains('rv-lock');
-    vids.forEach(function (v, k) { if (v && (k !== front || !visible || open)) v.pause(); });
-    if (front >= 0 && visible && !open) play(front);
+    var on = hoverIdx >= 0 ? hoverIdx : front;   // играет ролик под курсором, без наведения — передний
+    vids.forEach(function (v, k) { if (v && (k !== on || !visible || open)) v.pause(); });
+    if (on >= 0 && visible && !open) play(on);
   }
   function paint() {
-    var view = rot + mouse.x;
+    var view = rot;
     arc.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + view + 'deg)';
-    tiltEl.style.transform = 'rotateX(' + (tilt + mouse.y) + 'deg)';
+    tiltEl.style.transform = 'rotateX(' + tilt + 'deg)';
     for (var i = 0; i < count; i++) {
       var el = cards[i], f = norm(view + i * step), turn = f > 180 ? 360 - f : f;
       if (turn > 92) { el.style.visibility = 'hidden'; continue; }
@@ -64,7 +66,6 @@
       var fade = Math.min(1, Math.max(0, (turn - clearArc) / (92 - clearArc))), soft = fade * fade * (3 - 2 * fade), sink = soft * soft;
       el.style.opacity = String(1 - sink * .98);
       el.style.filter = soft > .02 ? 'blur(' + Math.round(soft * haze) + 'px)' : 'none';
-      el.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + (R - soft * 50 + lift[i]) + 'px)';
     }
   }
   function setFront() {
@@ -87,10 +88,8 @@
         if (Math.abs(vel) > (dragged ? 18 : .5)) { rot += vel * dt; vel *= .94; }
         else if (dragged) { dragged = false; snapTarget = rotFor(frontIndex()); }
         else if (snapTarget !== null) { var d = snapTarget - rot; rot += d * Math.min(1, dt * 7); if (Math.abs(d) < .03) { rot = snapTarget; snapTarget = null; holdUntil = now + 2400; } }
-        else if (now > holdUntil && hoverIdx < 0) rot += speed * (1 + Math.sin(now / 2600) * breath) * dt;
+        else { spin += ((hoverIdx < 0 && now > holdUntil ? 1 : 0) - spin) * Math.min(1, dt * 3); rot += speed * spin * dt; }
       } else if (reduced && snapTarget !== null) { rot = snapTarget; snapTarget = null; }
-      mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 5); mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 5);
-      for (var i = 0; i < count; i++) { var want = i === hoverIdx && !grab.on ? 24 : 0; lift[i] += (want - lift[i]) * Math.min(1, dt * 9); }
       paint(); setFront();
     }
     raf = requestAnimationFrame(tick);
@@ -110,12 +109,9 @@
   host.addEventListener('pointermove', function (e) {
     if (grab.on) { var d = (e.clientX - grab.x) * .2; grab.x = e.clientX; if (Math.abs(e.clientX - grab.x0) > 6) dragged = true; rot += d; vel = d * 60; return; }
     if (!fine) return;
-    var r = host.getBoundingClientRect();
-    mouse.tx = ((e.clientX - r.left) / r.width - .5) * -12;
-    mouse.ty = ((e.clientY - r.top) / r.height - .5) * 5;
     var c = e.target.closest('.rlr__card'), idx = c ? cards.indexOf(c) : -1;
-    if (idx !== hoverIdx) { if (cards[hoverIdx]) cards[hoverIdx].classList.remove('is-hover'); hoverIdx = idx; if (c) c.classList.add('is-hover'); }
-    if (c) { var b = c.getBoundingClientRect(); c.style.setProperty('--gx', ((e.clientX - b.left) / b.width * 100) + '%'); c.style.setProperty('--gy', ((e.clientY - b.top) / b.height * 100) + '%'); }
+    if (idx >= 0 && cards[idx].style.opacity < .6) idx = -1;   // растаявшие по краям не считаем
+    if (idx !== hoverIdx) { if (cards[hoverIdx]) cards[hoverIdx].classList.remove('is-hover'); hoverIdx = idx; if (idx >= 0) cards[idx].classList.add('is-hover'); syncVideo(); }
   });
   function up(e) {
     if (!grab.on) return; grab.on = false;
@@ -127,7 +123,7 @@
     grab.card = null;
   }
   host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
-  host.addEventListener('pointerleave', function () { mouse.tx = 0; mouse.ty = 0; if (cards[hoverIdx]) cards[hoverIdx].classList.remove('is-hover'); hoverIdx = -1; });
+  host.addEventListener('pointerleave', function () { if (cards[hoverIdx]) cards[hoverIdx].classList.remove('is-hover'); hoverIdx = -1; syncVideo(); });
   host.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   var prev = rl.querySelector('.rl__arr--prev'), next = rl.querySelector('.rl__arr--next');
