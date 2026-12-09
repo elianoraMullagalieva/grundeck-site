@@ -5,7 +5,7 @@
 // Пороги и сроки — как на первом экране: Казань от 150 000 ₽ за 1 день, Россия от 300 000 ₽ за 3 дня. ?d3=0 — прежние блоки.
 (function () {
   var root = document.documentElement;
-  if (!root.classList.contains('ver3') || /[?&]d3=0/.test(location.search)) return;
+  if (!root.classList.contains('ver3') || !/[?&]d3=test/.test(location.search)) return; // 10.12: тест направления — только по ?d3=test (её разбор: мелкий капс не зашёл)
 
   // город, x/y на карте (%), км от Казани по прямой, подпись на карте (0 — только точка), подпись слева
   var CITIES = [

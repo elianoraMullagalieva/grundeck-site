@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRÜNDECK · шрифты заголовков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500&family=Geologica:wght@300;400&family=Jost:wght@400&family=Tenor+Sans&family=Montserrat+Alternates:wght@400&family=Tektur:wght@400&family=Oswald:wght@300;400&family=Alumni+Sans:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* 10.12 · доска выбора шрифта заголовков: те же заголовки, что на сайте. 0 — как сейчас. Кликните «Открыть на сайте» — примерка по ?hf=N */
+body{margin:0;background:#f5f5f4;color:#121212;font:400 15px/1.4 Inter,system-ui,sans-serif}
+.in{max-width:1360px;margin:0 auto;padding:56px 40px 80px}
+h1{margin:0 0 6px;font:500 28px/1.1 Inter} .lead{margin:0 0 40px;color:#8c8c8b;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.o{background:#fff;padding:24px 24px 20px;display:flex;flex-direction:column;gap:18px;min-height:300px}
+.o.is-now{box-shadow:inset 0 0 0 1.5px #121212}
+.o__top{display:flex;justify-content:space-between;align-items:center;font:500 13px/1 Inter;color:#8c8c8b}
+.o__n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:999px;background:#121212;color:#fff;font:500 13px/1 Inter}
+.o__h{margin:0;font-size:40px;line-height:1;letter-spacing:-.02em}
+.o__h span{display:block;color:#8c8c8b}
+.o__num{margin:0;font-size:56px;line-height:.95;letter-spacing:-.03em}
+.o__why{margin:auto 0 0;color:#5c5c58;font-size:14px}
+.o a{align-self:flex-start;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#121212;color:#fff;text-decoration:none;font:500 13px/1 Inter}
+.caps .o__h{text-transform:uppercase;letter-spacing:0}
+@media (max-width:899px){.in{padding:32px 16px 56px}.grid{grid-template-columns:1fr}.o__h{font-size:32px}.o__num{font-size:44px}}
+</style></head><body><div class="in">
+<h1>Шрифт заголовков · примерка</h1>
+<p class="lead">Те же заголовки и цифры, что на сайте. Текст, кнопки и подписи остаются как есть, меняются только заголовки. 0 — сейчас (Medeo Sans). Все варианты бесплатные, с кириллицей. Кнопка открывает сайт с этим шрифтом.</p>
+<div class="grid" id="g"></div></div>
+<script>
+var F=[
+ ['Medeo Sans','как сейчас',0,'Спокойный гротеск, ровный и тихий.'],
+ ['Unbounded','широкий геометрический',0,'Широкий и плотный, хорошо держит короткие заголовки и капс.'],
+ ['Geologica','гротеск с характером',0,'Простой, но с острыми окончаниями, звучит технологично.'],
+ ['Jost','геометрия в духе Futura',0,'Круглые буквы, архитектурный и лёгкий.'],
+ ['Tenor Sans','гуманистический, тонкий контраст',0,'Мягче и дороже, ближе к журнальной подаче.'],
+ ['Montserrat Alternates','геометрия с альтернатами',0,'Дизайнерские формы букв, при этом читается просто.'],
+ ['Tektur','капс · технический',1,'Срезанные углы, перекликается со срезом карточек.'],
+ ['Oswald','капс · узкий',1,'Узкий плотный капс, крупно и коротко, как у роликов.'],
+ ['Alumni Sans','капс · узкий тонкий',1,'Высокий узкий капс, лёгкий и графичный.']];
+var g=document.getElementById('g');
+F.forEach(function(f,i){var a=document.createElement('article');a.className='o'+(i?'':' is-now')+(f[2]?' caps':'');
+ a.innerHTML='<div class="o__top"><span class="o__n">'+i+'</span><span>'+f[0]+' · '+f[1]+'</span></div>'+
+ '<p class="o__h" style="font-family:\''+f[0]+'\'">Займите свой город <span>первым</span></p>'+
+ '<p class="o__num" style="font-family:\''+f[0]+'\'">1&nbsp;день · 50&nbsp;000+</p>'+
+ '<p class="o__why">'+f[3]+'</p><a href="index.html?ver=3'+(i?'&hf='+i:'')+'#dealers">Открыть на сайте →</a>';g.appendChild(a)});
+</script></body></html>

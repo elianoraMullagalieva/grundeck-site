@@ -865,3 +865,105 @@ details[open] .dlv__x::after { transform: rotate(0deg); }
 /* 10.12 ночь · «Крутите доску»: заголовок выше (по её разбору) */
 @media (min-width: 900px) { body.s3d-v2 .s3d-pin .s3d__head, .s3d-v2 .s3d__head { margin-top: calc(var(--px) * 16); } }
 @media (max-width: 899px) { body .s3d-pin .s3d__head { margin-top: 6px; } }
+
+/* ── 10.12 · её разбор карточного варианта Д8/Д9 (в ver=3 — по умолчанию). Тест «маршрут и карта» — ?d3=test ── */
+body.dlv-cards .v3-route, body.dmap-cards .v3-map { display: none !important; }
+.br-m { display: none; }
+@media (max-width: 899px) { .br-m { display: inline; } }
+
+/* Доставка: цифры спокойнее, «Под ваш объём» — того же размера, в одну строку */
+.dlv__cards .kc__num, .dlv__cards .kc__num--word { font-size: clamp(2.25rem, 10vw, 2.75rem); line-height: 1; letter-spacing: -0.035em; }
+@media (min-width: 900px) { .dlv__cards .kc__num, .dlv__cards .kc__num--word { font-size: clamp(2.5rem, calc(var(--px) * 48), 4rem); } }
+
+/* Дилеры: карта | «Ваш город» сверху и карточка города снизу — две отдельные карточки */
+.dm { --ind-free: #22a55b; --ind-busy: #e5484d; --ind: var(--ind-free); }
+.dm--sky { --ind-free: #4ea7e6; }
+.dm[data-st="busy"] { --ind: var(--ind-busy); }
+.dm .dm__pick, .dm .dm__card { min-height: 0; }
+.dm__pick .dm__chips { margin-top: 16px; }
+.dm__card { gap: 0; }
+.dm__card .dm__city { margin-top: 24px; }
+.dm__card .dm__text { max-width: 30ch; margin-top: 10px; }
+.dm__card .kc__bot { margin-top: 24px; }
+.dm__card.is-flash { animation: dm-flash .45s ease-out; }
+@keyframes dm-flash { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* квадратный цветной индикатор — единственное место с цветом в интерфейсе */
+.dm__st { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--c-milk); font: 500 13px/1 var(--f-ui); color: var(--c-ink); white-space: nowrap; }
+.dm__st i { width: 9px; height: 9px; border-radius: 2px; background: var(--ind); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ind) 22%, transparent); transition: background-color .25s ease; }
+.dm__legend i.is-free { background: var(--ind-free); box-shadow: none; }
+.dm__legend i.is-busy { background: var(--ind-busy); }
+.dm__pt.is-busy i { background: var(--ind-busy); box-shadow: none; }
+.dm__pt.is-on i { background: var(--ind); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ind) 30%, transparent); }
+.dm__chip.is-busy::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 1.5px; background: var(--ind-busy); vertical-align: 1px; }
+@media (min-width: 900px) {
+  .dm { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto; }
+  .dm__map { grid-row: 1 / 3; }
+  .dm__card .dm__city { margin-top: calc(var(--px) * 28); }
+  .dm__st { height: clamp(28px, calc(var(--px) * 30), 40px); font-size: clamp(13px, calc(var(--px) * 14), 18px); }
+}
+
+/* Фраза от Булата: аватар + реплика вместо безымянной подводки */
+.who { display: flex; align-items: flex-start; gap: 14px; margin: 0; max-width: 30em; }
+.who__ava { position: relative; flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: var(--c-ink); box-shadow: 0 0 0 3px var(--c-list), 0 6px 16px rgba(18,18,18,.14); }
+.who__ava::before { content: attr(data-i); position: absolute; inset: 0; display: grid; place-items: center; font: 500 20px/1 var(--f-display); color: var(--c-list); }
+.who__ava img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.who figcaption { padding-top: 2px; }
+.who__q { margin: 0; font: 400 17px/1.4 var(--f-text); color: var(--c-ink); }
+.who__n { margin: 8px 0 0; font: 500 13px/1 var(--f-ui); color: var(--c-grey); }
+.who__ava--s { width: 28px; height: 28px; margin-right: 10px; box-shadow: none; vertical-align: middle; }
+.who__ava--s::before { font-size: 12px; }
+.rl__kicker { display: inline-flex; align-items: center; }
+.on-dark .who__q { color: var(--c-list); }
+@media (min-width: 900px) {
+  .who { gap: calc(var(--px) * 16); }
+  .who__ava { width: clamp(52px, calc(var(--px) * 60), 84px); height: clamp(52px, calc(var(--px) * 60), 84px); }
+  .who__q { font-size: clamp(17px, calc(var(--px) * 18), 24px); }
+  .who__n { font-size: clamp(13px, calc(var(--px) * 13), 17px); }
+}
+
+/* Мобила: подсказка «листайте» под горизонтальными лентами — пальчик в нашем стиле, исчезает после первого свайпа */
+.swipe { display: none; }
+@media (max-width: 899px) {
+  .swipe { display: flex; align-items: center; gap: 12px; margin-top: 16px; font: 400 14px/1.2 var(--f-ui); color: var(--c-grey); transition: opacity .4s ease, transform .4s ease; }
+  .swipe__ic { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 7px 17px rgba(0,0,0,.09); animation: swipe-go 2.4s ease-in-out infinite; }
+  .swipe__ic img { width: 11px; height: 13px; }
+  .swipe__line { position: relative; flex: 1; max-width: 72px; height: 1px; background: currentColor; opacity: .35; }
+  .swipe__line::after { content: ""; position: absolute; right: -1px; top: -3px; width: 7px; height: 7px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+  .on-dark .swipe { color: rgba(255,255,255,.62); }
+  .swipe.is-gone { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+  body.dock-quiet .dock { transform: translateY(140%); }
+}
+@keyframes swipe-go { 0%, 100% { translate: 0 0; } 40%, 60% { translate: 10px 0; } }
+@media (prefers-reduced-motion: reduce) { .swipe__ic { animation: none; } }
+
+/* ── 10.12 · Д3 «Стресс-тест» как мини-рилсы (ver=3 по умолчанию, прежний вид — ?st=0): вертикальный кадр, полоски прогресса как в сторис,
+   три шага проверки сменяются сами, в конце — итог с квадратным индикатором. Без затемнений на фото: подписи — светлыми плашками ── */
+.st-reels .test__media { aspect-ratio: 9 / 14; }
+.st-reels .test__media img { object-position: var(--fx, 50%) 50%; }
+.st-reels .test:nth-child(1) { --fx: 42%; } .st-reels .test:nth-child(2) { --fx: 44%; } .st-reels .test:nth-child(3) { --fx: 66%; }
+.st-reels .test__media .label { display: none; }
+.reel__top { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 2; display: grid; gap: 10px; }
+.reel__bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.reel__bars i { position: relative; height: 3px; border-radius: 2px; background: rgba(255,255,255,.42); overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.reel__bars i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: left; }
+.reel__who { display: inline-flex; align-items: center; gap: 8px; justify-self: start; height: 32px; padding: 0 12px 0 3px; border-radius: 999px; background: rgba(255,255,255,.92); font: 500 13px/1 var(--f-ui); color: var(--c-ink); }
+.reel__who .who__ava { width: 26px; height: 26px; box-shadow: none; }
+.reel__who .who__ava::before { font-size: 11px; }
+.reel__step { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; font: 500 14px/1 var(--f-ui); color: var(--c-ink); transition: opacity .25s ease, transform .25s ease; }
+.reel__step.is-swap { opacity: 0; transform: translateY(6px); }
+.reel__step i { width: 8px; height: 8px; border-radius: 2px; background: var(--c-ink); }
+.reel__step.is-done { background: var(--c-ink); color: var(--c-list); }
+.reel__step.is-done i { background: var(--c-list); }
+.st-reels .test__media .play { z-index: 2; }
+.st-reels .test__cap { margin-top: 16px; }
+.st-reels .test { width: 74vw; max-width: 300px; }
+@media (min-width: 900px) {
+  .st-reels .test { width: auto; max-width: none; }
+  .st-reels .test__media { aspect-ratio: 9 / 13; }
+  .reel__top { left: calc(var(--px) * 18); right: calc(var(--px) * 18); top: calc(var(--px) * 18); }
+  .reel__step { left: calc(var(--px) * 18); bottom: calc(var(--px) * 18); height: clamp(34px, calc(var(--px) * 38), 52px); font-size: clamp(14px, calc(var(--px) * 15), 20px); }
+  .reel__who { height: clamp(32px, calc(var(--px) * 34), 46px); font-size: clamp(13px, calc(var(--px) * 13), 17px); }
+}
+
+.rl__kicker .who__ava { background: var(--c-list); }
+.rl__kicker .who__ava::before { color: var(--c-ink); }

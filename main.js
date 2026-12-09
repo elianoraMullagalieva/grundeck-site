@@ -554,24 +554,41 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
   layout();
 })();
 
-// 10.12 поздно · Д9 карта дилеров: выбор города чипом или точкой на карте. Статусы — заглушка (все свободны), пока нет списка дилеров
+// 10.12 поздно · Д9 карта дилеров: выбор города чипом или точкой на карте.
+// 10.12 · её правки: отдельная карточка города, квадратный цветной индикатор статуса.
+// Статусы — ЗАГЛУШКА: списка дилеров нет, все города свободны. ?dm=demo — показать «занято» на Москве, Петербурге и Уфе (только для просмотра)
 (function () {
   var dm = document.querySelector('.dm'); if (!dm) return;
-  var city = dm.querySelector('.dm__city');
+  var q = new URLSearchParams(location.search);
+  if (q.get('ind') === 'sky') dm.classList.add('dm--sky');
+  var BUSY = q.get('dm') === 'demo' ? ['Москва', 'Санкт-Петербург', 'Уфа'] : [];
+  var city = dm.querySelector('.dm__city'), st = dm.querySelector('.dm__st span'), txt = dm.querySelector('.dm__text'), go = dm.querySelector('.dm__go span');
   var els = [].slice.call(dm.querySelectorAll('[data-city]'));
-  function pick(n) {
+  els.forEach(function (e) { if (BUSY.indexOf(e.getAttribute('data-city')) > -1) e.classList.add('is-busy'); });
+  function pick(n, scroll) {
+    var busy = BUSY.indexOf(n) > -1;
     els.forEach(function (e) { e.classList.toggle('is-on', e.getAttribute('data-city') === n); });
+    dm.setAttribute('data-st', busy ? 'busy' : 'free');
     city.textContent = n;
+    if (st) st.textContent = busy ? 'Занято' : 'Свободно';
+    if (txt) txt.textContent = busy ? 'Здесь уже работает партнёр GRÜNDECK. Городов не ограничиваем — оставьте заявку, станете следующим.' : 'Партнёра GRÜNDECK здесь пока нет. Займите город первым.';
+    if (go) go.textContent = busy ? 'Оставить заявку' : 'Занять город';
+    var card = dm.querySelector('.dm__card');
+    if (card) { card.classList.remove('is-flash'); void card.offsetWidth; card.classList.add('is-flash'); }
+    // на мобиле карточка под списком — мягко показываем её после выбора
+    if (scroll && card && window.innerWidth < 900) { var r = card.getBoundingClientRect(); if (r.top > window.innerHeight - 120) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
-  els.forEach(function (e) { e.addEventListener('click', function () { pick(e.getAttribute('data-city')); }); });
+  els.forEach(function (e) { e.addEventListener('click', function () { pick(e.getAttribute('data-city'), true); }); });
   pick('Казань');
 })();
 
 // 10.12 поздно · Д8/Д9: по умолчанию — по её макетам Figma; первые карточные наброски — ?dlv=cards, ?dmap=cards
 (function () {
   var q = new URLSearchParams(location.search);
-  if (q.get('dlv') === 'cards') document.body.classList.add('dlv-cards');
-  if (q.get('dmap') === 'cards') document.body.classList.add('dmap-cards');
+  // 10.12 · её выбор: в ver=3 карточный вариант — по умолчанию (?d3=0 или ?dlv=fig / ?dmap=fig — по фреймам 08.12, ?d3=test — тест «маршрут и карта»)
+  var v3cards = document.documentElement.classList.contains('ver3') && !q.get('d3');
+  if (q.get('dlv') === 'cards' || (v3cards && q.get('dlv') !== 'fig')) document.body.classList.add('dlv-cards');
+  if (q.get('dmap') === 'cards' || (v3cards && q.get('dmap') !== 'fig')) document.body.classList.add('dmap-cards');
 })();
 
 // 10.12 ночь · КВАДРАТНАЯ версия (?ver=2, класс html.sq): всё, что было пилюлей или кругом (кнопки, теги, сегменты, свотчи, круглые кнопки),
@@ -596,4 +613,81 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); });
+})();
+
+// 10.12 · мобила: под каждой горизонтальной лентой — подсказка «листайте» с пальчиком; прячется после первого свайпа
+(function () {
+  if (window.innerWidth >= 900) return;
+  [].forEach.call(document.querySelectorAll('.hscroll'), function (el) {
+    if (!el.offsetParent || el.scrollWidth <= el.clientWidth + 8) return;
+    var h = document.createElement('p');
+    h.className = 'swipe'; h.setAttribute('aria-hidden', 'true');
+    h.innerHTML = '<span class="swipe__ic"><img src="assets/finger.svg" alt="" width="9" height="11"></span><span>Листайте</span><span class="swipe__line"></span>';
+    var after = el.nextElementSibling && el.nextElementSibling.classList.contains('dots') ? el.nextElementSibling : el;
+    after.parentNode.insertBefore(h, after.nextSibling);
+    el.addEventListener('scroll', function () { if (el.scrollLeft > 24) h.classList.add('is-gone'); }, { passive: true });
+  });
+})();
+
+// 10.12 · мобила: нижняя кнопка «Стать дилером» прячется, пока на экране карточка города со своей кнопкой — не налезают друг на друга
+(function () {
+  var t = document.querySelector('.dm__card'); if (!t || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { document.body.classList.toggle('dock-quiet', es[0].isIntersecting); }, { threshold: 0.05 }).observe(t);
+})();
+
+// 10.12 · примерка шрифта заголовков на её экранах: ?hf=1…8 (0 или без параметра — как сейчас, Medeo Sans). Доска со всеми — fonts-board.html
+(function () {
+  var F = [null,
+    ['Unbounded', 'Unbounded:wght@400;500', 0],
+    ['Geologica', 'Geologica:wght@300;400;500', 0],
+    ['Jost', 'Jost:wght@400;500', 0],
+    ['Tenor Sans', 'Tenor+Sans', 0],
+    ['Montserrat Alternates', 'Montserrat+Alternates:wght@400;500', 0],
+    ['Tektur', 'Tektur:wght@400;500', 1],
+    ['Oswald', 'Oswald:wght@300;400;500', 1],
+    ['Alumni Sans', 'Alumni+Sans:wght@400;500;600', 1]];
+  var m = location.search.match(/[?&]hf=(\d)/); if (!m || !F[+m[1]]) return;
+  var f = F[+m[1]];
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[1] + '&display=swap'; document.head.appendChild(l);
+  var st = document.createElement('style');
+  st.textContent = '.h2,.h1,.hero__title,.kc__num,.dm__city,.dlv__t{font-family:"' + f[0] + '",var(--f-display)!important}' + (f[2] ? '.h2{text-transform:uppercase;letter-spacing:0!important}' : '');
+  document.head.appendChild(st);
+  document.documentElement.classList.add('hf-' + m[1]);
+})();
+
+// 10.12 · Д3 «Стресс-тест» как мини-рилсы (ver=3 по умолчанию; ?st=0 — прежние карточки). Шаги — из подписей тестов, итог — как в тексте карточки
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('ver3') || /[?&]st=0/.test(location.search)) return;
+  var list = document.querySelector('.d3__list'); if (!list) return;
+  var STEPS = [['Проливаем вино', 'Вытираем', 'Пятна нет'], ['Льём кипяток', 'Ждём минуту', 'Ни пятен, ни вздутия'], ['Царапаем ключом', 'С нажимом', 'Следов нет']];
+  var AVA = '<span class="who__ava" data-i="Б"><img src="assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy" onerror="this.remove()"></span>';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('st-reels');
+  [].forEach.call(list.querySelectorAll('.test'), function (t, k) {
+    var steps = STEPS[k]; if (!steps) return;
+    var media = t.querySelector('.test__media');
+    var top = document.createElement('div'); top.className = 'reel__top'; top.setAttribute('aria-hidden', 'true');
+    top.innerHTML = '<span class="reel__bars"><i></i><i></i><i></i></span><span class="reel__who">' + AVA + 'Тест ' + (k + 1) + ' из 3</span>';
+    var step = document.createElement('span'); step.className = 'reel__step'; step.setAttribute('aria-hidden', 'true');
+    media.appendChild(top); media.appendChild(step);
+    var bars = top.querySelectorAll('.reel__bars i');
+    var i = 0, t0 = 0, raf = 0, on = false, DUR = 1900;
+    function show(n) {
+      step.classList.add('is-swap');
+      setTimeout(function () { step.innerHTML = '<i></i>' + steps[n]; step.classList.toggle('is-done', n === 2); step.classList.remove('is-swap'); }, reduce ? 0 : 180);
+    }
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / (i === 2 ? DUR * 1.6 : DUR));
+      [].forEach.call(bars, function (b, j) { b.style.setProperty('--p', j < i ? 1 : j === i ? p : 0); });
+      if (p >= 1) { i = (i + 1) % 3; t0 = ts; if (i === 0) [].forEach.call(bars, function (b) { b.style.setProperty('--p', 0); }); show(i); }
+      if (on) raf = requestAnimationFrame(frame);
+    }
+    show(0);
+    if (reduce) { [].forEach.call(bars, function (b) { b.style.setProperty('--p', 1); }); show(2); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) { t0 = 0; raf = requestAnimationFrame(frame); }
+    }, { threshold: 0.4 }).observe(t);
+  });
 })();

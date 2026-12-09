@@ -125,15 +125,15 @@ body.mp-on .v3-map { display: grid; }
 
 /* ───────── Д2 «Поставщик» · чистка по её разбору ───────── */
 /* чёрные таблетки «Казань | в наличии», «Крепёж | скрытый» → тихий капс, как «Второе поколение · Склад в Казани» */
-.ver3 .d2k .k-pair { height: auto; padding: 0; gap: 6px; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+.ver3.d3t .d2k .k-pair { height: auto; padding: 0; gap: 6px; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey) !important; }
-.ver3 .d2k .k-pair b { height: auto; padding: 0; background: none !important; color: var(--c-ink) !important; font-weight: 500; }
-.ver3 .d2k .k-pair b::before { content: "·"; margin-right: 6px; color: var(--c-grey); font-weight: 400; }
-.ver3.mid-dark .d2k .kc--ink .k-pair, .ver3 .d2k .kc--photo .k-pair { color: rgba(255, 255, 255, .62) !important; }
-.ver3.mid-dark .d2k .kc--ink .k-pair b, .ver3 .d2k .kc--photo .k-pair b { color: #fff !important; }
-.ver3.mid-dark .d2k .kc--ink .k-pair b::before, .ver3 .d2k .kc--photo .k-pair b::before { color: rgba(255, 255, 255, .5); }
+.ver3.d3t .d2k .k-pair b { height: auto; padding: 0; background: none !important; color: var(--c-ink) !important; font-weight: 500; }
+.ver3.d3t .d2k .k-pair b::before { content: "·"; margin-right: 6px; color: var(--c-grey); font-weight: 400; }
+.ver3.d3t.mid-dark .d2k .kc--ink .k-pair, .ver3.d3t .d2k .kc--photo .k-pair { color: rgba(255, 255, 255, .62) !important; }
+.ver3.d3t.mid-dark .d2k .kc--ink .k-pair b, .ver3.d3t .d2k .kc--photo .k-pair b { color: #fff !important; }
+.ver3.d3t.mid-dark .d2k .kc--ink .k-pair b::before, .ver3.d3t .d2k .kc--photo .k-pair b::before { color: rgba(255, 255, 255, .5); }
 /* стекло тоньше: меньше размытия и плотности */
-.ver3 .d2k .k-tag--glass { background: rgba(255, 255, 255, .1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24) !important; -webkit-backdrop-filter: blur(4px) !important; backdrop-filter: blur(4px) !important; }
+.ver3.d3t .d2k .k-tag--glass { background: rgba(255, 255, 255, .1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24) !important; -webkit-backdrop-filter: blur(4px) !important; backdrop-filter: blur(4px) !important; }
 .ver3 .kc__in .k-case { background: rgba(18, 18, 18, .2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
 /* «Террасы · Крыльца · Бассейны» — без вертикальных палочек */
 .ver3 .k-seg em { border-left: 0 !important; padding-left: 0 !important; }
