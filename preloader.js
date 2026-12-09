@@ -2,7 +2,7 @@
 // 09.12 ночь · Прелоадер GRÜNDECK: счётчик честный — фото первого экрана, вырезка дома и шрифт; минимум 1,8 с, максимум 4,5 с.
 (function () {
   var root = document.documentElement, pl = document.querySelector('.pl');
-  if (!pl || !root.classList.contains('pl-on')) return;
+  if (!pl || !root.classList.contains('pl-on') || root.classList.contains('pl-flip')) return;   // 10.12: по умолчанию работает plflip.js, доска — ?pl=board
   var C = [
     { n: 'Орех', dk: '#6c5541', core: '#5e4a3a', sw: '#8d745d' },
     { n: 'Шоколад', dk: '#4f4136', core: '#4a3d33', sw: '#6d5b4d' },
