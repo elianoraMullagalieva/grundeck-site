@@ -125,8 +125,9 @@
         }
       }
       if (s3d && getComputedStyle(s3d).display !== 'none') {
-        var sTop = top(s3d);
-        if (Math.abs(y - sTop) > 2 && Math.abs(y - sTop) < vh * 0.28) return glide(sTop);
+        var pinEl = s3d.closest('[data-s3d-pin]');
+        var sTop = top(pinEl && !body.classList.contains('no-pin') ? pinEl : s3d);
+        if (y < sTop - 2 && sTop - y < vh * 0.45) return glide(sTop);   // 09.12 поздно: подъезжаем к 3D, если до него меньше половины экрана
       }
     }
     addEventListener('scroll', function () {
@@ -324,6 +325,22 @@
   new IntersectionObserver(function (es) {
     if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
   }, { threshold: 0.35 }).observe(v);
+})();
+
+// 09.12 поздно · калькулятор: поле ИНН скрыто, ?inn=1 — вернуть
+if (new URLSearchParams(location.search).get('inn') === '1') document.body.classList.add('show-inn');
+
+// 09.12 поздно · 3D-образцы: пока блок закреплён, прокрутка докручивает доску. ?pin=0 — без закрепления
+(function () {
+  var pin = document.querySelector('[data-s3d-pin]'), stage = document.querySelector('[data-board3d]');
+  if (!pin || !stage) return;
+  if (new URLSearchParams(location.search).get('pin') === '0') { document.body.classList.add('no-pin'); return; }
+  var lastY = scrollY;
+  addEventListener('scroll', function () {
+    var y = scrollY, d = y - lastY; lastY = y;
+    var r = pin.getBoundingClientRect();
+    if (r.top <= 0 && r.bottom >= innerHeight && d) stage.dispatchEvent(new CustomEvent('board3d:spin', { detail: Math.abs(d) * 0.004 }));
+  }, { passive: true });
 })();
 
 // 09.12 поздно · Д7: ролики открываются прямо на сайте — листаются свайпом, стрелками и клавишами, звук по клику

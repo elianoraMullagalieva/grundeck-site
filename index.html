@@ -13,6 +13,9 @@
 <link rel="stylesheet" href="components.css?v=0912p">
 <link rel="stylesheet" href="styles.css?v=0912p">
 <link rel="stylesheet" href="blocks.css?v=0912p">
+<link rel="stylesheet" href="v2.css?v=0912p">
+<!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: оттенки фото первого экрана + микроэлементы из cards-kit.html. Без параметра — версия 1 как была -->
+<script>if(/[?&]ver=2/.test(location.search))document.documentElement.classList.add('ver2','pal-sky')</script>
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
 <script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912p';document.head.appendChild(b)})(document.documentElement)</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
@@ -225,6 +228,34 @@
       <article class="slice d2c d2c--warranty"><div class="slice__bg"></div><p class="d2c__big"><span data-count="15">15</span> лет</p><p class="d2c__cap">гарантии на&nbsp;материал</p><p class="d2c__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит&nbsp;цвет</p><i class="slice__mark" aria-hidden="true"></i></article>
       <article class="slice d2c d2c--photo d2c--photo2"><div class="slice__bg"><img src="assets/blocks/d2-closeup-v4.jpg" alt="" loading="lazy"></div><a class="label d2c__tag" href="#company">Склад · о&nbsp;компании <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><!-- 09.12: здесь будет фото склада в Казани (генерация после «да»); до 09.12 тут был дом с бассейном --><p class="d2c__big"><span data-count="5000" data-suffix="+">5&nbsp;000+</span></p><p class="d2c__cap">м² на&nbsp;складе в&nbsp;Казани</p><p class="d2c__sub">Всё в&nbsp;наличии, без&nbsp;предзаказа</p><i class="slice__mark" aria-hidden="true"></i></article>
     </div>
+    <!-- ВЕРСИЯ 2 (?ver=2) · Д2 «Поставщик» на микроэлементах cards-kit: тег и пилюля-пара сверху, пин и круглая кнопка снизу, фото — карточка в карточке.
+         Проценты 50/30/20 и «скрытый крепёж» — заглушки до ответа клиента -->
+    <div class="d2k hscroll">
+      <article class="kc">
+        <div class="kc__top"><span class="k-tag">О&nbsp;компании</span><span class="k-glyph k-glyph--dots" aria-hidden="true"><i></i><i></i></span></div>
+        <p class="kc__num"><span data-count="8">8</span> лет</p>
+        <p class="kc__sub">на&nbsp;рынке ДПК</p>
+        <a class="kc__in" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1" style="background-image:url(assets/blocks/d2-house.jpg)">
+          <span class="k-pin"><svg aria-hidden="true"><use href="#i-pin"/></svg>Объекты<small>Кейсы с&nbsp;фото</small></span>
+          <span class="k-btn k-btn--glass"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </article>
+      <article class="kc kc--ink">
+        <div class="kc__top"><span class="k-tag k-tag--glass">Монтаж</span><span class="k-pair k-pair--glass">Крепёж <b>скрытый</b></span></div>
+        <p class="kc__num"><span data-count="50000" data-suffix="+">50&nbsp;000+</span></p>
+        <p class="kc__sub">м² смонтировано</p>
+        <div class="kc__fill">
+          <div class="k-seg"><span><em>Террасы 50%</em></span><span><em>Крыльца 30%</em></span><span><em>Бассейны 20%</em></span></div>
+          <div class="kc__bot"><span class="k-stack"><i style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i style="background-image:url(assets/cat/sw-ash.jpg)"></i><em>4&nbsp;цвета</em></span><a class="k-btn k-btn--white" href="#catalog" aria-label="К цветам доски"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="kc kc--photo" style="background-image:url(assets/blocks/d2-closeup-v4.jpg)">
+        <div class="kc__top"><span class="k-tag k-tag--glass">Склад</span><span class="k-pair k-pair--glass">Казань <b>в&nbsp;наличии</b></span></div>
+        <p class="kc__num"><span data-count="5000" data-suffix="+">5&nbsp;000+</span></p>
+        <p class="kc__sub">м² на&nbsp;складе в&nbsp;Казани</p>
+        <div class="kc__bot"><span class="k-pin"><svg aria-hidden="true"><use href="#i-pin"/></svg>Без предзаказа<small>по&nbsp;Казани за&nbsp;1&nbsp;день</small></span><span class="k-tipwrap"><span class="k-tip">О&nbsp;компании</span><a class="k-btn k-btn--white" href="#company" aria-label="О компании"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></span></div>
+      </article>
+    </div>
     <div class="dots d2__dots" id="d2-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
 
     <div class="d2__media">
@@ -299,6 +330,8 @@
 </section>
 
 <!-- Образцы · 3D-доска во весь экран · 08.12 вечер. Профиль 22×142, 4 цвета, 3 вида света. Код — assets/board3d.js -->
+<!-- 09.12 поздно: блок закрепляется — обёртка выше экрана, сам блок sticky на высоту экрана; пока закреплён, прокрутка поворачивает доску. ?pin=0 — как раньше -->
+<div class="s3d-pin" data-s3d-pin>
 <section class="s3d" id="samples" aria-labelledby="s3d-title">
   <div class="s3d__stage" data-board3d aria-label="3D-образец доски GRÜNDECK: потяните, чтобы повернуть" role="img">
     <img class="s3d__poster" src="assets/blocks/d4-board.jpg" alt="" aria-hidden="true">
@@ -345,6 +378,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <!-- Д4 · Продукт · шторка «Что будет через 5 лет» из КП. Figma 374:3612 / 374:3696 — как черновик, вёрстка по фирменному стилю -->
 <section class="block d4" id="catalog" aria-labelledby="d4-title">
@@ -382,7 +416,7 @@
         <div class="d4__foot">
           <div class="s3d__group">
             <p class="cap">Цвет · <b data-gen-name>Графит</b></p>
-            <div class="cpick cpick--s" role="group" aria-label="Цвет доски" data-cpick="d4">
+            <div class="cpick" role="group" aria-label="Цвет доски" data-cpick="d4"><!-- 09.12 поздно: компонент «Выбор цвета» Figma 267:665 — у каждого свотча своя подпись, общая «Цвет · …» скрыта (до этого cpick--s без подписей) -->
               <button type="button" data-c="walnut" data-n="Орех" aria-pressed="false"><img src="assets/cat/sw-walnut.jpg" alt="" width="240" height="240" loading="lazy"><span>Орех</span></button>
               <button type="button" data-c="chocolate" data-n="Шоколад" aria-pressed="false"><img src="assets/cat/sw-chocolate.jpg" alt="" width="240" height="240" loading="lazy"><span>Шоколад</span></button>
               <button type="button" data-c="graphite" data-n="Графит" aria-pressed="true"><img src="assets/cat/sw-graphite.jpg" alt="" width="240" height="240" loading="lazy"><span>Графит</span></button>
@@ -462,6 +496,7 @@
           </div>
           <div class="range__ticks" aria-hidden="true"><span>50 тыс.</span><span>200 тыс.</span><span>350 тыс.</span><span>500 тыс.</span></div>
         </div>
+        <!-- 09.12 поздно: ИНН в калькуляторе скрыт — на расчёт не влияет, только тормозит. Архив ?inn=1 -->
         <label class="field d6__inn"><span class="cap">ИНН компании&nbsp;— необязательно</span><input type="text" inputmode="numeric" placeholder="Подставим название и&nbsp;город" maxlength="12" autocomplete="off"></label>
       </div>
       <article class="slice d6__card">

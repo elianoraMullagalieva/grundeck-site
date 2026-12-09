@@ -560,3 +560,24 @@ html.rv-lock, html.rv-lock body { overflow: hidden; }
 
 /* 09.12 поздно · Д4: подпись «Цвет · …» и образцы — по левому краю, как весь текст колонки (центрирование из .s3d-v2 сюда не тянем) */
 .d4 .s3d__group { justify-items: start; }
+.d4 .s3d__group > .cap { display: none; }   /* компонент «Выбор цвета» (Figma 267:665): подпись у каждого свотча, общая не нужна */
+
+/* 09.12 поздно · 3D-образцы: блок ровно по высоте экрана и закрепляется на 60% экрана прокрутки — можно спокойно покрутить.
+   Телефон: доска растягивается на свободное место, всё помещается в один экран. ?pin=0 — без закрепления */
+.s3d-pin { position: relative; height: calc(100svh + 60svh); }
+.s3d-pin > .s3d { position: sticky; top: 0; height: 100svh; min-height: 560px; }
+@media (max-width: 899px) {
+  .s3d-pin > .s3d { padding-bottom: 92px; }   /* место под плавающую кнопку «Позвонить или написать» */
+  .s3d-pin .s3d__stage { flex: 1 1 auto; height: auto; min-height: 220px; }
+  .s3d-pin .s3d__head { margin-top: 18px; }
+  .s3d-pin .s3d__lead { margin-top: 8px; }
+  .s3d-pin .s3d__bar { margin-top: 12px; gap: 14px; }
+}
+@media (min-width: 900px) { .s3d-pin > .s3d { height: 100svh; min-height: 600px; max-height: none; } }
+.no-pin .s3d-pin { height: auto; }
+.no-pin .s3d-pin > .s3d { position: relative; }
+@media (max-width: 899px) { .no-pin .s3d-pin > .s3d { height: auto; min-height: 0; } .no-pin .s3d-pin .s3d__stage { flex: none; height: 56svh; } }
+@media (min-width: 900px) { .no-pin .s3d-pin > .s3d { height: clamp(680px, 100svh, 1240px); } }
+.s3d-v2 .s3d__bar > .s3d__group:nth-child(2) { justify-items: start; }   /* «Свет» — над кнопками слева, не по центру */
+.s3d .s3d__group > .cap:has([data-s3d-name]) { display: none; }          /* как в компоненте «Выбор цвета» 267:665: подпись у каждого свотча */
+body:not(.show-inn) .d6__inn { display: none; }   /* 09.12 поздно: ИНН в калькуляторе не нужен для расчёта; ?inn=1 — вернуть */

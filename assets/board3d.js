@@ -111,6 +111,8 @@ async function boot(root, ui) {
   let target = LIGHTS.day;
   const cur = { sun: new THREE.Vector3(...target.sun), sc: new THREE.Color(target.sc), si: target.si, hs: new THREE.Color(target.hs), hg: new THREE.Color(target.hg), hi: target.hi, env: target.env, sh: target.sh };
   let spin = 0;
+  // 09.12 поздно: прокрутка, пока блок закреплён, докручивает доску (событие шлёт main.js)
+  root.addEventListener('board3d:spin', (e) => { spin += e.detail; if (typeof kick === 'function') kick(); });
   function setColor(key) {
     const t = textures(key);
     sideMat.map = t.map; sideMat.bumpMap = bump; sideMat.needsUpdate = true;

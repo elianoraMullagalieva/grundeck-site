@@ -1,0 +1,76 @@
+/* ВЕРСИЯ 2 · 09.12 поздно · ?ver=2
+   Оттенки фото первого экрана (html.pal-sky) + микроэлементы из cards-kit.html: тег, пилюля-пара, пин, стопка, сегментная шкала,
+   круглая кнопка, подсказка. Префикс k- — чтобы не задеть компоненты версии 1 (.seg, .tag и т. п.). */
+
+.d2k { display: none; }
+.ver2 .d2 .d2__cards, .ver2 .d2 .d2__dots { display: none; }
+.ver2 .d2k { display: flex; margin-top: 40px; }
+
+/* карточка */
+.kc { position: relative; display: flex; flex-direction: column; width: 82%; min-height: 440px; padding: 16px; border-radius: var(--r-card); background: var(--c-list); color: var(--c-ink); overflow: hidden; }
+.kc--ink { background: var(--c-ink); color: var(--c-list); }
+.kc--photo { color: var(--c-list); background: var(--c-ink) center / cover no-repeat; }
+.kc__top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.kc__num { margin-top: 24px; font: 400 clamp(3rem, 14vw, 4rem)/0.92 var(--f-display); letter-spacing: -0.04em; }
+.kc__sub { margin-top: 6px; font: var(--t-text); color: var(--c-grey); }
+.kc--ink .kc__sub, .kc--photo .kc__sub { color: rgba(255,255,255,.72); }
+.kc__in { position: relative; display: block; margin: auto -8px -8px; height: 230px; border-radius: calc(var(--r-card) - 8px); background: center 40% / cover no-repeat; overflow: hidden; }   /* карточка в карточке: отступ 8, радиус внешний − 8 */
+.kc__in .k-pin { position: absolute; left: 14px; top: 14px; }        /* пин — в углу на тёмном небе */
+.kc__in .k-btn { position: absolute; right: 10px; bottom: 10px; }
+.kc__fill { margin-top: auto; display: grid; gap: 22px; }
+.kc__bot { position: relative; z-index: 2; margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+
+/* тег и пилюля-пара */
+.k-tag { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--c-ink); color: var(--c-list); font: 500 12px/1 var(--f-ui); white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(18,18,18,.18); }
+.k-tag--glass, .k-pair--glass { background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.k-pair { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 2px 2px 2px 10px; border-radius: 999px; background: var(--c-ink); color: rgba(255,255,255,.7); font: 500 11px/1 var(--f-ui); white-space: nowrap; }
+.k-pair b { display: grid; place-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--c-list); color: var(--c-ink); font-weight: 500; }
+
+/* глиф-намёк: квадратики, не точки */
+.k-glyph { display: inline-flex; gap: 3px; align-items: end; height: 12px; color: var(--c-grey); }
+.k-glyph i { width: 3px; border-radius: 1px; background: currentColor; }
+.k-glyph--dots i { width: 4px; height: 4px; }
+
+/* пин */
+.k-pin { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; color: var(--c-list); font: 500 13px/1.25 var(--f-ui); }
+.k-pin svg { width: 13px; height: 13px; margin-top: 2px; --pin-dot: var(--c-ink); }
+.k-pin small { grid-column: 2; font: 400 12px/1.25 var(--f-ui); color: rgba(255,255,255,.72); }
+
+/* круглая кнопка */
+.k-btn { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--c-ink); color: var(--c-list); transition: transform .25s ease-out; }
+.k-btn .btn__arrow { --aw: 13px; }
+.k-btn--white { background: var(--c-list); color: var(--c-ink); }
+.k-btn--glass { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--c-list); }
+a:hover > .k-btn, a.k-btn:hover, .kc__in:hover .k-btn { transform: scale(1.06); }
+
+/* подсказка над кнопкой */
+.k-tipwrap { display: grid; justify-items: end; gap: 8px; }
+.k-tip { position: relative; padding: 5px 8px; border-radius: 6px; background: var(--c-list); color: var(--c-ink); font: 500 11px/1 var(--f-ui); white-space: nowrap; box-shadow: 0 2px 8px rgba(18,18,18,.14); }
+.k-tip::after { content: ""; position: absolute; right: 14px; bottom: -4px; width: 8px; height: 8px; background: inherit; border-radius: 1px; transform: rotate(45deg); }
+
+/* стопка образцов */
+.k-stack { display: flex; align-items: center; }
+.k-stack i { width: 30px; height: 30px; border-radius: 50%; background-size: cover; box-shadow: 0 0 0 2.5px var(--ring, var(--c-ink)); }
+.k-stack i + i { margin-left: -9px; }
+.k-stack em { margin-left: 8px; font: 400 12px/1 var(--f-ui); font-style: normal; color: rgba(255,255,255,.55); }
+
+/* сегментная шкала */
+.k-seg { display: grid; grid-template-columns: 5fr 3fr 2fr; gap: 3px; padding-top: 22px; }
+.k-seg span { position: relative; height: 6px; border-radius: 999px; background: var(--c-list); }
+.k-seg span:nth-child(2) { background: rgba(255,255,255,.45); }
+.k-seg span:nth-child(3) { background: rgba(255,255,255,.14); }
+.k-seg em { position: absolute; left: 0; bottom: 12px; padding: 0 0 2px 6px; border-left: 1px solid rgba(255,255,255,.18); font: 400 11px/1 var(--f-ui); font-style: normal; color: rgba(255,255,255,.55); white-space: nowrap; }
+
+@media (min-width: 900px) {
+  .ver2 .d2k { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: calc(var(--px) * 44) 0 0; padding: 0; overflow: visible; }
+  .kc { width: auto; min-height: clamp(440px, calc(var(--px) * 500), 700px); padding: calc(var(--px) * 20); }
+  .kc__num { margin-top: calc(var(--px) * 28); font-size: clamp(3.5rem, calc(var(--px) * 72), 6rem); }
+  .kc__in { height: clamp(220px, calc(var(--px) * 260), 360px); margin: auto calc(var(--px) * -12) calc(var(--px) * -12); }
+  .k-tag, .k-pair { height: clamp(26px, calc(var(--px) * 28), 38px); font-size: clamp(12px, calc(var(--px) * 13), 17px); }
+  .k-pair b { height: calc(100% - 4px); }
+  .k-pin { font-size: clamp(13px, calc(var(--px) * 14), 19px); }
+  .k-pin small { font-size: clamp(12px, calc(var(--px) * 13), 17px); }
+  .k-btn { width: clamp(40px, calc(var(--px) * 44), 60px); height: clamp(40px, calc(var(--px) * 44), 60px); }
+  .k-stack i { width: clamp(30px, calc(var(--px) * 32), 44px); height: clamp(30px, calc(var(--px) * 32), 44px); }
+  .k-seg em, .k-stack em { font-size: clamp(11px, calc(var(--px) * 12), 16px); }
+}
