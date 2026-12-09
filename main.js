@@ -476,6 +476,13 @@ if (new URLSearchParams(location.search).get('inn') === '1') document.body.class
 // 09.12 поздно · Д2: большая плашка кейса вместо пилюли — ?case=card (архив)
 if (new URLSearchParams(location.search).get('case') === 'card') document.body.classList.add('case-card');
 
+// 10.12 · версия 3, «Поставщик»: центральная карточка светлая, тёмная — ?mid=dark; «Объекты» ведут на кейс Шигали (в v2 — на все кейсы)
+(function () {
+  var h = document.documentElement; if (!h.classList.contains('ver3')) return;
+  if (new URLSearchParams(location.search).get('mid') === 'dark') h.classList.add('mid-dark');
+  document.querySelectorAll('[data-v3-href]').forEach(function (a) { a.href = a.getAttribute('data-v3-href'); });
+})();
+
 // 09.12 ночь · палитра из фото первого экрана: ?pal=sky
 if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');
 

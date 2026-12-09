@@ -77,3 +77,40 @@ a:hover > .k-btn, a.k-btn:hover, .kc__in:hover .k-btn { transform: scale(1.06); 
 
 /* 09.12 ночь · пин в стиле iOS (SF «mappin»): круглая головка, тонкая игла, чуть крупнее и легче прежнего */
 .k-pin svg { width: 14px; height: 14px; margin-top: 1px; }
+
+/* ── 10.12 · ВЕРСИЯ 3 · «Поставщик» по её разбору ──
+   фон блока — Молоко F5F5F4 (как в макете, карточки контрастнее); центральная карточка светлая (?mid=dark — тёмная);
+   «О компании» — тонкий контурный тег вместо чёрной плашки, без точек-глифа и без подсказки над кнопкой (перегруз);
+   «Объекты» — круглое превью кейса Шигали вместо пина, фото — тот же объект; локация — базовая метка-капля */
+.ver3 .d2 { background: var(--c-milk); }
+.ver3 .d2k .k-glyph, .ver3 .d2k .k-tip { display: none; }
+.ver3 .d2k .kc:first-child .k-tag { background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 1px rgba(18,18,18,.16); }
+.k-case, .k-pin__base { display: none; }
+.ver3 .k-pin__base { display: block; }
+.ver3 .k-pin svg:not(.k-pin__base) { display: none; }
+.ver3 .kc__in { background-image: url(assets/blocks/d2-shigali.jpg) !important; background-position: center 62% !important; }
+.ver3 .kc__in .k-pin { display: none; }
+.ver3 .kc__in .k-case { position: absolute; left: 12px; top: 12px; display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; padding: 4px 14px 4px 4px; border-radius: 999px;
+  background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--c-list); }
+.ver3 .k-case img { grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.ver3 .k-case b { font: 500 13px/1.15 var(--f-ui); }
+.ver3 .k-case small { font: 400 12px/1.2 var(--f-ui); color: rgba(255,255,255,.72); }
+/* светлая центральная */
+.ver3:not(.mid-dark) .d2k .kc--ink { background: var(--c-list); color: var(--c-ink); }
+.ver3:not(.mid-dark) .d2k .kc--ink .kc__sub { color: var(--c-grey); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-tag--glass { background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 1px rgba(18,18,18,.16); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-pair--glass { background: var(--c-milk); color: var(--c-grey); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-pair b { background: var(--c-ink); color: var(--c-list); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-seg span:nth-child(1) { background: var(--c-ink); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-seg span:nth-child(2) { background: rgba(18,18,18,.4); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-seg span:nth-child(3) { background: rgba(18,18,18,.12); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-seg em { color: var(--c-grey); border-left-color: rgba(18,18,18,.16); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-stack i { --ring: var(--c-list); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-stack em { color: var(--c-grey); }
+.ver3:not(.mid-dark) .d2k .kc--ink .k-btn--white { background: var(--c-ink); color: var(--c-list); }
+@media (min-width: 900px) {
+  .ver3 .kc__in .k-case { left: calc(var(--px) * 14); top: calc(var(--px) * 14); }
+  .ver3 .k-case img { width: clamp(36px, calc(var(--px) * 40), 54px); height: clamp(36px, calc(var(--px) * 40), 54px); }
+  .ver3 .k-case b { font-size: clamp(13px, calc(var(--px) * 14), 19px); }
+  .ver3 .k-case small { font-size: clamp(12px, calc(var(--px) * 13), 17px); }
+}
