@@ -113,6 +113,23 @@ body{margin:0;background:#ebebea;color:#121212;font:400 15px/1.45 "Medeo Sans",I
 .p3-over b{display:block;font:800 9cqw/.8 "Medeo Sans";letter-spacing:-.05em}
 .p3-over small{font:500 1.4cqw/1.2 "Medeo Sans";opacity:.8}
 
+/* 2 · фактура только в кадре */
+.is-old{display:none}.show-old .is-old{display:block}
+.p2b-hero{position:absolute;inset:0;background:#141412;color:#fff}
+.p2b-hero>.ph{position:absolute;inset:0}
+.p2b-bar{position:absolute;left:0;right:0;height:7cqw;background:#0b0b0a;z-index:1}.p2b-bar.t{top:0}.p2b-bar.b{bottom:0}
+.p2b-top{position:absolute;left:3cqw;right:3cqw;top:2.2cqw;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.p2b-h{position:absolute;left:3cqw;bottom:10cqw;margin:0;max-width:44cqw;font:500 4.6cqw/1 "Medeo Sans";letter-spacing:-.03em;z-index:2}
+.p2b-sw{position:absolute;left:3cqw;bottom:2.2cqw;display:flex;gap:.6cqw;align-items:center;z-index:2}
+.p2b-sw i{width:2.6cqw;height:2.6cqw;border-radius:.5cqw}.p2b-sw span{margin-left:.6cqw;font:500 1.2cqw/1 "Medeo Sans";opacity:.7}
+.p2b-sup{position:absolute;inset:0;background:#f5f5f4;padding:3cqw;display:grid;grid-template-columns:1.35fr 1fr;gap:3cqw}
+.p2b-shot{position:relative;border-radius:1.6cqw}
+.p2b-shot>b{top:35%}
+.p2b-num{position:absolute;left:2cqw;bottom:2cqw;color:#fff}
+.p2b-num b{position:static;translate:none;max-width:none;text-align:left;color:#fff;display:block;font:500 7cqw/.85 "Medeo Sans";letter-spacing:-.045em}.p2b-num small{font:400 1.4cqw/1.2 "Medeo Sans";opacity:.8}
+.p2b-col{display:flex;flex-direction:column;gap:2cqw}
+.p2b-col h3{margin:0 0 auto;font:500 3.4cqw/1 "Medeo Sans";letter-spacing:-.03em}.p2b-col h3 span{color:#8c8c8b}
+.p2b-f{display:flex;flex-direction:column;gap:.4cqw}.p2b-f b{font:500 4.6cqw/.9 "Medeo Sans";letter-spacing:-.04em}.p2b-f small{font:400 1.3cqw/1.2 "Medeo Sans";color:#5c5c58}
 .foot{margin-top:96px;padding:28px;border-radius:16px;background:#fff;max-width:900px}
 .foot h2{margin:0 0 10px;font:500 24px/1.1 "Medeo Sans"}
 .foot p{margin:0;color:#5c5c58}
@@ -134,7 +151,7 @@ body{margin:0;background:#ebebea;color:#121212;font:400 15px/1.45 "Medeo Sans",I
   <header class="hd">
     <h1>Фирменный стиль GRÜNDECK · три направления</h1>
     <p>Каждое направление растёт из&nbsp;того, что есть только у&nbsp;этого бренда: профиль доски, её&nbsp;фактура и&nbsp;цвета, носорог из&nbsp;логотипа. Показано на&nbsp;двух ваших экранах&nbsp;— первом и&nbsp;«Поставщике». Полосатые прямоугольники&nbsp;— заглушки, в&nbsp;подписи сказано, какое фото туда нужно.</p>
-    <nav class="nav"><a href="#d1">1 · Профиль</a><a href="#d2">2 · Фактура</a><a href="#d3">3 · Носорог</a></nav>
+    <nav class="nav"><a href="#d1">1 · Профиль</a><a href="#d2">2 · Фактура в&nbsp;кадре</a><a href="#d3">3 · Носорог</a></nav>
   </header>
 
   <!-- ═════════ 1 · ПРОФИЛЬ ═════════ -->
@@ -172,9 +189,36 @@ body{margin:0;background:#ebebea;color:#121212;font:400 15px/1.45 "Medeo Sans",I
     </div>
   </section>
 
+  <!-- ═════════ 2 · ФАКТУРА — только в киношном кадре (10.12: «фактура может быть только если это будет ооочень киношный снимок») ═════════ -->
+  <section class="dir p2b" id="d2">
+    <div class="dir__hd"><span class="dir__n">2</span><h2 class="dir__t">Фактура&nbsp;— только в&nbsp;кадре</h2><p class="dir__d">Никакой фактуры графикой. Она живёт в&nbsp;одном очень киношном снимке на&nbsp;блок: макро доски в&nbsp;косом низком свете. Интерфейс вокруг тихий: молоко, графит и&nbsp;цвета доски ровной заливкой.</p></div>
+    <div class="kit">
+      <div class="k"><p class="k__t">Палитра&nbsp;— цвета доски, ровно</p><div class="sw"><i style="background:#8d745d">Орех</i><i style="background:#6d5b4d">Шоколад</i><i style="background:#6e6d69">Графит</i><i style="background:#a29990">Пепел</i></div></div>
+      <div class="k"><p class="k__t">Знак&nbsp;— кадр 2,39&nbsp;:&nbsp;1</p><div style="position:relative;aspect-ratio:2.39;border-radius:10px;overflow:hidden" class="ph dk"></div><span style="font-size:13px;color:#5c5c58">Широкий киноформат: главный кадр каждого блока</span></div>
+      <div class="k"><p class="k__t">Детали</p><div style="display:flex;gap:6px"><i style="width:48px;height:48px;border-radius:10px;background:#8d745d"></i><i style="width:48px;height:48px;border-radius:10px;background:#6e6d69;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #121212"></i></div><span style="font-size:13px;color:#5c5c58">Свотчи&nbsp;— ровный цвет, без&nbsp;рисунка дерева</span></div>
+      <div class="k"><p class="k__t">Кадр&nbsp;— как снимать</p><ul><li>Макро 50–100&nbsp;мм, малая глубина резкости</li><li>Косой низкий свет, глубокие тени в&nbsp;бороздах тиснения</li><li>Капли, иней или&nbsp;пар от&nbsp;купели, плёночное зерно, без&nbsp;пластика</li></ul></div>
+    </div>
+    <div class="scr2">
+      <div><div class="scr"><div class="p2b-hero">
+        <div class="ph dk"><b>Кино-макро: торец и&nbsp;тиснение доски Шоколад в&nbsp;косом закатном свете, капли, глубокие тени, малая ГРИП</b></div>
+        <i class="p2b-bar t"></i><i class="p2b-bar b"></i>
+        <div class="p2b-top"><img class="logo" src="assets/logo.png" alt=""><span class="pill w">Стать дилером <svg><use href="#ar"/></svg></span></div>
+        <h3 class="p2b-h">Террасная доска второго поколения</h3>
+        <div class="p2b-sw"><i style="background:#8d745d"></i><i style="background:#6d5b4d"></i><i style="background:#6e6d69"></i><i style="background:#a29990"></i><span>4&nbsp;цвета</span></div>
+      </div></div><p class="cap">Первый экран: один кино-кадр на&nbsp;весь экран, чёрные поля киноформата, текст на&nbsp;тёмной зоне снимка</p></div>
+      <div><div class="scr"><div class="p2b-sup">
+        <div class="ph dk p2b-shot"><b>Кино-кадр: стопки доски на&nbsp;складе в&nbsp;контровом свете, пыль в&nbsp;луче</b><div class="p2b-num"><b>5&nbsp;000&nbsp;м²</b><small>на&nbsp;складе в&nbsp;Казани</small></div></div>
+        <div class="p2b-col"><h3>Поставщик, на&nbsp;которого <span>можно опереться</span></h3>
+          <div class="p2b-f"><b style="color:#8d745d">8&nbsp;лет</b><small>на&nbsp;рынке ДПК</small></div>
+          <div class="p2b-f"><b style="color:#6d5b4d">50&nbsp;000&nbsp;м²</b><small>смонтировано</small></div>
+          <span class="pill" style="align-self:flex-start">Стать дилером <svg><use href="#ar"/></svg></span></div>
+      </div></div><p class="cap">«Поставщик»: кино-кадр склада держит блок, цифры&nbsp;— ровным цветом доски рядом</p></div>
+    </div>
+  </section>
+
   <!-- ═════════ 2 · ФАКТУРА ═════════ -->
-  <section class="dir p2" id="d2">
-    <div class="dir__hd"><span class="dir__n">2</span><h2 class="dir__t">Фактура</h2><p class="dir__d">Тёплое и&nbsp;тактильное. Настоящее тиснение доски&nbsp;— поверхность бренда, четыре цвета доски&nbsp;— его&nbsp;палитра. Гигантские слова и&nbsp;цифры залиты фактурой, фото вставлены прямо в&nbsp;строку.</p></div>
+  <section class="dir p2 is-old" id="d2-old">
+    <div class="dir__hd"><span class="dir__n">2</span><h2 class="dir__t">Фактура · было (фактура графикой)</h2><p class="dir__d">Тёплое и&nbsp;тактильное. Настоящее тиснение доски&nbsp;— поверхность бренда, четыре цвета доски&nbsp;— его&nbsp;палитра. Гигантские слова и&nbsp;цифры залиты фактурой, фото вставлены прямо в&nbsp;строку.</p></div>
     <div class="kit">
       <div class="k"><p class="k__t">Палитра&nbsp;— цвета доски</p><div class="sw"><i class="grain" style="background-color:#8d745d">Орех</i><i class="grain" style="background-color:#6d5b4d">Шоколад</i><i class="grain" style="background-color:#6e6d69">Графит</i><i class="grain" style="background-color:#a29990">Пепел</i></div></div>
       <div class="k"><p class="k__t">Знак</p><div style="font:600 64px/1 'Medeo Sans';padding-top:.15em;letter-spacing:-.05em;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#b06e40" class="grain-m">GRÜN</div></div>
@@ -224,4 +268,5 @@ body{margin:0;background:#ebebea;color:#121212;font:400 15px/1.45 "Medeo Sans",I
 
   <div class="foot"><h2>Как выбрать</h2><p>Достаточно номера направления. Можно смешать: например, знак из&nbsp;«Профиля» и&nbsp;цвета из&nbsp;«Фактуры». После выбора соберу на&nbsp;этом стиле первый экран и&nbsp;«Поставщика» с&nbsp;настоящими фото, а&nbsp;потом остальные блоки и&nbsp;карту.</p></div>
 </div>
+<script>if(/[?&]old=1/.test(location.search))document.body.classList.add('show-old')</script>
 </body></html>
