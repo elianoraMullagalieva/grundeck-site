@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRÜNDECK · фирменный стиль · 3 направления</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* 10.12 ночь · доска фирменного стиля на заглушках: три направления, каждое — набор (палитра, знак, шрифт, детали, правило фото)
+   + два её экрана: «Первый экран» и «Поставщик». Серые полосатые прямоугольники — заглушки фото, в подписи — какое фото нужно. */
+*{box-sizing:border-box}
+body{margin:0;background:#ebebea;color:#121212;font:400 15px/1.45 "Medeo Sans",Inter,system-ui,sans-serif}
+.in{max-width:1440px;margin:0 auto;padding:56px 40px 96px}
+.hd h1{margin:0;font:500 clamp(32px,4vw,56px)/1 "Medeo Sans";letter-spacing:-.03em}
+.hd p{margin:14px 0 0;max-width:46em;color:#5c5c58;font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.nav a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#fff;color:#121212;text-decoration:none;font-weight:500}
+.dir{margin-top:88px}
+.dir__hd{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline}
+.dir__n{grid-row:span 2;display:grid;place-items:center;width:56px;height:56px;border-radius:999px;background:#121212;color:#fff;font:500 22px/1 "Medeo Sans"}
+.dir__t{margin:0;font:500 clamp(28px,3vw,44px)/1 "Medeo Sans";letter-spacing:-.025em}
+.dir__d{margin:0;color:#5c5c58;font-size:17px;max-width:52em}
+/* набор */
+.kit{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr;gap:12px;margin-top:28px}
+.k{background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:200px}
+.k__t{margin:0;font-weight:500;color:#8c8c8b;font-size:14px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw i{display:grid;align-content:end;width:64px;height:84px;border-radius:10px;padding:8px;font:500 11px/1.2 "Medeo Sans";font-style:normal;color:#fff}
+.sw i.l{color:#121212;box-shadow:inset 0 0 0 1px rgba(18,18,18,.1)}
+.k ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#5c5c58;font-size:14px}
+.k ul li{display:flex;gap:10px;align-items:baseline}
+.k ul li::before{content:"";flex:none;width:7px;height:7px;border-radius:1px;background:#121212;translate:0 -1px}
+/* экраны */
+.scr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.scr{position:relative;container-type:inline-size;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#f5f5f4}
+.scr__lbl{position:absolute;left:12px;bottom:-30px;color:#8c8c8b;font-size:13px}
+.cap{margin:10px 0 0 4px;color:#8c8c8b;font-size:13px}
+/* заглушка фото */
+.ph{position:relative;background:#d7d6d3 repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 2px,transparent 2px 12px);overflow:hidden}
+.ph b{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;max-width:70%;font:500 max(9px,1.25cqw)/1.25 "Medeo Sans";color:rgba(18,18,18,.62)}
+.ph.dk{background-color:#3b3a37}.ph.dk b{color:rgba(255,255,255,.62)}
+.pill{display:inline-flex;align-items:center;gap:.6em;height:3.2cqw;padding:0 1.6cqw;border-radius:999px;background:#121212;color:#fff;font:500 1.25cqw/1 "Medeo Sans";white-space:nowrap}
+.pill.w{background:#fff;color:#121212}
+.pill svg{width:1.1cqw;height:1.1cqw}
+.nm{font:400 1.1cqw/1.3 "Medeo Sans"}
+
+/* ── 1 · ПРОФИЛЬ ── */
+.p1 .scr{background:#f5f5f4}
+.p1-hero{position:absolute;inset:0;background:#2b2a28;color:#fff}
+.p1-hero .ph{position:absolute;inset:0}
+.p1-hero__top{position:absolute;left:3cqw;right:3cqw;top:2.6cqw;display:flex;justify-content:space-between;align-items:center}
+.logo{height:2.6cqw;width:auto;display:block}
+.p1-hero__word{position:absolute;left:2.4cqw;top:8cqw;font:500 15.5cqw/.8 "Medeo Sans";letter-spacing:-.05em;color:rgba(255,255,255,.92)}
+.p1-hero__prof{position:absolute;right:-6cqw;bottom:13cqw;width:62cqw;color:rgba(255,255,255,.55)}
+.p1-hero__facts{position:absolute;left:3cqw;right:3cqw;bottom:2.4cqw;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.p1-f{display:flex;gap:1.2cqw;align-items:center;padding-top:1.2cqw;border-top:1px solid rgba(255,255,255,.3);font:500 1.6cqw/1.15 "Medeo Sans"}
+.p1-f svg{flex:none;width:5.2cqw;color:#fff}
+.p1-sup{position:absolute;inset:0;padding:3cqw}
+.p1-sup h3{margin:0;font:500 4cqw/1 "Medeo Sans";letter-spacing:-.03em;max-width:52cqw}
+.p1-sup h3 span{color:#8c8c8b}
+.p1-big{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;height:30cqw}
+.p1-big__shell{position:absolute;inset:0;border-radius:2.2cqw;background:#52514d}
+.p1-big__cells{position:absolute;inset:3cqw 4.5cqw;display:grid;grid-template-columns:repeat(7,1fr);gap:1.2cqw}
+.p1-c{border-radius:1.2cqw;background:#f5f5f4;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2cqw;overflow:hidden;position:relative}
+.p1-c.ph{background-color:#bdbcb8}
+.p1-c b.n{font:400 3.6cqw/.9 "Medeo Sans";letter-spacing:-.04em;white-space:nowrap}
+.p1-c small{font:400 1.05cqw/1.2 "Medeo Sans";color:#5c5c58;margin-top:.5cqw}
+.p1-big__groove{position:absolute;top:50%;width:2.6cqw;height:5cqw;translate:0 -50%;background:#f5f5f4}
+.p1-big__groove.l{left:0;border-radius:0 1cqw 1cqw 0}.p1-big__groove.r{right:0;border-radius:1cqw 0 0 1cqw}
+.p1-sup__lead{position:absolute;right:3cqw;top:3.4cqw;width:26cqw;margin:0;font:400 1.35cqw/1.35 "Medeo Sans";color:#5c5c58}
+.p1-sup__btn{position:absolute;right:3cqw;top:9.6cqw}
+.ind{display:inline-flex;gap:3px}.ind i{width:10px;height:10px;border-radius:2px;background:#121212}.ind i.o{background:transparent;box-shadow:inset 0 0 0 1.5px #121212}
+
+/* ── 2 · ФАКТУРА ── */
+.grain{background-image:url(assets/3d/grain.jpg);background-size:cover;background-blend-mode:overlay}
+.p2-hero{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr}
+.p2-hero__l{position:relative;background:#f5f5f4;padding:3cqw}
+.p2-hero__word{position:absolute;left:2.6cqw;bottom:12cqw;padding-top:.2em;font:600 8.6cqw/1 "Medeo Sans";letter-spacing:-.05em;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#b06e40}
+.p2-hero__h{position:absolute;left:3cqw;bottom:3cqw;margin:0;font:500 2.8cqw/1.02 "Medeo Sans";letter-spacing:-.025em;max-width:40cqw}
+.p2-hero__r{position:relative}
+.p2-hero__r .ph{position:absolute;inset:0}
+.p2-strip{position:absolute;right:2cqw;bottom:2cqw;display:flex;gap:.6cqw}
+.p2-strip i{width:5.4cqw;height:5.4cqw;border-radius:1cqw;background-color:var(--c);box-shadow:0 0 0 .3cqw #fff}
+.p2-sup{position:absolute;inset:0;background:#f5f5f4;padding:3.4cqw 3.4cqw}
+.p2-line{margin:0;font:500 6cqw/1.1 "Medeo Sans";letter-spacing:-.035em}
+.grain-m{background-image:url(assets/3d/grain.jpg);background-size:cover;background-blend-mode:multiply}
+.p2-line .g{font-weight:600;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:var(--c)}
+.p2-line .gr{color:#8c8c8b}
+.p2-in{display:inline-block;vertical-align:middle;width:11cqw;height:5.4cqw;border-radius:999px;margin:0 .3em;translate:0 -.25cqw}
+.p2-band{position:absolute;left:0;right:0;bottom:0;height:5cqw;display:grid;grid-template-columns:repeat(4,1fr)}
+.p2-band i{background-color:var(--c)}
+
+/* ── 3 · НОСОРОГ ── */
+.rh{display:block;background:url(assets/logo.png) 0 50%/auto 100% no-repeat;aspect-ratio:.98}
+.rh.dk{filter:brightness(0)}
+.p3-hero{position:absolute;inset:0;background:#1d1d1b;color:#fff}
+.p3-hero .ph{position:absolute;right:0;top:0;bottom:0;width:48%}
+.p3-hero__rh{position:absolute;left:-7cqw;bottom:-9cqw;height:64cqw;opacity:.08}
+.p3-hero__top{position:absolute;left:3cqw;right:3cqw;top:2.6cqw;display:flex;justify-content:space-between;align-items:center}
+.p3-hero__h{position:absolute;left:3cqw;top:10cqw;margin:0;font:800 5cqw/.92 "Medeo Sans";letter-spacing:-.035em;text-transform:uppercase;max-width:50cqw}
+.p3-hero__h span{color:#a48a73}
+.p3-hero__row{position:absolute;left:3cqw;bottom:3cqw;display:flex;gap:1cqw;align-items:center}
+.seal{position:absolute;display:grid;place-items:center;border-radius:50%;background:#a48a73;color:#1d1d1b}
+.seal .rh{height:52%;filter:brightness(0)}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.p3-sup{position:absolute;inset:0;background:#f5f5f4;padding:3cqw}
+.p3-sup h3{margin:0;font:800 4.2cqw/.92 "Medeo Sans";letter-spacing:-.035em;text-transform:uppercase;max-width:46cqw}
+.p3-col{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;height:31cqw;display:grid;grid-template-columns:1.7fr 1fr;gap:1.2cqw}
+.p3-col .ph{border-radius:1.6cqw}
+.p3-stack{display:grid;grid-template-rows:1fr 1fr;gap:1.2cqw}
+.p3-card{border-radius:1.6cqw;background:#1d1d1b;color:#fff;padding:1.6cqw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.p3-card.l{background:#fff;color:#121212}
+.p3-card b{font:800 4.6cqw/.85 "Medeo Sans";letter-spacing:-.04em}
+.p3-card small{font:500 1.15cqw/1.2 "Medeo Sans";opacity:.7}
+.p3-over{position:absolute;left:3cqw;bottom:3cqw;margin:0 0 0 2cqw;padding:0 0 2cqw;color:#fff}
+.p3-over b{display:block;font:800 9cqw/.8 "Medeo Sans";letter-spacing:-.05em}
+.p3-over small{font:500 1.4cqw/1.2 "Medeo Sans";opacity:.8}
+
+.foot{margin-top:96px;padding:28px;border-radius:16px;background:#fff;max-width:900px}
+.foot h2{margin:0 0 10px;font:500 24px/1.1 "Medeo Sans"}
+.foot p{margin:0;color:#5c5c58}
+
+@media (max-width:899px){
+  .in{padding:32px 16px 72px}
+  .kit{grid-template-columns:1fr 1fr}
+  .scr2{grid-template-columns:1fr;gap:44px}
+  .dir{margin-top:64px}
+  .dir__n{width:44px;height:44px;font-size:18px}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- сечение доски GRÜNDECK: 22 × 142, пазы под кляммер, 7 камер -->
+  <symbol id="prof" viewBox="0 0 142 22"><path fill="currentColor" fill-rule="evenodd" d="M2 0h138a2 2 0 0 1 2 2v6.8h-5.5v4.4H142V20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-6.8h5.5V8.8H0V2a2 2 0 0 1 2-2Zm11 4.2a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2h12.3a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Zm17.5 0a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2h12.3a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Zm17.5 0a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2h12.3a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Zm17.5 0a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2h12.3a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Zm17.5 0a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2h12.3a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Zm17.5 0a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2h12.3a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Zm17.5 0a2 2 0 0 0-2 2v9.6a2 2 0 0 0 2 2H127a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2Z"/></symbol>
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+<div class="in">
+  <header class="hd">
+    <h1>Фирменный стиль GRÜNDECK · три направления</h1>
+    <p>Каждое направление растёт из&nbsp;того, что есть только у&nbsp;этого бренда: профиль доски, её&nbsp;фактура и&nbsp;цвета, носорог из&nbsp;логотипа. Показано на&nbsp;двух ваших экранах&nbsp;— первом и&nbsp;«Поставщике». Полосатые прямоугольники&nbsp;— заглушки, в&nbsp;подписи сказано, какое фото туда нужно.</p>
+    <nav class="nav"><a href="#d1">1 · Профиль</a><a href="#d2">2 · Фактура</a><a href="#d3">3 · Носорог</a></nav>
+  </header>
+
+  <!-- ═════════ 1 · ПРОФИЛЬ ═════════ -->
+  <section class="dir p1" id="d1">
+    <div class="dir__hd"><span class="dir__n">1</span><h2 class="dir__t">Профиль</h2><p class="dir__d">Инженерное и&nbsp;точное. Сечение доски с&nbsp;семью камерами становится фирменным знаком: из&nbsp;него сделаны маркеры, индикаторы, разделители и&nbsp;целые композиции.</p></div>
+    <div class="kit">
+      <div class="k"><p class="k__t">Палитра</p><div class="sw"><i style="background:#121212">Чёрный</i><i style="background:#52514d">Графит</i><i style="background:#a29990">Пепел</i><i class="l" style="background:#f5f5f4">Молоко</i></div></div>
+      <div class="k"><p class="k__t">Знак</p><svg viewBox="0 0 142 22" style="width:100%;color:#121212"><use href="#prof"/></svg><svg viewBox="0 0 142 22" style="width:46%;color:#8c8c8b"><use href="#prof"/></svg></div>
+      <div class="k"><p class="k__t">Детали</p><span class="ind"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i></span><span style="font-size:13px;color:#5c5c58">Индикатор из&nbsp;семи камер: 4&nbsp;из&nbsp;7&nbsp;— как прогресс, остаток, наличие</span><span class="pill" style="height:40px;padding:0 18px;font-size:14px;align-self:flex-start">Стать дилером <svg style="width:14px;height:14px"><use href="#ar"/></svg></span></div>
+      <div class="k"><p class="k__t">Фото</p><ul><li>Одна обработка: холодный ровный день, графитовая гамма</li><li>Доска крупно: торец, камеры, стык, крепёж</li><li>Чередуем: деталь крупно → общий план объекта</li></ul></div>
+    </div>
+    <div class="scr2">
+      <div><div class="scr"><div class="p1-hero">
+        <div class="ph dk"><b>Фото: терраса на&nbsp;закате, ровный свет, видна фактура доски</b></div>
+        <div class="p1-hero__top"><img class="logo" src="assets/logo.png" alt=""><span class="pill w">Стать дилером <svg><use href="#ar"/></svg></span></div>
+        <div class="p1-hero__word">GRÜNDECK</div>
+        <svg class="p1-hero__prof" viewBox="0 0 142 22"><use href="#prof"/></svg>
+        <div class="p1-hero__facts"><div class="p1-f"><svg viewBox="0 0 142 22"><use href="#prof"/></svg>Бесплатная доставка</div><div class="p1-f"><svg viewBox="0 0 142 22"><use href="#prof"/></svg>Спецусловия дилерам</div></div>
+      </div></div><p class="cap">Первый экран: сечение доски крупной графикой поверх фото, оно&nbsp;же&nbsp;— маркер фактов</p></div>
+      <div><div class="scr"><div class="p1-sup">
+        <h3>Поставщик, на&nbsp;которого <span>можно опереться</span></h3>
+        <p class="p1-sup__lead">Доска в&nbsp;четырёх цветах лежит на&nbsp;собственном складе в&nbsp;Казани.</p>
+        <span class="pill p1-sup__btn">Стать дилером <svg><use href="#ar"/></svg></span>
+        <div class="p1-big"><div class="p1-big__shell"></div><i class="p1-big__groove l"></i><i class="p1-big__groove r"></i>
+          <div class="p1-big__cells">
+            <div class="p1-c"><b class="n">8</b><small>лет на&nbsp;рынке</small></div>
+            <div class="p1-c ph"><b>Объект</b></div>
+            <div class="p1-c"><b class="n" style="font-size:2.6cqw">50&nbsp;000</b><small>м² смонтировано</small></div>
+            <div class="p1-c ph"><b>Монтаж</b></div>
+            <div class="p1-c"><b class="n" style="font-size:2.6cqw">5&nbsp;000</b><small>м² на&nbsp;складе</small></div>
+            <div class="p1-c ph"><b>Склад</b></div>
+            <div class="p1-c" style="background:#121212;color:#fff;justify-content:space-between"><svg style="width:2cqw;height:2cqw;align-self:flex-end"><use href="#ar"/></svg><small style="color:rgba(255,255,255,.7)">Кейсы</small></div>
+          </div></div>
+      </div></div><p class="cap">«Поставщик»: блок и&nbsp;есть сечение доски, в&nbsp;каждой из&nbsp;семи камер&nbsp;— факт или&nbsp;фото</p></div>
+    </div>
+  </section>
+
+  <!-- ═════════ 2 · ФАКТУРА ═════════ -->
+  <section class="dir p2" id="d2">
+    <div class="dir__hd"><span class="dir__n">2</span><h2 class="dir__t">Фактура</h2><p class="dir__d">Тёплое и&nbsp;тактильное. Настоящее тиснение доски&nbsp;— поверхность бренда, четыре цвета доски&nbsp;— его&nbsp;палитра. Гигантские слова и&nbsp;цифры залиты фактурой, фото вставлены прямо в&nbsp;строку.</p></div>
+    <div class="kit">
+      <div class="k"><p class="k__t">Палитра&nbsp;— цвета доски</p><div class="sw"><i class="grain" style="background-color:#8d745d">Орех</i><i class="grain" style="background-color:#6d5b4d">Шоколад</i><i class="grain" style="background-color:#6e6d69">Графит</i><i class="grain" style="background-color:#a29990">Пепел</i></div></div>
+      <div class="k"><p class="k__t">Знак</p><div style="font:600 64px/1 'Medeo Sans';padding-top:.15em;letter-spacing:-.05em;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#b06e40" class="grain-m">GRÜN</div></div>
+      <div class="k"><p class="k__t">Детали</p><div style="display:flex;gap:6px"><i class="grain" style="width:48px;height:48px;border-radius:10px;background-color:#8d745d"></i><i class="grain" style="width:48px;height:48px;border-radius:10px;background-color:#6e6d69;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #121212"></i></div><span style="font-size:13px;color:#5c5c58">Свотчи и&nbsp;плашки&nbsp;— кусочки настоящей доски, а&nbsp;не&nbsp;заливка</span></div>
+      <div class="k"><p class="k__t">Фото</p><ul><li>Тёплый мягкий свет, вечер или&nbsp;золотой час</li><li>Цвет доски на&nbsp;фото = цвет блока</li><li>Много макро: волокно, капли, ладонь на&nbsp;доске</li></ul></div>
+    </div>
+    <div class="scr2">
+      <div><div class="scr"><div class="p2-hero">
+        <div class="p2-hero__l"><img class="logo" src="assets/logo.png" alt="" style="filter:brightness(0)"><div class="p2-hero__word grain-m">GRÜNDECK</div><p class="p2-hero__h">Террасная доска второго поколения для&nbsp;вашего бизнеса</p></div>
+        <div class="p2-hero__r"><div class="ph"><b>Фото: доска Шоколад крупно, тёплый вечер, капли после дождя</b></div><div class="p2-strip"><i class="grain" style="--c:#8d745d"></i><i class="grain" style="--c:#6d5b4d"></i><i class="grain" style="--c:#6e6d69"></i><i class="grain" style="--c:#a29990"></i></div></div>
+      </div></div><p class="cap">Первый экран: слово GRÜNDECK залито тиснением доски, рядом&nbsp;— кусочки четырёх цветов</p></div>
+      <div><div class="scr"><div class="p2-sup">
+        <p class="p2-line"><span class="g grain-m" style="--c:#d8985a">8&nbsp;лет</span> <span class="ph p2-in"></span> на&nbsp;рынке ДПК. <span class="g grain-m" style="--c:#b06e40">50&nbsp;000&nbsp;м²</span> <span class="ph p2-in"></span> <span class="gr">смонтировано.</span> <span class="g grain-m" style="--c:#8f8d87">5&nbsp;000&nbsp;м²</span> <span class="ph p2-in"></span> <span class="gr">ждут на&nbsp;складе в&nbsp;Казани</span></p>
+        <div class="p2-band"><i class="grain" style="--c:#8d745d"></i><i class="grain" style="--c:#6d5b4d"></i><i class="grain" style="--c:#6e6d69"></i><i class="grain" style="--c:#a29990"></i></div>
+      </div></div><p class="cap">«Поставщик»: одна большая фраза, цифры залиты фактурой своего цвета, фото&nbsp;— прямо в&nbsp;строке</p></div>
+    </div>
+  </section>
+
+  <!-- ═════════ 3 · НОСОРОГ ═════════ -->
+  <section class="dir p3" id="d3">
+    <div class="dir__hd"><span class="dir__n">3</span><h2 class="dir__t">Носорог</h2><p class="dir__d">Характерное и&nbsp;сильное. Носорог из&nbsp;логотипа выходит в&nbsp;дизайн: печать качества, силуэт, водяной знак. Тяжёлый крупный шрифт, графит и&nbsp;один цвет доски&nbsp;— Орех.</p></div>
+    <div class="kit">
+      <div class="k"><p class="k__t">Палитра</p><div class="sw"><i style="background:#1d1d1b">Графит-ночь</i><i style="background:#a48a73">Орех</i><i class="l" style="background:#fff">Белый</i><i class="l" style="background:#f5f5f4">Молоко</i></div></div>
+      <div class="k"><p class="k__t">Знак</p><div style="display:flex;gap:18px;align-items:center"><span class="rh dk" style="height:72px"></span><span class="seal" style="position:relative;width:84px;height:84px"><span class="rh"></span><svg viewBox="0 0 100 100"><defs><path id="sc" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-size="9" font-family="Medeo Sans" font-weight="600" letter-spacing="2.2" fill="#1d1d1b"><textPath href="#sc">GRÜNDECK · КАЗАНЬ · СКЛАД ·</textPath></text></svg></span></div></div>
+      <div class="k"><p class="k__t">Шрифт</p><div style="font:800 40px/.9 'Medeo Sans';letter-spacing:-.035em;text-transform:uppercase">Крупно<br>и&nbsp;тяжело</div><span style="font-size:13px;color:#5c5c58">Medeo Sans 800, заголовки капсом, текст&nbsp;— как сейчас</span></div>
+      <div class="k"><p class="k__t">Фото</p><ul><li>Контрастно, глубокие тени, низкий ключ</li><li>Объекты с&nbsp;характером: масштаб, нагрузка, вода</li><li>Носорог водяным знаком в&nbsp;углу каждого фото</li></ul></div>
+    </div>
+    <div class="scr2">
+      <div><div class="scr"><div class="p3-hero">
+        <span class="rh p3-hero__rh"></span>
+        <div class="ph dk"><b>Фото: большая терраса у&nbsp;воды, контрастный вечер</b></div>
+        <div class="p3-hero__top"><img class="logo" src="assets/logo.png" alt=""><span class="pill w">Стать дилером <svg><use href="#ar"/></svg></span></div>
+        <h3 class="p3-hero__h">Террасная доска <span>второго поколения</span> для&nbsp;вашего бизнеса</h3>
+        <div class="p3-hero__row"><span class="pill w">Получить образцы <svg><use href="#ar"/></svg></span><span class="pill" style="background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)">Каталог</span></div>
+        <span class="seal" style="left:52%;top:74%;width:12cqw;height:12cqw;translate:-50% -50%"><span class="rh"></span><svg viewBox="0 0 100 100"><text font-size="9" font-family="Medeo Sans" font-weight="600" letter-spacing="2.2" fill="#1d1d1b"><textPath href="#sc">GRÜNDECK · КАЗАНЬ · СКЛАД ·</textPath></text></svg></span>
+      </div></div><p class="cap">Первый экран: огромный силуэт носорога водяным знаком, печать «GRÜNDECK · Казань» на&nbsp;стыке текста и&nbsp;фото</p></div>
+      <div><div class="scr"><div class="p3-sup">
+        <h3>Поставщик, на&nbsp;которого можно опереться</h3>
+        <div class="p3-col">
+          <div class="ph" style="position:relative"><b style="top:30%">Фото: склад, стопки доски, масштаб</b><div class="p3-over"><b>5&nbsp;000&nbsp;м²</b><small>на&nbsp;складе в&nbsp;Казани</small></div></div>
+          <div class="p3-stack"><div class="p3-card"><b>8&nbsp;лет</b><small>на&nbsp;рынке ДПК</small></div><div class="p3-card l"><b>50&nbsp;000</b><small>м² смонтировано</small></div></div>
+        </div>
+        <span class="seal" style="right:3cqw;top:2.4cqw;width:10cqw;height:10cqw"><span class="rh"></span><svg viewBox="0 0 100 100"><text font-size="9" font-family="Medeo Sans" font-weight="600" letter-spacing="2.2" fill="#1d1d1b"><textPath href="#sc">GRÜNDECK · КАЗАНЬ · СКЛАД ·</textPath></text></svg></span>
+      </div></div><p class="cap">«Поставщик»: асимметричный коллаж, главная цифра прямо на&nbsp;фото склада, печать с&nbsp;носорогом</p></div>
+    </div>
+  </section>
+
+  <div class="foot"><h2>Как выбрать</h2><p>Достаточно номера направления. Можно смешать: например, знак из&nbsp;«Профиля» и&nbsp;цвета из&nbsp;«Фактуры». После выбора соберу на&nbsp;этом стиле первый экран и&nbsp;«Поставщика» с&nbsp;настоящими фото, а&nbsp;потом остальные блоки и&nbsp;карту.</p></div>
+</div>
+</body></html>
