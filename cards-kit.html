@@ -6,7 +6,7 @@
 <title>GRÜNDECK — микроэлементы карточек · черновик</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="tokens.css?v=0912n">
+<link rel="stylesheet" href="tokens.css?v=0912p">
 <style>
 /* Микро-кит карточек GRÜNDECK · 09.12 ночь. Из трёх рефов взяли: тег и пилюля-пара в верхних углах (Discovering peace),
    стопка кружков и счётчик в нижних (Rooms), тултип, сегментная шкала, тумблер, дата с волосяной линией (Time tracker),
@@ -113,6 +113,13 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
 .pal small { color: var(--c-grey); font-size: 12px; }
 .pal-sky .card__num--board { color: var(--c-board); }
 .foot a { color: inherit; }
+/* 09.12 поздно: тексты на фото — только в углах, где тёмное небо или доска; на стене дома и бассейне ничего не ставим */
+.tile--photo { place-items: end start; background-size: 175% auto; background-position: 28% 96%; }   /* сверху-слева — тёмное небо, снизу — доска */
+.tile--photo .tile__n, .tile--photo .tile__name { top: 10px; bottom: auto; padding: 5px 8px; border-radius: 999px; background: var(--glass-dark); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #fff; line-height: 1; }
+.tile--photo .tile__n { left: 10px; } .tile--photo .tile__name { left: 44px; }
+.tile--photo > .row, .tile--photo > .pin { position: absolute; left: 14px; bottom: 14px; }
+.card__in .pin { left: 14px; top: 14px; bottom: auto; }
+.pal--base i { box-shadow: inset 0 0 0 1px rgba(42,34,22,.08); }
 .foot { margin-top: 40px; font-size: 13px; color: var(--c-grey); max-width: 720px; }
 </style>
 </head>
@@ -142,7 +149,7 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
     <div class="rules">
       <p><b>Четыре угла — четыре роли</b>Слева сверху тег, справа сверху пилюля-пара или глиф, слева снизу стопка или&nbsp;пин, справа снизу круглая кнопка или&nbsp;счётчик.</p>
       <p><b>Карточка в&nbsp;карточке</b>Фото вложено с&nbsp;отступом 8&nbsp;px, радиус 22&nbsp;−&nbsp;8&nbsp;=&nbsp;14. Внешняя форма и&nbsp;скругление — наши.</p>
-      <p><b>Монохром</b>Чёрный, белый, молоко, камень. Цвет приходит только из&nbsp;фото и&nbsp;образцов доски.</p>
+      <p><b>Оттенки фото</b>Небо, доска, тёплая тень из&nbsp;первого экрана. Белый, молоко, камень, серый и&nbsp;чёрный подтянуты к&nbsp;небу. Хвоя&nbsp;— только на&nbsp;фото.</p>
       <p><b>Квадраты, не&nbsp;точки</b>Маркеры, таймер, глифы — квадратики со&nbsp;скруглением 1–2&nbsp;px, как в&nbsp;линейке.</p>
     </div>
   </div>
@@ -157,7 +164,16 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
     <div><i style="background:#2a2216"></i><b>Тёплая тень</b><small>#2a2216 · тёмные блоки вместо чёрного</small></div>
     <div><i style="background:#5e6e2a"></i><b>Трава</b><small>#5e6e2a · только на фото</small></div>
   </div>
-  <p class="foot" style="margin-top:14px">Раньше договорились о&nbsp;монохроме без хвои и&nbsp;бежа&nbsp;— поэтому палитра включается отдельно: <a href="?pal=sky">эта страница в&nbsp;оттенках фото</a> · <a href="?">монохром</a>. На&nbsp;главной то&nbsp;же: <a href="index.html?pal=sky">index.html?pal=sky</a>.</p>
+  <h2 style="margin-top:28px">0.1 · Базовые оттенки в&nbsp;том же&nbsp;ключе</h2>
+  <div class="pal pal--base">
+    <div><i style="background:#ffffff"></i><b>Белый · Лист</b><small>#ffffff · карточки</small></div>
+    <div><i style="background:#eef4f9"></i><b>Молоко</b><small>#eef4f9 · фон страницы, было #f5f5f4</small></div>
+    <div><i style="background:#dbe6ef"></i><b>Камень</b><small>#dbe6ef · линии, плашки, было #ebebea</small></div>
+    <div><i style="background:#7f8994"></i><b>Серый</b><small>#7f8994 · подписи, было #8c8c8b</small></div>
+    <div><i style="background:#3d3326"></i><b>Чёрный · наведение</b><small>#3d3326 · было #2a2a29</small></div>
+    <div><i style="background:#2a2216"></i><b>Чёрный</b><small>#2a2216 · текст, тёмные блоки, было #121212</small></div>
+  </div>
+  <p class="foot" style="margin-top:14px">Раньше договорились о&nbsp;монохроме без хвои и&nbsp;бежа&nbsp;— поэтому палитра включается отдельно: <a href="?">эта страница в&nbsp;оттенках фото</a> · <a href="?pal=mono">монохром</a>. На&nbsp;главной то&nbsp;же: <a href="index.html?pal=sky">index.html?pal=sky</a>.</p>
 
   <h2>1 · Набор</h2>
   <div class="set">
@@ -167,7 +183,7 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
     <div class="tile"><span class="tile__n">04</span><div class="row"><span class="btnc"><svg><use href="#i-arrow"/></svg></span><span class="btnc btnc--white"><svg><use href="#i-play"/></svg></span><span class="btnc btnc--sq"><svg><use href="#i-plus"/></svg></span></div><span class="tile__name">Круглая кнопка</span></div>
     <div class="tile tile--photo"><span class="tile__n">05</span><div class="row"><span class="timer">0:15</span><span class="btnc btnc--glass"><svg><use href="#i-arrow"/></svg></span></div><span class="tile__name">Таймер и стекло</span></div>
     <div class="tile tile--photo"><span class="tile__n">06</span><span class="pin"><svg><use href="#i-pin"/></svg>Бассейн и&nbsp;дом<small>Кейс · Шоколад</small></span><span class="tile__name">Пин на фото</span></div>
-    <div class="tile"><span class="tile__n">07</span><div class="seg" style="padding-top:22px"><span><em>Террасы ХХ%</em></span><span><em>Крыльца ХХ%</em></span><span><em>ХХ%</em></span></div><span class="tile__name">Сегментная шкала</span></div>
+    <div class="tile"><span class="tile__n">07</span><div class="seg" style="padding-top:22px"><span><em>Террасы 50%</em></span><span><em>Крыльца 30%</em></span><span></span></div><span class="tile__name">Сегментная шкала</span></div>
     <div class="tile"><span class="tile__n">08</span><div class="tipwrap" style="justify-items:center"><span class="tip">Образец бесплатно</span><span class="btnc btnc--sq"><svg><use href="#i-plus"/></svg></span></div><span class="tile__name">Подсказка</span></div>
     <div class="tile"><span class="tile__n">09</span><div class="row"><span class="tg"></span><span class="tg tg--off"></span></div><span class="tile__name">Тумблер</span></div>
     <div class="tile"><span class="tile__n">10</span><div class="row" style="gap:18px"><span class="glyph"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="glyph glyph--dots"><i></i><i></i></span></div><span class="tile__name">Глиф-намёк</span></div>
@@ -187,11 +203,11 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
       </div>
     </article>
     <article class="card card--ink on-ink">
-      <div class="card__top"><span class="tag tag--glass">Монтаж</span><span class="pair pair--glass">Co-Extrusion <b>22×142</b></span></div>
+      <div class="card__top"><span class="tag tag--glass">Монтаж</span><span class="pair pair--glass">Крепёж <b>скрытый</b></span></div>
       <p class="card__num">50&nbsp;000+</p>
       <p class="card__sub">м² смонтировано</p>
       <div class="card__fill">
-        <div class="seg"><span><em>Террасы ХХ%</em></span><span><em>Крыльца ХХ%</em></span><span><em>Бассейны</em></span></div>
+        <div class="seg"><span><em>Террасы 50%</em></span><span><em>Крыльца 30%</em></span><span><em>Бассейны 20%</em></span></div>
         <div class="card__bot"><span class="stack" style="--ring:var(--c-ink)"><i style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i style="background-image:url(assets/cat/sw-ash.jpg)"></i><em style="color:rgba(255,255,255,.55)">4 цвета</em></span><span class="btnc btnc--white"><svg><use href="#i-arrow"/></svg></span></div>
       </div>
     </article>
@@ -216,12 +232,12 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
       <div class="seg" style="--cols:7fr 3fr;padding-top:20px"><span><em>200&nbsp;000&nbsp;₽</em></span><span style="background:var(--c-stone)"><em>порог пройден</em></span></div>
     </article>
     <article class="mini test">
-      <div class="test__in" style="background-image:url(assets/reels/tg-2676.jpg);height:250px"><span class="timer">0:12</span><span class="glyph" style="position:absolute;right:16px;top:19px;color:#fff"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="btnc btnc--white"><svg><use href="#i-play"/></svg></span></div>
-      <div class="test__meta"><span class="n">TG</span><b>Сочетания цветов</b><p>Ролик из&nbsp;канала @terrasa_nomer1</p></div>
+      <div class="test__in" style="background-image:url(assets/reels/tg-2666.jpg);background-position:50% 30%;height:250px"><span class="timer">0:26</span><span class="glyph" style="position:absolute;right:16px;top:19px;color:#fff"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="btnc btnc--white"><svg><use href="#i-play"/></svg></span></div>
+      <div class="test__meta"><span class="n">TG</span><b>Как сэкономить</b><p>Ролик из&nbsp;канала @terrasa_nomer1</p></div>
     </article>
   </div>
-  <p class="foot">ХХ — проценты не&nbsp;из&nbsp;брифа, уточнить у&nbsp;клиента. Это черновик системы: после выбора элементов переносим их в&nbsp;компоненты (kit.html) и&nbsp;на&nbsp;главную.</p>
+  <p class="foot">Проценты 50 / 30 / 20 и&nbsp;«скрытый крепёж» на&nbsp;карточке монтажа&nbsp;— заглушки до&nbsp;ответа клиента, на&nbsp;сайт без проверки не&nbsp;ставим. Это черновик системы: после выбора элементов переносим их в&nbsp;компоненты (kit.html) и&nbsp;на&nbsp;главную.</p>
 </div>
-<script>if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');</script>
+<script>/* 09.12 поздно: оттенки фото — по умолчанию (её выбор), монохром — ?pal=mono */ if (new URLSearchParams(location.search).get('pal') !== 'mono') document.documentElement.classList.add('pal-sky');</script>
 </body>
 </html>
