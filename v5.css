@@ -22,3 +22,9 @@
 /* 11.12 · v5: вставки-фото в заголовке убраны, заголовок короткий */
 .ver5 .v5line .v4pv__in{display:none}
 .ver5 .v5line{max-width:24ch;margin-inline:auto;text-wrap:balance}
+/* 11.12 · v5: блок ровно в экран (ПК и телефон), без подзаголовка — высоту кольца подгоняет assets/v5.js */
+.ver5 #reels .rl{height:100svh;min-height:560px;justify-content:flex-start;gap:clamp(12px,2.6svh,28px);padding:clamp(64px,10svh,104px) 0 clamp(16px,3.5svh,36px)}
+.ver5 #reels .rl__head .bhead__lead{display:none}
+.ver5 #reels .rlr{margin-top:0;flex:none}
+.ver5 #reels .rl__nav{margin-top:0}
+@media (max-width:899px){.ver5 #reels .rl{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}   /* снизу закреплены «Позвонить» и чат — стрелки над ними */

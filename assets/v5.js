@@ -19,5 +19,17 @@
       s.innerHTML = '<span class="v5who__ava"><img src="assets/team/bulat.jpg" alt="" width="64" height="64" draggable="false"></span><span><small>Видео партнёра</small><b>Терраса №1</b></span>';
       c.appendChild(s);
     });
+    // 11.12 · блок ровно во весь экран: кольцо забирает всю высоту, что осталась под заголовком и над стрелками
+    var rl = reels.querySelector('.rl'), host = reels.querySelector('.rlr'); if (!rl || !host) return;
+    var tilt = host.querySelector('.rlr__tilt'), arc = host.querySelector('.rlr__arc'), nav = rl.querySelector('.rl__nav'), hd = rl.querySelector('.rl__head');
+    var CH = parseFloat(arc.style.height) || 400;
+    function fit() {
+      var cs = getComputedStyle(rl), gap = parseFloat(cs.rowGap) || 0;
+      var free = rl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - hd.offsetHeight - (nav ? nav.offsetHeight : 0) - gap * 2;
+      var k = Math.max(.6, Math.min(innerWidth < 900 ? 1.22 : 1.6, free / (CH + 40)));   // на телефоне карточка не шире ~55% экрана
+      host.style.height = Math.max(200, free) + 'px'; tilt.style.scale = k;
+    }
+    fit(); var tm = 0; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   });
 })();
