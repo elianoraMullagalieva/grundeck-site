@@ -12,8 +12,14 @@
   });
   var T = 2400, STEP = 110, HOLD = 420, t0 = performance.now(), cur = -1, done = false;
   function show(k) { if (k === cur || !imgs[k]) return; if (imgs[cur]) imgs[cur].classList.remove('is-on'); imgs[k].classList.add('is-on'); cur = k; }
-  var pageReady = document.readyState === 'complete';
-  window.addEventListener('load', function () { pageReady = true; });
+  // 10.12 поздно: «готово» = страница загружена И фото первого экрана уже декодированы —
+  // иначе декодирование большой картинки приходится ровно на уход шторки и всё дёргается
+  var pageReady = false;
+  function decodeHero() {
+    var ims = Array.prototype.slice.call(document.querySelectorAll('.hero img'));
+    Promise.all(ims.map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(function () { pageReady = true; });
+  }
+  if (document.readyState === 'complete') decodeHero(); else window.addEventListener('load', decodeHero);
   function tick(now) {
     var el = Math.max(0, now - t0), p = Math.min(1, el / T);
     var v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
@@ -35,16 +41,21 @@
     var c = logo.cloneNode(); c.className = 'plf-fly';
     c.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px';
     document.body.appendChild(c); logo.style.visibility = 'hidden';
-    c.getBoundingClientRect();
-    c.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')';
-    setTimeout(function () { root.classList.add('plf-landed'); c.remove(); }, 1100);
+    var to = 'translate3d(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px,0) scale(' + (b.width / a.width) + ')';
+    var land = function () { root.classList.add('plf-landed'); c.remove(); };
+    if (c.animate) c.animate([{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: to }], { duration: 1150, easing: 'cubic-bezier(.65, 0, .25, 1)', fill: 'forwards' }).onfinish = land;
+    else { c.style.transform = to; setTimeout(land, 1150); }
   }
+  // Связка выхода (10.12 поздно): 0 мс — цифры, фото и подпись гаснут, логотип начинает уменьшаться и лететь в шапку;
+  // 180 мс — шторка уезжает вверх (страница больше не «подталкивается» снизу — это и давало рывки);
+  // 260 мс — старт интро первого экрана: большое слово GRÜNDECK поднимается, пока логотип ещё летит.
   function finish() {
     if (finish.ran) return; finish.ran = true; done = true;
+    pl.classList.add('is-leaving');
     fly();
-    root.classList.add('plf-push'); pl.classList.add('is-out');
-    document.dispatchEvent(new CustomEvent('pl:done'));
-    setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on', 'plf-push'); }, 900);
+    setTimeout(function () { pl.classList.add('is-out'); }, 180);
+    setTimeout(function () { document.dispatchEvent(new CustomEvent('pl:done')); }, 260);
+    setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on'); }, 1200);
   }
   requestAnimationFrame(tick);
   setTimeout(finish, 6500);   // страховка: вкладка в фоне / кадры не идут
