@@ -29,7 +29,7 @@
       var k = Math.max(.6, Math.min(innerWidth < 900 ? 1.22 : 1.6, free / (CH + 40)));   // на телефоне карточка не шире ~55% экрана
       host.style.height = Math.max(200, free) + 'px'; tilt.style.scale = k;
     }
-    fit(); var tm = 0; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 120); });
+    fit(); var tm = 0, lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(tm); tm = setTimeout(fit, 120); });   // 11.12: только при смене ширины — на телефоне адресная строка при скролле больше не дёргает кольцо
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   });
 })();
