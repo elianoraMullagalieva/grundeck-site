@@ -17,9 +17,11 @@
 <link rel="stylesheet" href="v2.css?v=1013b">
 <link rel="stylesheet" href="v3.css?v=1013b">
 <link rel="stylesheet" href="v4.css?v=1101e">
+<link rel="stylesheet" href="v5.css?v=1111b">
+<!-- 11.12 · ВЕРСИЯ 5 — ?ver=5: версия 4, второй блок тёмный — «Поставщик» + 3D-кольцо роликов в одном блоке, плашка «Видео партнёра» на ролике (v5.css, assets/v5.js) -->
 <!-- 10.12 · ВЕРСИЯ 4 — ?ver=4: версия 3 + «Поставщик» фразой с фото в строке и роликами (Б — карусель, А — ?pv=a), Булат мини-сообщением в «Продукте» -->
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
-<script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]!=='2'){c.add('ver3');if(m[1]==='4')c.add('ver4');if(/[?&]d3=test/.test(location.search))c.add('d3t')}})(location.search.match(/[?&]ver=([234])/))</script>
+<script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]!=='2'){c.add('ver3');if(m[1]>='4')c.add('ver4');if(m[1]==='5')c.add('ver5');if(/[?&]d3=test/.test(location.search))c.add('d3t')}})(location.search.match(/[?&]ver=([2345])/))</script>
 <!-- 10.12 ночь · версия 2 = «квадратная»: прямоугольные кнопки, пилюли, теги и свотчи (радиус 4 px), градиенты в карточках. ?sq=0 — прежняя круглая v2, ?sq=1 — квадратная поверх любой версии -->
 <script>(function(q){var c=document.documentElement.classList;if(/[?&]sq=1/.test(q)||(/[?&]ver=2(&|$)/.test(q)&&!/[?&]sq=0/.test(q)))c.add('sq')})(location.search)</script>
 <!-- 09.12 ночь: ВЕРСИЯ 3 — ?ver=3: версия 2 + почти квадратные углы (2/1/0 px). Версия 2 снова с круглыми углами -->
@@ -32,7 +34,7 @@
 <link rel="stylesheet" href="preloader.css?v=1013b">
 <link rel="stylesheet" href="plflip.css?v=1013b">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
-<script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pl-on');var q=location.search;if(/[?&]pl=flip/.test(q)||(!/[?&]pl=board/.test(q)&&!/[?&]ver=[234]/.test(q)))document.documentElement.classList.add('pl-flip')}</script>
+<script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pl-on');var q=location.search;if(/[?&]pl=flip/.test(q)||(!/[?&]pl=board/.test(q)&&!/[?&]ver=[2345]/.test(q)))document.documentElement.classList.add('pl-flip')}</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
 <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]intro=0/.test(location.search))return;d.classList.add('intro-wait');if(/[?&]intro=old/.test(location.search))d.classList.add('intro-old');setTimeout(function(){d.classList.remove('intro-wait')},d.classList.contains('pl-on')?9500:4000)})(document.documentElement)</script>
 </head>
@@ -829,6 +831,7 @@
 <!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
+<script src="assets/v5.js?v=1111a"></script>
 <script src="main.js?v=1013b"></script>
 <script src="assets/v3blocks.js?v=1013b"></script>
 <script src="assets/v4.js?v=1101e"></script>
