@@ -81,3 +81,10 @@
 .v4c__ph{background:#f1f0ee}
 .v4c__ph img{object-position:50% 50%}
 .v4c__tag{background:rgba(18,18,18,.32)}
+/* 11.12 · фикс: на широком высоком экране 4 карточки фиксированной высоты вылезали за край и растягивали всю страницу вбок. На ПК — сетка 4 колонки по ширине контейнера, высота фото ограничена экраном */
+.ver4 .v4c{overflow-x:clip}
+@media (min-width:900px){
+  .v4c__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .v4c__card{min-width:0}
+  .v4c__ph{width:100%;height:auto;aspect-ratio:3/4;max-height:calc(100svh - 420px);min-height:260px}
+}
