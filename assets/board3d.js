@@ -102,7 +102,7 @@ async function boot(root, ui) {
   controls.target.set(0, 0.1, 0);
   Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.06, autoRotate: true, autoRotateSpeed: 0.7, minPolarAngle: 0.35, maxPolarAngle: 1.38, rotateSpeed: 0.7 });
   const coarse = matchMedia('(pointer: coarse)').matches;
-  if (coarse) { renderer.domElement.style.touchAction = 'pan-y'; }
+  if (coarse) { renderer.domElement.style.touchAction = root.hasAttribute('data-center') ? 'none' : 'pan-y'; }   // 10.12: в прелоадере экран целиком — доску крутят без прокрутки
   let resumeT;
   controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeT); root.classList.add('is-touched'); });
   controls.addEventListener('end', () => { resumeT = setTimeout(() => { controls.autoRotate = true; }, 5000); });
@@ -131,8 +131,9 @@ async function boot(root, ui) {
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     const wide = w >= 900;
-    const center = document.body.classList.contains('s3d-v2');
+    const center = root.hasAttribute('data-center') || document.body.classList.contains('s3d-v2');   // 10.12: прелоадер v3 — доска по центру
     cam.fov = wide ? (center ? 29 : 25.5) : (center ? 28 : 30);   // 09.12: доска компактнее (было 26/22, 27/29)
+    if (root.dataset.fov) cam.fov = +root.dataset.fov * (wide ? 1 : 1.7);   // 10.12: прелоадер v3 — доска крупнее
     if (wide) cam.setViewOffset(w, h, center ? 0 : -w * 0.17, center ? h * 0.03 : -h * 0.02, w, h); else cam.setViewOffset(w, h, 0, h * (center ? 0.03 : 0.02), w, h);
     cam.updateProjectionMatrix();
   }

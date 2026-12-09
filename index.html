@@ -9,18 +9,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=1012t">
-<link rel="stylesheet" href="components.css?v=1012t">
-<link rel="stylesheet" href="styles.css?v=1012t">
-<link rel="stylesheet" href="blocks.css?v=1012t">
-<link rel="stylesheet" href="v2.css?v=1012t">
+<link rel="stylesheet" href="tokens.css?v=1012v">
+<link rel="stylesheet" href="components.css?v=1012v">
+<link rel="stylesheet" href="styles.css?v=1012v">
+<link rel="stylesheet" href="blocks.css?v=1012v">
+<link rel="stylesheet" href="v2.css?v=1012v">
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
 <script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]==='3')c.add('ver3')})(location.search.match(/[?&]ver=([23])/))</script>
+<!-- 10.12 ночь · версия 2 = «квадратная»: прямоугольные кнопки, пилюли, теги и свотчи (радиус 4 px), градиенты в карточках. ?sq=0 — прежняя круглая v2, ?sq=1 — квадратная поверх любой версии -->
+<script>(function(q){var c=document.documentElement.classList;if(/[?&]sq=1/.test(q)||(/[?&]ver=2(&|$)/.test(q)&&!/[?&]sq=0/.test(q)))c.add('sq')})(location.search)</script>
 <!-- 09.12 ночь: ВЕРСИЯ 3 — ?ver=3: версия 2 + почти квадратные углы (2/1/0 px). Версия 2 снова с круглыми углами -->
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
-<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=1012t';document.head.appendChild(b)})(document.documentElement)</script>
-<link rel="stylesheet" href="preloader.css?v=1012t">
-<link rel="stylesheet" href="plflip.css?v=1012t">
+<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=1012v';document.head.appendChild(b)})(document.documentElement)</script>
+<!-- 10.12: importmap перенесён в <head> — прелоадер v3 грузит 3D-доску сразу -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="preloader.css?v=1012v">
+<link rel="stylesheet" href="plflip.css?v=1012v">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
 <script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pl-on');var q=location.search;if(/[?&]pl=flip/.test(q)||(!/[?&]pl=board/.test(q)&&!/[?&]ver=[23]/.test(q)))document.documentElement.classList.add('pl-flip')}</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
@@ -30,9 +34,11 @@
 
 <!-- 09.12 ночь · Прелоадер (preloader.css / preloader.js). Архив без него — ?pl=0 -->
 <div class="pl" aria-hidden="true">
-  <div class="pl__top"><span class="pl__logo">GRÜNDECK</span><span>Профиль 22 × 142 мм · 7 камер</span></div>
+  <div class="pl__top"><span class="pl__logo">GRÜNDECK</span><img class="pl__logo-img" src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510"><span class="pl__about">Профиль 22 × 142 мм · 7 камер</span><span class="pl__about-v3">Надёжный поставщик<br>террасной доски</span></div>
   <div class="pl__stage">
     <p class="pl__hint">Покрутите доску</p>
+    <div class="pl__3d" data-center data-fov="21"></div>
+    <p class="pl__tip"><span class="pl__tip-ic"><img src="assets/finger.svg" alt="" width="9" height="11"></span><span>Потяните,<br>чтобы повернуть</span></p>
     <div class="pl__shadow"></div>
     <div class="pl__board">
       <div class="pl__f pl__top-f"><i class="pl__tex" style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-ash.jpg)"></i></div>
@@ -44,17 +50,18 @@
   <div class="pl__bot">
     <div class="pl__num"><span>0</span><small>%</small></div>
     <div class="pl__color">4 цвета<b><i></i><span>Орех</span></b></div>
+    <div class="pl__sw"><p class="pl__sw-cap">Цвет · <b>Орех</b></p><div class="pl__sw-row"><button type="button" data-k="0" aria-pressed="false"><img src="assets/cat/sw-walnut.jpg" alt="" width="240" height="240"><span>Орех</span></button><button type="button" data-k="1" aria-pressed="false"><img src="assets/cat/sw-chocolate.jpg" alt="" width="240" height="240"><span>Шоколад</span></button><button type="button" data-k="2" aria-pressed="false"><img src="assets/cat/sw-graphite.jpg" alt="" width="240" height="240"><span>Графит</span></button><button type="button" data-k="3" aria-pressed="false"><img src="assets/cat/sw-ash.jpg" alt="" width="240" height="240"><span>Пепел</span></button></div></div>
   </div>
   <div class="pl__bar"><i></i></div>
 </div>
-<script src="preloader.js?v=1012t"></script>
+<script src="preloader.js?v=1012v"></script>
 <!-- 10.12 · Прелоадер «Перелистывание» по рефу (plflip.css / plflip.js) — на варианте 1; на ver=2/3 — доска. Принудительно: ?pl=flip / ?pl=board -->
 <div class="plf" aria-hidden="true">
   <div class="plf__top"><img class="plf__logo" src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510"><span>/ Террасная доска ДПК<br>/ Склад в Казани</span></div>
   <div class="plf__pic" data-pics="assets/pl/04bf8ca6.jpg assets/pl/0e009e88.jpg assets/pl/1765f6e2.jpg assets/pl/a6ac4e6d.jpg assets/pl/3ed56102.jpg assets/pl/bbe5c101.jpg assets/pl/7491f6b3.jpg assets/pl/d6b4339e.jpg assets/pl/17ca6861.jpg assets/pl/6c251aa8.jpg assets/pl/b9db6f40.jpg"></div>
   <div class="plf__num">0</div>
 </div>
-<script src="plflip.js?v=1012t"></script>
+<script src="plflip.js?v=1012v"></script>
 
 <!-- Иконки -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -778,9 +785,8 @@
 <!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
-<script src="main.js?v=1012t"></script>
-<script src="assets/rlring.js?v=1012t"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
-<script type="module" src="assets/blocks.js?v=1012t"></script>
+<script src="main.js?v=1012v"></script>
+<script src="assets/rlring.js?v=1012v"></script>
+<script type="module" src="assets/blocks.js?v=1012v"></script>
 </body>
 </html>

@@ -575,3 +575,27 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
   if (q.get('dlv') === 'cards') document.body.classList.add('dlv-cards');
   if (q.get('dmap') === 'cards') document.body.classList.add('dmap-cards');
 })();
+
+// 10.12 ночь · КВАДРАТНАЯ версия (?ver=2, класс html.sq): всё, что было пилюлей или кругом (кнопки, теги, сегменты, свотчи, круглые кнопки),
+// становится прямоугольником с радиусом 4 px (мелкое — 3 px), как в её рефе с карточкой «Proposals». Карточки и фото не трогаем — у них свой радиус.
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('sq')) return;
+  function round(el) {
+    var cs = getComputedStyle(el), r = cs.borderTopLeftRadius;
+    if (!r || r === '0px') return false;
+    if (r.indexOf('%') > -1) return parseFloat(r) >= 40;
+    return parseFloat(r) >= 60;
+  }
+  function run() {
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (el.dataset.sq || el.closest('svg, .pl, .plf')) return;
+      if (!round(el)) return;
+      el.dataset.sq = '1';
+      var h = el.offsetHeight;
+      el.style.borderRadius = h && h <= 26 ? '3px' : '4px';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', function () { run(); setTimeout(run, 1500); });
+})();

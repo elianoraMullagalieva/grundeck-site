@@ -15,20 +15,44 @@
   urls.forEach(function (u) { var im = new Image(); im.onload = im.onerror = function () { loaded++; }; im.src = u; });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { loaded++; });
   var t0 = performance.now(), shown = 0, ci = -1, done = false;
+  var v3 = root.classList.contains('ver3'), ui3 = null, KEYS = ['walnut', 'chocolate', 'graphite', 'ash'];
+  var swBtns = pl.querySelectorAll('.pl__sw-row button'), swName = pl.querySelector('.pl__sw-cap b');
+  var manual = -1, lastTouch = -1e9, pressed = false;
   function setColor(i) {
     i = Math.max(0, Math.min(3, i | 0));
     if (i === ci) return; ci = i;
     board.style.setProperty('--dk', C[i].dk); board.style.setProperty('--core', C[i].core);
     pl.style.setProperty('--sw', C[i].sw); name.textContent = C[i].n;
     tex.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+    if (swBtns.length) { swBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); swName.textContent = C[i].n; }
+    if (ui3 && ui3.onColor) ui3.onColor(KEYS[i]);
   }
   setColor(0);
+  // 10.12 поздно · v3: в прелоадере — та же 3D-доска, что в блоке «Крутите доску» (three.js), по центру и крупно.
+  // Пока three.js грузится — видна CSS-доска; счётчик ждёт 3D на 99 (не дольше 4,5 с). Свотчи внизу кликабельны.
+  if (v3) {
+    total++;
+    var st3 = pl.querySelector('.pl__3d');
+    ui3 = { color: 'walnut', light: 'day' };
+    var ok3 = function () { loaded++; ok3 = function () {}; };
+    import('./assets/board3d.js?v=1012v').then(function (m) {
+      m.initBoard3D(st3, ui3);
+      var wait = setInterval(function () { if (st3.classList.contains('is-ready')) { clearInterval(wait); pl.classList.remove('no-3d'); pl.classList.add('has-3d'); ok3(); } else if (st3.classList.contains('is-fallback')) { clearInterval(wait); pl.classList.add('no-3d'); ok3(); } }, 100);
+    }).catch(function () { pl.classList.add('no-3d'); ok3(); });
+    swBtns.forEach(function (b) { b.addEventListener('click', function () { lastTouch = performance.now(); manual = +b.dataset.k; setColor(manual); }); });
+    // 3D крутит OrbitControls на холсте; здесь только отмечаем, что доску держат (шторка ждёт)
+    pl.addEventListener('pointerdown', function () { pressed = true; lastTouch = performance.now(); pl.classList.add('is-drag'); });
+    pl.addEventListener('pointermove', function () { if (pressed) lastTouch = performance.now(); });
+    var up3 = function () { pressed = false; lastTouch = performance.now(); pl.classList.remove('is-drag'); };
+    pl.addEventListener('pointerup', up3); pl.addEventListener('pointercancel', up3);
+    setTimeout(function () { if (!pl.classList.contains('has-3d')) pl.classList.add('no-3d'); }, 4500);   // 3D не успело — показываем CSS-доску
+  }
   // 10.12 поздно · Доску можно крутить мышью и пальцем: вращение ведёт JS (раньше — CSS-анимация pl-spin).
   // Пока доску держат и ещё 1,6 с после — шторка ждёт (не дольше 12 с), цвета продолжают меняться по кругу.
-  var rx = 64, rz = -20, vx = 0, vz = 0, AUTO = 112, drag = null, lastTouch = -1e9, prev = t0;
+  var rx = 64, rz = -20, vx = 0, vz = 0, AUTO = 112, drag = null, prev = t0;
   board.style.animation = 'pl-bob 3.2s ease-in-out infinite';
   var stage = pl.querySelector('.pl__stage');
-  pl.addEventListener('pointerdown', function (e) {
+  if (!v3) pl.addEventListener('pointerdown', function (e) {
     if (finish.ran) return;
     drag = { x: e.clientX, y: e.clientY, t: performance.now() }; vx = vz = 0;
     pl.classList.add('is-drag'); lastTouch = performance.now();
@@ -55,7 +79,7 @@
     }
     board.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg)';
   }
-  var holding = function (now) { return drag || now - lastTouch < 1600; };
+  var holding = function (now) { return drag || pressed || now - lastTouch < 1600; };
   function tick(now) {
     spin(now);
     // 10.12: счётчик как в «Перелистывании» — кривая 50·(1 − cos(π·t/T)), цифры меняются мгновенно; ждёт ресурсы на 99, но не дольше 4,5 с
@@ -64,7 +88,8 @@
     if (v >= 100 && loaded < total && el < 4500) v = 99;
     v = Math.max(0, Math.min(100, v));
     num.textContent = String(v); bar.style.setProperty('--p', v);
-    if (v < 100) setColor(Math.min(3, Math.floor(v / 25)));
+    if (manual >= 0) {}
+    else if (v < 100) setColor(Math.min(3, Math.floor(v / 25)));
     else if (holding(now)) setColor(Math.floor(el / 1200) % 4);
     if (v >= 100 && !done && !(holding(now) && el < 12000)) { done = true; setTimeout(finish, 320); }
     if (!finish.ran) requestAnimationFrame(tick);
@@ -72,7 +97,7 @@
   function finish() {
     if (finish.ran) return;
     if (holding(performance.now()) && performance.now() - t0 < 12000) { setTimeout(finish, 400); return; }
-    finish.ran = true; done = true; drag = null;
+    finish.ran = true; done = true; drag = null; pressed = false;
     pl.classList.add('is-out');
     root.classList.remove('pl-on-hold');
     document.dispatchEvent(new CustomEvent('pl:done'));

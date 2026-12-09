@@ -118,3 +118,26 @@ a:hover > .k-btn, a.k-btn:hover, .kc__in:hover .k-btn { transform: scale(1.06); 
 @media (min-width: 900px) {
   .ver3 .d2k .kc--photo { background-size: 140% auto; background-position: 0% 6%; }
 }
+
+/* ── 10.12 ночь · ВЕРСИЯ 2 «КВАДРАТНАЯ» (html.sq) · реф «Proposals»: прямоугольные кнопки и пилюли, мягкие градиенты в карточках ──
+   Радиусы пилюль переводит main.js (всё, что было 999px / 50%, → 4 px). Здесь — токены и градиенты.
+   Градиент собран из тонов самой доски (графит, шоколад, пепел) и холодного серо-синего «неба» — без новых ярких цветов. */
+.sq { --r-btn: 4px; --r-field: 4px; --r-label: 4px; --r-card: 20px; }
+.sq .kc--ink {
+  background:
+    radial-gradient(85% 65% at 0% 0%, rgba(122, 78, 66, .95) 0%, transparent 62%),
+    radial-gradient(85% 75% at 100% 10%, rgba(58, 74, 112, .95) 0%, transparent 64%),
+    radial-gradient(120% 70% at 40% 115%, rgba(150, 165, 182, .55) 0%, transparent 62%),
+    #141418;
+}
+.sq .kc:not(.kc--ink):not(.kc--photo) {
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(176, 186, 198, .45) 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(162, 153, 144, .32) 0%, transparent 60%),
+    var(--c-list);
+}
+/* зерно поверх градиента — чтобы не было «пластика» */
+.sq .kc--ink::before, .sq .kc:not(.kc--photo)::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.sq .kc { isolation: isolate; }
+.sq .kc::before { z-index: -1; }
