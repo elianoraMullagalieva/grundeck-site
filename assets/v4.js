@@ -56,3 +56,9 @@
   function warm() { [].forEach.call(document.querySelectorAll('.v4pv video[data-first]'), function (v) { if (!v.offsetParent && !v.closest('.v4r')) return; if (!v.getClientRects().length) return; v.preload = 'auto'; try { v.load(); } catch (e) {} }); }
   if (document.readyState === 'complete') setTimeout(warm, 200); else window.addEventListener('load', function () { setTimeout(warm, 200); });
 })();
+// 11.12 · порядок в v4: «Поставщик» → Каталог (превью) → «Проверили доску» → «Второе поколение» → «Крутите доску» и дальше
+(function () {
+  if (!document.documentElement.classList.contains('ver4')) return;
+  var gen = document.getElementById('catalog'), pin = document.querySelector('[data-s3d-pin]') || document.getElementById('samples');
+  if (gen && pin && pin.parentNode) pin.parentNode.insertBefore(gen, pin);
+})();
