@@ -8,7 +8,7 @@
   var head = reels.querySelector('.rl__head'), h2 = head && head.querySelector('.h2'), lead = head && head.querySelector('.bhead__lead');
   var line = about.querySelector('.v4pv__line');
   if (h2 && line) {
-    var t = document.createElement('h2'); t.className = 'h2 v5line'; t.id = 'd7-title'; t.innerHTML = line.innerHTML;
+    var t = document.createElement('h2'); t.className = 'h2 v5line'; t.id = 'd7-title'; t.innerHTML = '<b>8&nbsp;лет</b> на&nbsp;рынке ДПК, <b>50&nbsp;000&nbsp;м²</b> смонтировано'; // 11.12: лаконично, без фото-вставок
     h2.replaceWith(t);
   }
   if (lead) lead.innerHTML = '<span class="rl__ln">Объекты и&nbsp;монтаж в&nbsp;коротких роликах:</span> <span class="rl__ln">стройка, ошибки и&nbsp;готовые террасы без&nbsp;постановки.</span>';

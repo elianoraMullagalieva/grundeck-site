@@ -19,3 +19,6 @@
 .v5who b{display:block;font-weight:500;white-space:nowrap}
 .rlr__card.is-hover .v5who{opacity:1;translate:0 0}
 @media (hover:none){.rlr__card.is-front .v5who{opacity:1;translate:0 0}}
+/* 11.12 · v5: вставки-фото в заголовке убраны, заголовок короткий */
+.ver5 .v5line .v4pv__in{display:none}
+.ver5 .v5line{max-width:24ch;margin-inline:auto;text-wrap:balance}

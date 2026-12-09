@@ -77,3 +77,7 @@
 .v4c__t span{color:#8c8c8b}
 .v4c__t em{margin-top:4px;font-style:normal;font-weight:500}
 @media (min-width:900px){.v4c__row{justify-content:space-between;overflow:visible;margin-right:0;padding-right:0}.v4c__ph{height:clamp(300px,calc(100svh - 420px),640px)}}
+/* 11.12 · каталог на предметной фотосъёмке: доска на светлом фоне, кадр по центру */
+.v4c__ph{background:#f1f0ee}
+.v4c__ph img{object-position:50% 50%}
+.v4c__tag{background:rgba(18,18,18,.32)}
