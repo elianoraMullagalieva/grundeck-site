@@ -1,0 +1,139 @@
+/* ── 10.12 ночь · ВЕРСИЯ 3 · ТЕСТ НАПРАВЛЕНИЯ «как первый экран и 3D» ──
+   Правила: в блоке одна идея и один герой; подписи — капс; интерфейс тихий — тонкие линии, HUD как в 3D, нумерация как в фактах;
+   никаких чёрных таблеток, тяжёлого стекла и «палочек»; цвет — только из фото и доски.
+   Д8 «Доставка» — маршрут, Д9 «Займите свой город» — карта (assets/v3blocks.js). Прежние блоки — ?d3=0. */
+
+/* общие детали */
+.v3-hud { display: grid; margin: 0; }
+.v3-hud > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-top: 1px solid rgba(18, 18, 18, .12); }
+.v3-hud dt { font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
+.v3-hud dd { margin: 0; display: inline-flex; align-items: center; gap: 6px; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-ink); white-space: nowrap; }
+.v3-hud dd a { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.v3-hud dd .btn__arrow { --aw: 10px; }
+.v3-tip { display: inline-flex; align-items: center; gap: 16px; margin: 0; font: 400 13px/1.25 var(--f-ui); color: #5c5c58; transition: opacity .4s ease; }
+.v3-tip__ic { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 7px 17px rgba(0, 0, 0, .09); animation: v3-tap 2.4s ease-in-out infinite; }
+.v3-tip__ic img { width: 11px; height: 13px; }
+@keyframes v3-tap { 0%, 100% { translate: 0 0; } 40%, 60% { translate: 8px 0; } }
+.is-touched .v3-tip { opacity: 0; }
+
+/* прежние блоки прячем, только когда новые собрались (без JS остаются старые) */
+body.dr-on .dlv__fig, body.mp-on .dmf { display: none; }
+.v3-route, .v3-map { display: none; }
+body.dr-on .v3-route { display: block; }
+body.mp-on .v3-map { display: grid; }
+
+/* ───────── Д8 · маршрут ───────── */
+.v3-route { margin-top: 40px; }
+.dr__top { display: grid; gap: 28px; }
+.dr__cap { margin: 0 0 10px; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-ink); min-height: 1.3em; }
+.dr__num { margin: 0; font: 400 clamp(5rem, 30vw, 8rem)/.8 var(--f-display); letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--c-ink); white-space: nowrap; }
+.dr__num small { font-size: .26em; letter-spacing: 0; margin-left: .14em; vertical-align: top; color: var(--c-grey); }
+.dr__track { position: relative; height: 112px; margin: 36px 0 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.dr__ticks i { position: absolute; left: calc(var(--k) * 100%); bottom: 50%; width: 1px; height: 5px; background: rgba(18, 18, 18, .16); }
+.dr__ticks i.is-mid { height: 9px; background: rgba(18, 18, 18, .24); }
+.dr__ticks i.is-big { height: 14px; background: rgba(18, 18, 18, .4); }
+.dr__line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(18, 18, 18, .14); }
+.dr__line b { position: absolute; left: 0; top: -.5px; height: 2px; width: 0; background: var(--c-ink); transition: width .7s cubic-bezier(.65, 0, .25, 1); }
+.dr__stop { position: absolute; left: calc(var(--k) * 100%); top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dr__stop i { width: 7px; height: 7px; border-radius: 50%; background: var(--c-milk); box-shadow: inset 0 0 0 1px var(--c-ink); transition: scale .25s ease-out, background-color .25s ease-out; }
+.dr__stop span { position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); white-space: nowrap; opacity: 0; transition: opacity .25s ease-out, color .25s ease-out; pointer-events: none; }
+.dr__stop.is-anchor span, .dr__stop:hover span { opacity: 1; }
+.dr__stop.is-on span { opacity: 1; color: var(--c-ink); }
+.dr__stop:hover i { scale: 1.4; }
+.dr__stop:first-child span, .dr__stop[data-i="0"] span { left: 0; translate: -4px 0; }
+.dr__stop:last-of-type span { left: auto; right: 0; translate: 4px 0; }
+.dr__knob { position: absolute; left: calc(var(--k, 0) * 100%); top: 50%; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; background: var(--c-ink); box-shadow: 0 0 0 5px var(--c-milk), 0 6px 18px rgba(18, 18, 18, .18); cursor: grab; transition: left .7s cubic-bezier(.65, 0, .25, 1); z-index: 2; }
+.dr__knob i { position: absolute; inset: 11px; border-radius: 50%; background: var(--c-milk); }
+.dr__knob::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(18, 18, 18, .3); animation: v3-ping 2.2s ease-out infinite; }
+.is-touched .dr__knob::after { animation: none; opacity: 0; }
+.is-drag .dr__knob { cursor: grabbing; transition: none; }
+.is-drag .dr__line b { transition: none; }
+.dr__knob:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 6px; }
+@keyframes v3-ping { 0% { scale: 1; opacity: .9; } 100% { scale: 2.1; opacity: 0; } }
+.dr__tip { margin-top: 18px; }
+@media (max-width: 899px) {
+  .dr__stop.is-anchor span { opacity: 0; }
+  .dr__stop.is-anchor[data-i="0"] span, .dr__stop.is-on span { opacity: 1; }
+  .dr__stop:hover span { opacity: 0; }
+  .dr__stop.is-on span { opacity: 1; }
+}
+@media (min-width: 900px) {
+  .v3-route { margin-top: calc(var(--px) * 64); }
+  .dr__top { grid-template-columns: 1fr calc(var(--px) * 400); align-items: end; gap: var(--gap); }
+  .dr__num { font-size: clamp(9rem, calc(var(--px) * 240), 19rem); }
+  .dr__cap { margin-bottom: calc(var(--px) * 18); }
+  .dr__track { height: calc(var(--px) * 140); margin-top: calc(var(--px) * 56); }
+  .dr__tip { margin-top: calc(var(--px) * 12); }
+}
+
+/* ───────── Д9 · карта ───────── */
+.v3-map { margin-top: 40px; }
+.mp { display: grid; gap: 24px; }
+.mp__map { order: -1; position: relative; }
+.mp__stage { position: relative; aspect-ratio: 1.22; margin: 0 -8px; }
+.mp__stage::before { content: ""; position: absolute; inset: -4% -2%; background-image: radial-gradient(rgba(18, 18, 18, .2) 1px, transparent 1.4px); background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 55% 45%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 70% 62% at 55% 45%, #000 40%, transparent 100%); pointer-events: none; }
+.mp__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mp__lines line { stroke: rgba(18, 18, 18, .2); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity .9s ease-out var(--d); }
+.is-in .mp__lines line { opacity: 1; }
+.mp__lines line.is-on { stroke: var(--c-ink); stroke-width: 1.5; }
+.mp__rings { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; pointer-events: none; }
+.mp__rings i { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(18, 18, 18, .35); animation: v3-ring 3.6s ease-out infinite; }
+.mp__rings i:nth-child(2) { animation-delay: 1.2s; }
+.mp__rings i:nth-child(3) { animation-delay: 2.4s; }
+@keyframes v3-ring { 0% { scale: .4; opacity: 0; } 15% { opacity: 1; } 100% { scale: 2.6; opacity: 0; } }
+.mp__pt { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
+.mp__pt i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-milk); box-shadow: inset 0 0 0 1.5px var(--c-ink); transition: scale .25s ease-out, background-color .25s ease-out; }
+.mp__pt.is-home i { width: 11px; height: 11px; background: var(--c-ink); box-shadow: 0 0 0 3px var(--c-milk); }
+.mp__pt span { position: absolute; left: calc(50% + 10px); top: 50%; translate: 0 -50%; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); white-space: nowrap; opacity: 0; transition: opacity .25s ease-out, color .25s ease-out; pointer-events: none; }
+.mp__pt.lbl-left span { left: auto; right: calc(50% + 10px); }
+.mp__pt.has-lbl span, .mp__pt:hover span { opacity: 1; }
+.mp__pt.is-home span { color: var(--c-ink); }
+.mp__pt:hover i { scale: 1.35; }
+.mp__pt.is-on i { background: var(--c-ink); scale: 1.35; }
+.mp__pt.is-on span { opacity: 1; color: var(--c-ink); }
+.mp__card { position: relative; margin-top: 12px; padding: 18px 18px 18px; border-radius: var(--r-card); background: var(--c-list); box-shadow: 0 0 0 1px rgba(18, 18, 18, .05), 0 14px 40px rgba(18, 18, 18, .08); opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
+.mp__card.is-on { opacity: 1; pointer-events: auto; }
+.mp__ccap { margin: 0; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
+.mp__city { margin: 6px 0 14px; font: 400 clamp(1.625rem, 7vw, 2rem)/1 var(--f-display); letter-spacing: -.02em; color: var(--c-ink); }
+.mp__dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+.mp__btn { margin-top: 16px; width: 100%; justify-content: center; }
+.mp__aside { display: grid; gap: 18px; align-content: start; }
+.mp__legend { display: flex; gap: 20px; margin: 0; font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey); }
+.mp__legend span { display: inline-flex; align-items: center; gap: 8px; }
+.mp__legend i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+.mp__legend i.is-busy { background: var(--c-ink); }
+.mp__note { margin: 0; font: var(--t-text); color: var(--c-grey); max-width: 24em; }
+.mp__tip { margin-top: 6px; }
+@media (max-width: 899px) {
+  .mp__pt.has-lbl:not(.is-home):not(.is-on) span { opacity: 0; }
+  .mp__pt:hover span { opacity: 0; }
+  .mp__pt.is-on span, .mp__pt.is-home span { opacity: 1; }
+  .mp__tip { display: none; }
+}
+@media (min-width: 900px) {
+  .v3-map { margin-top: calc(var(--px) * 64); }
+  .mp { grid-template-columns: calc(var(--px) * 340) 1fr; gap: calc(var(--px) * 56); align-items: end; }
+  .mp__map { order: 0; }
+  .mp__stage { margin: 0; }
+  .mp__aside { gap: calc(var(--px) * 24); padding-bottom: calc(var(--px) * 8); }
+  /* плашка — в пустом углу карты (юго-восток), не перекрывает города; выбранный город подсвечен на карте */
+  .mp__card { position: absolute; right: 0; bottom: 0; width: clamp(260px, calc(var(--px) * 300), 400px); margin: 0; padding: calc(var(--px) * 22); z-index: 3; transform: translateY(8px); transition: opacity .3s ease-out, transform .35s ease-out; }
+  .mp__card.is-on { transform: none; }
+  .mp__city { font-size: clamp(1.75rem, calc(var(--px) * 32), 2.75rem); }
+}
+
+/* ───────── Д2 «Поставщик» · чистка по её разбору ───────── */
+/* чёрные таблетки «Казань | в наличии», «Крепёж | скрытый» → тихий капс, как «Второе поколение · Склад в Казани» */
+.ver3 .d2k .k-pair { height: auto; padding: 0; gap: 6px; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  font: var(--t-caps); letter-spacing: var(--t-caps-ls); text-transform: uppercase; color: var(--c-grey) !important; }
+.ver3 .d2k .k-pair b { height: auto; padding: 0; background: none !important; color: var(--c-ink) !important; font-weight: 500; }
+.ver3 .d2k .k-pair b::before { content: "·"; margin-right: 6px; color: var(--c-grey); font-weight: 400; }
+.ver3.mid-dark .d2k .kc--ink .k-pair, .ver3 .d2k .kc--photo .k-pair { color: rgba(255, 255, 255, .62) !important; }
+.ver3.mid-dark .d2k .kc--ink .k-pair b, .ver3 .d2k .kc--photo .k-pair b { color: #fff !important; }
+.ver3.mid-dark .d2k .kc--ink .k-pair b::before, .ver3 .d2k .kc--photo .k-pair b::before { color: rgba(255, 255, 255, .5); }
+/* стекло тоньше: меньше размытия и плотности */
+.ver3 .d2k .k-tag--glass { background: rgba(255, 255, 255, .1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24) !important; -webkit-backdrop-filter: blur(4px) !important; backdrop-filter: blur(4px) !important; }
+.ver3 .kc__in .k-case { background: rgba(18, 18, 18, .2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+/* «Террасы · Крыльца · Бассейны» — без вертикальных палочек */
+.ver3 .k-seg em { border-left: 0 !important; padding-left: 0 !important; }

@@ -35,7 +35,7 @@
     var st3 = pl.querySelector('.pl__3d');
     ui3 = { color: 'walnut', light: 'day' };
     var ok3 = function () { loaded++; ok3 = function () {}; };
-    import('./assets/board3d.js?v=1012x').then(function (m) {
+    import('./assets/board3d.js?v=1013a').then(function (m) {
       m.initBoard3D(st3, ui3);
       var wait = setInterval(function () { if (st3.classList.contains('is-ready')) { clearInterval(wait); pl.classList.remove('no-3d'); pl.classList.add('has-3d'); ok3(); } else if (st3.classList.contains('is-fallback')) { clearInterval(wait); pl.classList.add('no-3d'); ok3(); } }, 100);
     }).catch(function () { pl.classList.add('no-3d'); ok3(); });
