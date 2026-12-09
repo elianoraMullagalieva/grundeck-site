@@ -843,7 +843,7 @@ details[open] .dlv__x::after { transform: rotate(0deg); }
   .dlv__fig { margin-top: calc(var(--px) * 72); }
   .dlv__scale { max-width: calc(var(--px) * 558); }
   .dlv__marks { font-size: clamp(11px, calc(var(--px) * 11), 15px); }
-  .dlv__row { grid-template-columns: calc(var(--px) * 558) 1fr; column-gap: calc(var(--px) * 130); margin-top: calc(var(--px) * 96); }
+  .dlv__row { grid-template-columns: calc(var(--px) * 558) 1fr; column-gap: calc(var(--px) * 130); margin-top: calc(var(--px) * 80); }
   .dlv__list { max-width: calc(var(--px) * 600); }
   .dlv__it summary, .dlv__sum { grid-template-columns: calc(var(--px) * 56) calc(var(--px) * 274) 1fr calc(var(--px) * 20); padding: calc(var(--px) * 18) 0; }
   .dlv__d { grid-column: 3; grid-row: 1; }
