@@ -322,6 +322,7 @@
 
 // 09.12 ночь · Д7: ролик в телефоне играет только когда блок на экране
 (function () {
+  if (!/[?&]rl=old/.test(location.search)) return;   // 09.12 ночь: в новой ленте ролики ведёт карусель ниже
   var v = document.querySelector('[data-rl-video]');
   if (!v || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) {
@@ -477,3 +478,71 @@ if (new URLSearchParams(location.search).get('case') === 'card') document.body.c
 
 // 09.12 ночь · палитра из фото первого экрана: ?pal=sky
 if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');
+
+// 09.12 ночь · Д7 «Объекты и монтаж»: лента-карусель (её правка: «рилсы плохо видно, автопроигрывание не включается,
+// листать непонятно»). Центральный ролик — в рамке телефона и играет сам без звука, соседние видны целиком без вуали.
+// Листание: стрелки, точки, свайп/перетаскивание, колесо по горизонтали, клик по соседнему ролику, ← → с клавиатуры.
+// Клик по центральному — полноэкранный просмотр со звуком (вьювер выше). Архив прежней ленты — ?rl=old
+(function () {
+  var rl = document.querySelector('.rl'); if (!rl) return;
+  if (/[?&]rl=old/.test(location.search)) { rl.classList.add('rl--old'); return; }
+  rl.classList.add('rl--flow');
+  var row = rl.querySelector('.rl__row'), cards = [].slice.call(row.querySelectorAll('.rl__card'));
+  var dotsBox = rl.querySelector('.rl__dots'), prev = rl.querySelector('.rl__arr--prev'), next = rl.querySelector('.rl__arr--next');
+  var cur = Math.floor(cards.length / 2), inView = false, dots = [];
+  cards.forEach(function (c, i) {
+    c.classList.remove('rl__card--edge');
+    if (!c.querySelector('.rl__notch')) { var n = document.createElement('i'); n.className = 'rl__notch'; n.setAttribute('aria-hidden', 'true'); c.appendChild(n); }
+    var src = c.getAttribute('data-rv'), v = c.querySelector('video');
+    if (!v && src) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = c.getAttribute('data-rv-poster'); v.dataset.src = src; c.insertBefore(v, c.firstChild); }
+    if (v) { v.muted = true; v.removeAttribute('data-rl-video'); }
+    var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Ролик ' + (i + 1));
+    d.addEventListener('click', function () { go(i); }); dotsBox.appendChild(d); dots.push(d);
+  });
+  function play(v) { if (!v) return; if (!v.src && v.dataset.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function layout() {
+    cards.forEach(function (c, i) {
+      var pos = i - cur, a = Math.abs(pos);
+      c.style.setProperty('--pos', pos); c.style.setProperty('--a', a);
+      c.classList.toggle('is-active', pos === 0);
+      c.setAttribute('aria-current', pos === 0 ? 'true' : 'false');
+      var v = c.querySelector('video');
+      if (v) { if (pos === 0 && inView) play(v); else v.pause(); }
+    });
+    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === cur); });
+    prev.disabled = cur === 0; next.disabled = cur === cards.length - 1;
+  }
+  function go(i) { i = Math.max(0, Math.min(cards.length - 1, i)); if (i === cur) return; cur = i; layout(); }
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  // клик по соседнему — сделать его центральным (вьювер не открываем)
+  row.addEventListener('click', function (e) {
+    var c = e.target.closest('.rl__card'); if (!c) return;
+    if (dragged) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    var i = cards.indexOf(c);
+    if (i !== cur) { e.preventDefault(); e.stopImmediatePropagation(); go(i); }
+  }, true);
+  // свайп / перетаскивание
+  var x0 = null, dragged = false;
+  row.addEventListener('pointerdown', function (e) { x0 = e.clientX; dragged = false; });
+  row.addEventListener('pointermove', function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 8) dragged = true; });
+  addEventListener('pointerup', function (e) {
+    if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    setTimeout(function () { dragged = false; }, 0);
+  });
+  row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  // колесо/тачпад по горизонтали
+  var wheelLock = 0;
+  row.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+    e.preventDefault(); var t = Date.now(); if (t - wheelLock < 450) return; wheelLock = t; go(cur + (e.deltaX > 0 ? 1 : -1));
+  }, { passive: false });
+  rl.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; layout(); }, { threshold: 0.35 }).observe(row);
+  else { inView = true; }
+  // во время полноэкранного просмотра — пауза ленты
+  new MutationObserver(function () { var open = document.documentElement.classList.contains('rv-lock'); if (open) cards.forEach(function (c) { var v = c.querySelector('video'); if (v) v.pause(); }); else layout(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  layout();
+})();

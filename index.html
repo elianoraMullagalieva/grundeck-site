@@ -9,17 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=0912r">
-<link rel="stylesheet" href="components.css?v=0912r">
-<link rel="stylesheet" href="styles.css?v=0912r">
-<link rel="stylesheet" href="blocks.css?v=0912r">
-<link rel="stylesheet" href="v2.css?v=0912r">
+<link rel="stylesheet" href="tokens.css?v=0912s">
+<link rel="stylesheet" href="components.css?v=0912s">
+<link rel="stylesheet" href="styles.css?v=0912s">
+<link rel="stylesheet" href="blocks.css?v=0912s">
+<link rel="stylesheet" href="v2.css?v=0912s">
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
 <script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]==='3')c.add('ver3')})(location.search.match(/[?&]ver=([23])/))</script>
 <!-- 09.12 ночь: ВЕРСИЯ 3 — ?ver=3: версия 2 + почти квадратные углы (2/1/0 px). Версия 2 снова с круглыми углами -->
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
-<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912r';document.head.appendChild(b)})(document.documentElement)</script>
-<link rel="stylesheet" href="preloader.css?v=0912r">
+<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912s';document.head.appendChild(b)})(document.documentElement)</script>
+<link rel="stylesheet" href="preloader.css?v=0912s">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
 <script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pl-on')</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
@@ -45,7 +45,7 @@
   </div>
   <div class="pl__bar"><i></i></div>
 </div>
-<script src="preloader.js?v=0912r"></script>
+<script src="preloader.js?v=0912s"></script>
 
 <!-- Иконки -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -546,9 +546,9 @@
   <div class="block__in">
     <div class="rl">
       <div class="rl__head">
-        <p class="cap rl__kicker">Telegram · @terrasa_nomer1</p>
+        <a class="cap rl__kicker" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Telegram · @terrasa_nomer1<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
         <h2 class="h2" id="d7-title">Объекты и&nbsp;монтаж <span class="h2__tone">в&nbsp;коротких роликах</span></h2>
-        <p class="bhead__lead">Снимаем стройку, ошибки и&nbsp;готовые террасы на&nbsp;доске GRÜNDECK&nbsp;— без&nbsp;постановки.</p>
+        <p class="bhead__lead"><span class="rl__ln">Снимаем стройку, ошибки и&nbsp;готовые террасы</span> <span class="rl__ln">на&nbsp;доске GRÜNDECK&nbsp;— без&nbsp;постановки.</span></p>
         <a class="btn btn--ink" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Смотреть канал <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="rl__row">
@@ -557,6 +557,13 @@
       <a class="rl__card rl__card--phone" href="https://t.me/terrasa_nomer1/2676" target="_blank" rel="noopener" data-rv="assets/reels/tg-2676.mp4" data-rv-poster="assets/reels/tg-2676.jpg"><video src="assets/reels/tg-2676.mp4" poster="assets/reels/tg-2676.jpg" muted loop playsinline preload="none" data-rl-video></video><span class="label rl__cap">0:12 · Сочетания цветов</span><i class="rl__play" aria-hidden="true"><svg><use href="#i-play"/></svg></i><i class="rl__notch" aria-hidden="true"></i></a>
       <a class="rl__card" href="https://t.me/terrasa_nomer1/2673" target="_blank" rel="noopener" data-rv="assets/reels/tg-2673.mp4" data-rv-poster="assets/reels/tg-2673.jpg"><img src="assets/reels/tg-2673.jpg" alt="" width="720" height="1280" loading="lazy"><span class="label rl__cap">0:25 · Ошибка на&nbsp;200&nbsp;000&nbsp;₽</span><i class="rl__play" aria-hidden="true"><svg><use href="#i-play"/></svg></i></a>
       <a class="rl__card rl__card--edge" href="https://t.me/terrasa_nomer1/2658" target="_blank" rel="noopener" data-rv="assets/reels/tg-2658.mp4" data-rv-poster="assets/reels/tg-2658.jpg"><img src="assets/reels/tg-2658.jpg" alt="" width="720" height="1280" loading="lazy"><span class="label rl__cap">0:29 · Ступени</span><i class="rl__play" aria-hidden="true"><svg><use href="#i-play"/></svg></i></a>
+      </div>
+      <!-- 09.12 ночь · листание лент: стрелки + точки + счётчик; кнопка канала рядом. Архив прежней ленты — ?rl=old -->
+      <div class="rl__nav">
+        <button class="rl__arr rl__arr--prev" type="button" aria-label="Предыдущий ролик"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+        <span class="rl__dots" aria-hidden="true"></span>
+        <button class="rl__arr rl__arr--next" type="button" aria-label="Следующий ролик"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn--ink rl__tgbtn" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Смотреть канал <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -651,8 +658,8 @@
 <!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
-<script src="main.js?v=0912r"></script>
+<script src="main.js?v=0912s"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
-<script type="module" src="assets/blocks.js?v=0912r"></script>
+<script type="module" src="assets/blocks.js?v=0912s"></script>
 </body>
 </html>
