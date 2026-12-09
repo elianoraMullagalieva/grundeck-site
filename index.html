@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="v2.css?v=1013b">
 <link rel="stylesheet" href="v3.css?v=1013b">
 <link rel="stylesheet" href="v4.css?v=1101h">
-<link rel="stylesheet" href="v5.css?v=1111e">
+<link rel="stylesheet" href="v5.css?v=1111f">
 <!-- 11.12 · ВЕРСИЯ 5 — ?ver=5: версия 4, второй блок тёмный — «Поставщик» + 3D-кольцо роликов в одном блоке, плашка «Видео партнёра» на ролике (v5.css, assets/v5.js) -->
 <!-- 10.12 · ВЕРСИЯ 4 — ?ver=4: версия 3 + «Поставщик» фразой с фото в строке и роликами (Б — карусель, А — ?pv=a), Булат мини-сообщением в «Продукте» -->
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
@@ -333,17 +333,29 @@
 </section>
 
 <!-- 11.12 · ВЕРСИЯ 4 · Каталог — ПРЕВЬЮ. Карточки-заглушки: 4 цвета доски, цены ХХ. Заменить товарами с сайта клиента, когда пришлёт список -->
+<!-- 11.12 · Каталог: 10 позиций из текстового прототипа, вкладки по типу (assets/cat.js). Фото — рендер 3D-доски из «Образцов»; кляймеры — условная форма, заменить фото клиента. Цены ХХ -->
 <section class="block v4c" id="products" aria-labelledby="v4c-title">
   <div class="block__in">
     <div class="bhead">
       <h2 class="h2" id="v4c-title">Каталог. <span class="h2__tone">Всё со&nbsp;склада в&nbsp;Казани</span></h2>
-      <div class="bhead__side"><p class="bhead__lead">Превью блока: здесь будут карточки товаров GRÜNDECK. Пока&nbsp;— доска в&nbsp;четырёх цветах.</p></div>
+      <div class="bhead__side"><p class="bhead__lead">Террасная и&nbsp;завершающая доска в&nbsp;четырёх цветах и&nbsp;крепёж. Условия для&nbsp;дилеров&nbsp;— по&nbsp;запросу.</p></div>
+    </div>
+    <div class="v4c__tabs" role="tablist" aria-label="Тип товара">
+      <button type="button" role="tab" aria-selected="true" data-type="deck">Террасная доска<small>4</small></button>
+      <button type="button" role="tab" aria-selected="false" data-type="finish">Завершающая доска<small>4</small></button>
+      <button type="button" role="tab" aria-selected="false" data-type="clip">Крепёж<small>2</small></button>
     </div>
     <div class="v4c__row">
-        <a class="v4c__card" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-walnut.jpg" alt="Доска GRÜNDECK цвета Орех" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Орех</span></span><span class="v4c__t"><b>Террасная доска · Орех</b><span>22 × 142 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
-        <a class="v4c__card" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-chocolate.jpg" alt="Доска GRÜNDECK цвета Шоколад" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Шоколад</span></span><span class="v4c__t"><b>Террасная доска · Шоколад</b><span>22 × 142 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
-        <a class="v4c__card" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-graphite.jpg" alt="Доска GRÜNDECK цвета Графит" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Графит</span></span><span class="v4c__t"><b>Террасная доска · Графит</b><span>22 × 142 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
-        <a class="v4c__card" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-ash.jpg" alt="Доска GRÜNDECK цвета Пепел" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Пепел</span></span><span class="v4c__t"><b>Террасная доска · Пепел</b><span>22 × 142 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
+        <a class="v4c__card" data-type="deck" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-walnut.jpg" alt="Террасная доска GRÜNDECK цвета Орех" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Орех</span></span><span class="v4c__t"><b>Террасная доска · Орех</b><span>22 × 142 мм · 3 и 4 м · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
+        <a class="v4c__card" data-type="deck" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-chocolate.jpg" alt="Террасная доска GRÜNDECK цвета Шоколад" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Шоколад</span></span><span class="v4c__t"><b>Террасная доска · Шоколад</b><span>22 × 142 мм · 3 и 4 м · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
+        <a class="v4c__card" data-type="deck" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-graphite.jpg" alt="Террасная доска GRÜNDECK цвета Графит" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Графит</span></span><span class="v4c__t"><b>Террасная доска · Графит</b><span>22 × 142 мм · 3 и 4 м · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
+        <a class="v4c__card" data-type="deck" href="#samples"><span class="v4c__ph"><img src="assets/cat/render-ash.jpg" alt="Террасная доска GRÜNDECK цвета Пепел" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Пепел</span></span><span class="v4c__t"><b>Террасная доска · Пепел</b><span>22 × 142 мм · 3 и 4 м · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / м²</em></span></a>
+        <a class="v4c__card" data-type="finish" href="#samples" hidden><span class="v4c__ph"><img src="assets/cat/render-finish-walnut.jpg" alt="Завершающая доска GRÜNDECK цвета Орех" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Орех</span></span><span class="v4c__t"><b>Завершающая доска · Орех</b><span>22 × 142 × 4000 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / шт</em></span></a>
+        <a class="v4c__card" data-type="finish" href="#samples" hidden><span class="v4c__ph"><img src="assets/cat/render-finish-chocolate.jpg" alt="Завершающая доска GRÜNDECK цвета Шоколад" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Шоколад</span></span><span class="v4c__t"><b>Завершающая доска · Шоколад</b><span>22 × 142 × 4000 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / шт</em></span></a>
+        <a class="v4c__card" data-type="finish" href="#samples" hidden><span class="v4c__ph"><img src="assets/cat/render-finish-graphite.jpg" alt="Завершающая доска GRÜNDECK цвета Графит" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Графит</span></span><span class="v4c__t"><b>Завершающая доска · Графит</b><span>22 × 142 × 4000 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / шт</em></span></a>
+        <a class="v4c__card" data-type="finish" href="#samples" hidden><span class="v4c__ph"><img src="assets/cat/render-finish-ash.jpg" alt="Завершающая доска GRÜNDECK цвета Пепел" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Пепел</span></span><span class="v4c__t"><b>Завершающая доска · Пепел</b><span>22 × 142 × 4000 мм · Co&#8209;Extrusion</span><em>ХХ&nbsp;₽ / шт</em></span></a>
+        <a class="v4c__card" data-type="clip" href="#samples" hidden><span class="v4c__ph"><img src="assets/cat/render-clip-start.jpg" alt="Стартовый кляймер GRÜNDECK" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Крепёж</span></span><span class="v4c__t"><b>Стартовый кляймер</b><span>Крепление первой доски к&nbsp;лаге</span><em>ХХ&nbsp;₽ / шт</em></span></a>
+        <a class="v4c__card" data-type="clip" href="#samples" hidden><span class="v4c__ph"><img src="assets/cat/render-clip-row.jpg" alt="Рядовой кляймер GRÜNDECK" loading="lazy" decoding="async"><span class="v4c__tag"><i></i>Крепёж</span></span><span class="v4c__t"><b>Рядовой кляймер</b><span>Скрытое крепление досок между собой</span><em>ХХ&nbsp;₽ / шт</em></span></a>
     </div>
   </div>
 </section>
@@ -832,6 +844,7 @@
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
 <script src="assets/v5.js?v=1111e"></script>
+<script src="assets/cat.js?v=1111a" defer></script>
 <script src="main.js?v=1013b"></script>
 <script src="assets/v3blocks.js?v=1013b"></script>
 <script src="assets/v4.js?v=1101e"></script>

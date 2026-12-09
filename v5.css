@@ -33,3 +33,16 @@
 /* 11.12 · блок «встаёт» ровно в экран: если докрутили близко к его началу, страница мягко доводит до верха блока */
 html.ver5{scroll-snap-type:y proximity}
 .ver5 #reels.v5blk{scroll-snap-align:start;scroll-snap-stop:normal}
+
+/* 11.12 · Каталог (v4 и v5): вкладки по типу, карточки без скруглений, фото целиком (contain на тоне рендера) */
+.v4c__tabs{display:flex;gap:8px;margin:0 0 clamp(16px,2.4svh,28px);overflow-x:auto;scrollbar-width:none}
+.v4c__tabs::-webkit-scrollbar{display:none}
+.v4c__tabs button{flex:none;display:inline-flex;align-items:baseline;gap:8px;padding:12px 18px;border:1px solid rgba(18,18,18,.14);border-radius:0;background:transparent;color:#121212;font:400 15px/1.2 "Medeo Sans",Onest,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.v4c__tabs button small{font-size:12px;color:#8c8c8b}
+.v4c__tabs button[aria-selected=true]{background:#121212;border-color:#121212;color:#fff}
+.v4c__tabs button[aria-selected=true] small{color:rgba(255,255,255,.6)}
+.v4c__card[hidden]{display:none!important}
+.v4c__ph{border-radius:0;background:#f5f5f4}
+.v4c__ph img{object-fit:contain}
+.v4c__tag{border-radius:0}
+@media (hover:hover){.v4c__tabs button[aria-selected=false]:hover{border-color:#121212}}
