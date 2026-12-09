@@ -23,25 +23,62 @@
     tex.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
   }
   setColor(0);
+  // 10.12 поздно · Доску можно крутить мышью и пальцем: вращение ведёт JS (раньше — CSS-анимация pl-spin).
+  // Пока доску держат и ещё 1,6 с после — шторка ждёт (не дольше 12 с), цвета продолжают меняться по кругу.
+  var rx = 64, rz = -20, vx = 0, vz = 0, AUTO = 112, drag = null, lastTouch = -1e9, prev = t0;
+  board.style.animation = 'pl-bob 3.2s ease-in-out infinite';
+  var stage = pl.querySelector('.pl__stage');
+  pl.addEventListener('pointerdown', function (e) {
+    if (finish.ran) return;
+    drag = { x: e.clientX, y: e.clientY, t: performance.now() }; vx = vz = 0;
+    pl.classList.add('is-drag'); lastTouch = performance.now();
+    try { pl.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  pl.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var now = performance.now(), dt = Math.max(8, now - drag.t) / 1000;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    rz += dx * 0.45; rx -= dy * 0.45;
+    vz = dx * 0.45 / dt; vx = -dy * 0.45 / dt;
+    drag = { x: e.clientX, y: e.clientY, t: now }; lastTouch = now;
+    board.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg)';   // сразу, не дожидаясь кадра
+  });
+  function up() { if (!drag) return; drag = null; pl.classList.remove('is-drag'); lastTouch = performance.now(); }
+  pl.addEventListener('pointerup', up); pl.addEventListener('pointercancel', up);
+  function spin(now) {
+    var dt = Math.min(0.05, Math.max(0, now - prev) / 1000); prev = now;
+    if (!drag) {
+      vz += (AUTO - vz) * Math.min(1, dt * 1.6);            // инерция затухает до спокойного автоворота
+      vx *= Math.pow(0.04, dt);
+      rz += vz * dt; rx += vx * dt;
+      if (Math.abs(vx) < 30) rx += (64 - rx) * Math.min(1, dt * 0.9);   // наклон мягко возвращается к исходному
+    }
+    board.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg)';
+  }
+  var holding = function (now) { return drag || now - lastTouch < 1600; };
   function tick(now) {
+    spin(now);
     // 10.12: счётчик как в «Перелистывании» — кривая 50·(1 − cos(π·t/T)), цифры меняются мгновенно; ждёт ресурсы на 99, но не дольше 4,5 с
     var el = Math.max(0, now - t0), p = Math.min(1, el / 2400);
     var v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
     if (v >= 100 && loaded < total && el < 4500) v = 99;
     v = Math.max(0, Math.min(100, v));
     num.textContent = String(v); bar.style.setProperty('--p', v);
-    setColor(Math.min(3, Math.floor(v / 25)));
-    if (v >= 100 && !done) { done = true; setTimeout(finish, 320); return; }
-    requestAnimationFrame(tick);
+    if (v < 100) setColor(Math.min(3, Math.floor(v / 25)));
+    else if (holding(now)) setColor(Math.floor(el / 1200) % 4);
+    if (v >= 100 && !done && !(holding(now) && el < 12000)) { done = true; setTimeout(finish, 320); }
+    if (!finish.ran) requestAnimationFrame(tick);
   }
   function finish() {
-    if (finish.ran) return; finish.ran = true; done = true;
+    if (finish.ran) return;
+    if (holding(performance.now()) && performance.now() - t0 < 12000) { setTimeout(finish, 400); return; }
+    finish.ran = true; done = true; drag = null;
     pl.classList.add('is-out');
     root.classList.remove('pl-on-hold');
     document.dispatchEvent(new CustomEvent('pl:done'));
     setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on'); }, 1050);
   }
   requestAnimationFrame(tick);
-  // 10.12: страховка — даже если вкладка в фоне или кадры не идут, шторка уходит через 6 с
+  // 10.12: страховка — даже если вкладка в фоне или кадры не идут, шторка уходит через 6 с (если доску не крутят)
   setTimeout(finish, 6000);
 })();

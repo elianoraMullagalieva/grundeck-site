@@ -24,8 +24,24 @@
     if (v >= 100) { show(imgs.length - 1); if (!done) { done = true; setTimeout(finish, HOLD); } return; }
     requestAnimationFrame(tick);
   }
+  // 10.12 поздно · крупный логотип прелоадера уменьшается и «садится» на место логотипа в шапке, пока шторка уезжает
+  var logo = pl.querySelector('.plf__logo');
+  if (logo) root.classList.add('plf-logo');          // шапки ещё нет в DOM (скрипт стоит выше) — ищем её в момент вылета
+  function fly() {
+    var head = document.querySelector('.hero .top__logo img');
+    if (!logo || !head) { root.classList.add('plf-landed'); return; }
+    var a = logo.getBoundingClientRect(), b = head.getBoundingClientRect();
+    if (!a.width || !b.width) { root.classList.add('plf-landed'); return; }
+    var c = logo.cloneNode(); c.className = 'plf-fly';
+    c.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px';
+    document.body.appendChild(c); logo.style.visibility = 'hidden';
+    c.getBoundingClientRect();
+    c.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')';
+    setTimeout(function () { root.classList.add('plf-landed'); c.remove(); }, 1100);
+  }
   function finish() {
     if (finish.ran) return; finish.ran = true; done = true;
+    fly();
     root.classList.add('plf-push'); pl.classList.add('is-out');
     document.dispatchEvent(new CustomEvent('pl:done'));
     setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on', 'plf-push'); }, 900);

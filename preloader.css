@@ -42,3 +42,9 @@
 .pl__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(18,18,18,.08); }
 .pl__bar i { display: block; height: 100%; width: calc(var(--p, 0) * 1%); background: #121212; }
 @media (max-width: 899px) { .pl__top span:last-child { display: none; } }
+/* 10.12 поздно · доску крутят мышью/пальцем */
+.pl-on .pl { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.pl.is-drag { cursor: grabbing; }
+.pl__hint { align-self: end; justify-self: center; margin: 0 0 clamp(8px, 2vh, 24px); display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: #5c5c58; pointer-events: none; transition: opacity .4s ease; }
+.pl__hint::before, .pl__hint::after { content: ''; width: 18px; height: 1px; background: currentColor; }
+.pl.is-drag .pl__hint { opacity: 0; }
