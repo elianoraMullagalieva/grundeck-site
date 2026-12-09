@@ -707,7 +707,7 @@ body:not(.sw-ring) .d4 .cpick button, body.s3d-v2:not(.sw-ring) .s3d .cpick butt
 
 /* ── 10.12 поздно · Д8 «Доставка» и Д9 «Карта дилеров» — из текстового прототипа (блоки 7–8), на микроэлементах карточек (v2.css: .kc, .k-tag, .k-pair, .k-btn).
    Монохром, светлые блоки; тёмная — одна карточка внутри. ── */
-.dlv, .dmap { background: var(--c-milk); }
+body.dlv-cards .dlv, body.dmap-cards .dmap { background: var(--c-milk); }
 .kc .k-tag--line { background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 1px rgba(18,18,18,.16); }
 .kc .k-pair--soft { background: var(--c-milk); color: var(--c-grey); }
 .kc .k-pair--soft b { background: var(--c-ink); color: var(--c-list); }
@@ -784,3 +784,80 @@ body:not(.sw-ring) .d4 .cpick button, body.s3d-v2:not(.sw-ring) .s3d .cpick butt
 .dm__legend span { white-space: nowrap; }
 @media (max-width: 899px) { .dm__legend { gap: 10px; } .dm__map { min-height: 380px; } }
 @media (max-width: 899px) { .dm__map .kc__top { flex-wrap: wrap; row-gap: 12px; } }
+
+/* ── 10.12 поздно · Д8/Д9 по её макетам Figma 374:3764 и 374:3836 (по умолчанию). Карточные наброски — ?dlv=cards, ?dmap=cards ── */
+.dlv__cards, .dm { display: none !important; }
+body.dlv-cards .dlv__cards { display: flex !important; } body.dlv-cards .dlv__fig { display: none; }
+body.dmap-cards .dm { display: grid !important; } body.dmap-cards .dmf { display: none; }
+@media (min-width: 900px) { body.dlv-cards .dlv__cards { display: grid !important; } }
+.btn--line { background: var(--c-list); color: var(--c-ink); box-shadow: inset 0 0 0 1px rgba(18,18,18,.12); }
+.btn--line:hover { box-shadow: inset 0 0 0 1px rgba(18,18,18,.12), 0 8px 20px rgba(18,18,18,.08); }
+
+/* шкала расстояний от Казани */
+.dlv__fig { margin-top: 40px; }
+.dlv__scale { width: 100%; max-width: 560px; }
+.dlv__ticks { height: 14px; border-bottom: 1px solid var(--c-ink);
+  background: linear-gradient(90deg, var(--c-ink) 1px, transparent 1px) 0 100% / 10% 14px repeat-x, linear-gradient(90deg, rgba(18,18,18,.4) 1px, transparent 1px) 0 100% / 2% 6px repeat-x; }
+.dlv__marks { position: relative; height: 22px; margin-top: 8px; font: 400 11px/1 var(--f-ui); color: var(--c-ink); }
+.dlv__marks span { position: absolute; left: calc(var(--k) * 100%); top: 0; white-space: nowrap; transform: translateX(calc(var(--k) * -100%)); }
+.dlv__row { display: grid; gap: 28px; margin-top: 40px; }
+.dlv__photo { position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 558 / 520; }
+.dlv__photo img { width: 100%; height: 100%; object-fit: cover; }
+.dlv__photo .label { position: absolute; left: 14px; top: 14px; }
+.dlv__list { align-self: start; }
+.dlv__it { border-top: 1px solid var(--c-stone); }
+.dlv__it:last-child { border-bottom: 1px solid var(--c-stone); }
+.dlv__it summary, .dlv__sum { display: grid; grid-template-columns: 40px 1fr 20px; column-gap: 12px; row-gap: 4px; align-items: baseline; padding: 16px 0; list-style: none; cursor: pointer; }
+.dlv__sum { cursor: default; }
+.dlv__it summary::-webkit-details-marker { display: none; }
+.dlv__n { font: 400 11px/1 var(--f-ui); color: var(--c-ink); }
+.dlv__t { font: 400 20px/1.2 var(--f-display); letter-spacing: -0.01em; }
+.dlv__d { grid-column: 2; font: 400 13px/1.35 var(--f-ui); color: var(--c-grey); }
+.dlv__x { grid-column: 3; grid-row: 1; justify-self: end; width: 10px; height: 1.5px; background: var(--c-ink); position: relative; }
+.dlv__x::after { content: ''; position: absolute; inset: 0; background: inherit; transform: rotate(90deg); transition: transform .25s ease; }
+details[open] .dlv__x::after { transform: rotate(0deg); }
+.dlv__body { padding: 0 0 20px 52px; }
+.dlv__body p { font: 400 15px/1.4 var(--f-text); color: var(--c-ink); max-width: 40ch; }
+.dlv__btn { margin-top: 16px; }
+
+/* дилеры */
+.dmf { display: grid; gap: 32px; margin-top: 40px; }
+.dmf__legend { display: flex; gap: 18px; font: 400 12px/1 var(--f-ui); color: var(--c-grey); }
+.dmf__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dmf__legend i { width: 6px; height: 6px; border-radius: 1px; box-shadow: inset 0 0 0 1px var(--c-grey); }
+.dmf__legend i.is-busy { background: var(--c-ink); box-shadow: none; }
+.dmf__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.dmf__c { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--c-list); box-shadow: inset 0 0 0 1px var(--c-stone); font: 400 13px/1 var(--f-ui); color: var(--c-ink); white-space: nowrap; }
+.dmf__c.is-busy { background: var(--c-ink); color: var(--c-list); box-shadow: none; }
+.dmf__note { margin-top: 18px; font: 400 12px/1.4 var(--f-ui); color: var(--c-grey); }
+.dmf__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.dmf__st { border-top: 1px solid var(--c-ink); padding-top: 16px; }
+.dmf__big { font: 400 clamp(4.5rem, 22vw, 7rem)/0.9 var(--f-display); letter-spacing: -0.05em; }
+.dmf__cap { margin-top: 24px; font: 400 17px/1.25 var(--f-text); }
+.dmf__sub { margin-top: 6px; font: 400 13px/1.35 var(--f-ui); color: var(--c-grey); }
+.dmf__aside { display: grid; gap: 18px; justify-items: start; }
+.dmf__photo { position: relative; margin: 0; width: 100%; aspect-ratio: 444 / 460; border-radius: var(--r-card); overflow: hidden; }
+.dmf__photo img { width: 100%; height: 100%; object-fit: cover; }
+.dmf__photo .label { position: absolute; left: 14px; top: 14px; }
+@media (min-width: 900px) {
+  .dlv__fig { margin-top: calc(var(--px) * 72); }
+  .dlv__scale { max-width: calc(var(--px) * 558); }
+  .dlv__marks { font-size: clamp(11px, calc(var(--px) * 11), 15px); }
+  .dlv__row { grid-template-columns: calc(var(--px) * 558) 1fr; column-gap: calc(var(--px) * 130); margin-top: calc(var(--px) * 96); }
+  .dlv__list { max-width: calc(var(--px) * 600); }
+  .dlv__it summary, .dlv__sum { grid-template-columns: calc(var(--px) * 56) calc(var(--px) * 274) 1fr calc(var(--px) * 20); padding: calc(var(--px) * 18) 0; }
+  .dlv__d { grid-column: 3; grid-row: 1; }
+  .dlv__x { grid-column: 4; }
+  .dlv__t { font-size: clamp(20px, calc(var(--px) * 22), 30px); }
+  .dlv__d, .dlv__n { font-size: clamp(12px, calc(var(--px) * 13), 17px); }
+  .dlv__body { padding: 0 0 calc(var(--px) * 22) calc(var(--px) * 56); }
+  .dlv__body p { font-size: clamp(15px, calc(var(--px) * 16), 21px); }
+  .dmf { grid-template-columns: 1fr calc(var(--px) * 444); column-gap: calc(var(--px) * 120); margin-top: calc(var(--px) * 110); align-items: start; }
+  .dmf__main { max-width: calc(var(--px) * 760); }
+  .dmf__c { height: clamp(32px, calc(var(--px) * 30), 42px); padding: 0 calc(var(--px) * 16); font-size: clamp(12px, calc(var(--px) * 13), 17px); }
+  .dmf__stats { max-width: calc(var(--px) * 670); gap: calc(var(--px) * 16); margin-top: calc(var(--px) * 32); }
+  .dmf__big { font-size: clamp(7rem, calc(var(--px) * 160), 13rem); }
+  .dmf__cap { margin-top: calc(var(--px) * 40); font-size: clamp(17px, calc(var(--px) * 19), 25px); }
+  .dmf__sub, .dmf__note, .dmf__legend { font-size: clamp(12px, calc(var(--px) * 13), 17px); }
+}
+@media (max-width: 899px) { .dlv__marks span[style="--k:.2"], .dlv__marks span[style="--k:.6"], .dlv__marks span[style="--k:1"] { display: none; } }

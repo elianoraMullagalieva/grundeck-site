@@ -568,3 +568,10 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
   els.forEach(function (e) { e.addEventListener('click', function () { pick(e.getAttribute('data-city')); }); });
   pick('Казань');
 })();
+
+// 10.12 поздно · Д8/Д9: по умолчанию — по её макетам Figma; первые карточные наброски — ?dlv=cards, ?dmap=cards
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dlv') === 'cards') document.body.classList.add('dlv-cards');
+  if (q.get('dmap') === 'cards') document.body.classList.add('dmap-cards');
+})();
