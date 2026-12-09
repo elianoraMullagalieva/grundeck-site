@@ -349,3 +349,15 @@ body.copy-long .fact__text--short { display: none; }
   body:not(.hero-old) .top__nav .pill { font-size: clamp(0.875rem, calc(var(--u) * 15), 1.375rem); }
   body:not(.hero-old) .fact__text { font-size: clamp(0.9375rem, calc(var(--u) * 16.5), 1.4375rem); }
 }
+
+/* 10.12 · Факты внизу первого экрана: сначала проявляются линии, потом текст выезжает снизу (не шторкой слева направо).
+   Старт чуть позже заголовка — к середине его появления факты уже почти на месте. Прежнее — ?intro=old */
+@keyframes i-rule { from { border-color: transparent; } }
+@keyframes i-up { from { opacity: 0; translate: 0 .9em; } to { opacity: 1; translate: 0 0; } }
+html:not(.intro-old).intro-wait .hero .fact { opacity: 1; border-color: transparent; }
+html:not(.intro-old).intro-wait .hero .fact > * { opacity: 0; }
+html:not(.intro-old).intro-go .hero .fact { animation: i-rule .45s ease 1.2s both; }
+html:not(.intro-old).intro-go .hero .fact > * { animation: i-up .7s cubic-bezier(.2, .75, .2, 1) both; animation-delay: calc(1.4s + var(--r, 0) * 80ms + var(--c, 0) * 40ms); }
+html:not(.intro-old).intro-go .hero .fact + .fact { --r: 1; }
+html:not(.intro-old).intro-go .hero .fact > :nth-child(2) { --c: 1; }
+html:not(.intro-old).intro-go .hero .fact > :nth-child(n+3) { --c: 2; }

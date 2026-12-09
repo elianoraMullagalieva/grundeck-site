@@ -1,3 +1,4 @@
+// 10.12: счётчик не уходит в минус (кадр rAF мог прийти раньше старта — отсюда «−1%» и зависание)
 // 09.12 ночь · Прелоадер GRÜNDECK: счётчик честный — фото первого экрана, вырезка дома и шрифт; минимум 1,8 с, максимум 4,5 с.
 (function () {
   var root = document.documentElement, pl = document.querySelector('.pl');
@@ -15,6 +16,7 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { loaded++; });
   var t0 = performance.now(), shown = 0, ci = -1, done = false;
   function setColor(i) {
+    i = Math.max(0, Math.min(3, i | 0));
     if (i === ci) return; ci = i;
     board.style.setProperty('--dk', C[i].dk); board.style.setProperty('--core', C[i].core);
     pl.style.setProperty('--sw', C[i].sw); name.textContent = C[i].n;
@@ -22,21 +24,24 @@
   }
   setColor(0);
   function tick(now) {
-    var el = now - t0, real = loaded / total, timeCap = Math.min(1, el / 1800);
+    var el = Math.max(0, now - t0), real = loaded / total, timeCap = Math.min(1, el / 1800);
     var target = Math.min(real, timeCap) * 100;
     if (el > 4500) target = 100;
     shown += (target - shown) * 0.08; if (target - shown < 0.4) shown = target;
-    var v = Math.round(shown);
+    var v = Math.max(0, Math.min(100, Math.round(shown)));
     num.textContent = String(v); bar.style.setProperty('--p', v);
     setColor(Math.min(3, Math.floor(v / 25)));
     if (v >= 100 && !done) { done = true; setTimeout(finish, 320); return; }
     requestAnimationFrame(tick);
   }
   function finish() {
+    if (finish.ran) return; finish.ran = true; done = true;
     pl.classList.add('is-out');
     root.classList.remove('pl-on-hold');
     document.dispatchEvent(new CustomEvent('pl:done'));
     setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on'); }, 1050);
   }
   requestAnimationFrame(tick);
+  // 10.12: страховка — даже если вкладка в фоне или кадры не идут, шторка уходит через 6 с
+  setTimeout(finish, 6000);
 })();
