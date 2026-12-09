@@ -34,7 +34,7 @@
 @keyframes pl-shadow { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .9; opacity: .7; } }
 
 /* Счётчик и подпись цвета */
-.pl__num { font-size: clamp(64px, calc(100vw / 1440 * 168), 220px); line-height: .8; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.pl__num { font-size: clamp(64px, calc(100vw / 1440 * 168), 220px); line-height: .8; font-weight: 400; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .pl__num small { font-size: .28em; letter-spacing: 0; margin-left: .12em; vertical-align: top; color: #7d7d79; }
 .pl__color { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-size: 13px; color: #7d7d79; }
 .pl__color b { font-weight: 500; font-size: clamp(18px, calc(100vw / 1440 * 22), 28px); color: #121212; display: inline-flex; align-items: center; gap: 10px; }

@@ -24,11 +24,11 @@
   }
   setColor(0);
   function tick(now) {
-    var el = Math.max(0, now - t0), real = loaded / total, timeCap = Math.min(1, el / 1800);
-    var target = Math.min(real, timeCap) * 100;
-    if (el > 4500) target = 100;
-    shown += (target - shown) * 0.08; if (target - shown < 0.4) shown = target;
-    var v = Math.max(0, Math.min(100, Math.round(shown)));
+    // 10.12: счётчик как в «Перелистывании» — кривая 50·(1 − cos(π·t/T)), цифры меняются мгновенно; ждёт ресурсы на 99, но не дольше 4,5 с
+    var el = Math.max(0, now - t0), p = Math.min(1, el / 2400);
+    var v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
+    if (v >= 100 && loaded < total && el < 4500) v = 99;
+    v = Math.max(0, Math.min(100, v));
     num.textContent = String(v); bar.style.setProperty('--p', v);
     setColor(Math.min(3, Math.floor(v / 25)));
     if (v >= 100 && !done) { done = true; setTimeout(finish, 320); return; }
