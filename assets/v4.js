@@ -30,3 +30,22 @@
     b.addEventListener('click', function () { openVideo(b.getAttribute('data-src')); });
   });
 })();
+
+// 11.12 · Стресс-тест: порядок вино → КЛЮЧ (центр, живой ролик) → кипяток; метки ставим на место действия
+(function () {
+  var h = document.documentElement; if (!h.classList.contains('ver4')) return;
+  var list = document.querySelector('#test .d3__list'); if (!list) return;
+  var t = list.querySelectorAll('.test'); if (t.length < 3) return;
+  var vino = t[0], kip = t[1], key = t[2];
+  list.insertBefore(key, kip);
+  [[vino, '58%', '46%'], [key, '46%', '58%'], [kip, '50%', '74%']].forEach(function (a) { a[0].style.setProperty('--sx', a[1]); a[0].style.setProperty('--sy', a[2]); });
+  var m = key.querySelector('.test__media'), img = m.querySelector('img');
+  var v = document.createElement('video');
+  v.src = 'assets/blocks/d3-klyuch.mp4'; v.poster = 'assets/blocks/d3-klyuch-cover.jpg';
+  v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none';
+  v.setAttribute('aria-label', 'Ролик: царапаем доску ключом');
+  m.insertBefore(v, m.firstChild); if (img) img.style.display = 'none';
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+  }, { threshold: .35 }).observe(m);
+})();
