@@ -119,7 +119,7 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
 .tile--photo .tile__n { left: 10px; } .tile--photo .tile__name { left: 44px; }
 .tile--photo > .row, .tile--photo > .pin { position: absolute; left: 14px; bottom: 14px; }
 .card__in .pin { left: 14px; top: 14px; bottom: auto; }
-.pal--base i { box-shadow: inset 0 0 0 1px rgba(42,34,22,.08); }
+.pal--base i { box-shadow: inset 0 0 0 1px rgba(18,18,18,.08); }
 .foot { margin-top: 40px; font-size: 13px; color: var(--c-grey); max-width: 720px; }
 </style>
 </head>
@@ -149,31 +149,31 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
     <div class="rules">
       <p><b>Четыре угла — четыре роли</b>Слева сверху тег, справа сверху пилюля-пара или глиф, слева снизу стопка или&nbsp;пин, справа снизу круглая кнопка или&nbsp;счётчик.</p>
       <p><b>Карточка в&nbsp;карточке</b>Фото вложено с&nbsp;отступом 8&nbsp;px, радиус 22&nbsp;−&nbsp;8&nbsp;=&nbsp;14. Внешняя форма и&nbsp;скругление — наши.</p>
-      <p><b>Оттенки фото</b>Небо, доска, тёплая тень из&nbsp;первого экрана. Белый, молоко, камень, серый и&nbsp;чёрный подтянуты к&nbsp;небу. Хвоя&nbsp;— только на&nbsp;фото.</p>
+      <p><b>Монохром</b>Чёрный, белый, молоко, камень, серый&nbsp;— без голубого и&nbsp;коричневого. Цвет приходит только из&nbsp;фото и&nbsp;образцов доски.</p>
       <p><b>Квадраты, не&nbsp;точки</b>Маркеры, таймер, глифы — квадратики со&nbsp;скруглением 1–2&nbsp;px, как в&nbsp;линейке.</p>
     </div>
   </div>
 
 
-  <h2>0 · Оттенки из фото первого экрана</h2>
-  <div class="pal">
-    <div><i style="background:#daeaf6"></i><b>Небо светлое</b><small>#daeaf6 · фоны блоков</small></div>
-    <div><i style="background:#aed3f7"></i><b>Небо</b><small>#aed3f7 · плашки, выделение</small></div>
-    <div><i style="background:#947164"></i><b>Доска</b><small>#947164 · акцент, маркеры</small></div>
-    <div><i style="background:#5b4b40"></i><b>Доска в тени</b><small>#5b4b40 · текст на светлом акценте</small></div>
-    <div><i style="background:#2a2216"></i><b>Тёплая тень</b><small>#2a2216 · тёмные блоки вместо чёрного</small></div>
-    <div><i style="background:#5e6e2a"></i><b>Трава</b><small>#5e6e2a · только на фото</small></div>
-  </div>
-  <h2 style="margin-top:28px">0.1 · Базовые оттенки в&nbsp;том же&nbsp;ключе</h2>
+  <h2>0 · Базовые оттенки · монохром</h2>
   <div class="pal pal--base">
     <div><i style="background:#ffffff"></i><b>Белый · Лист</b><small>#ffffff · карточки</small></div>
-    <div><i style="background:#eef4f9"></i><b>Молоко</b><small>#eef4f9 · фон страницы, было #f5f5f4</small></div>
-    <div><i style="background:#dbe6ef"></i><b>Камень</b><small>#dbe6ef · линии, плашки, было #ebebea</small></div>
-    <div><i style="background:#7f8994"></i><b>Серый</b><small>#7f8994 · подписи, было #8c8c8b</small></div>
-    <div><i style="background:#3d3326"></i><b>Чёрный · наведение</b><small>#3d3326 · было #2a2a29</small></div>
-    <div><i style="background:#2a2216"></i><b>Чёрный</b><small>#2a2216 · текст, тёмные блоки, было #121212</small></div>
+    <div><i style="background:#f5f5f4"></i><b>Молоко</b><small>#f5f5f4 · фон страницы</small></div>
+    <div><i style="background:#ebebea"></i><b>Камень</b><small>#ebebea · линии, плашки</small></div>
+    <div><i style="background:#8c8c8b"></i><b>Серый</b><small>#8c8c8b · подписи</small></div>
+    <div><i style="background:#2a2a29"></i><b>Чёрный · наведение</b><small>#2a2a29</small></div>
+    <div><i style="background:#121212"></i><b>Чёрный</b><small>#121212 · текст, тёмные карточки</small></div>
   </div>
-  <p class="foot" style="margin-top:14px">Раньше договорились о&nbsp;монохроме без хвои и&nbsp;бежа&nbsp;— поэтому палитра включается отдельно: <a href="?">эта страница в&nbsp;оттенках фото</a> · <a href="?pal=mono">монохром</a>. На&nbsp;главной то&nbsp;же: <a href="index.html?pal=sky">index.html?pal=sky</a>.</p>
+  <h2 style="margin-top:28px">0.1 · Оттенки фото первого экрана — только на&nbsp;фото, в&nbsp;интерфейс не&nbsp;идут</h2>
+  <div class="pal">
+    <div><i style="background:#daeaf6"></i><b>Небо светлое</b><small>#daeaf6 · на фото</small></div>
+    <div><i style="background:#aed3f7"></i><b>Небо</b><small>#aed3f7 · на фото</small></div>
+    <div><i style="background:#947164"></i><b>Доска</b><small>#947164 · на фото и образцах</small></div>
+    <div><i style="background:#5b4b40"></i><b>Доска в тени</b><small>#5b4b40 · на фото</small></div>
+    <div><i style="background:#2a2216"></i><b>Тёплая тень</b><small>#2a2216 · на фото</small></div>
+    <div><i style="background:#5e6e2a"></i><b>Трава</b><small>#5e6e2a · на фото</small></div>
+  </div>
+  <p class="foot" style="margin-top:14px">09.12 поздно: базовые оттенки — нейтральный монохром, без голубого и&nbsp;коричневого. Тёмные карточки и&nbsp;наведение — чистый чёрный. Оттенки неба и&nbsp;доски живут только на&nbsp;фото и&nbsp;образцах доски. Прежний вариант с&nbsp;подкрашенными базовыми — архив: <a href="?pal=sky">?pal=sky</a>.</p>
 
   <h2>1 · Набор</h2>
   <div class="set">
@@ -238,6 +238,6 @@ h2 { font: 500 13px/1 var(--f-ui); color: var(--c-grey); letter-spacing: .04em; 
   </div>
   <p class="foot">Проценты 50 / 30 / 20 и&nbsp;«скрытый крепёж» на&nbsp;карточке монтажа&nbsp;— заглушки до&nbsp;ответа клиента, на&nbsp;сайт без проверки не&nbsp;ставим. Это черновик системы: после выбора элементов переносим их в&nbsp;компоненты (kit.html) и&nbsp;на&nbsp;главную.</p>
 </div>
-<script>/* 09.12 поздно: оттенки фото — по умолчанию (её выбор), монохром — ?pal=mono */ if (new URLSearchParams(location.search).get('pal') !== 'mono') document.documentElement.classList.add('pal-sky');</script>
+<script>/* 09.12 поздно: по умолчанию монохром (её решение); архив подкрашенных базовых — ?pal=sky */ if (new URLSearchParams(location.search).get('pal') === 'sky') document.documentElement.classList.add('pal-sky');</script>
 </body>
 </html>
