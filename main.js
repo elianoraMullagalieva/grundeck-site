@@ -325,3 +325,9 @@
     if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
   }, { threshold: 0.35 }).observe(v);
 })();
+
+// 09.12 ночь · Д2: форма превью в плашке кейса — ?tag=square | stack | wide (по умолчанию круг)
+(function () {
+  var t = new URLSearchParams(location.search).get('tag');
+  if (t === 'square' || t === 'stack' || t === 'wide' || t === 'petal') document.body.classList.add('tag-' + t);
+})();

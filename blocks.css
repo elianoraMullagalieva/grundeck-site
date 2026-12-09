@@ -480,3 +480,43 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 82% 50%; }
 }
 @keyframes rl-float { to { transform: translateY(calc(var(--px, 1px) * -12)) rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .rl__sq { animation: none; } }
+
+/* 09.12 ночь · Д2: плашка кейса — минималистичный виджет на тёмном стекле: превью + «Кейс / Бассейн и дом» + круглая стрелка.
+   Формы превью: ?tag=circle (по умолчанию) · square · stack · wide */
+.d2c__case { position: absolute; z-index: 2; right: 12px; top: 12px; display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 5px; border-radius: 999px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--on-photo-stroke); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); color: var(--c-list); text-decoration: none; transition: background-color .25s ease-out; }
+.d2c__case:hover { background: rgba(18,18,18,.6); }
+.d2c__thumbs { position: relative; display: flex; flex: none; }
+.d2c__thumbs img { display: block; width: 38px; height: 38px; object-fit: cover; border-radius: 50%; }
+.d2c__t2, .d2c__t3, .d2c__tw { display: none !important; }
+.d2c__ct { display: grid; gap: 2px; line-height: 1.1; padding-right: 2px; }
+.d2c__ct small { font: 400 11px/1.1 var(--f-ui); color: rgba(255,255,255,.6); }
+.d2c__ct b { font: 500 13px/1.15 var(--f-ui); white-space: nowrap; }
+.d2c__go { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c-list); color: var(--c-ink); }
+.d2c__go .btn__arrow { --aw: 11px; }
+/* квадрат: концентричные радиусы */
+.tag-square .d2c__case { border-radius: 14px; }
+.tag-square .d2c__thumbs img { border-radius: 9px; }
+.tag-square .d2c__go { border-radius: 9px; }
+/* стопка: три кадра объекта внахлёст, как превью галереи */
+.tag-stack .d2c__t2, .tag-stack .d2c__t3 { display: block !important; }
+.tag-stack .d2c__thumbs img { width: 32px; height: 32px; box-shadow: 0 0 0 2px rgba(30,30,30,.9); }
+.tag-stack .d2c__thumbs img + img { margin-left: -12px; }
+.tag-stack .d2c__t1 { order: 2; position: relative; z-index: 2; width: 38px; height: 38px; margin-left: -12px; }
+.tag-stack .d2c__t2 { order: 1; } .tag-stack .d2c__t3 { order: 3; z-index: 1; }
+/* широкое превью — кадр кейса */
+.tag-wide .d2c__case { border-radius: 14px; }
+.tag-wide .d2c__t1 { display: none; }
+.tag-wide .d2c__tw { display: block !important; width: 66px; height: 38px; border-radius: 9px; }
+.tag-wide .d2c__go { border-radius: 9px; }
+@media (min-width: 900px) {
+  .d2c__case { right: calc(var(--px) * 16); top: calc(var(--px) * 16); gap: calc(var(--px) * 12); padding: calc(var(--px) * 6); }
+  .d2c__thumbs img { width: clamp(36px, calc(var(--px) * 42), 60px); height: clamp(36px, calc(var(--px) * 42), 60px); }
+  .tag-wide .d2c__tw { width: clamp(62px, calc(var(--px) * 74), 104px); height: clamp(36px, calc(var(--px) * 42), 60px); }
+  .d2c__ct small { font-size: clamp(11px, calc(var(--px) * 12), 16px); }
+  .d2c__ct b { font-size: clamp(13px, calc(var(--px) * 14), 19px); }
+  .d2c__go { width: clamp(28px, calc(var(--px) * 32), 44px); height: clamp(28px, calc(var(--px) * 32), 44px); }
+}
+/* лепесток (реф «Water Lily UI»): квадрат с вогнутыми сторонами, кнопка — матовое стекло */
+.tag-petal .d2c__case { border-radius: 16px; }
+.tag-petal .d2c__thumbs img { border-radius: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M24 0C38 0 40 15 50 15S62 0 76 0C90 0 100 10 100 24C100 38 85 40 85 50S100 62 100 76C100 90 90 100 76 100C62 100 60 85 50 85S38 100 24 100C10 100 0 90 0 76C0 62 15 60 15 50S0 38 0 24C0 10 10 0 24 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M24 0C38 0 40 15 50 15S62 0 76 0C90 0 100 10 100 24C100 38 85 40 85 50S100 62 100 76C100 90 90 100 76 100C62 100 60 85 50 85S38 100 24 100C10 100 0 90 0 76C0 62 15 60 15 50S0 38 0 24C0 10 10 0 24 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.tag-petal .d2c__go { background: rgba(255,255,255,.16); color: var(--c-list); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
