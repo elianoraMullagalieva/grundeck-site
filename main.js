@@ -38,7 +38,7 @@
   if (params.get('head') === 'b') body.setAttribute('data-head', 'b');
   if (params.get('ya') === 'color') body.classList.add('ya-color');
   if (params.get('ya') === 'old') body.classList.add('ya-old');   // архив: плашка со звёздами до 08.12 вечер
-  if (params.get('facts') === 'old') body.classList.add('facts-old'); // архив: факты по колонкам до 09.12 вечер
+  if (params.get('facts') === 'axis') body.classList.add('facts-axis'); // архив: факты вокруг центральной оси (09.12 вечер, не подошло)
   if (params.get('hero') === 'old') body.classList.add('hero-old'); // архив первого экрана до 08.12 ночь (размеры по ширине экрана)
   if (params.get('blocks') === '3' || params.get('style') === '3') body.classList.add('only3'); // ?style=3 — вариант 3, тоже первые три блока // короткая версия: первые 3 блока (первый экран, «О компании», «Тест»)
   if (params.get('s3d') !== '1') body.classList.add('s3d-v2'); // 09.12: версия 2 по макету Figma 482:1426 — основная; ?s3d=1 — архив (заголовок слева) // Образцы 3D · версия 2: всё по центру (08.12 ночь). Версия 1 — по умолчанию
@@ -47,7 +47,7 @@
   // 09.12 разбор: архивы и форматы
   if (params.get('warranty') === '1') body.classList.add('warranty'); // архив: карточка «15 лет гарантии» (в брифе не подтверждено)
   if (params.get('ruler') === '1') body.classList.add('ruler-on');    // архив: линейки-шапки над блоками
-  if (params.get('lines') === '1') body.classList.add('hero-lines');  // первый экран: факты с верхней и нижней линией
+  if (params.get('lines') !== '0') body.classList.add('hero-lines');  // 09.12 ночь: по умолчанию все линии, лёгкие; ?lines=0 — без крайних  // первый экран: факты с верхней и нижней линией
 
   /* Кнопка «линии» в первом экране: факты с внешними линиями / без них */
   var linesBtn = hero.querySelector('[data-lines]');
@@ -315,4 +315,13 @@
     }, { threshold: 0.4 });
     nums.forEach(function (n) { io.observe(n); });
   }
+})();
+
+// 09.12 ночь · Д7: ролик в телефоне играет только когда блок на экране
+(function () {
+  var v = document.querySelector('[data-rl-video]');
+  if (!v || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }, { threshold: 0.35 }).observe(v);
 })();

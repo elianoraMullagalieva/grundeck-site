@@ -314,15 +314,17 @@
    факты — вокруг центральной оси: заголовок справа к оси, условия слева от неё; линии бледнее (средняя −40%, крайние −60%).
    Архив раскладки фактов — ?facts=old */
 @media (min-width: 900px) {
-  body:not(.hero-old) .meta { grid-template-columns: 1fr auto 1fr; border-bottom-color: rgba(255,255,255,.4); color: rgba(255,255,255,.82); }
-  body:not(.hero-old) .meta > :nth-child(2) { justify-self: center; }
+  body:not(.hero-old) .meta { grid-template-columns: calc(var(--u) * 430) 1fr auto; column-gap: 16px; border-bottom-color: rgba(255,255,255,.4); color: rgba(255,255,255,.82); }
+  body:not(.hero-old).facts-axis .meta { grid-template-columns: 1fr auto 1fr; }
+  body:not(.hero-old).facts-axis .meta > :nth-child(2) { justify-self: center; }
   body:not(.hero-old) .meta > :last-child { justify-self: end; }
   body:not(.hero-old) .meta__in { display: inline; }
 
-  body:not(.hero-old):not(.facts-old) .fact { position: relative; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 40); border-top-color: rgba(255,255,255,.21); }
-  body:not(.hero-old):not(.facts-old) .fact__num { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
-  body:not(.hero-old):not(.facts-old) .fact__title { justify-self: end; text-align: right; }
-  body:not(.hero-old):not(.facts-old) .fact__text { width: auto; }
+  body:not(.hero-old) .fact { border-top-color: rgba(255,255,255,.21); }
+  body:not(.hero-old).facts-axis .fact { position: relative; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 40); }
+  body:not(.hero-old).facts-axis .fact__num { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+  body:not(.hero-old).facts-axis .fact__title { justify-self: end; text-align: right; }
+  body:not(.hero-old).facts-axis .fact__text { width: auto; }
   body:not(.hero-old).hero-lines .fact:first-child { border-top-color: rgba(255,255,255,.14); }
   body:not(.hero-old).hero-lines .fact:last-child { border-bottom-color: rgba(255,255,255,.14); }
   body:not(.hero-old):not(.hero-lines) .fact:first-child { border-top: 0; }

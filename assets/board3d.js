@@ -31,7 +31,7 @@ async function boot(root, ui) {
   const grain = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = new URL('./3d/grain.jpg', import.meta.url).href; });
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));   // 09.12: 2 → 1.5 — холст во весь экран, на ретине тормозил
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -134,27 +134,34 @@ async function boot(root, ui) {
     if (wide) cam.setViewOffset(w, h, center ? 0 : -w * 0.17, center ? h * 0.03 : -h * 0.02, w, h); else cam.setViewOffset(w, h, 0, h * (center ? 0.03 : 0.02), w, h);
     cam.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(root);
+  new ResizeObserver(() => { resize(); if (typeof kick === 'function') kick(); }).observe(root);
   resize();
 
   // ── Цикл: рисуем только когда блок на экране
   let visible = true;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) loop(); }, { threshold: 0 }).observe(root);
-  let raf = 0, last = performance.now();
+  let raf = 0, last = performance.now(), still = 0;
+  const tSun = new THREE.Vector3(), tSc = new THREE.Color(), tHs = new THREE.Color(), tHg = new THREE.Color();
+  // 09.12: рисуем только когда что-то движется (свет, вращение, перетаскивание); в покое кадр не перерисовывается
+  controls.addEventListener('change', () => { still = 0; });
+  var kick = () => { still = 0; };
   function loop() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       const k = 1 - Math.pow(0.02, dt);
-      cur.sun.lerp(new THREE.Vector3(...target.sun), k);
-      cur.sc.lerp(new THREE.Color(target.sc), k); cur.hs.lerp(new THREE.Color(target.hs), k); cur.hg.lerp(new THREE.Color(target.hg), k);
+      tSun.set(target.sun[0], target.sun[1], target.sun[2]); tSc.set(target.sc); tHs.set(target.hs); tHg.set(target.hg);
+      const moving = cur.sun.distanceToSquared(tSun) > 1e-4 || Math.abs(target.si - cur.si) > 1e-3 || Math.abs(target.env - cur.env) > 1e-3 || Math.abs(target.sh - cur.sh) > 1e-3 || Math.abs(target.hi - cur.hi) > 1e-3;
+      cur.sun.lerp(tSun, k);
+      cur.sc.lerp(tSc, k); cur.hs.lerp(tHs, k); cur.hg.lerp(tHg, k);
       cur.si += (target.si - cur.si) * k; cur.hi += (target.hi - cur.hi) * k; cur.env += (target.env - cur.env) * k; cur.sh += (target.sh - cur.sh) * k;
       sun.position.copy(cur.sun); sun.color.copy(cur.sc); sun.intensity = cur.si;
       hemi.color.copy(cur.hs); hemi.groundColor.copy(cur.hg); hemi.intensity = cur.hi;
       scene.environmentIntensity = cur.env; ground.material.opacity = cur.sh;
       if (spin > 0.0005) { const s = spin * (1 - Math.pow(0.05, dt)); holder.rotation.y += s; spin -= s; }
-      controls.update();
-      renderer.render(scene, cam);
+      const ctl = controls.update();
+      if (moving || ctl || spin > 0.0005) still = 0; else still++;
+      if (still < 4 || still % 30 === 0) renderer.render(scene, cam);   // раз в полсекунды — на случай догрузки текстур
       if (visible) raf = requestAnimationFrame(frame);
     });
   }

@@ -422,3 +422,61 @@ body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 60% 50%; }
   .s3d-v2 .s3d__hud { display: grid; margin: 18px auto 0; max-width: 20rem; text-align: left; }
   .s3d-v2 .cpick img { width: 70%; }
 }
+
+/* 09.12 ночь · Д2: микроплашки-переходы на фото — «Кейс · …» и «Склад · о компании»; дом сдвинут влево */
+.d2c__tag { position: absolute; z-index: 2; right: 14px; top: 14px; gap: 6px; color: var(--c-list); text-decoration: none; transition: background-color .2s ease-out; }
+.d2c__tag .btn__arrow { --aw: 10px; }
+.d2c__tag:hover { background: rgba(18,18,18,.55); }
+body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 82% 50%; }
+@media (min-width: 900px) { .d2c__tag { right: calc(var(--px) * 18); top: calc(var(--px) * 18); } }
+@media (max-width: 899px) { body:not(.d2-v2) .d2c--near .slice__bg img { object-position: 80% 0%; } }
+
+/* 09.12 ночь · Д6: заработок мельче, доставка — мягкая плашка внутри карточки с гладкой полосой вместо квадратиков */
+@media (min-width: 900px) { .d6__big { font-size: clamp(3rem, calc(var(--px) * 64), 5.5rem); letter-spacing: -0.04em; } }
+.d6__big { font-size: clamp(2.25rem, 10vw, 3rem); }
+@media (min-width: 900px) { .d6__big { font-size: clamp(3rem, calc(var(--px) * 64), 5.5rem); } }
+.d6__ship { padding: 16px 18px 14px; margin-top: auto; border-radius: calc(var(--r-card) - 4px); background: rgba(255,255,255,.07); gap: 10px; }
+.d6__card .d6__ship { margin-top: 24px; }
+.d6 .sqbar { gap: 0; height: 4px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.14); }
+.d6 .sqbar i { border-radius: 0; opacity: 0; }
+.d6 .sqbar i.is-on { opacity: 1; }
+
+/* 09.12 ночь · Д7 «Ролики»: как перепост рилсов — светлая панель, телефон по центру, карточки веером, плавающие квадратики-образцы */
+.d7 { background: var(--c-milk); }
+.rl { position: relative; overflow: hidden; border-radius: 24px; background: var(--c-list); padding: 40px 16px 0; }
+.rl__head { position: relative; z-index: 2; display: grid; justify-items: center; gap: 14px; text-align: center; max-width: 560px; margin: 0 auto; }
+.rl__head .h2 { margin: 0; }
+.rl__head .bhead__lead { margin: 0; color: var(--c-grey); }
+.rl__kicker { color: var(--c-grey); }
+.rl__row { display: flex; gap: 12px; margin-top: 36px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 0; scrollbar-width: none; }
+.rl__row::-webkit-scrollbar { display: none; }
+.rl__card { position: relative; flex: 0 0 62%; aspect-ratio: 9 / 13; border-radius: 18px 18px 0 0; overflow: hidden; scroll-snap-align: center; background: var(--c-stone); transform: translateY(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.rl__card img, .rl__card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rl__cap { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 12px; }
+.rl__card--phone { order: -1; border-radius: 30px 30px 0 0; box-shadow: inset 0 0 0 6px var(--c-ink); background: var(--c-ink); }
+.rl__card--phone video { inset: 6px 6px 0; width: calc(100% - 12px); height: calc(100% - 6px); border-radius: 24px 24px 0 0; }
+.rl__card--phone .rl__cap { left: 18px; top: 34px; }
+.rl__notch { position: absolute; z-index: 3; top: 14px; left: 50%; width: 30%; height: 14px; border-radius: 999px; background: var(--c-ink); transform: translateX(-50%); }
+.rl__sq { display: none; }
+@media (hover: hover) { .rl__card:hover { transform: translateY(-10px); } }
+
+@media (min-width: 900px) {
+  .rl { padding: calc(var(--px) * 64) calc(var(--px) * 40) 0; border-radius: calc(var(--px) * 28); }
+  .rl__head { max-width: calc(var(--px) * 640); gap: calc(var(--px) * 16); }
+  .rl__row { justify-content: center; align-items: flex-end; overflow: visible; gap: calc(var(--px) * 16); margin-top: calc(var(--px) * 56); }
+  .rl__card { flex: 0 0 calc(var(--px) * 220); aspect-ratio: 9 / 12; border-radius: calc(var(--px) * 20) calc(var(--px) * 20) 0 0; }
+  .rl__card--phone { order: 0; flex-basis: calc(var(--px) * 250); aspect-ratio: 9 / 13.6; border-radius: calc(var(--px) * 38) calc(var(--px) * 38) 0 0; box-shadow: inset 0 0 0 calc(var(--px) * 7) var(--c-ink); }
+  .rl__card--phone video { inset: calc(var(--px) * 7) calc(var(--px) * 7) 0; width: calc(100% - var(--px) * 14); height: calc(100% - var(--px) * 7); border-radius: calc(var(--px) * 31) calc(var(--px) * 31) 0 0; }
+  .rl__card--edge { flex-basis: calc(var(--px) * 200); aspect-ratio: 9 / 10.5; -webkit-mask-image: linear-gradient(to var(--fade, right), transparent 0%, #000 70%); mask-image: linear-gradient(to var(--fade, right), transparent 0%, #000 70%); }
+  .rl__card--edge:last-child { --fade: left; }
+  .rl__cap { left: calc(var(--px) * 12); top: calc(var(--px) * 12); }
+  .rl__card--phone .rl__cap { left: calc(var(--px) * 20); top: calc(var(--px) * 40); }
+  /* плавающие квадратики — образцы четырёх цветов доски */
+  .rl__sq { display: block; position: absolute; z-index: 1; width: calc(var(--px) * 40); height: calc(var(--px) * 40); border-radius: calc(var(--px) * 8); background-size: cover; box-shadow: 0 0 0 calc(var(--px) * 5) var(--c-list), 0 calc(var(--px) * 8) calc(var(--px) * 24) rgba(18,18,18,.08); animation: rl-float 6s ease-in-out infinite alternate; }
+  .rl__sq--1 { left: 17%; top: calc(var(--px) * 70); }
+  .rl__sq--2 { right: 19%; top: calc(var(--px) * 120); animation-delay: -2s; }
+  .rl__sq--3 { left: 9%; top: calc(var(--px) * 250); animation-delay: -4s; }
+  .rl__sq--4 { right: 11%; top: calc(var(--px) * 300); animation-delay: -1s; }
+}
+@keyframes rl-float { to { transform: translateY(calc(var(--px, 1px) * -12)) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .rl__sq { animation: none; } }
