@@ -88,3 +88,10 @@
   .v4c__card{min-width:0}
   .v4c__ph{width:100%;height:auto;aspect-ratio:3/4;max-height:calc(100svh - 420px);min-height:260px}
 }
+
+/* 11.12 · 3D-кольцо роликов (v4 внизу, v5 вторым блоком) лагало при скролле: у 15 карточек каждый кадр пересчитывалось размытие (filter: blur), огромная тень, стеклянные подписи с backdrop-filter и блик в режиме наложения. Убираем тяжёлое: края гаснут только прозрачностью, подписи — ровная тёмная плашка */
+.ver4 .rlr__card{filter:none!important;will-change:transform,opacity;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:none}
+.ver4 .rlr__card.is-hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ver4 .rlr__card .rl__cap{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,18,.5)}
+.ver4 .rlr__card::after{mix-blend-mode:normal;background:radial-gradient(60% 50% at var(--gx) var(--gy),rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+.ver4 .rlr__arc{will-change:transform}

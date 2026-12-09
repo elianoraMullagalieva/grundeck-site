@@ -14,7 +14,7 @@
   // 11.12: ждём то, что нужно первым двум блокам: фото и вырезка дома (webp вместо png 900 КБ), кадр ступеней; в v4 — фото в строке «Поставщика» и обложки первых рилсов
   var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
   var urls = ['assets/hero-house.jpg', webp ? 'assets/house-cutout.webp' : 'assets/house-cutout.png', 'assets/hero-stairs-v3.jpg'];
-  if (root.classList.contains('ver4')) urls.push('assets/blocks/pill-walnut.jpg', 'assets/blocks/pill-sky.jpg', 'assets/blocks/pill-terrasa.jpg', 'assets/reels/tg-2676.jpg', 'assets/reels/tg-2658.jpg');
+  if (root.classList.contains('ver4') && !root.classList.contains('ver5')) urls.push('assets/blocks/pill-walnut.jpg', 'assets/blocks/pill-sky.jpg', 'assets/blocks/pill-terrasa.jpg', 'assets/reels/tg-2676.jpg', 'assets/reels/tg-2658.jpg');
   var loaded = 0, total = urls.length + 1;
   urls.forEach(function (u) { var im = new Image(); im.onload = im.onerror = function () { loaded++; }; im.src = u; });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { loaded++; });

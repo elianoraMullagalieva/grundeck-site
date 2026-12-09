@@ -28,3 +28,8 @@
 .ver5 #reels .rlr{margin-top:0;flex:none}
 .ver5 #reels .rl__nav{margin-top:0}
 @media (max-width:899px){.ver5 #reels .rl{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}   /* снизу закреплены «Позвонить» и чат — стрелки над ними */
+/* 11.12 · лаги: плашка партнёра без размытия фона (15 штук в 3D тормозили скролл) */
+.ver5 .v5who{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,18,.62)}
+/* 11.12 · блок «встаёт» ровно в экран: если докрутили близко к его началу, страница мягко доводит до верха блока */
+html.ver5{scroll-snap-type:y proximity}
+.ver5 #reels.v5blk{scroll-snap-align:start;scroll-snap-stop:normal}
