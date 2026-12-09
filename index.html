@@ -9,16 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=0912q">
-<link rel="stylesheet" href="components.css?v=0912q">
-<link rel="stylesheet" href="styles.css?v=0912q">
-<link rel="stylesheet" href="blocks.css?v=0912q">
-<link rel="stylesheet" href="v2.css?v=0912q">
+<link rel="stylesheet" href="tokens.css?v=0912r">
+<link rel="stylesheet" href="components.css?v=0912r">
+<link rel="stylesheet" href="styles.css?v=0912r">
+<link rel="stylesheet" href="blocks.css?v=0912r">
+<link rel="stylesheet" href="v2.css?v=0912r">
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
-<script>if(/[?&]ver=2/.test(location.search))document.documentElement.classList.add('ver2')</script>
+<script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]==='3')c.add('ver3')})(location.search.match(/[?&]ver=([23])/))</script>
+<!-- 09.12 ночь: ВЕРСИЯ 3 — ?ver=3: версия 2 + почти квадратные углы (2/1/0 px). Версия 2 снова с круглыми углами -->
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
-<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912q';document.head.appendChild(b)})(document.documentElement)</script>
-<link rel="stylesheet" href="preloader.css?v=0912q">
+<script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=0912r';document.head.appendChild(b)})(document.documentElement)</script>
+<link rel="stylesheet" href="preloader.css?v=0912r">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
 <script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pl-on')</script>
 <!-- 09.12: интро первого экрана. Без анимации: ?intro=0 или «уменьшить движение» в системе -->
@@ -44,7 +45,7 @@
   </div>
   <div class="pl__bar"><i></i></div>
 </div>
-<script src="preloader.js?v=0912q"></script>
+<script src="preloader.js?v=0912r"></script>
 
 <!-- Иконки -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -56,6 +57,7 @@
   <symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="currentColor"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/></symbol>
   <symbol id="i-max" viewBox="0 0 42 42"><path fill="currentColor" fill-rule="evenodd" d="M21.47 41.88c-4.11 0-6.02-.6-9.34-3-2.1 2.7-8.75 4.81-9.04 1.2 0-2.71-.6-5-1.28-7.5C1 29.5.08 26.07.08 21.1.08 9.23 9.82.3 21.36.3c11.55 0 20.6 9.37 20.6 20.91a20.6 20.6 0 0 1-20.49 20.67m.17-31.32c-5.62-.29-10 3.6-10.97 9.7-.8 5.05.62 11.2 1.83 11.52.58.14 2.04-1.04 2.95-1.95a10.4 10.4 0 0 0 5.08 1.81 10.7 10.7 0 0 0 11.19-9.97 10.7 10.7 0 0 0-10.08-11.1Z" clip-rule="evenodd"/></symbol>
+  <symbol id="i-pin-ios" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="4.4" fill="currentColor"/><circle cx="6.6" cy="4" r="1.15" fill="var(--pin-dot, #000)" opacity=".35"/><rect x="7.35" y="9.2" width="1.3" height="6.3" rx=".65" fill="currentColor"/></symbol>
   <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 1C4.6862 1 2 3.6862 2 7C2 8.6563 2.6711 10.156 3.7565 11.2417C4.8422 12.328 7.4 13.9 7.55 15.55C7.57249 15.7974 7.7516 16 8 16C8.2484 16 8.42751 15.7974 8.45 15.55C8.6 13.9 11.1578 12.328 12.2435 11.2417C13.3289 10.156 14 8.6563 14 7C14 3.6862 11.3138 1 8 1Z" fill="var(--pin, currentColor)"/><circle cx="8" cy="7" r="2.1" fill="var(--pin-dot, #fff)"/></symbol>
   <symbol id="i-star" viewBox="0 0 13.339 13.339"><path d="M6.67 0.231 L8.286 4.675 L13.013 4.839 L9.285 7.75 L10.59 12.296 L6.67 9.65 L2.749 12.296 L4.054 7.75 L0.326 4.839 L5.053 4.675Z" fill="currentColor"/></symbol>
   <!-- Иконки GRÜNDECK: от фирменной стрелки (Figma 390:4068) — толщина 1.76, углы 45°, острые стыки -->
@@ -182,12 +184,12 @@
         <li class="fact">
           <span class="fact__num">01</span>
           <span class="fact__title">Бесплатная доставка</span>
-          <span class="fact__text"><span class="fact__line">От&nbsp;300&nbsp;000&nbsp;₽ по&nbsp;России за&nbsp;3&nbsp;дня,</span> <span class="fact__line">от&nbsp;150&nbsp;000&nbsp;₽ по&nbsp;Казани за&nbsp;1&nbsp;день.</span></span>
+          <span class="fact__text fact__text--short"><span class="fact__line">Россия&nbsp;— от&nbsp;300&nbsp;000&nbsp;₽, 3&nbsp;дня</span> <span class="fact__line">Казань&nbsp;— от&nbsp;150&nbsp;000&nbsp;₽, 1&nbsp;день</span></span><span class="fact__text fact__text--long"><span class="fact__line">От&nbsp;300&nbsp;000&nbsp;₽ по&nbsp;России за&nbsp;3&nbsp;дня,</span> <span class="fact__line">от&nbsp;150&nbsp;000&nbsp;₽ по&nbsp;Казани за&nbsp;1&nbsp;день.</span></span>
         </li>
         <li class="fact">
           <span class="fact__num">02</span>
           <span class="fact__title">Спецусловия дилерам</span>
-          <span class="fact__text"><span class="fact__line">Цена до&nbsp;30% ниже рыночной</span> <span class="fact__line">для&nbsp;монтажников, магазинов и&nbsp;дилеров.</span></span>
+          <span class="fact__text fact__text--short"><span class="fact__line">До&nbsp;−30% к&nbsp;рыночной цене</span> <span class="fact__line">монтажникам, магазинам, дилерам</span></span><span class="fact__text fact__text--long"><span class="fact__line">Цена до&nbsp;30% ниже рыночной</span> <span class="fact__line">для&nbsp;монтажников, магазинов и&nbsp;дилеров.</span></span>
         </li>
       </ul>
     </div>
@@ -259,7 +261,7 @@
         <p class="kc__num"><span data-count="8">8</span> лет</p>
         <p class="kc__sub">на&nbsp;рынке ДПК</p>
         <a class="kc__in" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1" style="background-image:url(assets/blocks/d2-house.jpg)">
-          <span class="k-pin"><svg aria-hidden="true"><use href="#i-pin"/></svg>Объекты<small>Кейсы с&nbsp;фото</small></span>
+          <span class="k-pin"><svg aria-hidden="true"><use href="#i-pin-ios"/></svg>Объекты<small>Кейсы с&nbsp;фото</small></span>
           <span class="k-btn k-btn--glass"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </article>
@@ -276,7 +278,7 @@
         <div class="kc__top"><span class="k-tag k-tag--glass">Склад</span><span class="k-pair k-pair--glass">Казань <b>в&nbsp;наличии</b></span></div>
         <p class="kc__num"><span data-count="5000" data-suffix="+">5&nbsp;000+</span></p>
         <p class="kc__sub">м² на&nbsp;складе в&nbsp;Казани</p>
-        <div class="kc__bot"><span class="k-pin"><svg aria-hidden="true"><use href="#i-pin"/></svg>Без предзаказа<small>по&nbsp;Казани за&nbsp;1&nbsp;день</small></span><span class="k-tipwrap"><span class="k-tip">О&nbsp;компании</span><a class="k-btn k-btn--white" href="#company" aria-label="О компании"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></span></div>
+        <div class="kc__bot"><span class="k-pin"><svg aria-hidden="true"><use href="#i-pin-ios"/></svg>Без предзаказа<small>по&nbsp;Казани за&nbsp;1&nbsp;день</small></span><span class="k-tipwrap"><span class="k-tip">О&nbsp;компании</span><a class="k-btn k-btn--white" href="#company" aria-label="О компании"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></span></div>
       </article>
     </div>
     <div class="dots d2__dots" id="d2-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
@@ -649,8 +651,8 @@
 <!-- Вариант шапки Б: «Стать дилером» внизу экрана -->
 <div class="dock"><a class="btn btn--ink btn--block" href="#dealer">Стать дилером <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 
-<script src="main.js?v=0912q"></script>
+<script src="main.js?v=0912r"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
-<script type="module" src="assets/blocks.js?v=0912q"></script>
+<script type="module" src="assets/blocks.js?v=0912r"></script>
 </body>
 </html>

@@ -330,11 +330,11 @@
 })();
 
 // 09.12 ночь · Почти квадратные углы (её реф: craft.gustavofior.com — внешний радиус большой карточки 1–2 px,
-// внутренний = внешний − отступ, т.е. 0–1 px). Включено в версии 2; в версии 1 — ?rad=2, вернуть круглые в v2 — ?rad=round.
+// внутренний = внешний − отступ, т.е. 0–1 px). Включено в версии 3 (?ver=3); в v1/v2 — ?rad=2, вернуть круглые в v3 — ?rad=round.
 // Пилюли (кнопки, теги) и круги (свотчи, точки) не трогаем: правим только то, у кого радиус меньше половины стороны.
 (function () {
   var q = new URLSearchParams(location.search).get('rad');
-  var on = q === '2' || (document.documentElement.classList.contains('ver2') && q !== 'round');
+  var on = q === '2' || (document.documentElement.classList.contains('ver3') && q !== 'round');   // 09.12 ночь: квадратные углы — это версия 3, v2 снова круглая
   if (!on) return;
   document.documentElement.classList.add('rad-sharp');
   function px(v) { return parseFloat(v) || 0; }
@@ -356,6 +356,10 @@
   if (document.readyState === 'complete') run(); else addEventListener('load', run);
   setTimeout(run, 2500);
 })();
+
+// 09.12 ночь · первый экран: короткие тексты условий; прежние длинные — ?copy=long. Пин карточек — iOS; прежний — ?ico=old
+if (new URLSearchParams(location.search).get('copy') === 'long') document.body.classList.add('copy-long');
+if (new URLSearchParams(location.search).get('ico') === 'old') document.querySelectorAll('.k-pin use').forEach(function (u) { u.setAttribute('href', '#i-pin'); });
 
 // 09.12 ночь · первый экран: «Второе поколение» по центру — ?meta=center
 if (new URLSearchParams(location.search).get('meta') === 'center') document.body.classList.add('meta-center');

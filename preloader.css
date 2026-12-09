@@ -21,10 +21,7 @@
 .pl__side { width: var(--L); height: var(--T); top: calc((var(--W) - var(--T)) / 2); background: linear-gradient(var(--dk) 0 38%, rgba(0,0,0,.45) 38% 62%, var(--dk) 62%); }   /* паз под кляммер по длине */
 .pl__s1 { transform: rotateX(90deg) translateZ(calc(var(--W) / 2)); }
 .pl__s2 { transform: rotateX(-90deg) translateZ(calc(var(--W) / 2)); }
-.pl__end { width: var(--W); height: var(--T); left: calc((var(--L) - var(--W)) / 2); top: calc((var(--W) - var(--T)) / 2); background: var(--core);
-  /* семь камер пустотелого ядра */
-  -webkit-mask: radial-gradient(closest-side, transparent 0 92%, #000 100%) 0 50% / calc(100% / 7) 52% repeat-x, linear-gradient(#000 0 0);
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.pl__end { width: var(--T); height: var(--W); left: calc((var(--L) - var(--T)) / 2); top: 0; background: linear-gradient(90deg, var(--core), var(--dk) 50%, var(--core)); }   /* 09.12: торец развёрнут правильно (толщина × ширина), сплошной — камеры в мелком масштабе читались пунктиром */
 .pl__e1 { transform: rotateY(90deg) translateZ(calc(var(--L) / 2)); }
 .pl__e2 { transform: rotateY(-90deg) translateZ(calc(var(--L) / 2)); }
 .pl__tex { position: absolute; inset: 0; background-size: auto 140%; background-position: center; opacity: 0; transition: opacity .5s ease; }

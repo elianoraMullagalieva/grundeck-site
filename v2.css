@@ -74,3 +74,6 @@ a:hover > .k-btn, a.k-btn:hover, .kc__in:hover .k-btn { transform: scale(1.06); 
   .k-stack i { width: clamp(30px, calc(var(--px) * 32), 44px); height: clamp(30px, calc(var(--px) * 32), 44px); }
   .k-seg em, .k-stack em { font-size: clamp(11px, calc(var(--px) * 12), 16px); }
 }
+
+/* 09.12 ночь · пин в стиле iOS (SF «mappin»): круглая головка, тонкая игла, чуть крупнее и легче прежнего */
+.k-pin svg { width: 14px; height: 14px; margin-top: 1px; }
