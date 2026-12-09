@@ -7,7 +7,8 @@
 <meta name="description" content="Поставщик террасной доски Co-Extrusion в четырёх цветах. Склад в Казани, бесплатная доставка, условия для дилеров, монтажных компаний и строительных магазинов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- 11.12: Google-шрифты не блокируют первый показ (основной шрифт Medeo Sans — свой) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" href="assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css?v=1013b">
 <link rel="stylesheet" href="components.css?v=1013b">
@@ -15,7 +16,7 @@
 <link rel="stylesheet" href="blocks.css?v=1013b">
 <link rel="stylesheet" href="v2.css?v=1013b">
 <link rel="stylesheet" href="v3.css?v=1013b">
-<link rel="stylesheet" href="v4.css?v=1101b">
+<link rel="stylesheet" href="v4.css?v=1101d">
 <!-- 10.12 · ВЕРСИЯ 4 — ?ver=4: версия 3 + «Поставщик» фразой с фото в строке и роликами (Б — карусель, А — ?pv=a), Булат мини-сообщением в «Продукте» -->
 <!-- 09.12 поздно: ВЕРСИЯ 2 — ?ver=2: микроэлементы из cards-kit.html в монохроме (оттенки фото — только на фото; архив ?pal=sky). Без параметра — версия 1 как была -->
 <script>(function(m){if(!m)return;var c=document.documentElement.classList;c.add('ver2');if(m[1]!=='2'){c.add('ver3');if(m[1]==='4')c.add('ver4');if(/[?&]d3=test/.test(location.search))c.add('d3t')}})(location.search.match(/[?&]ver=([234])/))</script>
@@ -25,7 +26,9 @@
 <!-- 09.12: вариант 3 — первые три блока в стиле «полевая наука под стеклом» (Geist, лес, лайм). Только по ?style=3, сайт без параметра не меняется -->
 <script>(function(d){if(!/[?&]style=3/.test(location.search))return;d.classList.add('st3');var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap';document.head.appendChild(a);var b=document.createElement('link');b.rel='stylesheet';b.href='st3.css?v=1013b';document.head.appendChild(b)})(document.documentElement)</script>
 <!-- 10.12: importmap перенесён в <head> — прелоадер v3 грузит 3D-доску сразу -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<!-- 11.12 · three.js лежит на самом сайте (assets/vendor/three, та же версия 0.165.0): с jsdelivr в России грузилось медленно, прелоадер ждал -->
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<link rel="modulepreload" href="assets/vendor/three/build/three.module.min.js">
 <link rel="stylesheet" href="preloader.css?v=1013b">
 <link rel="stylesheet" href="plflip.css?v=1013b">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
@@ -57,7 +60,7 @@
   </div>
   <div class="pl__bar"><i></i></div>
 </div>
-<script src="preloader.js?v=1013b"></script>
+<script src="preloader.js?v=1013bx"></script>
 <!-- 10.12 · Прелоадер «Перелистывание» по рефу (plflip.css / plflip.js) — на варианте 1; на ver=2/3 — доска. Принудительно: ?pl=flip / ?pl=board -->
 <div class="plf" aria-hidden="true">
   <div class="plf__top"><img class="plf__logo" src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510"><span>/ Террасная доска ДПК<br>/ Склад в Казани</span></div>
@@ -244,15 +247,15 @@
     </div>
     <!-- 10.12 · ВЕРСИЯ 4 (v4.css, assets/v4.js): фраза с фото в строке + ролики. Б — карусель (по умолчанию), А — одно видео (?pv=a) -->
     <div class="v4pv">
-      <p class="v4pv__line"><b>8&nbsp;лет</b> <span class="v4pv__in" style="background-image:url(assets/blocks/d3-walnut.jpg);background-position:50% 40%;background-size:240% auto"></span> на&nbsp;рынке ДПК. <b>50&nbsp;000&nbsp;м²</b> <span class="v4pv__in" style="background-image:url(assets/blocks/d2-house.jpg);background-position:100% 0%;background-size:500% auto"></span> смонтировано. <b>5&nbsp;000&nbsp;м²</b> <span class="v4pv__in" style="background-image:url(assets/blocks/d5-terrasa.jpg);background-position:30% 65%;background-size:150% auto"></span> ждут на&nbsp;складе в&nbsp;Казани</p>
+      <p class="v4pv__line"><b>8&nbsp;лет</b> <span class="v4pv__in" style="background-image:url(assets/blocks/pill-walnut.jpg)"></span> на&nbsp;рынке ДПК. <b>50&nbsp;000&nbsp;м²</b> <span class="v4pv__in" style="background-image:url(assets/blocks/pill-sky.jpg)"></span> смонтировано. <b>5&nbsp;000&nbsp;м²</b> <span class="v4pv__in" style="background-image:url(assets/blocks/pill-terrasa.jpg)"></span> ждут на&nbsp;складе в&nbsp;Казани</p>
       <div class="v4pv__reels">
-        <a class="v4r" href="assets/reels/tg-2676.mp4" data-full><video src="assets/reels/tg-2676.mp4" poster="assets/reels/tg-2676.jpg" muted loop playsinline preload="metadata" data-first></video><span class="v4r__t"><i>▶</i>Цвета доски · 0:12</span></a>
-        <a class="v4r" href="assets/reels/tg-2658.mp4" data-full><video src="assets/reels/tg-2658.mp4" poster="assets/reels/tg-2658.jpg" muted loop playsinline preload="metadata" data-first></video><span class="v4r__t"><i>▶</i>Ступени · 0:29</span></a>
-        <a class="v4r" href="assets/reels/tg-2666.mp4" data-full><video src="assets/reels/tg-2666.mp4" poster="assets/reels/tg-2666.jpg" muted loop playsinline preload="none"></video><span class="v4r__t"><i>▶</i>Терраса на&nbsp;пару · 0:27</span></a>
-        <a class="v4r" href="assets/reels/tg-2673.mp4" data-full><video src="assets/reels/tg-2673.mp4" poster="assets/reels/tg-2673.jpg" muted loop playsinline preload="none"></video><span class="v4r__t"><i>▶</i>Доска на&nbsp;объекте · 0:26</span></a>
+        <a class="v4r" href="assets/reels/tg-2676.mp4" data-full><video src="assets/reels/tg-2676.mp4" poster="assets/reels/tg-2676.jpg" muted loop playsinline preload="metadata" data-first></video><span class="v4r__t"><i>▶</i>Цвета доски</span></a>
+        <a class="v4r" href="assets/reels/tg-2658.mp4" data-full><video src="assets/reels/tg-2658.mp4" poster="assets/reels/tg-2658.jpg" muted loop playsinline preload="metadata" data-first></video><span class="v4r__t"><i>▶</i>Ступени</span></a>
+        <a class="v4r" href="assets/reels/tg-2666.mp4" data-full><video src="assets/reels/tg-2666.mp4" poster="assets/reels/tg-2666.jpg" muted loop playsinline preload="none"></video><span class="v4r__t"><i>▶</i>Терраса на&nbsp;пару</span></a>
+        <a class="v4r" href="assets/reels/tg-2673.mp4" data-full><video src="assets/reels/tg-2673.mp4" poster="assets/reels/tg-2673.jpg" muted loop playsinline preload="none"></video><span class="v4r__t"><i>▶</i>Доска на&nbsp;объекте</span></a>
         <a class="v4r v4r--all" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><b>Все ролики с&nbsp;объектов&nbsp;→</b><span>Telegram-канал</span></a>
       </div>
-      <a class="v4pv__wide" href="assets/reels/tg-2676.mp4" data-full><video src="assets/reels/tg-2676.mp4" poster="assets/reels/tg-2676.jpg" muted loop playsinline preload="metadata" data-first></video><span class="v4r__t"><i>▶</i>Все ролики с&nbsp;объектов</span></a>
+      <a class="v4pv__wide" href="assets/reels/tg-2676.mp4" data-full><video src="assets/reels/tg-2676.mp4" poster="assets/reels/tg-2676.jpg" muted loop playsinline preload="none" data-first></video><span class="v4r__t"><i>▶</i>Все ролики с&nbsp;объектов</span></a>
     </div>
 
 
@@ -280,7 +283,7 @@
     <!-- Карточки со срезом (Г2 · 268:431): боковые с фото, центральная однотонная. ПК — в ряд, телефон — листаются.
          Архив ?d2=v1 — гигантские цифры лесенкой + фото с карточкой «2 дня» -->
     <div class="d2__cards hscroll" data-dots="d2-dots">
-      <article class="slice d2c d2c--photo d2c--near"><div class="slice__bg"><img class="d2c__img-v3" src="assets/blocks/d2-house.jpg" alt="" loading="lazy"><img class="d2c__img-v2" src="assets/video-poster-378.jpg" alt="" loading="lazy"></div><a class="d2c__case" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1#case-12" aria-label="Кейс: бассейн и дом"><span class="d2c__thumbs"><img class="d2c__t1" src="assets/blocks/case12-thumb.jpg" alt="" width="160" height="160"><img class="d2c__tw" src="assets/blocks/case12-thumb-wide.jpg" alt="" width="280" height="124"></span><span class="d2c__ct"><small>Кейс</small><b>Бассейн и&nbsp;дом</b></span><i class="d2c__go"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></i></a><!-- 09.12 поздно: большая плашка кейса выше — архив (?case=card) и компонент в kit.html; на карточке — маленькая пилюля, как «Склад · о компании» --><a class="label d2c__tag d2c__pill" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1#case-04"><img src="assets/blocks/case04-thumb.jpg" alt="" width="48" height="48">Кейс · Шигали <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="d2c__big"><span data-count="8">8</span> лет</p><p class="d2c__cap">на&nbsp;рынке ДПК</p><p class="d2c__sub">Производство по&nbsp;технологии&nbsp;Co&#8209;Extrusion</p><i class="slice__mark" aria-hidden="true"></i></article>
+      <article class="slice d2c d2c--photo d2c--near"><div class="slice__bg"><img class="d2c__img-v3" src="assets/blocks/d2-house.jpg" alt="" loading="lazy"><img class="d2c__img-v2" src="assets/video-poster-378.jpg" alt="" loading="lazy"></div><a class="d2c__case" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1#case-12" aria-label="Кейс: бассейн и дом"><span class="d2c__thumbs"><img class="d2c__t1" src="assets/blocks/case12-thumb.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"><img class="d2c__tw" src="assets/blocks/case12-thumb-wide.jpg" alt="" width="280" height="124" loading="lazy" decoding="async"></span><span class="d2c__ct"><small>Кейс</small><b>Бассейн и&nbsp;дом</b></span><i class="d2c__go"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></i></a><!-- 09.12 поздно: большая плашка кейса выше — архив (?case=card) и компонент в kit.html; на карточке — маленькая пилюля, как «Склад · о компании» --><a class="label d2c__tag d2c__pill" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1#case-04"><img src="assets/blocks/case04-thumb.jpg" alt="" width="48" height="48" loading="lazy" decoding="async">Кейс · Шигали <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><p class="d2c__big"><span data-count="8">8</span> лет</p><p class="d2c__cap">на&nbsp;рынке ДПК</p><p class="d2c__sub">Производство по&nbsp;технологии&nbsp;Co&#8209;Extrusion</p><i class="slice__mark" aria-hidden="true"></i></article>
       <article class="slice d2c d2c--mounted"><div class="slice__bg"></div><p class="d2c__big"><span data-count="50000" data-suffix="+">50&nbsp;000+</span></p><p class="d2c__cap">м² смонтировано</p><p class="d2c__sub">Террасы, крыльца и&nbsp;площадки у&nbsp;бассейнов</p><i class="slice__mark" aria-hidden="true"></i></article>
       <!-- 09.12: «15 лет гарантии» в брифе не подтверждено — архив ?warranty=1 -->
       <article class="slice d2c d2c--warranty"><div class="slice__bg"></div><p class="d2c__big"><span data-count="15">15</span> лет</p><p class="d2c__cap">гарантии на&nbsp;материал</p><p class="d2c__sub">Оболочка не&nbsp;впитывает влагу и&nbsp;держит&nbsp;цвет</p><i class="slice__mark" aria-hidden="true"></i></article>
@@ -294,7 +297,7 @@
         <p class="kc__num"><span data-count="8">8</span> лет</p>
         <p class="kc__sub">на&nbsp;рынке ДПК</p>
         <a class="kc__in" href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1" data-v3-href="https://elianoramullagalieva.github.io/grundeck-kp/cases/?all=1#case-04" style="background-image:url(assets/blocks/d2-house.jpg)">
-          <span class="k-pin"><svg aria-hidden="true"><use href="#i-pin-ios"/></svg>Объекты<small>Кейсы с&nbsp;фото</small></span><span class="k-case"><img src="assets/blocks/case04-thumb.jpg" alt="" width="96" height="96"><b>Шигали</b><small>Кейс · терраса 19&nbsp;м²</small></span>
+          <span class="k-pin"><svg aria-hidden="true"><use href="#i-pin-ios"/></svg>Объекты<small>Кейсы с&nbsp;фото</small></span><span class="k-case"><img src="assets/blocks/case04-thumb.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><b>Шигали</b><small>Кейс · терраса 19&nbsp;м²</small></span>
           <span class="k-btn k-btn--glass"><svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </article>
@@ -392,7 +395,7 @@
 <div class="s3d-pin" data-s3d-pin>
 <section class="s3d" id="samples" aria-labelledby="s3d-title">
   <div class="s3d__stage" data-board3d aria-label="3D-образец доски GRÜNDECK: потяните, чтобы повернуть" role="img">
-    <img class="s3d__poster" src="assets/blocks/d4-board.jpg" alt="" aria-hidden="true">
+    <img class="s3d__poster" src="assets/blocks/d4-board.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
   <div class="block__in s3d__ui">
     <div class="ruler">
@@ -812,7 +815,7 @@
 
 <script src="main.js?v=1013b"></script>
 <script src="assets/v3blocks.js?v=1013b"></script>
-<script src="assets/v4.js?v=1101a"></script>
+<script src="assets/v4.js?v=1101d"></script>
 <script src="assets/rlring.js?v=1013b"></script>
 <script type="module" src="assets/blocks.js?v=1013b"></script>
 </body>

@@ -55,3 +55,7 @@
 .ver4 #test .reel__step i{width:6px;height:6px;border-radius:1.5px;background:rgba(255,255,255,.9)}
 .ver4 #test .reel__step.is-done{background:rgba(255,255,255,.16)}
 .ver4 #test{padding-bottom:clamp(40px,7svh,72px)}
+/* 11.12 · подписи роликов — еле заметные, как пилюля «Зимой лыжи и каток» (Весна 570:995): лёгкая тёмная плашка, размытие, тонкий светлый контур, точка, тонкий белый текст; без длительности */
+.v4r__t{left:12px;bottom:12px;height:auto;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(18,18,18,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);color:#fff;font:300 13px/1.2 "Medeo Sans",sans-serif;letter-spacing:-.01em}
+.v4r__t i{width:5px;height:5px;border-radius:50%;background:#fff;font-size:0;color:transparent}
+.v4r__t b{font-weight:300}

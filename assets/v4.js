@@ -49,3 +49,10 @@
     if (es[0].isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
   }, { threshold: .35 }).observe(m);
 })();
+
+// 11.12 · пока идёт прелоадер, начинаем буферить первые два рилса «Поставщика» (файлы с faststart — старт мгновенный), но после картинок первого экрана
+(function () {
+  if (!document.documentElement.classList.contains('ver4')) return;
+  function warm() { [].forEach.call(document.querySelectorAll('.v4pv video[data-first]'), function (v) { if (!v.offsetParent && !v.closest('.v4r')) return; if (!v.getClientRects().length) return; v.preload = 'auto'; try { v.load(); } catch (e) {} }); }
+  if (document.readyState === 'complete') setTimeout(warm, 200); else window.addEventListener('load', function () { setTimeout(warm, 200); });
+})();
