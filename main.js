@@ -89,25 +89,27 @@
     setTimeout(go, 1800);
   })();
 
-  /* ── Плавное доведение скролла (09.12) ──
-     Остановилась посреди первого экрана — мягко доезжаем до второго блока (вверх — к началу);
-     остановилась рядом с 3D-образцами — блок дозакрепляется ровно по верху. Только мышь/трекпад. ?snap=0 — выключить. */
+  /* ── Плавное доведение скролла · 10.12 ночь, переписано ──
+     Было: доводило в обе стороны и к 3D-блоку, срабатывало посреди инерции трекпада — отсюда «откидывает на первый блок»,
+     подёргивание у закрепления и сломанный обратный скролл.
+     Стало: ТОЛЬКО вперёд и ТОЛЬКО с первого экрана на второй блок; ждём, пока инерция трекпада полностью закончится
+     (нет wheel 260 мс); любой жест вверх, клик, касание или клавиша сразу отдают скролл человеку.
+     Назад и к 3D-блоку больше не тянет (закрепление 3D — нативный sticky, ему помощь не нужна). ?snap=0 — выключить совсем. */
   (function snap() {
     if (params.get('snap') === '0' || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function nextBlock() {   // следующий видимый блок (скрытые на этой ширине пропускаем — например, факты для телефона)
+    function nextBlock() {
       var n = hero.nextElementSibling;
       while (n && (n.tagName !== 'SECTION' || !n.offsetHeight)) n = n.nextElementSibling;
       return n;
     }
-    var s3d = document.getElementById('samples');
-    var lastY = scrollY, dir = 0, timer, anim = null;
+    var anim = null, lastWheel = 0, wheelDir = 0, upSince = -1e9, timer, startY = scrollY;
     function top(el) { return el.getBoundingClientRect().top + scrollY; }
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }   // мягкий выход без разгона — подхватывает движение, а не дёргает
     function cancel() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
     function glide(to) {
       var from = scrollY, d = to - from;
-      if (Math.abs(d) < 4) return;
-      var dur = Math.min(1100, Math.max(650, Math.abs(d) * 0.9)), t0 = performance.now();
+      if (d < 4) return;
+      var dur = Math.min(900, Math.max(500, d * 0.8)), t0 = performance.now();
       cancel();
       (function step(t) {
         var k = Math.min(1, (t - t0) / dur);
@@ -117,29 +119,25 @@
     }
     function settle() {
       if (anim) return;
-      var y = scrollY, vh = innerHeight;
-      var next = nextBlock();
-      if (next) {
-        var nTop = top(next);
-        if (y > 0 && y < nTop - 2) {
-          if (dir > 0 && y > vh * 0.04) return glide(nTop);
-          if (dir < 0 && y < nTop - vh * 0.04) return glide(0);
-        }
-      }
-      if (s3d && getComputedStyle(s3d).display !== 'none') {
-        var pinEl = s3d.closest('[data-s3d-pin]');
-        var sTop = top(pinEl && !body.classList.contains('no-pin') ? pinEl : s3d);
-        if (y < sTop - 2 && sTop - y < vh * 0.45) return glide(sTop);   // 09.12 поздно: подъезжаем к 3D, если до него меньше половины экрана
-      }
+      if (performance.now() - lastWheel < 260) { timer = setTimeout(settle, 120); return; }   // инерция ещё идёт
+      if (performance.now() - upSince < 1500) return;          // недавно крутили вверх — не вмешиваемся
+      var next = nextBlock(); if (!next) return;
+      var y = scrollY, nTop = top(next), vh = innerHeight;
+      if (y > startY + 8 && y > vh * 0.06 && y < nTop - 2 && y < vh * 0.9) glide(nTop);   // только вниз и только внутри первого экрана
     }
-    addEventListener('scroll', function () {
-      var y = scrollY;
-      if (!anim) dir = y > lastY ? 1 : y < lastY ? -1 : dir;
-      lastY = y;
-      clearTimeout(timer);
-      timer = setTimeout(settle, 170);
+    addEventListener('wheel', function (e) {
+      lastWheel = performance.now();
+      if (e.deltaY < 0) { upSince = lastWheel; cancel(); }   // вверх — сразу отдаём управление
+      else if (anim && e.deltaY > 40) cancel();             // новый сильный жест вниз — тоже
     }, { passive: true });
-    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, cancel, { passive: true }); });
+    addEventListener('scroll', function () {
+      if (anim) return;
+      clearTimeout(timer);
+      timer = setTimeout(settle, 160);
+    }, { passive: true });
+    // точка отсчёта жеста — где человек был, когда начал крутить (доводим только если он ушёл вниз)
+    addEventListener('wheel', function () { if (!anim && performance.now() - lastWheel > 400) startY = scrollY; }, { passive: true, capture: true });
+    ['touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, function () { cancel(); upSince = performance.now(); }, { passive: true }); });
   })();
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'g' || e.key === 'п') && !/input|textarea/i.test(e.target.tagName)) body.classList.toggle('show-grid');

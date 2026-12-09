@@ -11,7 +11,7 @@ const s3d = $('#samples.s3d');
 if (s3d) {
   const stage = $('[data-board3d]', s3d);
   const ui = { color: 'graphite', light: 'day' };
-  import('./board3d.js?v=1012v')
+  import('./board3d.js?v=1012x')
     .then((m) => m.initBoard3D(stage, ui))
     .catch((e) => { console.warn('3D не загрузилось', e); stage.classList.add('is-fallback'); });
   const name = $('[data-s3d-name]', s3d);

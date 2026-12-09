@@ -98,9 +98,10 @@ async function boot(root, ui) {
   scene.add(holder);
 
   // ── Управление: тянуть мышкой / пальцем, без зума и сдвига
+  // 10.12 ночь: амплитуда ограничена — сверху доску не перевернуть «стоймя», чтобы она не наезжала на заголовок и свотчи (было 0.35–1.38)
   const controls = new OrbitControls(cam, renderer.domElement);
   controls.target.set(0, 0.1, 0);
-  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.06, autoRotate: true, autoRotateSpeed: 0.7, minPolarAngle: 0.35, maxPolarAngle: 1.38, rotateSpeed: 0.7 });
+  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.06, autoRotate: true, autoRotateSpeed: 0.7, minPolarAngle: 0.98, maxPolarAngle: 1.3, rotateSpeed: 0.7 });
   const coarse = matchMedia('(pointer: coarse)').matches;
   if (coarse) { renderer.domElement.style.touchAction = root.hasAttribute('data-center') ? 'none' : 'pan-y'; }   // 10.12: в прелоадере экран целиком — доску крутят без прокрутки
   let resumeT;

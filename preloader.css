@@ -53,9 +53,10 @@
    Логотип — логотипом, вместо «Профиль 22 × 142» — «Надёжный поставщик террасной доски», подсказка — пальчик,
    выбор цвета — свотчами как на сайте. CSS-доска остаётся запасной, если 3D не загрузилось (.no-3d). */
 .pl__logo-img, .pl__about-v3, .pl__3d, .pl__tip, .pl__sw { display: none; }
-.ver3 .pl__logo, .ver3 .pl__about, .ver3 .pl__hint, .ver3 .pl__color { display: none; }
-.ver3 .pl__logo-img { display: block; width: clamp(104px, calc(100vw / 1440 * 132), 184px); height: auto; filter: brightness(0); opacity: .93; }
-.ver3 .pl__about-v3 { display: block; text-align: right; line-height: 1.35; color: #7d7d79; }
+.pl-on .pl .pl__logo { display: none; }   /* 10.12 ночь: на всех прелоадерах — логотип-картинка, не текст */
+.ver3 .pl__about, .ver3 .pl__hint, .ver3 .pl__color { display: none; }
+.pl-on .pl .pl__logo-img { display: block; width: clamp(104px, calc(100vw / 1440 * 132), 184px); height: auto; filter: brightness(0); opacity: .93; }
+.ver3 .pl__about-v3 { display: block; text-align: right; font: 500 clamp(0.625rem, calc(100vw / 1440 * 11), 1rem)/1.5 "Medeo Sans", Onest, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #5c5c58; }   /* 10.12 ночь: капсом, как «Второе поколение · Склад в Казани» на первом экране */
 .ver3 .pl__stage { position: relative; margin: 0 calc(-1 * clamp(20px, calc(100vw / 1440 * 40), 56px)); }
 .ver3 .pl__3d { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; cursor: grab; }
 .ver3 .pl__3d canvas { display: block; width: 100% !important; height: 100% !important; }
@@ -64,7 +65,7 @@
 .ver3 .pl:not(.no-3d) .pl__board, .ver3 .pl:not(.no-3d) .pl__shadow, .ver3 .pl.has-3d .pl__board, .ver3 .pl.has-3d .pl__shadow { display: none; }
 .ver3 .pl.no-3d:not(.has-3d) .pl__board { animation: pl-spin 3.2s cubic-bezier(.45, .05, .25, 1) infinite, pl-bob 3.2s ease-in-out infinite; }
 /* пальчик — как в «Нейропрактикуме»: белый кружок с тенью + подпись */
-.ver3 .pl__tip { display: flex; position: absolute; left: 50%; bottom: clamp(8px, 3vh, 36px); translate: -50% 0; align-items: center; gap: 10px; margin: 0; font-size: 13px; line-height: 1.2; color: #5c5c58; pointer-events: none; transition: opacity .4s ease; opacity: 0; }
+.ver3 .pl__tip { display: flex; position: absolute; left: 50%; bottom: clamp(8px, 3vh, 36px); translate: -50% 0; align-items: center; gap: 16px; margin: 0; font-size: 13px; line-height: 1.2; color: #5c5c58; pointer-events: none; transition: opacity .4s ease; opacity: 0; }
 .ver3 .pl.has-3d .pl__tip, .ver3 .pl.no-3d .pl__tip { opacity: 1; }
 .ver3 .pl.is-drag .pl__tip { opacity: 0; }
 .pl__tip-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 7px 17px rgba(0,0,0,.09); animation: pl-tap 2.4s ease-in-out infinite; }
@@ -81,7 +82,7 @@
 .pl__sw-row button[aria-pressed="true"] { color: #121212; font-weight: 500; }
 .pl__sw-row button[aria-pressed="true"] img { outline-color: #121212; }
 @media (max-width: 899px) {
-  .ver3 .pl__top .pl__about-v3 { display: block; font-size: 12px; }
+  .ver3 .pl__top .pl__about-v3 { display: block; font-size: 10px; }
   .ver3 .pl__bot { flex-direction: column; align-items: stretch; gap: 20px; }
   .ver3 .pl__sw { justify-items: start; order: -1; }
   .ver3 .pl__tip { bottom: 4px; }

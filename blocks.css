@@ -861,3 +861,7 @@ details[open] .dlv__x::after { transform: rotate(0deg); }
   .dmf__sub, .dmf__note, .dmf__legend { font-size: clamp(12px, calc(var(--px) * 13), 17px); }
 }
 @media (max-width: 899px) { .dlv__marks span[style="--k:.2"], .dlv__marks span[style="--k:.6"], .dlv__marks span[style="--k:1"] { display: none; } }
+
+/* 10.12 ночь · «Крутите доску»: заголовок выше (по её разбору) */
+@media (min-width: 900px) { body.s3d-v2 .s3d-pin .s3d__head, .s3d-v2 .s3d__head { margin-top: calc(var(--px) * 16); } }
+@media (max-width: 899px) { body .s3d-pin .s3d__head { margin-top: 6px; } }

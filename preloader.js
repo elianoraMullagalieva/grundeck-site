@@ -35,7 +35,7 @@
     var st3 = pl.querySelector('.pl__3d');
     ui3 = { color: 'walnut', light: 'day' };
     var ok3 = function () { loaded++; ok3 = function () {}; };
-    import('./assets/board3d.js?v=1012v').then(function (m) {
+    import('./assets/board3d.js?v=1012x').then(function (m) {
       m.initBoard3D(st3, ui3);
       var wait = setInterval(function () { if (st3.classList.contains('is-ready')) { clearInterval(wait); pl.classList.remove('no-3d'); pl.classList.add('has-3d'); ok3(); } else if (st3.classList.contains('is-fallback')) { clearInterval(wait); pl.classList.add('no-3d'); ok3(); } }, 100);
     }).catch(function () { pl.classList.add('no-3d'); ok3(); });
@@ -83,12 +83,13 @@
   function tick(now) {
     spin(now);
     // 10.12: счётчик как в «Перелистывании» — кривая 50·(1 − cos(π·t/T)), цифры меняются мгновенно; ждёт ресурсы на 99, но не дольше 4,5 с
-    var el = Math.max(0, now - t0), p = Math.min(1, el / 2400);
+    var el = Math.max(0, now - t0), p = Math.min(1, el / (v3 ? 3400 : 2400));   // 10.12 ночь: v3 — на секунду дольше, чтобы успели покрутить
     var v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
-    if (v >= 100 && loaded < total && el < 4500) v = 99;
+    if (v >= 100 && loaded < total && el < (v3 ? 5500 : 4500)) v = 99;
     v = Math.max(0, Math.min(100, v));
     num.textContent = String(v); bar.style.setProperty('--p', v);
     if (manual >= 0) {}
+    else if (v3) { if (v < 100 || holding(now)) setColor(Math.floor(el / 1300) % 4); }   // 10.12 ночь: v3 — цвет меняется вдвое медленнее (было ~600 мс)
     else if (v < 100) setColor(Math.min(3, Math.floor(v / 25)));
     else if (holding(now)) setColor(Math.floor(el / 1200) % 4);
     if (v >= 100 && !done && !(holding(now) && el < 12000)) { done = true; setTimeout(finish, 320); }
@@ -105,5 +106,5 @@
   }
   requestAnimationFrame(tick);
   // 10.12: страховка — даже если вкладка в фоне или кадры не идут, шторка уходит через 6 с (если доску не крутят)
-  setTimeout(finish, 6000);
+  setTimeout(finish, v3 ? 7000 : 6000);
 })();
