@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRÜNDECK — террасная доска второго поколения</title>
+<meta name="description" content="Террасная доска ДПК второго поколения со склада в Казани. Спецусловия дилерам.">
+<meta name="theme-color" content="#121212">
+<!-- Версия 7 · чистая сборка по макету Figma «Булат» 589:8922 (три блока). Без старого кода сайта: свой CSS и JS, только Medeo Sans -->
+<link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="v7.css?v=4">
+<script>
+  // масштаб макета 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
+  (function () {
+    var root = document.documentElement;
+    function fit() {
+      var w = root.clientWidth, h = innerHeight;
+      root.classList.toggle('is-desk', w >= 900);
+      root.style.setProperty('--kw', w / 1440);
+      root.style.setProperty('--kh', h);
+    }
+    fit(); addEventListener('resize', fit);
+  })();
+</script>
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three/build/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-5 5 5-5-5-5" fill="none" stroke="currentColor" stroke-width=".94"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="tg" viewBox="0 0 48 48"><path fill="currentColor" d="M23.95 13A11 11 0 1 0 24 13h-.05Zm4.55 6.62c.09 0 .3.02.43.13.08.08.14.18.15.3.02.08.04.28.02.43-.17 1.74-.88 5.96-1.25 7.9-.15.83-.46 1.1-.75 1.13-.64.06-1.12-.42-1.74-.83-.97-.63-1.52-1.03-2.45-1.65-1.09-.71-.39-1.11.24-1.75.16-.17 2.97-2.73 3.03-2.96 0-.03.01-.14-.05-.2-.07-.05-.16-.03-.23-.02-.1.02-1.64 1.05-4.64 3.07-.44.3-.84.45-1.19.44-.4 0-1.15-.22-1.71-.4-.69-.23-1.24-.35-1.19-.73.03-.2.3-.4.82-.61 3.2-1.4 5.34-2.32 6.41-2.76 3.06-1.27 3.69-1.5 4.1-1.5Z"/></symbol>
+  <symbol id="wa" viewBox="0 0 48 48"><path fill="currentColor" d="M29.02 26.18c-.28-.13-1.61-.79-1.86-.88-.25-.1-.43-.14-.62.13-.18.28-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.19-1.35a8.2 8.2 0 0 1-1.52-1.89c-.16-.27-.02-.42.12-.56.13-.12.28-.31.41-.47.14-.16.18-.27.27-.46.1-.18.05-.34-.02-.47-.07-.14-.61-1.48-.84-2.02-.22-.53-.45-.46-.61-.47h-.53c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.64 1.11 2.82c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.58.65.2 1.24.18 1.71.1.53-.07 1.61-.65 1.84-1.29.23-.63.23-1.18.16-1.3-.07-.11-.25-.18-.52-.31ZM24.05 32.97a9.1 9.1 0 0 1-4.62-1.26l-.33-.2-3.43.9.92-3.34-.22-.34a9.06 9.06 0 1 1 7.68 4.24Zm7.71-16.77A10.8 10.8 0 0 0 24.05 13a10.9 10.9 0 0 0-9.45 16.35L13.05 35l5.78-1.52a10.9 10.9 0 0 0 16.12-9.57 10.9 10.9 0 0 0-3.19-7.71Z"/></symbol>
+  <symbol id="mx" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M24.24 34.89c-2.16 0-3.17-.32-4.91-1.58-1.1 1.42-4.6 2.53-4.75.63 0-1.42-.31-2.62-.67-3.94-.43-1.62-.91-3.42-.91-6.03 0-6.23 5.12-10.92 11.18-10.92A10.9 10.9 0 0 1 35 24.03a10.85 10.85 0 0 1-10.76 10.86Zm.09-16.45c-2.95-.16-5.26 1.89-5.77 5.09-.42 2.65.33 5.88.96 6.05.31.07 1.07-.55 1.55-1.02a5.4 5.4 0 0 0 2.67.95 5.6 5.6 0 0 0 5.88-5.24 5.6 5.6 0 0 0-5.3-5.83Z"/></symbol>
+</svg>
+
+<!-- ═════ 1 · Первый экран ═════ -->
+<section class="s hero" style="--h:935" aria-label="Первый экран">
+  <img class="hero__ph" src="../assets/hero-house.jpg" alt="" width="1280" height="960" fetchpriority="high" decoding="async">
+  <div class="st st--back" aria-hidden="true"><div class="hero__word">GRÜNDECK</div></div>
+  <picture class="hero__cut"><source srcset="../assets/house-cutout.webp" type="image/webp"><img src="../assets/house-cutout.png" alt="" width="1280" height="960" decoding="async"></picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="st">
+    <a class="hero__logo" href="#" aria-label="GRÜNDECK"><img src="../assets/logo.png" alt="GRÜNDECK" width="1832" height="510"></a>
+    <nav class="menu" aria-label="Разделы">
+      <a class="pill is-on" href="../?ver=4#products">Каталог</a>
+      <a class="pill" href="../?ver=4#dealers">Дистрибьюторы</a>
+      <a class="pill" href="../?ver=4#docs">Документы</a>
+      <a class="pill" href="../?ver=4#cases">Кейсы</a>
+      <a class="pill" href="../?ver=4#reviews">Отзывы</a>
+      <a class="pill" href="../?ver=4#contacts">Контакты</a>
+    </nav>
+    <div class="msg">
+      <a href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#tg"/></svg></a>
+      <a href="https://wa.me/79173944456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+      <a href="#" aria-label="MAX"><svg><use href="#mx"/></svg></a>
+    </div>
+    <a class="hero__dealer" href="../?ver=4#dealers">Стать дилером</a>
+    <span class="kick hero__k1">ДПК</span>
+    <span class="kick hero__k2">ВТОРОЕ ПОКОЛЕНИЕ</span>
+    <span class="kick hero__k3">СКЛАД В КАЗАНИ</span>
+    <i class="hero__line"></i>
+    <h1 class="hero__h1">ТЕРРАСНАЯ ДОСКА<br>ВТОРОГО ПОКОЛЕНИЯ<br><span class="hero__in"><small>ДЛЯ</small>ВАШЕГО БИЗНЕСА</span></h1>
+    <a class="btn btn--light hero__cta" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a>
+    <ul class="hero__list">
+      <li><span class="hero__n">01</span><b>Бесплатная доставка</b><span class="hero__t">Россия — от 300&nbsp;000&nbsp;₽, от&nbsp;3&nbsp;дней<br>Казань — от 150&nbsp;000&nbsp;₽, от&nbsp;1&nbsp;дня</span></li>
+      <li><span class="hero__n">02</span><b>Спецусловия дилерам</b><span class="hero__t">До −30% к&nbsp;рыночной цене<br>монтажникам, магазинам, дилерам</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════ 2 · Ролики партнёров ═════ -->
+<section class="s rl" style="--h:900" aria-labelledby="rl-h">
+  <div class="st">
+    <h2 class="rl__h" id="rl-h">8 ЛЕТ НА РЫНКЕ ДПК<br><span>5000 МЕТРОВ СМОНТИРОВАНО</span></h2>
+    <a class="rl__kick" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><img src="img/ava-kicker.png" alt="" width="36" height="36"><span>ВИДЕО ИЗ СОЦСЕТЕЙ<br>НАШИХ ПАРТНЁРОВ</span><svg><use href="#out"/></svg></a>
+    <div class="rl__deck" data-deck>
+      <button class="c" data-v="../assets/reels/tg-2658.mp4" style="--p:url(../assets/reels/tg-2658.jpg)" aria-label="Ролик «Ступени», 0:29"></button>
+      <button class="c" data-v="../assets/reels/tg-2666.mp4" style="--p:url(../assets/reels/tg-2666.jpg)" aria-label="Ролик «Как сэкономить», 0:26"></button>
+      <button class="c" data-v="../assets/reels/tg-2676.mp4" style="--p:url(../assets/reels/tg-2676.jpg)" aria-label="Ролик «Сочетания цветов», 0:12" data-front></button>
+      <button class="c" data-v="../assets/reels/tg-2673.mp4" style="--p:url(../assets/reels/tg-2673.jpg)" aria-label="Ролик «Ошибка на 200 000 ₽», 0:25"></button>
+      <button class="c" data-v="../assets/team/bulat-2657.mp4" style="--p:url(../assets/reels/tg-2657.jpg)" aria-label="Ролик «Реечная стена», 0:48"></button>
+      <button class="rl__badge" type="button" aria-expanded="false" aria-controls="rl-card"><img src="img/ava-badge.png" alt="" width="32" height="32"><span><small>Видео партнёра</small>Терраса №1</span><svg><use href="#out"/></svg></button>
+    </div>
+    <div class="pc" id="rl-card" hidden>
+      <div class="pc__top"><img src="img/ava-card.png" alt="" width="44" height="44"><div><b>Терраса №1</b><span>Партнёр · монтаж террас · Казань</span></div></div>
+      <a class="pc__row" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><span>Telegram</span><b>@terrasa_nomer1<svg><use href="#out"/></svg></b></a>
+      <a class="pc__row" href="tel:+79173944456"><span>Телефон</span><b>+7&nbsp;917&nbsp;394‑44‑56<svg><use href="#out"/></svg></b></a>
+      <a class="btn btn--light pc__btn" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Все ролики партнёра<svg><use href="#arr"/></svg></a>
+    </div>
+    <div class="rl__nav"><button class="sq" data-go="-1" aria-label="Предыдущий ролик"><svg><use href="#arr"/></svg></button><button class="sq" data-go="1" aria-label="Следующий ролик"><svg><use href="#arr"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ═════ 3 · Покрутите доску ═════ -->
+<section class="s bd" id="samples" style="--h:900" aria-labelledby="bd-h">
+  <div class="bd__3d" data-board aria-label="3D-модель доски: потяните, чтобы повернуть"></div>
+  <div class="st">
+    <h2 class="bd__h" id="bd-h">ПОКРУТИТЕ ДОСКУ.<br><span>И ПОЛУЧИТЕ ОБРАЗЦЫ</span></h2>
+    <img class="bd__poster" src="img/board-graphite.png" alt="" width="660" height="600" loading="lazy" decoding="async">
+    <p class="bd__hint"><i><svg viewBox="0 0 11 13"><path fill="#8c8c8b" d="M1.5 3.6a3.3 3.6 0 0 1 6.6 0 .4.5 0 0 1-.9 0 2.4 2.6 0 0 0-4.9 0 .4.5 0 0 1-.9 0Zm7.8 2.6c-.3 0-.5.1-.7.2a1.6 1.7 0 0 0-2.1-1V3.6a1.6 1.7 0 0 0-3.1 0v4.8l-.2-.4a1.6 1.7 0 0 0-2.8 1.7l1.6 3a.4.5 0 0 0 .8-.5l-1.6-3a.7.7 0 0 1 1.2-.7l1 1.8a.4.5 0 0 0 .8-.2V3.6a.7.7 0 0 1 1.3 0v4.1a.4.5 0 0 0 .9 0V7a.7.7 0 0 1 1.3 0v1.2a.4.5 0 0 0 .9 0v-.2a.7.7 0 0 1 1.3 0v2.1c0 1.3-.4 2.2-.4 2.2a.4.5 0 0 0 .8.4s.5-1 .5-2.6V7.9a1.5 1.7 0 0 0-1.5-1.7Z"/></svg></i>Потяните, чтобы<br>повернуть</p>
+    <dl class="bd__spec">
+      <div><dt>Профиль</dt><dd>22 × 142 мм</dd></div>
+      <div><dt>Оболочка</dt><dd>Co‑Extrusion</dd></div>
+      <div><dt>Ядро</dt><dd>Пустотелое</dd></div>
+      <div><dt>Крепёж</dt><dd>Скрытый</dd></div>
+    </dl>
+    <div class="bd__light"><span class="kick">СВЕТ</span><div class="seg" role="group" aria-label="Свет"><button class="is-on" data-light="day">День</button><button data-light="evening">Вечер</button><button data-light="shade">Тень</button></div></div>
+    <div class="bd__colors" role="group" aria-label="Цвет доски">
+      <button data-color="walnut"><img src="img/sw-walnut.png" alt="" width="48" height="48" loading="lazy">Орех</button>
+      <button data-color="chocolate"><img src="img/sw-chocolate.png" alt="" width="48" height="48" loading="lazy">Шоколад</button>
+      <button data-color="graphite" class="is-on"><img src="img/sw-graphite.png" alt="" width="48" height="48" loading="lazy">Графит</button>
+      <button data-color="ash"><img src="img/sw-ash.png" alt="" width="48" height="48" loading="lazy">Пепел</button>
+    </div>
+    <a class="btn btn--dark bd__cta" href="../?ver=4#form">Получить образцы<svg><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<script src="v7.js?v=1" defer></script>
+</body>
+</html>
