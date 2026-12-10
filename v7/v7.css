@@ -111,8 +111,8 @@ ul { list-style: none; }
 .hero__list li { display: grid; grid-template-columns: var(--col) 1fr auto; align-items: start; min-height: max(52px, calc(62 * var(--u))); padding: max(10px, calc(14 * var(--u))) 0; border-bottom: .5px solid rgba(255,255,255,.35); }
 .hero__n { padding-top: .5em; font-size: max(10px, calc(11 * var(--u))); font-weight: 500; line-height: 1; }
 .hero__list b { font-size: max(15px, calc(20 * var(--u))); font-weight: 500; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
-/* тексты справа — ровно по правому краю кнопки «Получить образцы» */
-.hero__t { justify-self: end; text-align: right; font-size: max(13px, calc(14 * var(--u))); line-height: 1.3; white-space: nowrap; }
+/* тексты справа — колонкой под кнопкой «Получить образцы»: по левому краю, левый край = край кнопки, самая длинная строка доходит до её правого края */
+.hero__t { justify-self: end; width: max(220px, calc(260 * var(--u))); text-align: left; font-size: max(12.5px, calc(15.2 * var(--u))); line-height: 1.3; white-space: nowrap; }
 .mode { position: absolute; right: 0; bottom: max(4px, calc(8 * var(--u))); display: flex; gap: 6px; font-size: max(11px, calc(12 * var(--u))); line-height: 1; color: rgba(255,255,255,.62); }
 .mode button { padding: 2px 0; }
 .mode button[aria-pressed="true"] { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
