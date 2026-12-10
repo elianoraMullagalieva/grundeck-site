@@ -131,12 +131,16 @@ ul { list-style: none; }
 .pl > * { transition: opacity .5s ease, translate .7s var(--ease); }
 .pl.is-out { transform: translateY(calc(-100% - 32vh)); pointer-events: none; }
 .pl.is-out > * { opacity: 0; translate: 0 -20px; }
+.pl.is-out > .pl__stage { opacity: 1; translate: none; }   /* доска не гаснет раньше шторки: уезжает вверх вместе с ней, продолжая вращаться */
 .pl.is-gone { display: none !important; }
+.pl__top, .pl__bot { position: relative; z-index: 2; pointer-events: none; }
+.pl__top a, .pl__colors { pointer-events: auto; }
 .pl__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .pl__logo { width: clamp(104px, 9.2vw, 184px); height: auto; filter: brightness(0); opacity: .93; }
 .pl__about { text-align: right; font-size: clamp(10px, .76vw, 16px); font-weight: 500; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; color: var(--grey); }
 .pl__stage { position: relative; margin: 0 calc(-1 * max(20px, min(2.78vw, 56px))); min-height: 0; }
-.pl__3d { position: absolute; inset: 0; z-index: 1; opacity: 0; cursor: grab; touch-action: none; }
+/* 11.12 ночь: холст доски — на весь прелоадер, поверх него только логотип, цифры и цвета; доска не обрезается сверху и снизу ни при каком повороте */
+.pl__3d { position: fixed; inset: 0; z-index: 1; opacity: 0; cursor: grab; touch-action: none; transition: opacity .6s; }
 .pl__3d:active { cursor: grabbing; }
 .pl__3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .pl__3d.is-ready { opacity: 1; }

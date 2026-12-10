@@ -56,6 +56,7 @@ export async function initBoard(root, ui) {
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.2 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
   scene.add(ground);
+  if (ui.tumble) ground.visible = false;   // в прелоадере доска парит — без тени, которую резала рамка
 
   const W = 142, H = 22, L = 420;
   // 11.12 ночь: два слоя, как у настоящей доски — ядро ДПК с древесной крошкой и плёнка 0,7 мм по контуру (сверху цвет доски, снизу — орех)
@@ -100,6 +101,22 @@ export async function initBoard(root, ui) {
   const auto = ui.auto !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.08, minPolarAngle: tumble ? 0.08 : 0.98, maxPolarAngle: tumble ? Math.PI - 0.08 : 1.3, rotateSpeed: 0.7, autoRotate: auto, autoRotateSpeed: 0.7 });
   let resumeT = 0, visible = true;
+  // 11.12 ночь: прелоадер — свободное вращение в любую сторону (как шар-трекбол): тянешь — доска крутится вокруг осей экрана, с инерцией;
+  // отпустил — через 1,5 с снова сама медленно переворачивается. OrbitControls тут не крутит: у него «полюса» и доска упиралась
+  const vel = new THREE.Vector2(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), axX = new THREE.Vector3(), axY = new THREE.Vector3(), LONG = new THREE.Vector3(0, 0, 1);
+  let drag = null, idleT = 0;
+  if (tumble) {
+    controls.enableRotate = false; controls.autoRotate = false;
+    const el = renderer.domElement;
+    el.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; el.setPointerCapture(e.pointerId); vel.set(0, 0); wake(); });
+    el.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const k = 4.2 / Math.max(320, Math.min(root.clientWidth, root.clientHeight)); vel.set((e.clientX - drag.x) * k, (e.clientY - drag.y) * k); drag.x = e.clientX; drag.y = e.clientY; turn(vel.x, vel.y); wake(); });
+    const end = () => { drag = null; idleT = 0; wake(); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  function turn(dx, dy) {
+    axY.set(0, 1, 0).applyQuaternion(cam.quaternion); axX.set(1, 0, 0).applyQuaternion(cam.quaternion);
+    qa.setFromAxisAngle(axY, dx); qb.setFromAxisAngle(axX, dy); holder.quaternion.premultiply(qa).premultiply(qb);
+  }
 
   let target = LIGHTS.day, spin = 0, raf = 0, last = 0, still = 0;
   const cur = { sun: new THREE.Vector3(...target.sun), sc: new THREE.Color(target.sc), si: target.si, hs: new THREE.Color(target.hs), hg: new THREE.Color(target.hg), hi: target.hi, env: target.env, sh: target.sh };
@@ -121,6 +138,11 @@ export async function initBoard(root, ui) {
     renderer.setPixelRatio(Math.min(maxDpr, Math.sqrt(2.4e6 / (w * h))));   // 11.12: большой холст (прелоадер на весь экран) — не больше ~2,4 Мп, иначе кадры тяжёлые
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.fov = w >= 600 ? 24 : 27; cam.updateProjectionMatrix();
+    if (tumble) {   // доска целиком в кадре при любом повороте: сфера вокруг неё вписана в меньший угол обзора с запасом под логотип и цифры
+      const R = Math.hypot(L / 2, W / 2, H / 2) * 0.01, vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect);
+      const d = R / Math.sin(Math.min(vf, hf)) * (w >= 600 ? 1.42 : 1.2);
+      cam.position.sub(controls.target).setLength(d).add(controls.target);
+    }
     wake();
   }
 
@@ -135,12 +157,16 @@ export async function initBoard(root, ui) {
     sun.position.copy(cur.sun); sun.color.copy(cur.sc); sun.intensity = cur.si;
     hemi.color.copy(cur.hs); hemi.groundColor.copy(cur.hg); hemi.intensity = cur.hi;
     scene.environmentIntensity = cur.env; ground.material.opacity = cur.sh;
-    if (tumble && controls.autoRotate) roll.rotation.z += dt * 0.42;   // медленный переворот: лицо → обратная сторона → лицо
+    if (tumble && !drag) {
+      if (vel.lengthSq() > 1e-8) { turn(vel.x, vel.y); vel.multiplyScalar(Math.pow(0.04, dt)); }   // инерция после броска
+      idleT += dt;
+      if (auto && idleT > 1.5) { const a = Math.min(1, (idleT - 1.5) / 2); roll.rotation.z += dt * 0.42 * a; qa.setFromAxisAngle(axY.set(0, 1, 0), dt * 0.12 * a); holder.quaternion.premultiply(qa); }   // сама: переворот вокруг длинной оси + лёгкий разворот
+    }
     if (spin > 0.0005) { const s = spin * (1 - Math.pow(0.05, dt)); holder.rotation.y += s; spin -= s; }
     const moved = controls.update(dt);
     renderer.render(scene, cam);
     still = (lit || moved || spin > 0.0005) ? 0 : still + 1;
-    raf = visible && (still < 3 || controls.autoRotate) ? requestAnimationFrame(frame) : 0;
+    raf = visible && (still < 3 || controls.autoRotate || tumble) ? requestAnimationFrame(frame) : 0;
     if (!raf) last = 0;
     if (!root.classList.contains('is-ready')) root.classList.add('is-ready');
   }
@@ -165,14 +191,14 @@ export async function initBoard(root, ui) {
 
 function profile(THREE, W, H) {
   // мм, центр сечения в нуле. Сняты с торца в видео клиента (кадр 0:47, ≈10 px/мм): обе стороны лицевые — края R3 и R2,5;
-  // паз 6,6 мм по высоте, центр на 0,5 мм ниже середины, глубина 7 мм; нижняя губа на 1 мм короче верхней
-  const hw = W / 2, hh = H / 2, rt = 3, rb = 2.5, lip = 1, sT = 2.8, sB = -3.8, sD = 7, sr = (sT - sB) / 2, sc = (sT + sB) / 2;
+  // паз прямоугольный, 6,6 мм по высоте, центр на 0,5 мм ниже середины, глубина 7 мм; нижняя губа на 1 мм короче верхней
+  const hw = W / 2, hh = H / 2, rt = 3, rb = 2.5, lip = 1, sT = 2.8, sB = -3.8, sD = 7, rc = 0.8;   // 11.12 ночь: паз прямоугольный (уточнение клиента), углы R0,8
   const s = new THREE.Shape();
   s.moveTo(-hw + lip + rb, -hh); s.lineTo(hw - lip - rb, -hh); s.quadraticCurveTo(hw - lip, -hh, hw - lip, -hh + rb);
-  s.lineTo(hw - lip, sB); s.lineTo(hw - sD + sr, sB); s.absarc(hw - sD + sr, sc, sr, -Math.PI / 2, Math.PI / 2, true); s.lineTo(hw, sT);
+  s.lineTo(hw - lip, sB); s.lineTo(hw - sD + rc, sB); s.quadraticCurveTo(hw - sD, sB, hw - sD, sB + rc); s.lineTo(hw - sD, sT - rc); s.quadraticCurveTo(hw - sD, sT, hw - sD + rc, sT); s.lineTo(hw, sT);
   s.lineTo(hw, hh - rt); s.absarc(hw - rt, hh - rt, rt, 0, Math.PI / 2, false);
   s.lineTo(-hw + rt, hh); s.absarc(-hw + rt, hh - rt, rt, Math.PI / 2, Math.PI, false);
-  s.lineTo(-hw, sT); s.lineTo(-hw + sD - sr, sT); s.absarc(-hw + sD - sr, sc, sr, Math.PI / 2, -Math.PI / 2, true); s.lineTo(-hw + lip, sB);
+  s.lineTo(-hw, sT); s.lineTo(-hw + sD - rc, sT); s.quadraticCurveTo(-hw + sD, sT, -hw + sD, sT - rc); s.lineTo(-hw + sD, sB + rc); s.quadraticCurveTo(-hw + sD, sB, -hw + sD - rc, sB); s.lineTo(-hw + lip, sB);
   s.lineTo(-hw + lip, -hh + rb); s.quadraticCurveTo(-hw + lip, -hh, -hw + lip + rb, -hh);
   // 4 камеры 26 × 11 мм, рёбра 5 мм, углы R2
   const n = 4, cw = 26, rib = 5, ch = 11, rr = 2, x0 = -(n * cw + (n - 1) * rib) / 2, y = -ch / 2;
