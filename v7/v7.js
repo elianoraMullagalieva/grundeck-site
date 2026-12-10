@@ -247,4 +247,59 @@
     }, { rootMargin: '600px 0px' });
     io.observe(bd);
   }
+
+  // ── 5 · «Для кого»: лента карточек — стрелки и перетаскивание мышью (на телефоне — обычная прокрутка пальцем)
+  var row = document.querySelector('.ptn__row');
+  if (row) {
+    var stepW = function () { var c = row.querySelector('.pk'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 16) : 300; };
+    document.querySelector('.ptn__prev').addEventListener('click', function () { row.scrollBy({ left: -stepW(), behavior: 'smooth' }); });
+    document.querySelector('.ptn__next').addEventListener('click', function () { row.scrollBy({ left: stepW(), behavior: 'smooth' }); });
+    if (fine) {
+      var dx0 = 0, sx0 = 0, down = false, moved = false;
+      row.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; moved = false; dx0 = e.clientX; sx0 = row.scrollLeft; });
+      addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - dx0; if (!moved && Math.abs(d) > 5) { moved = true; row.classList.add('is-drag'); } if (moved) row.scrollLeft = sx0 - d; });
+      addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { row.classList.remove('is-drag'); var w = stepW(); row.scrollTo({ left: Math.round(row.scrollLeft / w) * w, behavior: 'smooth' }); } });
+      row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    }
+  }
+
+  // ── 6 · Калькулятор — механика версии 5. Пороги бесплатной доставки: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня.
+  // Заработок ≈ объём × 0,3 / 0,7 (дилерская цена до 30 % ниже рыночной) — ЗАМЕНИТЬ, когда будет точная маржа. Погонные метры — по data-ppm (цена 1 пог. м), пока нет цены — ХХ
+  var calc = document.querySelector('[data-calc]');
+  if (calc) (function () {
+    var R = { kzn: { th: 150000, days: '1 день' }, ru: { th: 300000, days: '3 дня' }, other: { th: 0, days: '' } };
+    var MIN = 50000, MAX = 500000, N = 24, region = 'kzn', shown = 0, raf = 0;
+    var q = function (s) { return calc.querySelector(s); };
+    var vol = q('[data-calc-vol]'), out = q('[data-calc-out]'), earn = q('[data-calc-earn]'), ship = q('[data-calc-ship]'), hint = q('[data-calc-hint]'), bar = q('[data-calc-bar]'), mark = q('[data-calc-mark]'), meters = q('[data-calc-m]'), box = vol.closest('.rng');
+    var ppm = parseFloat(calc.dataset.ppm) || 0;
+    var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    bar.innerHTML = new Array(N + 1).join('<i></i>');
+    var sq = [].slice.call(bar.children);
+    var tween = function (to) {
+      cancelAnimationFrame(raf);
+      if (reduced) { shown = to; earn.textContent = '≈ ' + fmt(to); return; }
+      var from = shown, t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; earn.textContent = '≈ ' + fmt(Math.round(shown / 100) * 100); if (k < 1) raf = requestAnimationFrame(step); })(t0);
+      clearTimeout(tween.t); tween.t = setTimeout(function () { cancelAnimationFrame(raf); shown = to; earn.textContent = '≈ ' + fmt(to); }, 600);
+    };
+    var update = function () {
+      var v = +vol.value, r = R[region];
+      box.style.setProperty('--p', ((v - MIN) / (MAX - MIN)) * 100 + '%');
+      out.textContent = fmt(v) + ' ₽';
+      meters.textContent = '≈ ' + (ppm ? fmt(v / ppm) : 'ХХ') + ' пог. м доски';
+      tween(Math.round(v * 0.3 / 0.7 / 100) * 100);
+      if (!r.th) { mark.hidden = true; sq.forEach(function (i) { i.classList.remove('is-on'); }); ship.textContent = 'Рассчитаем индивидуально'; hint.textContent = 'Подберём транспорт и срок под ваш город'; return; }
+      mark.hidden = false;
+      box.style.setProperty('--mark', ((r.th - MIN) / (MAX - MIN)) * 100 + '%');
+      var on = Math.min(N, Math.round(v / r.th * N));
+      sq.forEach(function (i, k) { i.classList.toggle('is-on', k < on); });
+      if (v >= r.th) { ship.textContent = 'Бесплатно · ' + r.days; hint.textContent = 'Порог ' + fmt(r.th) + ' ₽ пройден'; }
+      else { ship.textContent = 'Платно · ' + r.days; hint.textContent = 'До бесплатной доставки ещё ' + fmt(r.th - v) + ' ₽'; }
+    };
+    vol.addEventListener('input', update);
+    calc.querySelectorAll('[data-calc-region] button').forEach(function (b) {
+      b.addEventListener('click', function () { calc.querySelectorAll('[data-calc-region] button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); region = b.dataset.r; update(); });
+    });
+    update();
+  })();
 })();
