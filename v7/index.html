@@ -33,7 +33,7 @@
   })(document.documentElement);
 </script>
 <link rel="modulepreload" href="../assets/vendor/three/build/three.module.min.js">
-<link rel="modulepreload" href="board.js?v=11">
+<link rel="modulepreload" href="board.js?v=12">
 <link rel="modulepreload" href="../assets/vendor/three/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
 <link rel="preload" href="img/grain-photo.jpg" as="image" crossorigin>
@@ -62,6 +62,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-5 5 5-5-5-5" fill="none" stroke="currentColor" stroke-width=".94"/></symbol>
+  <symbol id="arl" viewBox="0 0 32 16"><path d="M1 8h29.5m-6 6 6-6-6-6" fill="none" stroke="currentColor" stroke-width=".94"/></symbol>   <!-- 11.12: вытянутая стрелка для кнопок-листалок -->
   <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
   <symbol id="tg" viewBox="0 0 48 48"><path fill="currentColor" d="M23.95 13A11 11 0 1 0 24 13h-.05Zm4.55 6.62c.09 0 .3.02.43.13.08.08.14.18.15.3.02.08.04.28.02.43-.17 1.74-.88 5.96-1.25 7.9-.15.83-.46 1.1-.75 1.13-.64.06-1.12-.42-1.74-.83-.97-.63-1.52-1.03-2.45-1.65-1.09-.71-.39-1.11.24-1.75.16-.17 2.97-2.73 3.03-2.96 0-.03.01-.14-.05-.2-.07-.05-.16-.03-.23-.02-.1.02-1.64 1.05-4.64 3.07-.44.3-.84.45-1.19.44-.4 0-1.15-.22-1.71-.4-.69-.23-1.24-.35-1.19-.73.03-.2.3-.4.82-.61 3.2-1.4 5.34-2.32 6.41-2.76 3.06-1.27 3.69-1.5 4.1-1.5Z"/></symbol>
   <symbol id="wa" viewBox="0 0 48 48"><path fill="currentColor" d="M29.02 26.18c-.28-.13-1.61-.79-1.86-.88-.25-.1-.43-.14-.62.13-.18.28-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.19-1.35a8.2 8.2 0 0 1-1.52-1.89c-.16-.27-.02-.42.12-.56.13-.12.28-.31.41-.47.14-.16.18-.27.27-.46.1-.18.05-.34-.02-.47-.07-.14-.61-1.48-.84-2.02-.22-.53-.45-.46-.61-.47h-.53c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.64 1.11 2.82c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.58.65.2 1.24.18 1.71.1.53-.07 1.61-.65 1.84-1.29.23-.63.23-1.18.16-1.3-.07-.11-.25-.18-.52-.31ZM24.05 32.97a9.1 9.1 0 0 1-4.62-1.26l-.33-.2-3.43.9.92-3.34-.22-.34a9.06 9.06 0 1 1 7.68 4.24Zm7.71-16.77A10.8 10.8 0 0 0 24.05 13a10.9 10.9 0 0 0-9.45 16.35L13.05 35l5.78-1.52a10.9 10.9 0 0 0 16.12-9.57 10.9 10.9 0 0 0-3.19-7.71Z"/></symbol>
@@ -126,7 +127,7 @@
       <li data-v="../assets/team/bulat-2657.mp4" data-p="../assets/reels/tg-2657.jpg">Реечная стена</li>
     </ul>
   </div>
-  <div class="rl__nav"><button class="sq" data-go="-1" aria-label="Предыдущий ролик"><svg><use href="#arr"/></svg></button><button class="sq" data-go="1" aria-label="Следующий ролик"><svg><use href="#arr"/></svg></button></div>
+  <div class="rl__nav"><button class="sq" data-go="-1" aria-label="Предыдущий ролик"><svg><use href="#arl"/></svg></button><button class="sq" data-go="1" aria-label="Следующий ролик"><svg><use href="#arl"/></svg></button></div>
   <div class="pc" id="rl-card" hidden>
     <div class="pc__top"><img src="img/ava-card.png" alt="" width="44" height="44"><div><b>Терраса №1</b><span>Партнёр · монтаж террас · Казань</span></div></div>
     <a class="pc__row" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><span>Telegram</span><b>@terrasa_nomer1<svg><use href="#out"/></svg></b></a>
@@ -171,10 +172,10 @@
   <div class="ptn__row tst__row" data-row>
     <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-car.webp" data-src="video/st-car.mp4" aria-label="Колесо автомобиля наезжает на доску GRÜNDECK"></video><span class="tk__tag">Тест: машина</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span></div><h3>Машина</h3><p>Наезжаем на&nbsp;доску колесом автомобиля.</p></div></article>
     <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-wine.webp" data-src="video/st-wine.mp4" aria-label="На доску GRÜNDECK цвета Пепел проливают красное вино и вытирают"></video><span class="tk__tag">Тест: вино</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span></div><h3>Вино</h3><p>Проливаем красное вино. Вытираем&nbsp;— пятна нет.</p></div></article>
-    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-boil.webp" data-src="video/st-boil.mp4" aria-label="На доску GRÜNDECK цвета Орех льют кипяток"></video><span class="tk__tag">Тест: кипяток</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
-    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-key.webp" data-src="video/st-key.mp4" aria-label="По доске GRÜNDECK цвета Графит царапают ключом"></video><span class="tk__tag">Тест: ключ</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span></div><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-key.webp" data-src="video/st-key.mp4" aria-label="По доске GRÜNDECK цвета Графит царапают ключом"></video><span class="tk__tag">Тест: ключ</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-boil.webp" data-src="video/st-boil.mp4" aria-label="На доску GRÜNDECK цвета Орех льют кипяток"></video><span class="tk__tag">Тест: кипяток</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span></div><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
   </div>
-  <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
+  <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arl"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arl"/></svg></button></div>
   <div class="tst__foot"><p class="note">Все тесты сняты на&nbsp;серийной доске GRÜNDECK без&nbsp;монтажа и&nbsp;обработки.</p><a class="btn btn--light" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a></div>
 </section>
 
@@ -190,7 +191,7 @@
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Купель</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Бассейны и&nbsp;ландшафт</h3><p>Предложите клиенту готовую зону у&nbsp;бассейна или&nbsp;купели и&nbsp;заработайте на&nbsp;благоустройстве.</p></div></a>
     <a class="pk pk--ask" href="../?ver=4#form"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
   </div>
-  <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
+  <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arl"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arl"/></svg></button></div>
 </section>
 
 <!-- 6 · Калькулятор — механика из версии 5 (пороги как на первом экране: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня; заработок ≈ объём × 0,3 / 0,7).

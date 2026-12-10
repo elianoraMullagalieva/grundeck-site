@@ -4,7 +4,7 @@
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=11';   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=12';   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
   // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
@@ -73,7 +73,7 @@
     var go = function () { requestAnimationFrame(function () { document.documentElement.classList.add('intro-go'); }); };
     var ph = hero.querySelector('.hero__ph');
     if (root.classList.contains('intro')) {
-      if (root.classList.contains('pl-on')) document.addEventListener('pl:done', function () { setTimeout(go, 700); }, { once: true });   // шторка открывает синий экран, фото проявляется уже под ней
+      if (root.classList.contains('pl-on')) document.addEventListener('pl:done', go, { once: true });   // 11.12: прелоадер исчезает склейкой, фото уже на месте, сразу идёт текст
       else (ph.decode ? ph.decode() : Promise.resolve()).then(go, go);
     }
   }
@@ -266,6 +266,7 @@
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
   });
+  if (/[?&]tst=light\b/.test(location.search)) { var tsec = document.getElementById('test'); if (tsec) tsec.classList.add('is-light'); }   // 11.12: светлый вариант блока тестов
   // видео тестов: играет одно — активное, с плашкой «Тест: …»; наведение мышью делает активным другое, на телефоне активно то, что в центре ленты
   var tRow = document.querySelector('.tst__row');
   if (tRow && 'IntersectionObserver' in window) (function () {

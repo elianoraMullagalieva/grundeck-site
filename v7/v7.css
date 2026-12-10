@@ -130,7 +130,7 @@ ul { list-style: none; }
 /* 11.12: уход мягче — сначала гаснет содержимое, потом шторка уезжает вверх с размытым нижним краем, фото первого экрана проявляется уже под ней */
 .pl::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 32vh; background: linear-gradient(var(--milk), rgba(245,245,244,.6) 45%, rgba(245,245,244,0)); pointer-events: none; }
 .pl > * { transition: opacity .5s ease, translate .7s var(--ease); }
-.pl.is-out { transform: translateY(calc(-100% - 32vh)); pointer-events: none; }
+.pl.is-out { visibility: hidden; transition: none; pointer-events: none; }   /* 11.12: без шторки — прелоадер исчезает склейкой, под ним уже стоит фото */
 .pl.is-out > * { opacity: 0; translate: 0 -20px; }
 .pl.is-gone { display: none !important; }
 .pl__top, .pl__bot { position: relative; z-index: 2; pointer-events: none; }
@@ -176,7 +176,7 @@ ul { list-style: none; }
    Один раз при загрузке, только opacity / translate / clip-path и короткое размытие */
 .hero__word .ch { display: inline-block; }
 .hero__h1 .l { display: inline-block; }
-.intro .hero__media, .intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
+.intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
 .intro .hero__h1 .l, .intro .hero__cta, .intro .hero__list li > *, .intro .mode { opacity: 0; }
 .intro .hero__list, .intro .hero__list li { border-color: transparent; }
 /* 11.12 ночь: без размытия, вспышки и проявления через прозрачность — кадр сразу на месте и медленно оседает */
@@ -190,7 +190,7 @@ ul { list-style: none; }
 @keyframes i-up { from { opacity: 0; translate: 0 .9em; } to { opacity: 1; translate: 0 0; } }
 @keyframes i-fade { from { opacity: 0; } to { opacity: 1; } }
 /* 11.12: фото, слово и вырезка дома проявляются ОДНИМ слоем — дом всегда перекрывает слово, слово никогда не оказывается поверх дома */
-.intro-go .hero__media { animation: i-photo 4.5s cubic-bezier(.25, .1, .25, 1) both; }
+/* 11.12: фото первого экрана без какой-либо анимации появления — оно просто стоит на месте, когда прелоадер исчезает */
 .intro-go .hero__word .ch { animation: i-rise 1.5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.75s + var(--i, 0) * 70ms); }
 .hero__word .ch:nth-child(2) { --i: 1; } .hero__word .ch:nth-child(3) { --i: 2; } .hero__word .ch:nth-child(4) { --i: 3; } .hero__word .ch:nth-child(5) { --i: 4; } .hero__word .ch:nth-child(6) { --i: 5; } .hero__word .ch:nth-child(7) { --i: 6; } .hero__word .ch:nth-child(8) { --i: 7; }
 .intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) .9s both; }
@@ -206,7 +206,6 @@ ul { list-style: none; }
 .hero__list li + li { --r: 1; } .hero__list li > :nth-child(2) { --c: 1; } .hero__list li > :nth-child(3) { --c: 2; }
 .intro-go .mode { animation: i-fade .8s ease 2.1s both; }
 /* на телефоне — без размытия фото: дешевле для слабых Android */
-@media (max-width: 899px) { .intro-go .hero__media { animation-duration: 3s; } }
 
 /* ═════════════ 2 · Ролики: 3D-кольцо из версии 5 ═════════════ */
 .rl { --u: min(.06944vw, .1111vh); --u: min(.06944vw, .1111svh); position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -219,7 +218,8 @@ ul { list-style: none; }
 .rl__kick span { color: var(--grey); font-weight: 500; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; transition: color .2s; }
 .rl__kick:hover span { color: var(--white); }
 .rl__kick img { width: max(30px, calc(36 * var(--u))); height: auto; border-radius: 50%; }
-.rl__kick svg { width: 20px; height: 20px; color: var(--grey); }
+.rl__kick svg { width: 20px; height: 20px; color: var(--grey); align-self: flex-start; margin-top: 1px; transition: translate .35s var(--ease), color .2s; }   /* 11.12: стрелка по верху фразы, при наведении чуть отъезжает */
+.rl__kick:hover svg { translate: 2px -2px; color: var(--white); }
 .ring { position: relative; width: 100%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
 .ring:active { cursor: grabbing; }
 .ring__tilt { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; transform-style: preserve-3d; transform: rotateX(-4deg); }
@@ -235,9 +235,9 @@ ul { list-style: none; }
 .who:hover { background: rgba(18,18,18,.85); }
 .rc.is-hover .who, .ring.is-touch .rc.is-front .who { opacity: 1; translate: -50% 0; pointer-events: auto; cursor: pointer; }
 .rl__nav { display: flex; gap: 23.75px; }
-.sq { display: grid; place-items: center; width: 38px; height: 38px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 .8px rgba(255,255,255,.16); transition: background-color .2s, color .2s; }
+.sq { display: grid; place-items: center; width: 58px; height: 38px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 .8px rgba(255,255,255,.16); transition: background-color .2s, color .2s; }
 .sq:hover { background: var(--white); color: var(--ink); }
-.sq svg { width: 19px; height: 19px; }
+.sq svg { width: 28px; height: 14px; }
 .sq[data-go="-1"] svg { rotate: 180deg; }
 .pc { position: absolute; z-index: 5; width: 340px; display: flex; flex-direction: column; gap: 14px; padding: 18px; background: var(--ink); box-shadow: 0 24px 24px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.06); }
 .pc[hidden] { display: none; }
@@ -334,8 +334,20 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .tk.is-on .tk__tag { clip-path: inset(0 0 0 0 round 999px); }
 .tst .tk { transition: transform .3s var(--ease), background .3s; }
 .tst .tk.is-on { background: #262626; }
+/* светлый вариант блока тестов — ?tst=light */
+.tst.is-light { background: var(--milk); color: var(--ink); }
+.tst.is-light .pk { background: var(--white); }
+.tst.is-light .pk h3 { color: var(--ink); }
+.tst.is-light .pk p { color: var(--grey); }
+.tst.is-light .pk__n { color: var(--grey); }
+.tst.is-light .tk.is-on { background: var(--white); }
+.tst.is-light .tk__tag { background: var(--ink); color: var(--white); }
+.tst.is-light .tst__foot { border-top-color: rgba(18,18,18,.12); }
+.tst.is-light .btn--light { background: var(--ink); color: var(--white); }
 .tst .blk__nav button { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 .tst .blk__nav button:hover { box-shadow: inset 0 0 0 1px var(--white); }
+.tst.is-light .blk__nav button { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(18,18,18,.15); }
+.tst.is-light .blk__nav button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .tst__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: calc(48 * var(--u)); padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
 .tst__foot .note { font-size: 13px; color: var(--grey); }
 .tst__foot .btn { width: 260px; flex: none; }
@@ -364,9 +376,9 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .pk h3 { font-size: max(18px, calc(22 * var(--u))); font-weight: 500; letter-spacing: -.02em; }
 .pk p { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--grey); }
 .blk__nav { display: flex; justify-content: center; gap: 24px; margin-top: calc(40 * var(--u)); }
-.blk__nav button { display: grid; place-items: center; width: 44px; height: 44px; box-shadow: inset 0 0 0 1px rgba(18,18,18,.15); transition: box-shadow .2s; }
+.blk__nav button { display: grid; place-items: center; width: 64px; height: 44px; box-shadow: inset 0 0 0 1px rgba(18,18,18,.15); transition: box-shadow .2s; }
 .blk__nav button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-.blk__nav svg { width: 16px; height: 16px; }
+.blk__nav svg { width: 30px; height: 15px; }   /* 11.12: кнопки-листалки вытянуты по ширине */
 
 /* 6 · калькулятор: слева выбор, справа тёмная карточка с итогом */
 .clc { display: grid; grid-template-columns: 1fr minmax(0, calc(560 * var(--u))); gap: calc(80 * var(--u)); align-items: start; background: var(--white); }
