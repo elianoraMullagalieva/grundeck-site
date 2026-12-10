@@ -1156,3 +1156,9 @@ body.pg { background: var(--milk); }
   .dc--sw .dc__swn { display: inline; margin: 0; }
   .dc--sw .dc__swn::after { content: ' · '; font-weight: 400; color: var(--grey); }
 }
+/* 12.12 · Строка с кружком — на 3 px ближе к кружку (на 4К пропорционально) */
+@media (min-width: 900px) {
+  .h2r > span:not(.nw) { padding-left: calc(1.69em - max(3px, calc(3 * var(--u, 0px)))); }
+  .ptn .h2r > span, .dlv .h2r > span, .dlr .h2r > span { padding-left: 0; }
+  .e404 .h2r > span { padding-left: 1.69em; }
+}
