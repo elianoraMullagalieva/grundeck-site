@@ -411,3 +411,9 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
   .h2r { font-size: 27px; }
   .blk__head--row .bm { flex: none; }
 }
+
+/* 11.12: регион в калькуляторе — круглые пилюли; до выбора еле заметный серый фон, выбранная — тёмная */
+.seg--auto { gap: 6px; padding: 0; margin: 10px 0 0; }
+.seg--auto button { height: 40px; padding: 0 18px; border-radius: 999px; background: rgba(18,18,18,.045); color: var(--ink); box-shadow: none; transition: background-color .2s, color .2s; }
+.seg--auto button:not(.is-on):hover { background: rgba(18,18,18,.08); box-shadow: none; }
+.seg--auto button.is-on { background: var(--ink); color: var(--white); box-shadow: none; }
