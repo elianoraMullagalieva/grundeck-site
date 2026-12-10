@@ -251,12 +251,13 @@
     io.observe(bd);
   }
 
-  // ── 5 · «Для кого»: лента карточек — стрелки и перетаскивание мышью (на телефоне — обычная прокрутка пальцем)
-  var row = document.querySelector('.ptn__row');
-  if (row) {
+  // ── 4–5 · Ленты карточек (тесты, «Для кого») — стрелки и перетаскивание мышью (на телефоне — обычная прокрутка пальцем)
+  document.querySelectorAll('[data-row]').forEach(function (row) {
+    var sec = row.closest('section');
     var stepW = function () { var c = row.querySelector('.pk'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 16) : 300; };
-    document.querySelector('.ptn__prev').addEventListener('click', function () { row.scrollBy({ left: -stepW(), behavior: 'smooth' }); });
-    document.querySelector('.ptn__next').addEventListener('click', function () { row.scrollBy({ left: stepW(), behavior: 'smooth' }); });
+    var pv = sec.querySelector('.row__prev'), nx = sec.querySelector('.row__next');
+    if (pv) pv.addEventListener('click', function () { row.scrollBy({ left: -stepW(), behavior: 'smooth' }); });
+    if (nx) nx.addEventListener('click', function () { row.scrollBy({ left: stepW(), behavior: 'smooth' }); });
     if (fine) {
       var dx0 = 0, sx0 = 0, down = false, moved = false;
       row.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; moved = false; dx0 = e.clientX; sx0 = row.scrollLeft; });
@@ -264,6 +265,13 @@
       addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { row.classList.remove('is-drag'); var w = stepW(); row.scrollTo({ left: Math.round(row.scrollLeft / w) * w, behavior: 'smooth' }); } });
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
+  });
+  // видео тестов: грузятся, когда лента подъезжает к экрану, играют только видимые
+  var tv = document.querySelectorAll('.tk video');
+  if (tv.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
+      if (e.isIntersecting) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } if (!reduced) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else v.pause(); }); }, { rootMargin: '200px 0px', threshold: 0.15 });
+    tv.forEach(function (v) { vio.observe(v); });
   }
 
   // ── 6 · Калькулятор — механика версии 5. Пороги бесплатной доставки: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня.

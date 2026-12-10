@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=21">
+<link rel="stylesheet" href="v7.css?v=22">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -164,13 +164,17 @@
 <section class="blk blk--dark tst" id="test" aria-labelledby="tst-h">
   <div class="blk__head">
     <h2 class="h2c" id="tst-h">ПРОВЕРИЛИ ДОСКУ ТАК,<br><span>КАК&nbsp;ЕЁ&nbsp;ПРОВЕРИТ ВАШ&nbsp;КЛИЕНТ</span></h2>
-    <p class="lead">Три теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</p>
+    <p class="lead">Четыре теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</p>
   </div>
-  <div class="tst__list">
-    <article class="tc"><div class="tc__ph"><img src="img/test-vino.webp" alt="Доска GRÜNDECK цвета Пепел: на неё пролили красное вино и вытирают" width="1066" height="800" loading="lazy" decoding="async"><span class="chip">Пепел</span></div><div class="tc__cap"><span class="tc__n">01</span><h3>Вино</h3><p>Проливаем красное вино. Вытираем&nbsp;— пятна нет.</p></div></article>
-    <article class="tc"><div class="tc__ph"><img src="img/test-kipyatok.webp" alt="Доска GRÜNDECK цвета Орех: на неё льют кипяток" width="1066" height="800" loading="lazy" decoding="async"><span class="chip">Орех</span></div><div class="tc__cap"><span class="tc__n">02</span><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
-    <article class="tc"><div class="tc__ph"><img src="img/test-klyuch.webp" alt="Доска GRÜNDECK цвета Графит: по ней царапают ключом" width="1066" height="800" loading="lazy" decoding="async"><span class="chip">Графит</span></div><div class="tc__cap"><span class="tc__n">03</span><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
+  <!-- прежние 3 фото-карточки — в истории git (коммит до 11.12 ночь) -->
+  <!-- 11.12 ночь: 4 видео-теста, карточки как в блоке «Три типа компаний»: видео сверху, подпись снизу; видно три и край четвёртой -->
+  <div class="ptn__row tst__row" data-row>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-car.webp" data-src="video/st-car.mp4" aria-label="Колесо автомобиля наезжает на доску GRÜNDECK"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span></div><h3>Машина</h3><p>Наезжаем на&nbsp;доску колесом автомобиля.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-wine.webp" data-src="video/st-wine.mp4" aria-label="На доску GRÜNDECK цвета Пепел проливают красное вино и вытирают"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span></div><h3>Вино</h3><p>Проливаем красное вино. Вытираем&nbsp;— пятна нет.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-boil.webp" data-src="video/st-boil.mp4" aria-label="На доску GRÜNDECK цвета Орех льют кипяток"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-key.webp" data-src="video/st-key.mp4" aria-label="По доске GRÜNDECK цвета Графит царапают ключом"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span></div><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
   </div>
+  <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
   <div class="tst__foot"><p class="note">Все тесты сняты на&nbsp;серийной доске GRÜNDECK без&nbsp;монтажа и&nbsp;обработки.</p><a class="btn btn--light" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a></div>
 </section>
 
@@ -186,7 +190,7 @@
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Купель</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Бассейны и&nbsp;ландшафт</h3><p>Предложите клиенту готовую зону у&nbsp;бассейна или&nbsp;купели и&nbsp;заработайте на&nbsp;благоустройстве.</p></div></a>
     <a class="pk pk--ask" href="../?ver=4#form"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
   </div>
-  <div class="blk__nav"><button class="ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
+  <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
 </section>
 
 <!-- 6 · Калькулятор — механика из версии 5 (пороги как на первом экране: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня; заработок ≈ объём × 0,3 / 0,7).
@@ -210,6 +214,6 @@
     <a class="btn btn--light clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </article>
 </section>
-<script src="v7.js?v=13" defer></script>
+<script src="v7.js?v=14" defer></script>
 </body>
 </html>

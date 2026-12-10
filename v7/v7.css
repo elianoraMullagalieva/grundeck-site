@@ -320,6 +320,16 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .tc__n { grid-row: span 2; padding-top: .35em; font-size: 12px; color: var(--grey); }
 .tc h3 { font-size: max(18px, calc(22 * var(--u))); font-weight: 500; letter-spacing: -.02em; }
 .tc p { font-size: 14px; line-height: 1.4; color: var(--grey); }
+/* 11.12 ночь: тесты — карточки как в «Для кого», на тёмном фоне на полтона светлее; видео 4:5 сверху, подпись снизу */
+.tst .ptn__row { margin-top: calc(8 * var(--u)); }
+.tst .pk { background: #1f1f1f; }
+.tst .pk h3 { color: var(--white); }
+.tst .pk p { color: rgba(255,255,255,.55); }
+.tst .pk__n { color: rgba(255,255,255,.45); }
+.tst .tk__ph { aspect-ratio: 4 / 5; overflow: hidden; background: #2a2a2a; }
+.tst .tk__ph video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+.tst .blk__nav button { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.tst .blk__nav button:hover { box-shadow: inset 0 0 0 1px var(--white); }
 .tst__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: calc(48 * var(--u)); padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
 .tst__foot .note { font-size: 13px; color: var(--grey); }
 .tst__foot .btn { width: 260px; flex: none; }
