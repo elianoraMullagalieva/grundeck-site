@@ -535,6 +535,12 @@
   }
 
   // форма — один шаблон, тексты по офферу
+  // 12.12: мини-образцы цвета в карточке «Образцы» — наведение или нажатие показывает название
+  document.querySelectorAll('.dc__sw').forEach(function (g) {
+    var nm = g.parentElement.querySelector('.dc__swn');
+    var pick = function (b) { g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); if (nm) nm.textContent = b.dataset.n; };
+    g.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { pick(b); }); b.addEventListener('mouseenter', function () { pick(b); }); });
+  });
   // ── Куда уходят заявки: Telegram-бот клиента. Вставить токен от @BotFather и chat_id получателя (личный чат или группа).
   // Пока пусто — заявки никуда не уходят, человек видит «Спасибо» (демо).
   var TG = { token: '', chat: '' };

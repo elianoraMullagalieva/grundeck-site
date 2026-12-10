@@ -1099,3 +1099,60 @@ body.pg { background: var(--milk); }
   .cat [data-ftype] { gap: 4px; }
   .cat [data-ftype] button { padding: 0 8px; font-size: 12px; }
 }
+
+/* ═══ 12.12 · Мобилка: один ритм ═══
+   Секции — 56 сверху и снизу (между блоками 112), заголовок → содержимое 28.
+   Карточки — один радиус 12, поле 20 = поле страницы, зазор между карточками 8.
+   Заголовки — строго по левому краю, без ступенек. */
+@media (max-width: 899px) {
+  :root { --sec-m: 56px; --gap-m: 8px; --r-out: 12px; --r-in: 6px; }
+  .blk, .ptn, .dlv, .dlr { padding-top: var(--sec-m); padding-bottom: var(--sec-m); }
+  html:not(.is-desk) body #samples { padding-top: var(--sec-m); padding-bottom: var(--sec-m); }
+  .blk__head, .blk__head--row { margin-bottom: 28px; }
+  .h2r span, .rl__h span { padding-left: 0; }
+  .cv2__txt, .ptab, .faq__list, .csl__cta { border-radius: var(--r-out); }
+  .dlv__grid, .dlr__grid, .csl__grid { gap: var(--gap-m); }
+  .dc { padding: 20px; }
+  .dc h3 { margin-top: 8px; font-size: 17px; }
+  .dc__big { margin-top: 24px; font-size: 36px; }
+  .dc p { margin-top: 8px; font-size: 13px; line-height: 1.4; }
+  /* две короткие цифры — рядом, синяя карточка — во всю ширину */
+  .dlv__grid { grid-template-columns: 1fr 1fr; }
+  .dlv__grid > .dc--sky { grid-column: 1 / -1; }
+  .dlv__grid > .dc:not(.dc--sky) .dc__big { font-size: 30px; letter-spacing: -.03em; }
+  .dlv__grid > .dc:not(.dc--sky) h3 { min-height: 2.5em; }
+}
+@media (max-width: 359px) {
+  .dlv__grid > .dc:not(.dc--sky) { padding: 16px; }
+  .dlv__grid > .dc:not(.dc--sky) .dc__big { font-size: 26px; }
+}
+/* 12.12 · Ступенька в заголовке на компьютере — кружок в отступе перед сдвинутой строкой (цвет строки) */
+@media (min-width: 900px) {
+  .h2r > span:not(.nw) { position: relative; }
+  .h2r > span:not(.nw)::before { content: ''; position: absolute; left: .46em; top: calc(50% - .36em); width: .72em; height: .72em; border-radius: 50%; background: #5d8fc6 url(img/dot-sky.jpg?v=2) center / cover; }   /* кружок с куском неба, высотой со строку */
+  .ptn .h2r > span::before, .dlv .h2r > span::before, .dlr .h2r > span::before, .rl .h2r > span::before, .e404 .h2r > span::before { content: none; }
+}
+@media (max-width: 899px) {
+  .dlv__grid--one { grid-template-columns: 1fr; }
+  .bm { max-width: 100%; min-width: 0; } .bm figcaption { min-width: 0; }
+}
+@media (max-width: 359px) {
+  .seg--auto button { padding: 0 4px; font-size: 12px; }
+  .bm__m { white-space: normal; }
+}
+/* 12.12 · Карточка «Образцы»: четыре мини-образца доски, активный в рамке, название под ними */
+.dc__sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: max(6px, calc(8 * var(--u))); margin-top: max(16px, calc(20 * var(--u))); max-width: max(240px, calc(260 * var(--u))); }
+.dc__sw button { aspect-ratio: 1; border-radius: var(--r-in); background: var(--milk) center / cover no-repeat; box-shadow: 0 0 0 0 var(--white), 0 0 0 0 var(--ink); transition: box-shadow .2s, transform .2s; }
+.dc__sw button.is-on { box-shadow: 0 0 0 2px var(--white), 0 0 0 3px var(--ink); }
+.dc__sw button:not(.is-on):hover { transform: translateY(-2px); }
+.dc--sw p { margin-top: max(10px, calc(12 * var(--u))); }
+.dc__swn { display: block; margin-bottom: 2px; font-weight: 500; color: var(--ink); }
+@media (max-width: 899px) { .dc__sw { gap: 6px; margin-top: 16px; } .dc--sw .dc__big { margin-top: 24px; } }
+/* 12.12 · «Образцы» на компьютере: образцы над цифрой, цифра внизу вровень с соседней карточкой, подпись в одну строку */
+@media (min-width: 900px) {
+  .dc--sw .dc__sw { order: 1; }
+  .dc--sw .dc__big { order: 2; margin-top: auto; padding-top: max(20px, calc(24 * var(--u))); }
+  .dc--sw p { order: 3; }
+  .dc--sw .dc__swn { display: inline; margin: 0; }
+  .dc--sw .dc__swn::after { content: ' · '; font-weight: 400; color: var(--grey); }
+}
