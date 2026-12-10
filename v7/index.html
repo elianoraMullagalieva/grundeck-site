@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=25">
+<link rel="stylesheet" href="v7.css?v=26">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -167,6 +167,17 @@
     <h2 class="h2c" id="tst-h">ПРОВЕРИЛИ ДОСКУ ТАК,<br><span>КАК&nbsp;ЕЁ&nbsp;ПРОВЕРИТ ВАШ&nbsp;КЛИЕНТ</span></h2>
     <p class="lead">Четыре теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</p>
   </div>
+  <!-- 11.12: тесты — 3D-карусель во весь экран (как ролики во втором блоке), карточки 3:4, низ уходит за край блока.
+       Карусель сама медленно листает: карточка встаёт вперёд, на ней проявляется стеклянное сообщение «что проверили», затем следующая. Наведение — сообщение на этой карточке.
+       Прежняя лента карточек — ?tst=row -->
+  <div class="tring" data-tring tabindex="0" aria-label="Видео тестов: потяните, чтобы листать">
+    <ul class="tring__src" hidden>
+      <li data-v="video/st-car.mp4" data-p="img/st-car.webp" data-t="Выдерживает машину" data-d="Наезжаем колесом автомобиля&nbsp;— доска не&nbsp;ломается и&nbsp;не&nbsp;прогибается."></li>
+      <li data-v="video/st-wine.mp4" data-p="img/st-wine.webp" data-t="Вино не оставляет пятен" data-d="Проливаем красное вино и&nbsp;вытираем&nbsp;— следа нет."></li>
+      <li data-v="video/st-key.mp4" data-p="img/st-key.webp" data-t="Ключ не царапает" data-d="Ведём ключом с&nbsp;нажимом&nbsp;— на&nbsp;поверхности ни&nbsp;следа."></li>
+      <li data-v="video/st-boil.mp4" data-p="img/st-boil.webp" data-t="Кипяток не страшен" data-d="Льём кипяток из&nbsp;чайника&nbsp;— ни&nbsp;пятен, ни&nbsp;вздутия."></li>
+    </ul>
+  </div>
   <!-- прежние 3 фото-карточки — в истории git (коммит до 11.12 ночь) -->
   <!-- 11.12 ночь: 4 видео-теста, карточки как в «Три типа компаний»: видео сверху, подпись снизу; видно три и край четвёртой. Играет одно видео — с крупной плашкой «Тест: …»; навёл на другое — играет оно (на телефоне — то, что в центре) -->
   <div class="ptn__row tst__row" data-row>
@@ -215,6 +226,6 @@
     <a class="btn btn--light clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </article>
 </section>
-<script src="v7.js?v=15" defer></script>
+<script src="v7.js?v=16" defer></script>
 </body>
 </html>

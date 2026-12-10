@@ -266,10 +266,97 @@
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
   });
+  // ── 4 · Тесты: 3D-карусель во весь экран (по мотивам кольца роликов). Сама: карточка встаёт вперёд и держится ~4 с со стеклянным сообщением, потом плавно — следующая.
+  // Наведение мышью — сообщение и видео на этой карточке, листание на паузе. Тянуть мышью или пальцем — крутится, после броска докручивается до ближайшей
+  if (/[?&]tst=row\b/.test(location.search)) { var trs = document.getElementById('test'); if (trs) trs.classList.add('is-row'); }
+  var th = document.querySelector('[data-tring]');
+  if (th && !document.getElementById('test').classList.contains('is-row')) (function () {
+    var src = [].slice.call(th.querySelectorAll('.tring__src li')), n = src.length, count = n * 3, step = 360 / count, CW, CH, R;
+    var tilt = document.createElement('div'); tilt.className = 'tring__tilt';
+    var arc = document.createElement('div'); arc.className = 'tring__arc'; tilt.appendChild(arc); th.appendChild(tilt);
+    var cards = [], vids = [];
+    for (var i = 0; i < count; i++) {
+      var s = src[i % n], c = document.createElement('div'); c.className = 'tq';
+      c.innerHTML = '<img src="' + s.dataset.p + '" alt="" draggable="false" loading="lazy" decoding="async"><div class="tm"><b>' + s.dataset.t + '</b><p>' + s.dataset.d + '</p><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></div>';
+      arc.appendChild(c); cards.push(c); vids.push(null);
+    }
+    var layout = function () {
+      var small = innerWidth < 900;
+      CW = small ? Math.round(Math.min(innerWidth * .7, 320)) : Math.round(Math.max(320, Math.min(620, innerWidth * .31, innerHeight * .64)));
+      CH = Math.round(CW * 4 / 3);
+      R = Math.round((CW + CW * (small ? .07 : .06)) / (2 * Math.sin(Math.PI / count)));
+      th.style.height = Math.round(CH * (small ? .84 : .74)) + 'px';   // низ карточек уходит за край блока
+      th.style.setProperty('--ch', CH + 'px'); th.style.perspective = (small ? 1500 : 2400) + 'px';
+      arc.style.width = CW + 'px'; arc.style.height = CH + 'px';
+      cards.forEach(function (c, k) { c.style.transform = 'rotateY(' + (k * step) + 'deg) translateZ(' + R + 'px)'; });
+    };
+    layout();
+    var rot = 0, vel = 0, last = 0, visible = false, snap = null, front = -1, hover = -1, holdT = 0, dragged = false, msg = -1;
+    var grab = { on: false, x: 0, x0: 0 };
+    var norm = function (f) { f %= 360; return f < 0 ? f + 360 : f; };
+    var frontIndex = function () { var b = 0, bt = 999; for (var k = 0; k < count; k++) { var f = norm(rot + k * step), t = f > 180 ? 360 - f : f; if (t < bt) { bt = t; b = k; } } return b; };
+    var rotFor = function (k) { var f = norm(rot + k * step); if (f > 180) f -= 360; return rot - f; };
+    var setMsg = function (k) { if (k === msg) return; if (cards[msg]) cards[msg].classList.remove('is-msg'); msg = k; if (k >= 0) cards[k].classList.add('is-msg'); };
+    var syncVideo = function () {
+      var on = hover >= 0 ? hover : (snap === null && !grab.on ? front : -1);
+      vids.forEach(function (v, k) { if (v && (k !== on || !visible)) v.pause(); });
+      if (on < 0 || !visible || reduced) return;
+      var v = vids[on];
+      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = src[on % n].dataset.p; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
+      if (v.paused) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    };
+    var paint = function () {
+      arc.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + rot + 'deg)';
+      for (var k = 0; k < count; k++) {
+        var el = cards[k], f = norm(rot + k * step), t = f > 180 ? 360 - f : f;
+        if (t > 95) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; continue; }
+        if (el.style.visibility === 'hidden') el.style.visibility = '';
+        var d = Math.min(1, Math.max(0, (t - 14) / 70)); el.style.setProperty('--dim', (d * d * .78).toFixed(3));
+      }
+      var fi = frontIndex(); if (fi !== front) { if (front >= 0) cards[front].classList.remove('is-front'); front = fi; cards[fi].classList.add('is-front'); }
+    };
+    rot = -n * step; paint();
+    var HOLD = 4.2;   // сколько стоит карточка с сообщением, с
+    var tick = function (now) {
+      if (!visible) { last = 0; return; }
+      var dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now;
+      if (!grab.on) {
+        if (Math.abs(vel) > 15) { rot += vel * dt; vel *= .93; }
+        else if (dragged) { dragged = false; vel = 0; snap = rotFor(frontIndex()); }
+        else if (snap !== null) { var d = snap - rot; rot += d * Math.min(1, dt * (reduced ? 99 : 2.6)); if (Math.abs(d) < .05) { rot = snap; snap = null; holdT = 0; syncVideo(); } }
+        else if (hover < 0) { holdT += dt; if (holdT > HOLD && !reduced) { snap = rotFor(front) - step; setMsg(-1); syncVideo(); } }
+      }
+      paint();
+      setMsg(hover >= 0 ? hover : (snap === null && !grab.on && holdT > .25 ? front : -1));
+      requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(function (es) { var was = visible; visible = es[0].isIntersecting; if (visible && !was) { holdT = 0; requestAnimationFrame(tick); } syncVideo(); }, { threshold: .25 }).observe(th);
+    var setHover = function (k) { if (k === hover) return; hover = k; holdT = 0; syncVideo(); };
+    th.addEventListener('pointerdown', function (e) { if (e.button) return; grab.on = true; grab.x = grab.x0 = e.clientX; vel = 0; snap = null; dragged = false; setMsg(-1); try { th.setPointerCapture(e.pointerId); } catch (_) {} });
+    th.addEventListener('pointermove', function (e) {
+      if (grab.on) { var d = (e.clientX - grab.x) * .14; grab.x = e.clientX; if (Math.abs(e.clientX - grab.x0) > 6) { dragged = true; if (hover >= 0) setHover(-1); } rot += d; vel = d * 60; return; }
+      if (!fine) return;
+      var c = e.target.closest('.tq'), k = c ? cards.indexOf(c) : -1;
+      if (k >= 0) { var f = norm(rot + k * step), t = f > 180 ? 360 - f : f; if (t > 40) k = -1; }   // дальние, затенённые — не считаем
+      setHover(k);
+    });
+    var up = function (e) {
+      if (!grab.on) return; grab.on = false; try { th.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (!dragged) { var c = e.target.closest && e.target.closest('.tq'), k = c ? cards.indexOf(c) : -1; if (k >= 0 && k !== front && !(fine && k === hover)) { setHover(-1); snap = rotFor(k); } }
+      else if (Math.abs(vel) <= 15) { dragged = false; snap = rotFor(frontIndex()); }
+      syncVideo();
+    };
+    th.addEventListener('pointerup', up); th.addEventListener('pointercancel', up);
+    th.addEventListener('pointerleave', function () { if (!grab.on) setHover(-1); });
+    th.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    th.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { setHover(-1); snap = rotFor(front) + (e.key === 'ArrowRight' ? -step : step); setMsg(-1); } });
+    var lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); paint(); });
+  })();
+
   if (/[?&]tst=light\b/.test(location.search)) { var tsec = document.getElementById('test'); if (tsec) tsec.classList.add('is-light'); }   // 11.12: светлый вариант блока тестов
   // видео тестов: играет одно — активное, с плашкой «Тест: …»; наведение мышью делает активным другое, на телефоне активно то, что в центре ленты
   var tRow = document.querySelector('.tst__row');
-  if (tRow && 'IntersectionObserver' in window) (function () {
+  if (tRow && document.getElementById('test').classList.contains('is-row') && 'IntersectionObserver' in window) (function () {
     var cards = [].slice.call(tRow.querySelectorAll('.tk')), cur = null, seen = false;
     var load = function (v) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } };
     var act = function (c) {
