@@ -39,7 +39,7 @@ ul { list-style: none; }
 .bd__3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .bd .st { pointer-events: none; }
 .bd .st a, .bd .st button { pointer-events: auto; }
-.bd__h { left: 0; width: 100%; top: 83px; text-align: center; font-size: 50px; font-weight: 500; line-height: 51px; }
+.bd__h { left: 0; width: 100%; top: 83px; text-align: center; font-size: 55px; font-weight: 500; line-height: 1.02; letter-spacing: -.03em; }   /* 11.12: размер как у всех заголовков */
 .bd__h span { color: var(--grey); }
 .bd__poster { left: 504px; top: 262px; width: 475px; height: 432px; object-fit: cover; transition: opacity .4s; }
 .bd.is-3d .bd__poster { opacity: 0; }
@@ -274,7 +274,7 @@ ul { list-style: none; }
   .mode { bottom: calc(8px + env(safe-area-inset-bottom)); }
   .rl { --u: 1px; gap: clamp(24px, 5svh, 40px); }
   .rl__head { display: flex; flex-direction: column-reverse; align-items: center; gap: 18px; padding: 0 clamp(16px, 5vw, 32px); }
-  .rl__h { font-size: clamp(26px, 7.4vw, 44px); white-space: normal; text-align: center; }
+  .rl__h { font-size: clamp(27px, 6.9vw, 44px); white-space: normal; text-align: center; }
   .rl__h span { padding-left: 0; }
   .rl__kick { position: static; font-size: inherit; }
   .rl__kick > * { font-size: 11px; }
@@ -288,7 +288,7 @@ html:not(.is-desk) .s { --pad: clamp(16px, 5vw, 32px); }
 /* 3 */
 html:not(.is-desk) .bd { display: flex; flex-direction: column; padding: clamp(56px, 9svh, 88px) 0 clamp(32px, 6svh, 56px); }
 html:not(.is-desk) .bd .st { display: contents; }
-html:not(.is-desk) .bd__h { order: 1; padding: 0 var(--pad); font-size: clamp(26px, 7.4vw, 44px); line-height: 1.04; }
+html:not(.is-desk) .bd__h { order: 1; padding: 0 var(--pad); font-size: clamp(27px, 6.9vw, 44px); line-height: 1.04; }
 html:not(.is-desk) .bd__3d { order: 2; width: 100%; height: min(78vw, 440px); margin: 8px 0 0; }
 html:not(.is-desk) .bd__poster { order: 3; align-self: center; width: auto; height: min(78vw, 440px); margin-top: calc(-1 * min(78vw, 440px)); object-fit: contain; pointer-events: none; }
 html:not(.is-desk) .bd.is-3d .bd__poster { visibility: hidden; }
@@ -306,7 +306,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .blk { --u: min(.06944vw, 1.4px); --pad: max(20px, calc(40 * var(--u))); position: relative; padding: calc(120 * var(--u)) var(--pad); background: var(--milk); color: var(--ink); }
 .blk--dark { background: var(--ink); color: var(--white); }
 .blk__head { display: flex; flex-direction: column; align-items: center; gap: calc(24 * var(--u)); text-align: center; margin-bottom: calc(64 * var(--u)); }
-.h2c, .h2l { font-size: max(30px, calc(50 * var(--u))); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; }
+.h2c, .h2l { font-size: max(30px, calc(55 * var(--u)));   /* 11.12: все заголовки блоков одного размера — 55 на 1440, как во втором блоке */ font-weight: 500; line-height: 1.02; letter-spacing: -.03em; }
 .h2c span, .h2l span { color: var(--grey); }
 .lead { max-width: 30em; font-size: max(15px, calc(16 * var(--u))); line-height: 1.4; color: var(--grey); }
 .chip { position: absolute; left: 10px; top: 10px; padding: 7px 11px; border-radius: 999px; background: rgba(18,18,18,.55); color: var(--white); font-size: 12px; font-weight: 500; line-height: 1; }
@@ -382,7 +382,10 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 /* 5 · сообщение от Булата — как сообщение в мессенджере; карточки компактные, видно три и край четвёртой */
 .bm { display: flex; align-items: flex-end; gap: 10px; max-width: 520px; text-align: left; }
 .bm__ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
-.bm figcaption { padding: 12px 16px 13px; border-radius: 18px 18px 18px 4px; background: var(--white); }
+/* 11.12: сообщение по форме как в Телеграме — хвостик у нижнего левого угла, поля на 2 px свободнее */
+.bm figcaption { position: relative; padding: 14px 18px 15px; border-radius: 18px 18px 18px 0; background: var(--white); }
+.bm__tail { position: absolute; left: -10px; bottom: 0; width: 11px; height: 18px; color: var(--white); }
+.bm__ava { margin-right: 8px; }
 .bm__name { font-size: 12px; font-weight: 500; }
 .bm__name span { margin-left: 4px; font-weight: 400; color: var(--grey); }
 .bm__txt { margin-top: 4px; font-size: 15px; line-height: 1.4; }
@@ -391,11 +394,11 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .ptn__row::-webkit-scrollbar { display: none; }
 .ptn__row.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .ptn__row.is-drag .pk { pointer-events: none; }
-.pk { flex: none; width: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 3.22); scroll-snap-align: start; padding: 6px; border-radius: 12px; background: var(--white); transition: transform .3s var(--ease); }
+.pk { flex: none; width: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 3.5); scroll-snap-align: start; padding: 6px; border-radius: 12px; background: var(--white); transition: transform .3s var(--ease); }
 .pk:hover { transform: translateY(-3px); }
 .pk__ph { position: relative; aspect-ratio: 4 / 3; border-radius: 7px; background: #f0f0ef; }   /* заглушка: чуть темнее белого — пока нет кадров */
-.pk__body { padding: 14px 12px 14px; }
-.pk__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.pk__body { padding: 12px 10px 12px; }   /* 11.12: компактнее по высоте */
+.pk__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .pk__n { font-size: 12px; color: var(--grey); }
 .pk__go { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(18,18,18,.12); transition: background .2s, color .2s; }
 .pk__go svg { width: 16px; height: 16px; }
@@ -408,7 +411,21 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .blk__nav svg { width: 30px; height: 15px; }   /* 11.12: кнопки-листалки вытянуты по ширине */
 
 /* 6 · калькулятор: слева выбор, справа тёмная карточка с итогом */
-.clc { display: grid; grid-template-columns: 1fr minmax(0, calc(560 * var(--u))); gap: calc(80 * var(--u)); align-items: start; background: var(--white); }
+/* 11.12: расчёт во весь экран — фото 60% слева (заработок на небе), расчёт 40% справа */
+.clc { display: grid; grid-template-columns: 60fr 40fr; gap: 0; align-items: stretch; min-height: 100vh; min-height: 100svh; padding: 0; background: var(--white); }
+.clc__ph { position: relative; margin: 0; overflow: hidden; }
+.clc__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.clc__sky { position: absolute; right: calc(40 * var(--u)); top: calc(36 * var(--u)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--white); text-align: right; }
+.clc__cap { font-size: 14px; font-weight: 500; opacity: .9; }
+.clc__sky .clc__big { font-size: max(48px, calc(104 * var(--u))); font-weight: 500; line-height: .95; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.clc__r { display: flex; flex-direction: column; justify-content: center; padding: calc(64 * var(--u)) var(--pad) calc(64 * var(--u)) calc(56 * var(--u)); }
+.clc__h { font-size: max(30px, calc(55 * var(--u))); white-space: nowrap; color: var(--ink); }
+.clc__h span { display: inline-block; padding-left: 1.2em; color: var(--grey); }
+.clc__ship { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-top: calc(32 * var(--u)); padding-top: 16px; border-top: 1px solid rgba(18,18,18,.1); }
+.clc__ship .kick { color: var(--grey); }
+.clc__ship b { justify-self: end; font-size: 16px; font-weight: 500; }
+.clc__ship p { grid-column: 1 / -1; font-size: 13px; color: var(--grey); }
+.clc .clc__sub { margin-top: 16px; color: var(--grey); }
 .clc .lead { margin-top: calc(24 * var(--u)); }
 .clc__row { margin-top: calc(40 * var(--u)); }
 .clc__row > .kick { display: block; color: var(--grey); }
@@ -431,46 +448,57 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .rng__ticks { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--grey); }
 .clc__card { display: flex; flex-direction: column; gap: 16px; padding: calc(40 * var(--u)); background: var(--ink); color: var(--white); }
 .clc__card > .kick { color: var(--grey); }
-.clc__big { font-size: max(44px, calc(72 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.clc__card .clc__big { font-size: max(44px, calc(72 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .clc__sub { max-width: 26em; font-size: 13px; line-height: 1.45; color: var(--grey); }
-.clc__ship { margin-top: 8px; padding: 16px; background: rgba(255,255,255,.06); }
 .clc__srow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .clc__srow .kick { color: var(--grey); }
 .clc__srow b { font-size: 16px; font-weight: 500; }
 .sqb { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; height: 8px; margin: 14px 0 10px; }
 .sqb i { border-radius: 1px; background: var(--white); opacity: .16; transition: opacity .3s; }
 .sqb i.is-on { opacity: 1; }
-.clc__ship p { font-size: 13px; color: var(--grey); }
-.clc__btn { margin-top: 8px; width: 100%; max-width: 300px; }
+.clc__btn { margin-top: calc(28 * var(--u)); width: 100%; max-width: 320px; }
 
 @media (max-width: 899px) {
   .blk { padding: 72px var(--pad); }
-  .h2c, .h2l { font-size: 27px; }
+  .h2c, .h2l { font-size: clamp(27px, 6.9vw, 44px); }
   .blk__head { margin-bottom: 36px; }
   .tst__list { grid-template-columns: 1fr; gap: 32px; }
   .tc__ph { aspect-ratio: 4 / 3; }
   .tst__foot { flex-direction: column; align-items: stretch; }
   .tst__foot .btn { width: auto; }
   .pk { width: 78vw; }
-  .clc { grid-template-columns: 1fr; gap: 40px; }
+  .clc { grid-template-columns: 1fr; gap: 0; min-height: 0; }
+  .clc__ph { aspect-ratio: 4 / 5; }
+  .clc__sky { right: 20px; top: 20px; }
+  .clc__r { padding: 40px var(--pad) 56px; }
+  .clc__h { font-size: clamp(27px, 6.9vw, 44px); }
+  .bm__txt br { display: none; }
   .clc__card { padding: 24px; }
   .clc__btn { max-width: none; }
 }
 
-.pk--ask { display: flex; flex-direction: column; justify-content: space-between; background: var(--ink); color: var(--white); }
+/* 11.12: «Другой бизнес» — постер на голубом (позже — атмосферное фото) */
+.pk--ask { display: flex; flex-direction: column; justify-content: flex-end; background: #9fc0e3; color: var(--ink); }
+.pk--ask h3 { font-size: max(30px, calc(44 * var(--u))); line-height: 1; letter-spacing: -.03em; }
 .pk--ask .pk__body { padding: 18px 14px; }
-.pk--ask p { color: var(--grey); }
-.pk--ask .pk__go { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
-.pk--ask:hover .pk__go { background: var(--white); color: var(--ink); }
+.pk--ask p { color: rgba(18,18,18,.62); }
+.pk--ask .pk__go { box-shadow: inset 0 0 0 1px rgba(18,18,18,.2); }
+.pk--ask:hover .pk__go { background: var(--ink); color: var(--white); }
+.pk--ask .pk__n { color: rgba(18,18,18,.5); }
 
 /* 11.12: «Три типа компаний» — заголовок как у роликов (капс, вторая строка с отступом), по левому краю сетки; справа — сообщение от Булата */
 .blk__head--row { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: calc(40 * var(--u)); text-align: left; }
 .h2r { font-size: max(30px, calc(55 * var(--u))); font-weight: 500; line-height: 1.11; letter-spacing: -.03em; }
 .h2r span { display: inline-block; padding-left: 1.69em; }
+/* 11.12: три микроаватарки перед «ТРИ» — пока однотонные, потом превью кадров карточек */
+.avs { display: inline-flex; vertical-align: .02em; margin-right: .22em; }
+.avs i { width: .78em; height: .78em; border-radius: 50%; background: #d9d6d1; box-shadow: 0 0 0 .07em var(--milk); }
+.avs i + i { margin-left: -.24em; } .avs i:nth-child(2) { background: #c7c3bc; } .avs i:nth-child(3) { background: #b3aea6; }
+.ptn .h2r span { padding-left: .6em; }
 .blk__head--row .bm { flex: 0 1 460px; }
 @media (max-width: 899px) {
   .blk__head--row { flex-direction: column; align-items: flex-start; }
-  .h2r { font-size: 27px; }
+  .h2r { font-size: clamp(27px, 6.9vw, 44px); }
   .blk__head--row .bm { flex: none; }
 }
 

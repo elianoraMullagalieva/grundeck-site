@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=26">
+<link rel="stylesheet" href="v7.css?v=27">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -193,38 +193,40 @@
 <!-- 5 · «Для кого» — карточки компактнее, видно три и край четвёртой (четвёртая — приглашение, не новый тип компании); вместо подзаголовка — сообщение от Булата. Фото — заглушки, пока нет кадров -->
 <section class="blk ptn" id="partners" aria-labelledby="ptn-h">
   <div class="blk__head blk__head--row">
-    <h2 class="h2r" id="ptn-h">С&nbsp;GRÜNDECK ЗАРАБАТЫВАЮТ<br><span>ТРИ ТИПА КОМПАНИЙ</span></h2>
-    <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy"><figcaption><p class="bm__name">Булат <span>GRÜNDECK</span></p><p class="bm__txt">Мы не&nbsp;продаём в&nbsp;розницу. Работаем с&nbsp;теми, кто сам ставит террасы, продаёт материал или&nbsp;благоустраивает участки.</p></figcaption></figure>
+    <h2 class="h2r" id="ptn-h">С&nbsp;GRÜNDECK ЗАРАБАТЫВАЮТ<br><span><i class="avs" aria-hidden="true"><i></i><i></i><i></i></i>ТРИ ТИПА КОМПАНИЙ</span></h2>
+    <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy"><figcaption><p class="bm__name">Булат <span>сооснователь GRÜNDECK</span></p><p class="bm__txt">Мы не&nbsp;продаём в&nbsp;розницу. <br>Работаем с&nbsp;теми, кто&nbsp;сам ставит террасы, <br>продаёт материал или&nbsp;благоустраивает&nbsp;участки.</p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure>
   </div>
   <div class="ptn__row" data-row>
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Крыльцо</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Монтажные компании</h3><p>Продавайте материал вместе с&nbsp;монтажом и&nbsp;зарабатывайте на&nbsp;обеих частях заказа.</p></div></a>
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Терраса</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Строительные магазины</h3><p>Добавьте доску для&nbsp;террас и&nbsp;крылец в&nbsp;ассортимент. Склад в&nbsp;Казани&nbsp;— меньше денег в&nbsp;запасах.</p></div></a>
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Купель</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Бассейны и&nbsp;ландшафт</h3><p>Предложите клиенту готовую зону у&nbsp;бассейна или&nbsp;купели и&nbsp;заработайте на&nbsp;благоустройстве.</p></div></a>
-    <a class="pk pk--ask" href="../?ver=4#form"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
+    <a class="pk pk--ask" href="../?ver=4#form"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой<br>бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
   </div>
   <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arl"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arl"/></svg></button></div>
 </section>
 
 <!-- 6 · Калькулятор — механика из версии 5 (пороги как на первом экране: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня; заработок ≈ объём × 0,3 / 0,7).
      Погонные метры: data-ppm = цена 1 пог. м, ₽ — ЗАМЕНИТЬ, когда Булат даст цену; пока пусто — показываем ХХ -->
+<!-- 11.12: расчёт во весь экран — слева 60% фото дома с небом, заработок крупно на небе (фирменный элемент); справа 40% — расчёт. Квадратики доставки убраны.
+     Фото — кроп k10-glavnyj-vrazbezhku.jpg, ждём версию с поднятым небом от дизайна -->
 <section class="blk clc" id="calc" aria-labelledby="clc-h" data-calc data-ppm="">
-  <div class="clc__l">
-    <h2 class="h2l" id="clc-h">ПОСЧИТАЙТЕ<br><span>СВОЙ ЗАРАБОТОК</span></h2>
-    <p class="lead">Выберите регион и&nbsp;объём закупки&nbsp;— покажем заработок и&nbsp;сколько осталось до&nbsp;бесплатной доставки.</p>
+  <figure class="clc__ph">
+    <img src="img/calc-house.jpg" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии" width="1475" height="1536" loading="lazy" decoding="async">
+    <figcaption class="clc__sky"><span class="clc__cap">Ваш заработок с&nbsp;закупки</span><span class="clc__big"><span data-calc-earn>≈&nbsp;85&nbsp;700</span>&nbsp;₽</span></figcaption>
+  </figure>
+  <div class="clc__r">
+    <h2 class="rl__h clc__h" id="clc-h">ПОСЧИТАЙТЕ СВОЙ<br><span>ЗАРАБОТОК<br>С&nbsp;GRÜNDECK</span></h2>
+    <p class="lead">Выберите регион и&nbsp;объём закупки&nbsp;— покажем заработок и&nbsp;условия доставки.</p>
     <div class="clc__row"><span class="kick">Регион</span><div class="seg seg--auto" role="group" aria-label="Регион" data-calc-region><button type="button" class="is-on" data-r="kzn">Казань</button><button type="button" data-r="ru">По&nbsp;России</button><button type="button" data-r="other">Другой регион</button></div></div>
     <div class="clc__row">
       <div class="clc__vol"><label class="kick" for="calc-vol">Объём закупки</label><span><output for="calc-vol" data-calc-out>200&nbsp;000&nbsp;₽</output><em data-calc-m>≈&nbsp;ХХ&nbsp;пог.&nbsp;м доски</em></span></div>
       <div class="rng" style="--p:33.3%;--mark:22.2%"><input type="range" id="calc-vol" min="50000" max="500000" step="10000" value="200000" data-calc-vol><span class="rng__mark" data-calc-mark><i></i><em>бесплатная доставка</em></span></div>
       <div class="rng__ticks" aria-hidden="true"><span>50 тыс.</span><span>200 тыс.</span><span>350 тыс.</span><span>500 тыс.</span></div>
     </div>
+    <div class="clc__ship"><span class="kick">Доставка</span><b data-calc-ship>Бесплатно · 1&nbsp;день</b><p data-calc-hint>Порог 150&nbsp;000&nbsp;₽ пройден</p><div class="sqb" data-calc-bar aria-hidden="true" hidden></div></div>
+    <p class="clc__sub">Дилерская цена до&nbsp;30% ниже рыночной. Расчёт ориентировочный, точный&nbsp;— у&nbsp;менеджера.</p>
+    <a class="btn btn--dark clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </div>
-  <article class="clc__card">
-    <p class="kick">Ваш заработок с&nbsp;закупки</p>
-    <p class="clc__big"><span data-calc-earn>≈&nbsp;85&nbsp;700</span>&nbsp;₽</p>
-    <p class="clc__sub">Дилерская цена до&nbsp;30% ниже рыночной. Ориентировочно, точный расчёт&nbsp;— у&nbsp;менеджера.</p>
-    <div class="clc__ship"><div class="clc__srow"><span class="kick">Доставка</span><b data-calc-ship>Бесплатно · 1&nbsp;день</b></div><div class="sqb" data-calc-bar aria-hidden="true"></div><p data-calc-hint>Порог 150&nbsp;000&nbsp;₽ пройден</p></div>
-    <a class="btn btn--light clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
-  </article>
 </section>
 <script src="v7.js?v=16" defer></script>
 </body>
