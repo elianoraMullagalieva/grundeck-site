@@ -213,31 +213,38 @@
   // вниз — до верха следующего блока, вверх — до низа предыдущего. Любое касание колеса, клавиш или мыши во время доезда — отдаём управление сразу.
   var secs = [].slice.call(document.querySelectorAll('body > section, main > section'));
   if (secs.length > 1 && fine && !reduced) (function () {
-    var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, busy = false, raf = 0, t = 0, t2 = 0;
-    var ease = function (k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+    var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, busy = false, raf = 0, t = 0;
+    // 12.12: кривая «с хода» (только торможение) — человек уже в движении, разгон в начале доезда ощущался как подлагивание
+    var ease = function (k) { return 1 - Math.pow(1 - k, 3); };
     var stop = function () { if (!busy) return; cancelAnimationFrame(raf); busy = false; lastY = scrollY; };
     var glide = function (y) {
-      var y0 = scrollY, d = y - y0, dur = Math.max(420, Math.min(760, Math.abs(d) * 1.4)), t0 = performance.now();
+      var y0 = scrollY, d = y - y0, dur = Math.max(380, Math.min(640, Math.abs(d) * 1.1)), t0 = performance.now();
       if (Math.abs(d) < 2) return; busy = true;
       var step = function (now) {
         var k = Math.min(1, (now - t0) / dur);
         scrollTo({ top: y0 + d * ease(k), behavior: 'instant' });
-        if (k < 1) raf = requestAnimationFrame(step); else { busy = false; lastY = scrollY; clearTimeout(t); clearTimeout(t2); }
+        if (k < 1) raf = requestAnimationFrame(step); else { busy = false; lastY = scrollY; clearTimeout(t); }
       };
       raf = requestAnimationFrame(step);
     };
-    // 11.12 поздно: без паузы. Подхватываем на хвосте инерции тачпада (дельты затухают) или сразу после щелчка колеса (тишина 90 мс),
-    // остаток инерции во время доезда гасим, новый жест (дельта снова растёт) — сразу отдаём управление.
+    // 12.12: магнит работает только ПО НАПРАВЛЕНИЮ движения и никогда не тянет назад — раньше при медленном уходе из блока
+    // его возвращало обратно («подлагивает, когда хочешь уйти»). Во время доезда: жест в обратную сторону или новый жест — сразу отдаём
+    // управление; хвост инерции в ту же сторону гасим, чтобы не перелетать.
     var lastAbs = 0;
     addEventListener('wheel', function (e) {
-      var a = Math.abs(e.deltaY);
-      if (busy) { if (a > lastAbs * 1.5 + 6) { stop(); lastAbs = a; return; } e.preventDefault(); lastAbs = a; return; }
-      if (e.deltaY) dir = e.deltaY > 0 ? 1 : -1;
-      if (a > 0 && a <= 8 && a < lastAbs) settle();   // инерция затухает — подтягиваем, не дожидаясь остановки
+      var a = Math.abs(e.deltaY), sg = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+      if (busy) {
+        if (sg && sg !== dir) { stop(); dir = sg; lastAbs = a; return; }
+        if (a > lastAbs * 1.5 + 6) { stop(); lastAbs = a; return; }
+        e.preventDefault(); lastAbs = a; return;
+      }
+      if (sg) dir = sg;
+      if (a > 0 && a <= 8 && a < lastAbs) settle();   // инерция тачпада затухает — подхватываем, не дожидаясь остановки
       lastAbs = a;
     }, { passive: false });
     ['touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, stop, { passive: true }); });
-    // какой блок занимает экран: соседнего видно меньше 30 % — доводим до целого блока (вперёд или чуть назад); 30–70 % — человек в переходе, не трогаем
+    // вниз: следующий блок заехал на экран больше чем на 12 % — доводим до его верха;
+    // вверх: предыдущий показался больше чем на 12 % — доводим до его верха (высокий блок — до его низа). Меньше 12 % — не трогаем.
     var settle = function () {
       if (busy || !desk.matches || root.classList.contains('pl-on') || root.classList.contains('ov-lock') || document.querySelector('.is-drag')) return;
       var vh = innerHeight;
@@ -245,16 +252,18 @@
         var top = secs[k].getBoundingClientRect().top;
         if (top <= 2 || top >= vh - 2) continue;
         var f = top / vh;
-        if (f < .35) return glide(scrollY + top);            // новый блок занял больше 70 % — доезжаем до его верха
-        if (f > .7) return glide(scrollY + top - vh);       // нового видно меньше 30 % — убираем «хвост», остаёмся в своём блоке
+        if (dir > 0 && f < .88) return glide(scrollY + top);
+        if (dir < 0 && f > .12) { var ph = secs[k - 1].offsetHeight; return glide(scrollY + top - (ph > vh * 1.1 ? vh : ph)); }
         return;
       }
     };
+    var onIdle = function () { lastAbs = 0; settle(); };
     addEventListener('scroll', function () {
       if (busy) return;
       var y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
-      clearTimeout(t); t = setTimeout(function () { lastAbs = 0; settle(); }, 90);
+      clearTimeout(t); t = setTimeout(onIdle, 110);
     }, { passive: true });
+    if ('onscrollend' in window) addEventListener('scrollend', function () { if (!busy) { clearTimeout(t); onIdle(); } });
   })();
 
   // ── 3 · Доска: three.js грузится, только когда блок подъезжает к экрану
