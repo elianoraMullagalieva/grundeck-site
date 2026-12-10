@@ -534,3 +534,7 @@
   var dl = document.querySelector('.dlv');
   if (dl && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { dl.classList.add('is-in'); o.disconnect(); } }, { threshold: .3 }).observe(dl);
 })();
+
+
+// 11.12: пробные кадры карточек — ?p01=1 (не утверждены, по умолчанию заглушка)
+document.querySelectorAll('[data-try]').forEach(function (i) { if (new RegExp('[?&]' + i.dataset.try + '=1').test(location.search)) { i.src = i.dataset.src; i.hidden = false; } });

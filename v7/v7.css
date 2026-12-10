@@ -711,3 +711,7 @@ html.ov-lock { overflow: hidden; }
   .mm__soc .msg { display: grid; width: 44px; border-color: rgba(18,18,18,.25); color: var(--ink); }
   .mm .btn { width: 100%; }
 }
+
+/* 11.12: фото в карточках «Три типа компаний» (пробы — за параметром) */
+.pk__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.pk__ph .chip { position: absolute; z-index: 1; }
