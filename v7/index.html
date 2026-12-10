@@ -7,10 +7,12 @@
 <meta name="description" content="Террасная доска ДПК второго поколения со склада в Казани. Спецусловия дилерам.">
 <meta name="theme-color" content="#121212">
 <!-- Версия 7 · чистая сборка по макету Figma «Булат» 589:8922 (три блока). Без старого кода сайта: свой CSS и JS, только Medeo Sans -->
+<!-- 11.12: importmap — самым первым, до любой предзагрузки модулей: иначе часть браузеров (Яндекс, старый Chrome, Safari) его игнорирует и 3D-доска не запускается -->
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three/build/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=14">
+<link rel="stylesheet" href="v7.css?v=15">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -36,7 +38,6 @@
 <link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
 <link rel="preload" href="../assets/3d/grain.jpg" as="image">
 <link rel="preload" href="img/board-graphite.png" as="image">
-<script type="importmap">{ "imports": { "three": "../assets/vendor/three/build/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
 </head>
 <body>
 <!-- прелоадер: та же 3D-доска, что в блоке «Покрутите доску» (подсказка с пальчиком слева, точки цветов), счётчик загрузки -->
@@ -157,6 +158,6 @@
   </div>
 </section>
 
-<script src="v7.js?v=8" defer></script>
+<script src="v7.js?v=9" defer></script>
 </body>
 </html>

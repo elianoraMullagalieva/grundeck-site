@@ -73,7 +73,7 @@ ul { list-style: none; }
 .hero__media, .hero__reel, .hero__shade, .hero__cut { position: absolute; inset: 0; }
 /* фото как в Figma: заливка «cover» в рамке на 5% выше экрана от верха — дом стоит там же, где в макете; вырезка дома — точно поверх */
 .hero__ph, .hero__cut img { position: absolute; left: 0; top: 0; width: 100%; height: 105.27%; object-fit: cover; object-position: 50% 50%; pointer-events: none; }
-.hero__word { position: absolute; left: 50%; top: calc(151 * var(--u)); translate: -50% 0; white-space: nowrap; pointer-events: none;
+.hero__word { position: absolute; left: 50%; top: calc(151 * var(--u) - .2em); translate: -50% 0; white-space: nowrap; pointer-events: none; overflow: hidden; padding: .2em .06em 0;
   font-size: min(calc((100vw - 2 * var(--pad) - 36 * var(--u)) / 4.98), calc(332 * var(--u))); font-weight: 600; line-height: 1; letter-spacing: -.06em; }
 .hero__shade { background: linear-gradient(180deg, rgba(77,102,140,.15) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.6) 100%); pointer-events: none; }
 /* «видео»: пока ролика нет — два кадра плавно сменяют друг друга (только opacity и transform), слово скрыто */
@@ -138,7 +138,8 @@ ul { list-style: none; }
 .pl__3d:active { cursor: grabbing; }
 .pl__3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .pl__3d.is-ready { opacity: 1; }
-.pl__poster { position: absolute; left: 50%; top: 50%; height: 77%; width: auto; max-width: 90%; object-fit: contain; translate: -50% -50%; pointer-events: none; transition: opacity .6s; }
+.pl__poster { position: absolute; left: 50%; top: 50%; height: 77%; width: auto; max-width: 90%; object-fit: contain; translate: -50% -50%; pointer-events: none; mix-blend-mode: darken; animation: pl-bob 3.2s ease-in-out infinite; }   /* darken — светлый фон картинки сливается с фоном прелоадера, без «прямоугольника» */
+@keyframes pl-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-1.2deg); } }
 /* кадр уходит, только когда 3D уже проявилось поверх него — без бледного «полупрозрачного» момента */
 /* 11.12: подмена кадра на 3D — мгновенная: первый 3D-кадр в том же ракурсе, без «призрака» при наплыве */
 .pl__3d.is-ready + .pl__poster { visibility: hidden; }
@@ -169,19 +170,22 @@ ul { list-style: none; }
    Один раз при загрузке, только opacity / translate / clip-path и короткое размытие */
 .hero__word .ch { display: inline-block; }
 .hero__h1 .l { display: inline-block; }
-.intro .hero__ph, .intro .hero__cut img, .intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
+.intro .hero__media, .intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
 .intro .hero__h1 .l, .intro .hero__cta, .intro .hero__list li > *, .intro .mode { opacity: 0; }
 .intro .hero__list, .intro .hero__list li { border-color: transparent; }
 @keyframes i-photo { from { opacity: 0; filter: blur(16px) brightness(1.1); } 55% { opacity: 1; } to { opacity: 1; filter: none; } }
-@keyframes i-track { from { opacity: 0; translate: calc(var(--d, 0) * .16em) 0; filter: blur(12px); } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; filter: none; } }
+/* буквы выезжают снизу из-за линии кустов (низ слова = линия кустов на фото), из лёгкого размытия в чёткость */
+@keyframes i-rise { from { opacity: 0; translate: 0 105%; filter: blur(10px); } 35% { opacity: 1; } to { opacity: 1; translate: 0 0; filter: none; } }
 @keyframes i-down { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
 @keyframes i-wipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes i-line { from { opacity: 0; translate: 0 .5em; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: none; } }
 @keyframes i-rule { from { border-color: transparent; } to { border-color: rgba(255,255,255,.35); } }
 @keyframes i-up { from { opacity: 0; translate: 0 .9em; } to { opacity: 1; translate: 0 0; } }
 @keyframes i-fade { from { opacity: 0; } to { opacity: 1; } }
-.intro-go .hero__ph, .intro-go .hero__cut img { animation: i-photo 2.4s cubic-bezier(.3, .5, .2, 1) both; }
-.intro-go .hero__word .ch { animation: i-track 1.9s cubic-bezier(.16, .8, .2, 1) .35s both; }
+/* 11.12: фото, слово и вырезка дома проявляются ОДНИМ слоем — дом всегда перекрывает слово, слово никогда не оказывается поверх дома */
+.intro-go .hero__media { animation: i-photo 2.2s cubic-bezier(.3, .5, .2, 1) both; }
+.intro-go .hero__word .ch { animation: i-rise 1.5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.75s + var(--i, 0) * 70ms); }
+.hero__word .ch:nth-child(2) { --i: 1; } .hero__word .ch:nth-child(3) { --i: 2; } .hero__word .ch:nth-child(4) { --i: 3; } .hero__word .ch:nth-child(5) { --i: 4; } .hero__word .ch:nth-child(6) { --i: 5; } .hero__word .ch:nth-child(7) { --i: 6; } .hero__word .ch:nth-child(8) { --i: 7; }
 .intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) .9s both; }
 .intro-go .menu .pill { animation: i-down .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.95s + var(--k, 0) * 60ms); }
 .menu .pill:nth-child(2) { --k: 1; } .menu .pill:nth-child(3) { --k: 2; } .menu .pill:nth-child(4) { --k: 3; } .menu .pill:nth-child(5) { --k: 4; } .menu .pill:nth-child(6) { --k: 5; }
@@ -195,7 +199,7 @@ ul { list-style: none; }
 .hero__list li + li { --r: 1; } .hero__list li > :nth-child(2) { --c: 1; } .hero__list li > :nth-child(3) { --c: 2; }
 .intro-go .mode { animation: i-fade .8s ease 2.1s both; }
 /* на телефоне — без размытия фото: дешевле для слабых Android */
-@media (max-width: 899px) { .intro-go .hero__ph, .intro-go .hero__cut img { animation-name: i-fade; animation-duration: 1.2s; } }
+@media (max-width: 899px) { .intro-go .hero__media { animation-name: i-fade; animation-duration: 1.2s; } }
 
 /* ═════════════ 2 · Ролики: 3D-кольцо из версии 5 ═════════════ */
 .rl { --u: min(.06944vw, .1111vh); --u: min(.06944vw, .1111svh); position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;

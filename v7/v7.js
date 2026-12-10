@@ -17,7 +17,9 @@
     ['../assets/hero-house.jpg', webp ? '../assets/house-cutout.webp' : '../assets/house-cutout.png'].forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
     var ok3 = function () { ok(); ok3 = function () {}; };
-    import('./board.js?v=6').then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function () { ok3(); });
+    // 11.12: если 3D не поднялось с первого раза — ещё одна попытка через 0,8 с; пока его нет, кадр доски покачивается (не выглядит застывшим)
+    var start3d = function (n) { import('./board.js?v=6').then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function (e) { console.warn('3D прелоадера', e); if (n) setTimeout(function () { start3d(n - 1); }, 800); else { pl.classList.add('no-3d'); ok3(); } }); };
+    start3d(1);
     var setColor = function (k) {
       if (k === ui.color) return; ui.color = k;
       btns.forEach(function (b) { b.classList.toggle('is-on', b.dataset.k === k); });
