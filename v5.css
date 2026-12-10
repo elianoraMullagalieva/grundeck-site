@@ -46,3 +46,19 @@ html.ver5{scroll-snap-type:y proximity}
 .v4c__ph img{object-fit:contain}
 .v4c__tag{border-radius:0}
 @media (hover:hover){.v4c__tabs button[aria-selected=false]:hover{border-color:#121212}}
+
+/* 11.12 · Карта дилеров (?dmap=cards / v4–v5): настоящий контур России, светлая тоновая заливка (её выбор). Контур — Natural Earth 50m, проекция Альберса; точки городов в % от assets/blocks/ru-map.svg (1000×535) */
+.dm__map.kc--ink{background:var(--c-list,#fff);color:var(--c-ink,#121212)}
+.dm__map .k-tag--glass{background:transparent;color:var(--c-ink,#121212);box-shadow:inset 0 0 0 1px rgba(18,18,18,.16);-webkit-backdrop-filter:none;backdrop-filter:none}
+.dm__map .dm__legend span{color:#8c8c8b}
+.dm__field{flex:none;align-self:center;width:100%;min-height:0;aspect-ratio:1000/535;margin:auto 0 0;background:url(assets/blocks/ru-map.svg) center/100% 100% no-repeat;-webkit-mask-image:none;mask-image:none}
+.dm__pt{color:var(--c-ink,#121212)}
+.dm__pt span{opacity:0;background:var(--c-list,#fff);padding:3px 6px}
+.dm__pt:hover span,.dm__pt.is-on span,.dm__pt.is-home span{opacity:1}
+.dm__pt.is-left{flex-direction:row;transform:translate(-4px,-50%)}
+.dm__pt.is-on i{background:var(--c-ink,#121212);box-shadow:0 0 0 5px rgba(18,18,18,.1)}
+.dm__pt.is-home i{background:var(--c-ink,#121212)}
+@media (max-width:899px){
+  .dm__map.kc--ink{min-height:0;overflow:hidden}
+  .dm__field{width:170%;margin:12px 0 0 -6%;align-self:flex-start}   /* на телефоне — крупнее запад, где все города; восток уходит за край карточки */
+}
