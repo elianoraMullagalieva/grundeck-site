@@ -98,7 +98,7 @@
       var small = innerWidth < 900, u = Math.min(innerWidth / 1440, innerHeight / 900);
       CW = small ? Math.round(Math.min(innerWidth * .56, 260)) : Math.round(Math.max(190, Math.min(360, 270 * u)));
       CH = Math.round(CW * 5 / 3);
-      var gap = Math.round(CW * .12);
+      var gap = Math.round(CW * (small ? .12 : .19));   // 11.12: на ПК кольцо капельку шире по сетке (карточки те же, радиус больше)
       R = Math.round((CW + gap) / (2 * Math.sin(Math.PI / count)));
       host.style.height = (CH + 40) + 'px';
       host.style.perspective = (small ? 1600 : 2200) + 'px';
@@ -203,6 +203,26 @@
     var lw = innerWidth;
     addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); paint(); closeCard(); });
   }
+
+  // ── 2½ · Прилипание первого экрана к роликам — только ПК с мышью (на телефонах и планшетах выключено).
+  // Докрутили до ролика на 60–95 % — страница сама мягко доезжает до начала блока и на полсекунды «держит» его; вверх — так же к первому экрану.
+  var rlSec = document.querySelector('.rl');
+  if (hero && rlSec && fine && !reduced) (function () {
+    var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, busy = false, hold = 0, t = 0;
+    var stopWheel = function (e) { if (performance.now() < hold) e.preventDefault(); };
+    addEventListener('wheel', stopWheel, { passive: false });
+    var go = function (y) { busy = true; scrollTo({ top: y, behavior: 'smooth' }); setTimeout(function () { busy = false; hold = performance.now() + 450; }, 650); };
+    var settle = function () {
+      if (busy || !desk.matches || root.classList.contains('pl-on')) return;
+      var vh = innerHeight, top = rlSec.getBoundingClientRect().top;
+      if (dir > 0 && top > 2 && top < vh * .4) go(scrollY + top);          // ролики видны на 60–99 % — доезжаем до них
+      else if (dir < 0 && top > vh * .6 && top < vh - 2) go(scrollY + top - vh);   // первый экран виден на 60–99 % — возвращаемся к нему
+    };
+    addEventListener('scroll', function () {
+      var y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+      clearTimeout(t); t = setTimeout(settle, 140);   // прокрутка затихла — решаем, доезжать ли
+    }, { passive: true });
+  })();
 
   // ── 3 · Доска: three.js грузится, только когда блок подъезжает к экрану
   var bd = document.querySelector('.bd'), stage = bd && bd.querySelector('[data-board]');
