@@ -927,7 +927,10 @@ body.pg { background: var(--milk); }
 .hd--light .hd__logo img { filter: invert(1); }
 .hd--light .pill { border-color: rgba(18,18,18,.14); color: var(--ink); }
 .hd--light .pill.is-on, .hd--light .pill:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
-.hd--light .msg { border-color: rgba(18,18,18,.14); color: var(--ink); }
+/* светлый фон: шапка внутренних страниц, экран «Заявка принята» */
+.hd--light .msg, .fm__soc .msg { border-color: rgba(18,18,18,.14); color: var(--ink); }
+.fm__soc { display: flex; gap: 6px; } .fm__soc .msg { width: 44px; }
+.fm__soc .msg:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .hd--light .hd__dealer { background: var(--ink); color: var(--white); }
 .sw { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; background-size: cover; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(18,18,18,.08); }
 .csl { padding-top: calc(72 * var(--u)); }
