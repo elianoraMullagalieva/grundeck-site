@@ -7,13 +7,15 @@
 // 11.12 вечер: оттенки сняты с фотосессии (медиана верха по 5 снимкам каждого цвета, пересчёт в цвет материала по Пеплу).
 // under — нижний слой и паз (у Пепла карамельный, у остальных — в тон).
 const COLORS = {
-  walnut:    { base: '#947863', dark: '#86705e', light: '#b09684', core: '#a28a76', under: '#a99583' },
-  chocolate: { base: '#7a6057', dark: '#6a544c', light: '#937a70', core: '#866b61', under: '#6b5148' },
-  graphite:  { base: '#6c6468', dark: '#5e575b', light: '#857e82', core: '#787074', under: '#5d5759' },
-  ash:       { base: '#978d88', dark: '#958880', light: '#c2b7ae', core: '#aa9e96', under: '#b07f58' },   // по снимку IMG_3782: верх #c3b4aa, торец #c8b7af, низ #a8764f
+  walnut:    { base: '#846a55', film: '#b09684', under: '#a3876d' },
+  chocolate: { base: '#6c544b', film: '#937a70', under: '#6b5148' },
+  graphite:  { base: '#5f585a', film: '#857e82', under: '#5d5759' },
+  ash:       { base: '#877d77', film: '#c4bab2', under: '#9a7558' },   // по снимку IMG_3782: верх #c3b4aa, низ #a8764f (в тени)
 };
+// ядро ДПК одно на все цвета: бежево-коричневое, с частичками древесной муки
+const CORE = { core: '#8a7664', dark: '#62503f', light: '#b7a48f' };
 const LIGHTS = {
-  day:     { sun: [4.5, 7, 3],    sc: '#fff3e2', si: 2.7,  hs: '#ffffff', hg: '#d6d0c7', hi: 0.6,  env: 0.55, sh: 0.2 },
+  day:     { sun: [4.5, 7, 3],    sc: '#fff6ec', si: 1.8,  hs: '#ffffff', hg: '#d9d4cc', hi: 0.85, env: 0.95, sh: 0.13 },   // 11.12: мягче, как студийный свет фотосессии
   evening: { sun: [-6, 2.0, 2.5], sc: '#ffad66', si: 2.6,  hs: '#ffd6ad', hg: '#7d6b5a', hi: 0.25, env: 0.22, sh: 0.3 },
   shade:   { sun: [1, 8, -3],     sc: '#eef3f8', si: 0.45, hs: '#f3f6f9', hg: '#cdd1d3', hi: 1.15, env: 0.85, sh: 0.07 },
 };
@@ -55,8 +57,12 @@ export async function initBoard(root, ui) {
   scene.add(ground);
 
   const W = 142, H = 22, L = 420;
-  const geo = split(THREE, new THREE.ExtrudeGeometry(profile(THREE, W, H), { depth: L, bevelEnabled: false, curveSegments: 10 }), W, H);   // торец срезан ровно, как у настоящей доски
-  geo.translate(0, 0, -L / 2);
+  // 11.12 ночь: два слоя, как у настоящей доски — ядро ДПК с древесной крошкой и плёнка 0,7 мм по контуру (сверху цвет доски, снизу — орех)
+  const FILM = 0.7, lay = layers(THREE, W, H, FILM);
+  const ext = (sh) => new THREE.ExtrudeGeometry(sh, { depth: L, bevelEnabled: false, curveSegments: 10 });   // торец срезан ровно
+  const filmGeo = split(THREE, ext(lay.film), (m, cx, cy) => m === 0 ? (cy > 2.2 ? 4 : 5) : (cy > 2.25 ? 1 : 2));
+  const coreGeo = split(THREE, ext(lay.core), (m) => m === 0 ? 0 : 3);
+  filmGeo.translate(0, 0, -L / 2); coreGeo.translate(0, 0, -L / 2);
 
   const TILE = (grain.height / grain.width) * W, aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const bump = new THREE.Texture(grain);
@@ -67,16 +73,19 @@ export async function initBoard(root, ui) {
     const c = COLORS[key];
     const map = new THREE.CanvasTexture(tint(grain, c));
     map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(1 / W, 1 / TILE); map.offset.set(0.5, 0); map.anisotropy = aniso;
-    const cap = new THREE.CanvasTexture(speckle(c));
-    cap.colorSpace = THREE.SRGBColorSpace; cap.wrapS = cap.wrapT = THREE.RepeatWrapping; cap.repeat.set(1 / 40, 1 / 40);
+    const cap = cache.core || (cache.core = new THREE.CanvasTexture(speckle(CORE)));
+    cap.colorSpace = THREE.SRGBColorSpace; cap.wrapS = cap.wrapT = THREE.RepeatWrapping; cap.repeat.set(1 / 30, 1 / 30);
     return (cache[key] = { map, cap });
   }
-  const sideMat = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, bumpScale: 1.1 });
+  const sideMat = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, bumpScale: 0.8 });
   const capMat = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0 });
   const baseMat = new THREE.MeshStandardMaterial({ color: '#b07f58', roughness: 0.8, metalness: 0 });   // нижний слой и паз — карамельный, как на снимке
   const holeMat = new THREE.MeshStandardMaterial({ color: '#2a1d18', roughness: 1, metalness: 0 });     // внутри камер темно
-  const board = new THREE.Mesh(geo, [capMat, sideMat, baseMat, holeMat]);
-  board.castShadow = true; board.receiveShadow = true;
+  const filmTopMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 });   // срез плёнки сверху
+  const filmBotMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 });   // срез плёнки снизу
+  const mats = [capMat, sideMat, baseMat, holeMat, filmTopMat, filmBotMat];
+  const board = new THREE.Group();
+  for (const g of [filmGeo, coreGeo]) { const m = new THREE.Mesh(g, mats); m.castShadow = true; m.receiveShadow = true; board.add(m); }
   board.scale.setScalar(0.01);
   board.position.y = H * 0.01 / 2 + 0.002;
   const holder = new THREE.Group(); holder.add(board); holder.rotation.y = 0.40;
@@ -96,7 +105,7 @@ export async function initBoard(root, ui) {
     const t = textures(key);
     sideMat.map = t.map; sideMat.bumpMap = bump; sideMat.needsUpdate = true;
     capMat.map = t.cap; capMat.needsUpdate = true;
-    baseMat.color.set(COLORS[key].under);
+    baseMat.color.set(COLORS[key].under); filmTopMat.color.set(COLORS[key].film); filmBotMat.color.set(COLORS[key].under);
     spin += 0.55; wake();
   }
   function setLight(key) { target = LIGHTS[key] || LIGHTS.day; wake(); }
@@ -170,18 +179,13 @@ function profile(THREE, W, H) {
   return s;
 }
 
-// Раскладка по материалам: 0 — торец, 1 — лицевой слой (верх и верхняя губа), 2 — карамельный низ и паз, 3 — внутри камер
-function split(THREE, g, W, H) {
+// Раскладка по материалам: 0 — торец ядра, 1 — лицевая плёнка, 2 — нижняя плёнка и паз, 3 — внутри камер, 4/5 — срез плёнки сверху/снизу
+function split(THREE, g, classify) {
   g = g.index ? g.toNonIndexed() : g;
-  const pos = g.attributes.position.array, buckets = [[], [], [], []], names = Object.keys(g.attributes);
-  const inner = 57, top = 2.2;
+  const pos = g.attributes.position.array, buckets = [[], [], [], [], [], []], names = Object.keys(g.attributes);
   for (const gr of g.groups) for (let t = gr.start; t < gr.start + gr.count; t += 3) {
-    let k = 0;
-    if (gr.materialIndex === 1) {
-      const cx = (pos[t * 3] + pos[t * 3 + 3] + pos[t * 3 + 6]) / 3, cy = (pos[t * 3 + 1] + pos[t * 3 + 4] + pos[t * 3 + 7]) / 3;
-      k = Math.abs(cx) < inner && Math.abs(cy) < 6.5 ? 3 : cy > top + 0.05 ? 1 : 2;
-    }
-    buckets[k].push(t);
+    const cx = (pos[t * 3] + pos[t * 3 + 3] + pos[t * 3 + 6]) / 3, cy = (pos[t * 3 + 1] + pos[t * 3 + 4] + pos[t * 3 + 7]) / 3;
+    buckets[classify(gr.materialIndex, cx, cy)].push(t);
   }
   const out = new THREE.BufferGeometry(); let off = 0;
   const total = buckets.reduce((a, b) => a + b.length, 0) * 3;
@@ -194,6 +198,27 @@ function split(THREE, g, W, H) {
   return out;
 }
 
+// Плёнка — контур профиля минус тот же контур, сдвинутый внутрь на t мм; ядро — сдвинутый контур с камерами
+function layers(THREE, W, H, t) {
+  const outer = profile(THREE, W, H), holes = outer.holes;
+  let pts = outer.getPoints(10).filter((p, i, a) => i === 0 || p.distanceTo(a[i - 1]) > 1e-4);
+  if (pts[0].distanceTo(pts[pts.length - 1]) < 1e-4) pts.pop();
+  if (THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
+  const n = pts.length, inset = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[(i - 1 + n) % n], b = pts[i], c = pts[(i + 1) % n];
+    const e1 = new THREE.Vector2(b.x - a.x, b.y - a.y).normalize(), e2 = new THREE.Vector2(c.x - b.x, c.y - b.y).normalize();
+    const n1 = new THREE.Vector2(-e1.y, e1.x), n2 = new THREE.Vector2(-e2.y, e2.x), m = n1.clone().add(n2);
+    if (m.lengthSq() < 1e-8) m.copy(n1);
+    m.normalize();
+    const d = t / Math.max(0.35, m.dot(n1));
+    inset.push(new THREE.Vector2(b.x + m.x * d, b.y + m.y * d));
+  }
+  const film = new THREE.Shape(pts); film.holes = [new THREE.Path(inset)];
+  const core = new THREE.Shape(inset); core.holes = holes;
+  return { film, core };
+}
+
 
 // Цвет доски: заливка тоном + настоящее тиснение поверх (overlay)
 function tint(img, c) {
@@ -201,7 +226,7 @@ function tint(img, c) {
   cv.width = img.width; cv.height = img.height;
   const g = cv.getContext('2d');
   g.fillStyle = c.base; g.fillRect(0, 0, cv.width, cv.height);
-  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.9; g.drawImage(img, 0, 0);
+  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.7; g.drawImage(img, 0, 0);   // волокно мягче, как на снимке
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   return cv;
 }
@@ -216,6 +241,6 @@ function speckle(c) {
   g.fillStyle = c.core; g.fillRect(0, 0, n, n);
   let s = 99;
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 3200; i++) { g.globalAlpha = 0.2 + r() * 0.3; g.fillStyle = r() > 0.5 ? c.dark : c.light; g.fillRect(r() * n, r() * n, 0.5 + r() * 1.2, 0.5 + r() * 0.9); }   // мелкая крошка, как на торце снимка
+  for (let i = 0; i < 4200; i++) { g.globalAlpha = 0.3 + r() * 0.4; g.fillStyle = r() > 0.5 ? c.dark : c.light; g.fillRect(r() * n, r() * n, 0.5 + r() * 1.2, 0.5 + r() * 0.9); }   // мелкая крошка, как на торце снимка
   return cv;
 }
