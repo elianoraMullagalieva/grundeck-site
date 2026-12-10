@@ -892,3 +892,31 @@ html.ov-lock { overflow: hidden; }
   .cv__b { padding-top: 8px; }
   .fm.is-thx .fm__thx-row { margin-top: 14px; }
 }
+
+/* ═════ 11.12 · шлифовка перед презентацией ═════ */
+.nw { white-space: nowrap; }
+.bm__txt, .pc2__top small, .tm b, .lead, .dc p, .pk p { text-wrap: pretty; }
+/* 04 «Другой бизнес?» — по одной линейке с 01–03: небо занимает место фото, номер/заголовок/текст на тех же строках */
+.pk--ask { justify-content: flex-start; }
+.pk__ph--void { background: none; }
+.pk--ask .pk__body { padding: max(12px, calc(12 * var(--u, 0px))) max(10px, calc(10 * var(--u, 0px))) max(12px, calc(12 * var(--u, 0px))); }
+.pk--ask h3 { font-size: max(18px, calc(22 * var(--u))); line-height: inherit; letter-spacing: -.02em; }
+/* плашка кейса — размытие мягче */
+.cs { -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
+/* пилюли калькулятора на небе — светлое стекло, читаются */
+.clc__chip { color: var(--ink); background: var(--glass-l); box-shadow: none; }
+/* форма: вместо «Закрыть» — маленький полупрозрачный крестик в углу */
+.fm__x, .fm__x:hover { gap: 0; width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; color: var(--ink); background: rgba(18,18,18,.05); box-shadow: none; top: 16px; right: 16px; }
+.fm__x:hover { background: rgba(18,18,18,.1); }
+.fm__x svg { width: 16px; height: 16px; }
+@media (max-width: 899px) {
+  .clc { grid-template-columns: minmax(0, 1fr); } .clc > * { min-width: 0; }
+  .ptn .bm, .bm { min-width: 0; max-width: 100%; }
+  .fm__x, .fm__x:hover { position: fixed; top: 14px; right: 14px; width: 36px; height: 36px; padding: 0; border-radius: 50%; color: var(--white); background: rgba(255,255,255,.22); -webkit-backdrop-filter: blur(12.5px); backdrop-filter: blur(12.5px); box-shadow: none; }
+  /* небо в форме: видно дом и доску; пилюля «Казань · сумма» — в правый нижний угол кадра */
+  .fm__sky { min-height: min(108vw, 460px); }
+  .fm__sky img { object-position: 50% 100%; }
+  .fm__sky figcaption { top: 56px; bottom: 16px; }
+  .fm__sky .fm__chip { position: absolute; right: 0; bottom: 0; margin: 0; }
+  .fm.is-thx .fm__sky figcaption { bottom: auto; }
+}
