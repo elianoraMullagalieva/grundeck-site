@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=27">
+<link rel="stylesheet" href="v7.css?v=28">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -194,7 +194,7 @@
 <section class="blk ptn" id="partners" aria-labelledby="ptn-h">
   <div class="blk__head blk__head--row">
     <h2 class="h2r" id="ptn-h">С&nbsp;GRÜNDECK ЗАРАБАТЫВАЮТ<br><span><i class="avs" aria-hidden="true"><i></i><i></i><i></i></i>ТРИ ТИПА КОМПАНИЙ</span></h2>
-    <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy"><figcaption><p class="bm__name">Булат <span>сооснователь GRÜNDECK</span></p><p class="bm__txt">Мы не&nbsp;продаём в&nbsp;розницу. <br>Работаем с&nbsp;теми, кто&nbsp;сам ставит террасы, <br>продаёт материал или&nbsp;благоустраивает&nbsp;участки.</p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure>
+    <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy"><figcaption><p class="bm__name">Булат <span>сооснователь GRÜNDECK</span></p><p class="bm__txt"><span class="bm__d">Мы не&nbsp;продаём в&nbsp;розницу.<br>Работаем с&nbsp;теми, кто&nbsp;сам ставит террасы,<br>продаёт материал или&nbsp;благоустраивает&nbsp;участки.</span><span class="bm__m" aria-hidden="true"><span>Мы не продаём в розницу.</span><span>Работаем с теми, кто сам ставит</span><span>террасы, продаёт материал</span><span>или благоустраивает участки.</span></span></p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure>
   </div>
   <div class="ptn__row" data-row>
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Крыльцо</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Монтажные компании</h3><p>Продавайте материал вместе с&nbsp;монтажом и&nbsp;зарабатывайте на&nbsp;обеих частях заказа.</p></div></a>
@@ -207,15 +207,24 @@
 
 <!-- 6 · Калькулятор — механика из версии 5 (пороги как на первом экране: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня; заработок ≈ объём × 0,3 / 0,7).
      Погонные метры: data-ppm = цена 1 пог. м, ₽ — ЗАМЕНИТЬ, когда Булат даст цену; пока пусто — показываем ХХ -->
-<!-- 11.12: расчёт во весь экран — слева 60% фото дома с небом, заработок крупно на небе (фирменный элемент); справа 40% — расчёт. Квадратики доставки убраны.
+<!-- 11.12: расчёт во весь экран (баннер: небо ~55% кадра достроено локально — calc-sky.jpg; ждём версию от дизайна) — слева 60% фото дома с небом, заработок крупно на небе (фирменный элемент); справа 40% — расчёт. Квадратики доставки убраны.
      Фото — кроп k10-glavnyj-vrazbezhku.jpg, ждём версию с поднятым небом от дизайна -->
 <section class="blk clc" id="calc" aria-labelledby="clc-h" data-calc data-ppm="">
   <figure class="clc__ph">
-    <img src="img/calc-house.jpg" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии" width="1475" height="1536" loading="lazy" decoding="async">
-    <figcaption class="clc__sky"><span class="clc__cap">Ваш заработок с&nbsp;закупки</span><span class="clc__big"><span data-calc-earn>≈&nbsp;85&nbsp;700</span>&nbsp;₽</span></figcaption>
+    <img src="img/calc-sky.jpg" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии под ясным небом" width="2720" height="2833" loading="lazy" decoding="async">
+    <figcaption class="clc__sky">
+      <span class="clc__cap">Ваш заработок с&nbsp;закупки</span>
+      <span class="clc__big"><span data-calc-earn>≈&nbsp;85&nbsp;700</span>&nbsp;₽</span>
+      <dl class="clc__math">
+        <div><dt>Закупаете по&nbsp;дилерской цене</dt><dd data-calc-buy>200&nbsp;000&nbsp;₽</dd></div>
+        <div><dt>Продаёте по&nbsp;рыночной цене</dt><dd data-calc-sell>≈&nbsp;285&nbsp;700&nbsp;₽</dd></div>
+        <div class="is-sum"><dt>Остаётся вам</dt><dd data-calc-earn2>≈&nbsp;85&nbsp;700&nbsp;₽</dd></div>
+      </dl>
+      <span class="clc__chips"><span class="clc__chip" data-calc-ship2>Доставка бесплатно · 1&nbsp;день</span><span class="clc__chip" data-calc-m2>≈&nbsp;ХХ&nbsp;пог.&nbsp;м доски</span><span class="clc__chip">Дилерская цена до&nbsp;−30%</span></span>
+    </figcaption>
   </figure>
   <div class="clc__r">
-    <h2 class="rl__h clc__h" id="clc-h">ПОСЧИТАЙТЕ СВОЙ<br><span>ЗАРАБОТОК<br>С&nbsp;GRÜNDECK</span></h2>
+    <h2 class="rl__h clc__h" id="clc-h">ПОСЧИТАЙТЕ<br><span>СВОЙ ЗАРАБОТОК<br>С&nbsp;GRÜNDECK</span></h2>
     <p class="lead">Выберите регион и&nbsp;объём закупки&nbsp;— покажем заработок и&nbsp;условия доставки.</p>
     <div class="clc__row"><span class="kick">Регион</span><div class="seg seg--auto" role="group" aria-label="Регион" data-calc-region><button type="button" class="is-on" data-r="kzn">Казань</button><button type="button" data-r="ru">По&nbsp;России</button><button type="button" data-r="other">Другой регион</button></div></div>
     <div class="clc__row">
@@ -224,10 +233,10 @@
       <div class="rng__ticks" aria-hidden="true"><span>50 тыс.</span><span>200 тыс.</span><span>350 тыс.</span><span>500 тыс.</span></div>
     </div>
     <div class="clc__ship"><span class="kick">Доставка</span><b data-calc-ship>Бесплатно · 1&nbsp;день</b><p data-calc-hint>Порог 150&nbsp;000&nbsp;₽ пройден</p><div class="sqb" data-calc-bar aria-hidden="true" hidden></div></div>
-    <p class="clc__sub">Дилерская цена до&nbsp;30% ниже рыночной. Расчёт ориентировочный, точный&nbsp;— у&nbsp;менеджера.</p>
+    <p class="clc__sub">Расчёт ориентировочный, точный&nbsp;— у&nbsp;менеджера.</p>
     <a class="btn btn--dark clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </div>
 </section>
-<script src="v7.js?v=16" defer></script>
+<script src="v7.js?v=17" defer></script>
 </body>
 </html>

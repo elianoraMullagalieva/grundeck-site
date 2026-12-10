@@ -274,7 +274,7 @@ ul { list-style: none; }
   .mode { bottom: calc(8px + env(safe-area-inset-bottom)); }
   .rl { --u: 1px; gap: clamp(24px, 5svh, 40px); }
   .rl__head { display: flex; flex-direction: column-reverse; align-items: center; gap: 18px; padding: 0 clamp(16px, 5vw, 32px); }
-  .rl__h { font-size: clamp(27px, 6.9vw, 44px); white-space: normal; text-align: center; }
+  .rl__h { font-size: clamp(24px, 6.9vw, 44px); white-space: normal; text-align: center; }
   .rl__h span { padding-left: 0; }
   .rl__kick { position: static; font-size: inherit; }
   .rl__kick > * { font-size: 11px; }
@@ -288,7 +288,7 @@ html:not(.is-desk) .s { --pad: clamp(16px, 5vw, 32px); }
 /* 3 */
 html:not(.is-desk) .bd { display: flex; flex-direction: column; padding: clamp(56px, 9svh, 88px) 0 clamp(32px, 6svh, 56px); }
 html:not(.is-desk) .bd .st { display: contents; }
-html:not(.is-desk) .bd__h { order: 1; padding: 0 var(--pad); font-size: clamp(27px, 6.9vw, 44px); line-height: 1.04; }
+html:not(.is-desk) .bd__h { order: 1; padding: 0 var(--pad); font-size: clamp(24px, 6.9vw, 44px); line-height: 1.04; }
 html:not(.is-desk) .bd__3d { order: 2; width: 100%; height: min(78vw, 440px); margin: 8px 0 0; }
 html:not(.is-desk) .bd__poster { order: 3; align-self: center; width: auto; height: min(78vw, 440px); margin-top: calc(-1 * min(78vw, 440px)); object-fit: contain; pointer-events: none; }
 html:not(.is-desk) .bd.is-3d .bd__poster { visibility: hidden; }
@@ -389,6 +389,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .bm__name { font-size: 12px; font-weight: 500; }
 .bm__name span { margin-left: 4px; font-weight: 400; color: var(--grey); }
 .bm__txt { margin-top: 4px; font-size: 15px; line-height: 1.4; }
+.bm__m { display: none; }
 .bm__ok { display: inline-block; white-space: nowrap; width: 17px; height: 10px; margin-left: 8px; color: var(--grey); vertical-align: baseline; }
 .ptn__row { --gap: calc(16 * var(--u)); display: flex; gap: var(--gap); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
 .ptn__row::-webkit-scrollbar { display: none; }
@@ -415,12 +416,22 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .clc { display: grid; grid-template-columns: 60fr 40fr; gap: 0; align-items: stretch; min-height: 100vh; min-height: 100svh; padding: 0; background: var(--white); }
 .clc__ph { position: relative; margin: 0; overflow: hidden; }
 .clc__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.clc__sky { position: absolute; right: calc(40 * var(--u)); top: calc(36 * var(--u)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--white); text-align: right; }
+.clc__sky { position: absolute; left: calc(48 * var(--u)); top: calc(48 * var(--u)); right: calc(48 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: var(--white); }
+/* расшифровка — тёмное стекло на небе (как плашки рефа: ровные поля, выравнивание по краям) */
+.clc__math { margin-top: calc(20 * var(--u)); width: min(100%, 420px); padding: 6px 18px; border-radius: 8px; background: rgba(10,20,40,.22); -webkit-backdrop-filter: blur(12.5px); backdrop-filter: blur(12.5px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); }
+.clc__math div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; font-size: 14px; }
+.clc__math div + div { border-top: 1px solid rgba(255,255,255,.14); }
+.clc__math dt { color: rgba(255,255,255,.72); }
+.clc__math dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clc__math .is-sum dt, .clc__math .is-sum dd { color: var(--white); font-weight: 500; }
+.clc__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.clc__chip { padding: 8px 12px; border-radius: 999px; font-size: 12.5px; background: rgba(10,20,40,.22); -webkit-backdrop-filter: blur(12.5px); backdrop-filter: blur(12.5px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); }
 .clc__cap { font-size: 14px; font-weight: 500; opacity: .9; }
 .clc__sky .clc__big { font-size: max(48px, calc(104 * var(--u))); font-weight: 500; line-height: .95; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .clc__r { display: flex; flex-direction: column; justify-content: center; padding: calc(64 * var(--u)) var(--pad) calc(64 * var(--u)) calc(56 * var(--u)); }
 .clc__h { font-size: max(30px, calc(55 * var(--u))); white-space: nowrap; color: var(--ink); }
-.clc__h span { display: inline-block; padding-left: 1.2em; color: var(--grey); }
+.clc__h span { padding-left: 0; color: var(--grey); }
+.ptn .h2r span { white-space: nowrap; }   /* 11.12: все строки по одной линии слева */
 .clc__ship { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-top: calc(32 * var(--u)); padding-top: 16px; border-top: 1px solid rgba(18,18,18,.1); }
 .clc__ship .kick { color: var(--grey); }
 .clc__ship b { justify-self: end; font-size: 16px; font-weight: 500; }
@@ -460,7 +471,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 
 @media (max-width: 899px) {
   .blk { padding: 72px var(--pad); }
-  .h2c, .h2l { font-size: clamp(27px, 6.9vw, 44px); }
+  .h2c, .h2l { font-size: clamp(24px, 6.9vw, 44px); }
   .blk__head { margin-bottom: 36px; }
   .tst__list { grid-template-columns: 1fr; gap: 32px; }
   .tc__ph { aspect-ratio: 4 / 3; }
@@ -468,11 +479,17 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
   .tst__foot .btn { width: auto; }
   .pk { width: 78vw; }
   .clc { grid-template-columns: 1fr; gap: 0; min-height: 0; }
-  .clc__ph { aspect-ratio: 4 / 5; }
-  .clc__sky { right: 20px; top: 20px; }
+  .clc__ph { aspect-ratio: 4 / 5.4; }
+  .clc__h { text-align: left; }
+  .clc__chips { display: none; }
+  .clc__sky .clc__big { font-size: 40px; }
+  .clc__math { width: 100%; padding: 2px 14px; } .clc__math div { font-size: 13px; padding: 10px 0; }
+  .clc__sky { left: 16px; right: 16px; top: 20px; }
   .clc__r { padding: 40px var(--pad) 56px; }
-  .clc__h { font-size: clamp(27px, 6.9vw, 44px); }
-  .bm__txt br { display: none; }
+  .clc__h { font-size: clamp(24px, 6.9vw, 44px); }
+  /* 11.12: на телефоне свои переносы — строки примерно равной длины, без дыр; сообщению больше воздуха */
+  .bm__d { display: none; } .bm__m { display: block; } .bm__m span { display: block; white-space: nowrap; }
+  .bm figcaption { padding: 16px 20px 17px; } .bm__txt { font-size: 14.5px; line-height: 1.45; } .bm__name { margin-bottom: 2px; }
   .clc__card { padding: 24px; }
   .clc__btn { max-width: none; }
 }
@@ -498,7 +515,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .blk__head--row .bm { flex: 0 1 460px; }
 @media (max-width: 899px) {
   .blk__head--row { flex-direction: column; align-items: flex-start; }
-  .h2r { font-size: clamp(27px, 6.9vw, 44px); }
+  .h2r { font-size: clamp(24px, 6.9vw, 44px); }
   .blk__head--row .bm { flex: none; }
 }
 
