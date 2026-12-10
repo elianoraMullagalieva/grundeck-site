@@ -60,6 +60,7 @@
   if (hero) {
     var modeBtns = hero.querySelectorAll('.mode button');
     var setMode = function (m) {
+      if (m === 'video' && /[?&]reel=old\b/.test(location.search)) hero.querySelectorAll('.hero__reel img[data-old]').forEach(function (im) { im.dataset.src = im.dataset.old; im.removeAttribute('data-old'); });
       if (m === 'video') hero.querySelectorAll('.hero__reel img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
       hero.setAttribute('data-mode', m);
       modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
