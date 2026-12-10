@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" class="is-desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRÜNDECK · Кейсы партнёров</title>
+<meta name="description" content="Реальные объекты из террасной доски GRÜNDECK: фото с монтажа, площадь, срок и цвет доски.">
+<meta property="og:title" content="GRÜNDECK · Кейсы партнёров">
+<meta property="og:description" content="Доска на реальных объектах: фото с монтажа, площадь, срок и цвет.">
+<meta property="og:locale" content="ru_RU">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="v7.css?v={{CSSV}}">
+</head>
+<body class="pg">
+<!-- СОБРАНО v7/_build.py из v7/_tpl/cases.html и общих кусков v7/index.html (иконки, форма, мобильное меню, подвал). Правьте шаблон и index.html, потом: python3 v7/_build.py -->
+{{SPRITE}}
+<header class="blk sh"><div class="hd hd--light">
+  <a class="hd__logo" href="./" aria-label="GRÜNDECK — на главную"><img src="../assets/logo.png" alt="GRÜNDECK" width="1832" height="510"></a>
+  <nav class="menu" aria-label="Разделы"><a class="pill" href="./#samples">Образцы</a><a class="pill" href="./#partners">Кому подходит</a><a class="pill" href="./#calc">Расчёт</a><a class="pill is-on" href="cases.html">Кейсы</a><a class="pill" href="./#dealers">Дилерам</a></nav>
+  <div class="hd__r">
+    <a class="msg" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#tg"/></svg></a>
+    <a class="msg" href="https://wa.me/79173944456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+    <a class="msg" href="#" aria-label="MAX"><svg><use href="#mx"/></svg></a>
+    <a class="hd__dealer" href="#form" data-form="dealer">Стать дилером</a>
+  </div>
+</div></header>
+
+<main>
+  <!-- ═════ Список кейсов ═════ -->
+  <section class="blk csl" id="list" aria-labelledby="csl-h">
+    <div class="blk__head blk__head--row">
+      <h1 class="h2r" id="csl-h">КЕЙСЫ ПАРТНЁРОВ<br><span>ДОСКА ВЖИВУЮ</span></h1>
+      <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg?v=2" alt="" width="160" height="160"><figcaption><p class="bm__name">Булат <span>сооснователь&nbsp;GRÜNDECK</span></p><p class="bm__txt">Каждый кейс&nbsp;— реальный объект: фото с&nbsp;монтажа, площадь, срок и&nbsp;цвет доски. Так&nbsp;GRÜNDECK выглядит вживую.</p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure>
+    </div>
+    <div class="seg seg--auto csl__f" data-filter role="group" aria-label="Цвет доски"></div>
+    <div class="csl__grid" data-grid></div>
+    <aside class="csl__cta">
+      <div><span class="dc__n">Дилерам</span><h2>Такие объекты&nbsp;— в&nbsp;вашем городе</h2><p>Дилерская цена до&nbsp;−30% к&nbsp;рыночной, доставка со&nbsp;склада в&nbsp;Казани и&nbsp;заявки покупателей из&nbsp;вашего региона.</p></div>
+      <div class="csl__cta-b"><a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a><a class="csl__lnk" href="./#calc">Посчитать заработок</a></div>
+    </aside>
+  </section>
+
+  <!-- ═════ Страница кейса (по ссылке #/case-04) ═════ -->
+  <section class="blk cv2" id="case" hidden aria-live="polite"></section>
+</main>
+
+{{FOOTER}}
+
+<!-- ═════ Просмотр фото кейса: почти во весь экран, стрелки, смена кадра склейкой (без наплыва) ═════ -->
+<div class="ov plb" id="plb" role="dialog" aria-modal="true" aria-label="Фото объекта" hidden>
+  <button class="ov__x plb__x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  <button class="lb__nav lb__prev" type="button" aria-label="Предыдущее фото"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button>
+  <figure class="ov__p plb__fig"><img alt=""><figcaption class="plb__cap"></figcaption></figure>
+  <button class="lb__nav lb__next" type="button" aria-label="Следующее фото"><svg><use href="#arr"/></svg></button>
+</div>
+
+{{FORM}}
+{{MOBILE}}
+<script src="cases-data.js?v={{JSV}}"></script>
+<script src="v7.js?v={{JSV}}" defer></script>
+<script src="cases.js?v={{JSV}}" defer></script>
+</body>
+</html>
