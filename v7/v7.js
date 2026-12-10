@@ -554,5 +554,74 @@
 // 11.12: пробные кадры карточек — ?p01=1 (не утверждены, по умолчанию заглушка)
 document.querySelectorAll('[data-try]').forEach(function (i) { if (new RegExp('[?&]' + i.dataset.try + '=1').test(location.search)) { i.src = i.dataset.src; i.hidden = false; } });
 
-// 11.12 эксперимент: ?hs=8 — заголовки на 8 % ниже и на 4 % шире
-(function () { var m = location.search.match(/[?&]hs=(\d+)/); if (!m) return; var k = +m[1] / 100, r = document.documentElement; r.classList.add('hsq'); r.style.setProperty('--hsy', (1 - k).toFixed(3)); r.style.setProperty('--hsx', (1 + k / 2).toFixed(3)); })();
+// 11.12: заголовки на 1,6 % ниже и на 0,8 % шире (20 % от пробы ?hs=8 — её решение); ?hs=0 — как было, ?hs=8 — проба
+(function () { var m = location.search.match(/[?&]hs=([\d.]+)/), k = m ? +m[1] / 100 : .016; if (!k) return; var r = document.documentElement; r.classList.add('hsq'); r.style.setProperty('--hsy', (1 - k).toFixed(3)); r.style.setProperty('--hsx', (1 + k / 2).toFixed(3)); })();
+
+// 11.12: карта дилеров — SVG по реальным координатам (равнопромежуточная проекция от Казани, км), кольца 250…1250 км
+(function () {
+  var box = document.querySelector('[data-map]'); if (!box) return;
+  var lis = [].slice.call(box.parentNode.querySelectorAll('.dlr__list li[data-ll]')), K = [55.796, 49.106], cos = Math.cos(K[0] * Math.PI / 180);
+  var P = lis.map(function (li) { var ll = li.dataset.ll.split(',').map(Number); return { li: li, n: li.textContent, x: (ll[1] - K[1]) * cos * 111.32, y: -(ll[0] - K[0]) * 111.32, busy: li.classList.contains('is-busy'), hq: ll[0] === K[0] }; });
+  var NS = 'http://www.w3.org/2000/svg';
+  var draw = function () {
+    var w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    var minX = -1250, maxX = 820, minY = -520, maxY = 1260, sc = Math.min(w / (maxX - minX), h / (maxY - minY));
+    var ox = (w - (maxX - minX) * sc) / 2 - minX * sc, oy = (h - (maxY - minY) * sc) / 2 - minY * sc;
+    var sq = Math.max(7, Math.min(10, w / 90)), o = '<svg xmlns="' + NS + '" viewBox="0 0 ' + w + ' ' + h + '">';
+    [250, 500, 750, 1000, 1250, 1500].forEach(function (r) { o += '<circle class="rg" cx="' + ox + '" cy="' + oy + '" r="' + r * sc + '"/>' + (r % 500 ? '' : '<text class="rl" x="' + (ox + r * sc * .7071 + 6) + '" y="' + (oy - r * sc * .7071 - 4) + '">' + r + ' км</text>'); });
+    P.forEach(function (p) {
+      var x = ox + p.x * sc, y = oy + p.y * sc, left = p.x < -600 || p.n.indexOf('Ростов') === 0 || p.n.indexOf('Краснодар') === 0 ? false : true;
+      var nm = p.n.replace(/\u00a0/g, ' '), near = { 'Нижний Новгород': [-1, 0], 'Казань': [1, -1], 'Самара': [1, 1], 'Чебоксары': [-1, -1], 'Ульяновск': [-1, 0], 'Тольятти': [-1, 0], 'Саранск': [-1, 0], 'Пенза': [-1, 0] }[nm] || [1, 0];
+      var quiet = /Чебоксары|Йошкар|Ульяновск|Тольятти|Саранск|Пенза|Набережные|Ижевск/.test(nm);   // плотное кольцо у Казани — подпись по наведению
+      var tx = x + near[0] * (sq / 2 + 6), ty = y + (near[1] ? near[1] * (sq / 2 + 6) + (near[1] > 0 ? 6 : 0) : 4), anc = near[0] > 0 ? 'start' : 'end';
+      o += '<g data-city="' + (p.hq ? 'Казань' : nm) + '" class="ct' + (p.busy ? ' is-busy' : '') + (p.hq ? ' hq' : '') + (quiet ? ' is-q' : '') + '">' + (p.hq ? '<rect class="ps" x="' + (x - sq / 2) + '" y="' + (y - sq / 2) + '" width="' + sq + '" height="' + sq + '" rx="1"/>' : '') +
+        '<rect x="' + (x - sq / 2) + '" y="' + (y - sq / 2) + '" width="' + sq + '" height="' + sq + '" rx="1"/><text x="' + tx + '" y="' + ty + '" text-anchor="' + anc + '">' + (p.hq ? 'Склад · Казань' : p.n.replace(/ /g, ' ')) + '</text></g>';
+    });
+    box.innerHTML = o + '</svg>';
+  };
+  draw(); var lw = 0; addEventListener('resize', function () { if (box.clientWidth === lw) return; lw = box.clientWidth; draw(); });
+})();
+
+// 11.12: партнёры по городам. Казань — реальный «Терраса №1» (контакты как в карточке роликов). Москва — ДЕМО (ХХ) для варианта «несколько партнёров».
+window.GD_PARTNERS = {
+  'Казань': [{ n: 'Терраса №1', d: 'Партнёр · монтаж террас · Казань', ava: 'img/ava-card.png', main: true, vids: [2, 1, 3],
+    rows: [['Telegram', '@terrasa_nomer1', 'https://t.me/terrasa_nomer1'], ['Телефон', '+7 917 394‑44‑56', 'tel:+79173944456']], btn: ['Все ролики партнёра', 'https://t.me/terrasa_nomer1'] }],
+  'Москва': [
+    { n: 'Партнёр ХХ', d: 'Монтаж террас · Москва', main: true, vids: [0, 4, 2], rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] },
+    { n: 'Партнёр ХХ', d: 'Строительный магазин · Москва', rows: [['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] },
+    { n: 'Партнёр ХХ', d: 'Ландшафт и бассейны · Москва', rows: [['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] }
+  ]
+};
+(function () {
+  var panel = document.querySelector('[data-panel]'), map = document.querySelector('[data-map]'); if (!panel || !map) return;
+  var src = [].slice.call(document.querySelectorAll('.ring__src li')), OUT = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+  var PLAY = '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg>', ARR = '<svg><use href="#arr"/></svg>';
+  var card = function (p, k, open) {
+    var ava = p.ava ? '<img class="pc2__ava" src="' + p.ava + '" alt="">' : '<span class="pc2__ava">ХХ</span>';
+    var vids = p.vids ? '<div class="pc2__vids">' + p.vids.map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="Ролик партнёра"><img src="' + src[v].dataset.p + '" alt="" loading="lazy"><i>' + PLAY + '</i></button>'; }).join('') + '</div>' : '';
+    var rows = '<div class="pc2__rows">' + p.rows.map(function (r) { return '<a href="' + r[2] + '"' + (/^http/.test(r[2]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + r[0] + '</span><b>' + r[1] + OUT + '</b></a>'; }).join('') + '</div>';
+    return '<article class="pc2' + (open ? ' is-open' : '') + '" data-k="' + k + '"><div class="pc2__top">' + ava + '<div><b>' + p.n + '</b><small>' + p.d + '</small></div>' + (p.main ? '<span class="pc2__tag">Основной</span>' : '<span></span>') + '</div>' +
+      '<div class="pc2__more"><div>' + vids + rows + '<a class="btn btn--dark" href="' + p.btn[1] + '"' + (/^http/.test(p.btn[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + p.btn[0] + ARR + '</a></div></div></article>';
+  };
+  var word = function (n) { return n % 10 === 1 && n % 100 !== 11 ? 'партнёр' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'партнёра' : 'партнёров'; };
+  var show = function (city) {
+    var list = window.GD_PARTNERS[city];
+    map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === city); });
+    if (!list) {
+      panel.innerHTML = '<div class="pp__free pp-in"><span class="pp__city">' + city + '</span><span class="pp__st">Город свободен</span><p>Станьте первым партнёром GRÜNDECK в&nbsp;городе: дилерская цена до&nbsp;−30% и&nbsp;заявки покупателей из&nbsp;вашего региона.</p><a class="btn btn--light" href="#form" data-form="dealer">Стать дилером' + ARR + '</a></div>';
+      return;
+    }
+    panel.innerHTML = '<div class="pp__head pp-in"><b>' + city + '</b><span>' + list.length + ' ' + word(list.length) + '</span></div>' + list.map(function (p, k) { return card(p, k, k === 0); }).join('');
+    [].forEach.call(panel.querySelectorAll('.pc2'), function (el, i) { el.classList.add('pp-in'); el.style.animationDelay = (i * 70 + 60) + 'ms'; });
+  };
+  panel.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-v]'); if (v) { if (window.gdLightbox) window.gdLightbox(+v.dataset.v); return; }
+    var c = e.target.closest('.pc2'); if (!c || c.classList.contains('is-open') || e.target.closest('a')) return;
+    panel.querySelectorAll('.pc2').forEach(function (x) { x.classList.toggle('is-open', x === c); });   // в городе с несколькими партнёрами раскрыта одна карточка
+  });
+  map.addEventListener('click', function (e) { var g = e.target.closest('.ct'); if (g) show(g.dataset.city); });
+  var mo = new MutationObserver(function () { var sel = panel.dataset.city || 'Казань'; map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); }); });
+  mo.observe(map, { childList: true });
+  var _show = show; show = function (c) { panel.dataset.city = c; _show(c); };
+  show('Казань');
+})();

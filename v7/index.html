@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=43">
+<link rel="stylesheet" href="v7.css?v=46">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -256,7 +256,7 @@
   </div>
 </section>
 
-<!-- ═════ 8 · Дилеры — по прототипу (блок 08). Статусы городов и цифры — ЗАГЛУШКА (ХХ): списка дилеров от клиента нет, все города «свободно». Занятый город — класс .is-busy на li ═════ -->
+<!-- ═════ 8 · Дилеры — 11.12: своя SVG-карта (без Яндекса/2ГИС: мгновенно, у всех, в стиле сайта): склад в Казани, кольца расстояний как в «Доставке», города по реальным координатам. По прототипу (блок 08). Статусы городов и цифры — ЗАГЛУШКА (ХХ): списка дилеров от клиента нет, все города «свободно». Занятый город — класс .is-busy на li ═════ -->
 <section class="blk dlr" id="dealers" aria-labelledby="dlr-h">
   <div class="blk__head blk__head--row">
     <h2 class="h2r" id="dlr-h">ЗАЙМИТЕ СВОЙ ГОРОД<br><span>ПЕРВЫМ</span></h2>
@@ -265,13 +265,12 @@
   <div class="dlr__grid">
     <div class="dlr__board">
       <div class="dlr__legend"><span><i class="is-busy"></i>Есть партнёр</span><span><i></i>Свободно</span></div>
-      <ul class="dlr__list"><li>Москва</li><li>Санкт-Петербург</li><li>Казань</li><li>Нижний&nbsp;Новгород</li><li>Самара</li><li>Уфа</li><li>Екатеринбург</li><li>Пермь</li><li>Чебоксары</li><li>Ульяновск</li><li>Набережные&nbsp;Челны</li><li>Ижевск</li><li>Йошкар-Ола</li><li>Саранск</li><li>Пенза</li><li>Оренбург</li><li>Тольятти</li><li>Краснодар</li><li>Ростов-на-Дону</li><li>Воронеж</li></ul>
+      <div class="dlr__map" data-map aria-hidden="true"></div>
+      <ul class="dlr__list"><li data-ll="55.756,37.617" class="is-busy">Москва</li><li data-ll="59.939,30.316">Санкт-Петербург</li><li data-ll="55.796,49.106" class="is-busy">Казань</li><li data-ll="56.327,44.006">Нижний&nbsp;Новгород</li><li data-ll="53.195,50.101">Самара</li><li data-ll="54.735,55.959">Уфа</li><li data-ll="56.838,60.597">Екатеринбург</li><li data-ll="58.01,56.229">Пермь</li><li data-ll="56.146,47.251">Чебоксары</li><li data-ll="54.315,48.403">Ульяновск</li><li data-ll="55.743,52.396">Набережные&nbsp;Челны</li><li data-ll="56.852,53.205">Ижевск</li><li data-ll="56.634,47.89">Йошкар-Ола</li><li data-ll="54.187,45.183">Саранск</li><li data-ll="53.195,45.018">Пенза</li><li data-ll="51.768,55.097">Оренбург</li><li data-ll="53.508,49.42">Тольятти</li><li data-ll="45.035,38.975">Краснодар</li><li data-ll="47.222,39.72">Ростов-на-Дону</li><li data-ll="51.672,39.184">Воронеж</li></ul>
     </div>
-    <aside class="dlr__cta">
-      <div class="dlr__nums"><div><b>ХХ</b><span>городов с&nbsp;партнёрами</span></div><div><b>ХХ</b><span>городов свободно</span></div></div>
-      <p>Дилерская цена до&nbsp;−30% к&nbsp;рыночной и&nbsp;заявки из&nbsp;вашего города.</p>
-      <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
-    </aside>
+    <!-- 11.12: панель партнёров по клику на город (её макет Figma «Булат» 557:726, светлые карточки). Казань — реальный партнёр «Терраса №1»;
+         Москва — ДЕМО комбо из 3 партнёров (ХХ), чтобы показать вариант «несколько в городе»; остальные — «свободно». Данные — window.GD_PARTNERS в v7.js -->
+    <aside class="dlr__panel" data-panel aria-live="polite"></aside>
   </div>
 </section>
 
@@ -324,6 +323,6 @@
     <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
   </div>
 </nav>
-<script src="v7.js?v=30" defer></script>
+<script src="v7.js?v=33" defer></script>
 </body>
 </html>
