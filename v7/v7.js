@@ -411,7 +411,7 @@
     var MIN = 50000, MAX = 500000, N = 24, region = 'kzn', shown = 0, raf = 0;
     var q = function (s) { return calc.querySelector(s); };
     var vol = q('[data-calc-vol]'), out = q('[data-calc-out]'), earn = q('[data-calc-earn]'), ship = q('[data-calc-ship]'), hint = q('[data-calc-hint]'), bar = q('[data-calc-bar]'), mark = q('[data-calc-mark]'), meters = q('[data-calc-m]'), box = vol.closest('.rng');
-    if (/[?&]clc=b\b/.test(location.search)) calc.classList.add('is-b');   // 11.12: вариант Б — пилюли над суммой
+    if (!/[?&]clc=a\b/.test(location.search)) calc.classList.add('is-b');   // 11.12: выбран вариант Б — пилюли над суммой; прежний (пилюли под табличкой) — ?clc=a
     var buy = q('[data-calc-buy]'), sell = q('[data-calc-sell]'), earn2 = q('[data-calc-earn2]'), ship2 = q('[data-calc-ship2]'), m2 = q('[data-calc-m2]');   // 11.12: расшифровка на небе
     var ppm = parseFloat(calc.dataset.ppm) || 0;
     var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };

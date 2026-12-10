@@ -433,7 +433,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 /* 11.12: пилюли ровно по ширине таблички, тексты короткие */
 .clc__chips { display: flex; gap: 6px; width: min(100%, 420px); margin-top: 6px; }
 .clc__chip { flex: 1 1 auto; text-align: center; white-space: nowrap; }
-/* вариант Б (?clc=b): пилюли над суммой, под суммой — только расшифровка */
+/* вариант Б (основной с 11.12): пилюли над суммой, под суммой — только расшифровка; прежний — ?clc=a */
 .clc.is-b .clc__chips { order: -1; margin: 0 0 calc(20 * var(--u)); }
 .clc__chip { padding: 8px 12px; border-radius: 999px; font-size: 12.5px; background: rgba(10,20,40,.22); -webkit-backdrop-filter: blur(12.5px); backdrop-filter: blur(12.5px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); }
 .clc__cap { font-size: 14px; font-weight: 500; opacity: .9; }
