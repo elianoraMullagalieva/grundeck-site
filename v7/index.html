@@ -10,7 +10,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=10">
+<link rel="stylesheet" href="v7.css?v=13">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -31,7 +31,7 @@
   })(document.documentElement);
 </script>
 <link rel="modulepreload" href="../assets/vendor/three/build/three.module.min.js">
-<link rel="modulepreload" href="board.js?v=4">
+<link rel="modulepreload" href="board.js?v=6">
 <link rel="modulepreload" href="../assets/vendor/three/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
 <link rel="preload" href="../assets/3d/grain.jpg" as="image">
@@ -43,8 +43,8 @@
 <div class="pl" aria-hidden="true">
   <div class="pl__top"><img class="pl__logo" src="../assets/logo.png" alt="" width="1832" height="510"><span class="pl__about">Надёжный поставщик<br>террасной доски</span></div>
   <div class="pl__stage">
-    <img class="pl__poster" src="img/board-graphite.png" alt="" width="660" height="600">
     <div class="pl__3d"></div>
+    <img class="pl__poster" src="img/board-graphite.png" alt="" width="660" height="600">
     <p class="pl__hint"><i><img src="../assets/finger.svg" alt="" width="9" height="11"></i>Потяните, чтобы<br>повернуть</p>
   </div>
   <div class="pl__bot">
@@ -157,6 +157,6 @@
   </div>
 </section>
 
-<script src="v7.js?v=4" defer></script>
+<script src="v7.js?v=7" defer></script>
 </body>
 </html>

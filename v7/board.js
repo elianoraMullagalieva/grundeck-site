@@ -22,7 +22,8 @@ export async function initBoard(root, ui) {
 
   const weak = (navigator.deviceMemory && navigator.deviceMemory < 4) || matchMedia('(pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: !weak, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.5));
+  const maxDpr = Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.5);
+  renderer.setPixelRatio(maxDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -96,6 +97,7 @@ export async function initBoard(root, ui) {
 
   function resize() {
     const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(maxDpr, Math.sqrt(2.4e6 / (w * h))));   // 11.12: большой холст (прелоадер на весь экран) — не больше ~2,4 Мп, иначе кадры тяжёлые
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.fov = w >= 600 ? 24 : 27; cam.updateProjectionMatrix();
     wake();
@@ -120,13 +122,17 @@ export async function initBoard(root, ui) {
     if (!raf) last = 0;
     if (!root.classList.contains('is-ready')) root.classList.add('is-ready');
   }
-  function wake() { still = 0; if (!raf && visible) raf = requestAnimationFrame(frame); }
+  // 11.12: видимость считаем по месту на экране, а не только по IntersectionObserver — в прелоадере он мог сказать «не видно», и доска замирала
+  const onScreen = () => { const r = root.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  function wake() { still = 0; if (!visible) visible = onScreen(); if (!raf && visible) raf = requestAnimationFrame(frame); }
   controls.addEventListener('change', wake);
   controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeT); wake(); });
   controls.addEventListener('end', () => { if (auto) resumeT = setTimeout(() => { controls.autoRotate = true; wake(); }, 5000); });
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; last = 0; } }, { threshold: 0 }).observe(root);
+  if (ui.watch !== false) new IntersectionObserver((es) => { visible = es[0].isIntersecting || onScreen(); if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; last = 0; } }, { threshold: 0 }).observe(root);
 
   setColor(ui.color || 'graphite');
+  // 11.12: все 4 цвета готовим заранее, по одному с паузой — смена цвета без пересчёта текстуры (в видеокарту не грузим заранее: initTexture замораживал доску)
+  Object.keys(COLORS).forEach((k, i) => setTimeout(() => textures(k), 120 * (i + 1)));
   setLight(ui.light || 'day');
   ui.onColor = setColor; ui.onLight = setLight;
   const ro = new ResizeObserver(resize); ro.observe(root);

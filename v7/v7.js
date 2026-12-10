@@ -12,12 +12,12 @@
     var num = pl.querySelector('.pl__num span'), bar = pl.querySelector('.pl__bar'), st = pl.querySelector('.pl__3d');
     var btns = pl.querySelectorAll('.pl__colors button'), KEYS = ['graphite', 'ash', 'walnut', 'chocolate'];
     var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
-    var loaded = 0, total = 4, t0 = performance.now(), manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day' }, board3d = null;
+    var loaded = 0, total = 4, t0 = performance.now(), manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day', watch: false }, board3d = null;
     var ok = function () { loaded++; };
     ['../assets/hero-house.jpg', webp ? '../assets/house-cutout.webp' : '../assets/house-cutout.png'].forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
     var ok3 = function () { ok(); ok3 = function () {}; };
-    import('./board.js?v=4').then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function () { ok3(); });
+    import('./board.js?v=6').then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function () { ok3(); });
     var setColor = function (k) {
       if (k === ui.color) return; ui.color = k;
       btns.forEach(function (b) { b.classList.toggle('is-on', b.dataset.k === k); });
@@ -47,7 +47,10 @@
       if (!finish.ran) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
-    setTimeout(finish, 7000);   // страховка: вкладка в фоне, кадры не идут
+    setTimeout(finish, 7000);   // страховка
+    // 11.12: вкладку открыли в фоне или свернули — кадры не идут, прелоадер не ждём, сразу показываем сайт
+    var bg = function () { if (document.hidden) { lastTouch = -1e9; pressed = false; finish(); } };
+    document.addEventListener('visibilitychange', bg); bg();   // страховка: вкладка в фоне, кадры не идут
   })();
 
   // ── 1 · Первый экран: «фото / видео». Кадры «видео» грузятся только при первом переключении
@@ -218,7 +221,7 @@
     addEventListener('pointerup', function () { bd.classList.remove('is-drag'); });
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; io.disconnect();
-      import('./board.js?v=3').then(function (m) { return m.initBoard(stage, ui); }).then(function () { bd.classList.add('is-3d'); }).catch(function (e) { console.warn('3D недоступно', e); });
+      import('./board.js?v=6').then(function (m) { return m.initBoard(stage, ui); }).then(function () { bd.classList.add('is-3d'); }).catch(function (e) { console.warn('3D недоступно', e); });
     }, { rootMargin: '600px 0px' });
     io.observe(bd);
   }
