@@ -328,6 +328,12 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .tst .pk__n { color: rgba(255,255,255,.45); }
 .tst .tk__ph { aspect-ratio: 4 / 5; overflow: hidden; background: #2a2a2a; }
 .tst .tk__ph video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+/* плашка «Тест: …» — крупная, только на играющем видео; появляется шторкой снизу вверх, без прозрачности */
+.tk__ph { position: relative; }
+.tk__tag { position: absolute; left: 12px; bottom: 12px; padding: 11px 18px 12px; border-radius: 999px; background: var(--white); color: var(--ink); font-size: max(16px, calc(19 * var(--u))); font-weight: 500; letter-spacing: -.01em; line-height: 1; clip-path: inset(100% 0 0 0 round 999px); transition: clip-path .5s var(--ease); pointer-events: none; }
+.tk.is-on .tk__tag { clip-path: inset(0 0 0 0 round 999px); }
+.tst .tk { transition: transform .3s var(--ease), background .3s; }
+.tst .tk.is-on { background: #262626; }
 .tst .blk__nav button { color: var(--white); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 .tst .blk__nav button:hover { box-shadow: inset 0 0 0 1px var(--white); }
 .tst__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: calc(48 * var(--u)); padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }

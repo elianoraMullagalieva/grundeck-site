@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=24">
+<link rel="stylesheet" href="v7.css?v=25">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -167,12 +167,12 @@
     <p class="lead">Четыре теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</p>
   </div>
   <!-- прежние 3 фото-карточки — в истории git (коммит до 11.12 ночь) -->
-  <!-- 11.12 ночь: 4 видео-теста, карточки как в блоке «Три типа компаний»: видео сверху, подпись снизу; видно три и край четвёртой -->
+  <!-- 11.12 ночь: 4 видео-теста, карточки как в «Три типа компаний»: видео сверху, подпись снизу; видно три и край четвёртой. Играет одно видео — с крупной плашкой «Тест: …»; навёл на другое — играет оно (на телефоне — то, что в центре) -->
   <div class="ptn__row tst__row" data-row>
-    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-car.webp" data-src="video/st-car.mp4" aria-label="Колесо автомобиля наезжает на доску GRÜNDECK"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span></div><h3>Машина</h3><p>Наезжаем на&nbsp;доску колесом автомобиля.</p></div></article>
-    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-wine.webp" data-src="video/st-wine.mp4" aria-label="На доску GRÜNDECK цвета Пепел проливают красное вино и вытирают"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span></div><h3>Вино</h3><p>Проливаем красное вино. Вытираем&nbsp;— пятна нет.</p></div></article>
-    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-boil.webp" data-src="video/st-boil.mp4" aria-label="На доску GRÜNDECK цвета Орех льют кипяток"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
-    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-key.webp" data-src="video/st-key.mp4" aria-label="По доске GRÜNDECK цвета Графит царапают ключом"></video></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span></div><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-car.webp" data-src="video/st-car.mp4" aria-label="Колесо автомобиля наезжает на доску GRÜNDECK"></video><span class="tk__tag">Тест: машина</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span></div><h3>Машина</h3><p>Наезжаем на&nbsp;доску колесом автомобиля.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-wine.webp" data-src="video/st-wine.mp4" aria-label="На доску GRÜNDECK цвета Пепел проливают красное вино и вытирают"></video><span class="tk__tag">Тест: вино</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span></div><h3>Вино</h3><p>Проливаем красное вино. Вытираем&nbsp;— пятна нет.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-boil.webp" data-src="video/st-boil.mp4" aria-label="На доску GRÜNDECK цвета Орех льют кипяток"></video><span class="tk__tag">Тест: кипяток</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
+    <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-key.webp" data-src="video/st-key.mp4" aria-label="По доске GRÜNDECK цвета Графит царапают ключом"></video><span class="tk__tag">Тест: ключ</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span></div><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
   </div>
   <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
   <div class="tst__foot"><p class="note">Все тесты сняты на&nbsp;серийной доске GRÜNDECK без&nbsp;монтажа и&nbsp;обработки.</p><a class="btn btn--light" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a></div>
@@ -214,6 +214,6 @@
     <a class="btn btn--light clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </article>
 </section>
-<script src="v7.js?v=14" defer></script>
+<script src="v7.js?v=15" defer></script>
 </body>
 </html>

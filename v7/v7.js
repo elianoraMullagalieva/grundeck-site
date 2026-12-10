@@ -266,13 +266,26 @@
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
   });
-  // видео тестов: грузятся, когда лента подъезжает к экрану, играют только видимые
-  var tv = document.querySelectorAll('.tk video');
-  if (tv.length && 'IntersectionObserver' in window) {
-    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
-      if (e.isIntersecting) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } if (!reduced) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else v.pause(); }); }, { rootMargin: '200px 0px', threshold: 0.15 });
-    tv.forEach(function (v) { vio.observe(v); });
-  }
+  // видео тестов: играет одно — активное, с плашкой «Тест: …»; наведение мышью делает активным другое, на телефоне активно то, что в центре ленты
+  var tRow = document.querySelector('.tst__row');
+  if (tRow && 'IntersectionObserver' in window) (function () {
+    var cards = [].slice.call(tRow.querySelectorAll('.tk')), cur = null, seen = false;
+    var load = function (v) { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } };
+    var act = function (c) {
+      if (c === cur) return;
+      if (cur) { cur.classList.remove('is-on'); cur.querySelector('video').pause(); }
+      cur = c; if (!c) return;
+      var v = c.querySelector('video'); load(v); c.classList.add('is-on');
+      if (!reduced) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    };
+    // блок на экране — включаем первое (или последнее выбранное) видео, ушёл — пауза
+    new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) { seen = true; cards.forEach(function (c) { var v = c.querySelector('video'); v.preload = 'metadata'; load(v); }); act(cur || cards[0]); }
+      else if (cur) { var v = cur.querySelector('video'); v.pause(); cur.classList.remove('is-on'); cur = null; }
+    }); }, { threshold: 0.25 }).observe(tRow);
+    if (fine) cards.forEach(function (c) { c.addEventListener('pointerenter', function () { if (seen && !tRow.classList.contains('is-drag')) act(c); }); });
+    else { var mio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && seen) act(e.target); }); }, { root: tRow, threshold: 0.7 }); cards.forEach(function (c) { mio.observe(c); }); }
+  })();
 
   // ── 6 · Калькулятор — механика версии 5. Пороги бесплатной доставки: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня.
   // Заработок ≈ объём × 0,3 / 0,7 (дилерская цена до 30 % ниже рыночной) — ЗАМЕНИТЬ, когда будет точная маржа. Погонные метры — по data-ppm (цена 1 пог. м), пока нет цены — ХХ
