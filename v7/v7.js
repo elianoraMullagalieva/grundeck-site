@@ -4,6 +4,7 @@
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=7';   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
   // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
@@ -18,7 +19,7 @@
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
     var ok3 = function () { ok(); ok3 = function () {}; };
     // 11.12: если 3D не поднялось с первого раза — ещё одна попытка через 0,8 с; пока его нет, кадр доски покачивается (не выглядит застывшим)
-    var start3d = function (n) { import('./board.js?v=6').then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function (e) { console.warn('3D прелоадера', e); if (n) setTimeout(function () { start3d(n - 1); }, 800); else { pl.classList.add('no-3d'); ok3(); } }); };
+    var start3d = function (n) { import(BOARD).then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function (e) { console.warn('3D прелоадера', e); if (n) setTimeout(function () { start3d(n - 1); }, 800); else { pl.classList.add('no-3d'); ok3(); } }); };
     start3d(1);
     var setColor = function (k) {
       if (k === ui.color) return; ui.color = k;
@@ -244,7 +245,7 @@
     addEventListener('pointerup', function () { bd.classList.remove('is-drag'); });
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; io.disconnect();
-      import('./board.js?v=6').then(function (m) { return m.initBoard(stage, ui); }).then(function () { bd.classList.add('is-3d'); }).catch(function (e) { console.warn('3D недоступно', e); });
+      import(BOARD).then(function (m) { return m.initBoard(stage, ui); }).then(function () { bd.classList.add('is-3d'); }).catch(function (e) { console.warn('3D недоступно', e); });
     }, { rootMargin: '600px 0px' });
     io.observe(bd);
   }

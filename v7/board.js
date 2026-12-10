@@ -1,12 +1,16 @@
 // GRÜNDECK · версия 7 · 3D-образец доски. Облегчённая копия assets/board3d.js.
 // 11.12: вернула медленный автоповорот, как в версии 5. Его останавливает рука, через 5 с он продолжается.
 // Кадры идут, только пока доска на экране; без автоповорота цикл засыпает, когда всё замерло.
-// Профиль по паспорту: 22 × 142 мм, 7 камер, пазы под кляммер. Тиснение — фото настоящей доски (assets/3d/grain.jpg).
+// 11.12 вечер: профиль и текстура сняты с фотосессии доски (Пепел, IMG_3782): 22 × 142 мм, 4 прямоугольные камеры,
+// U-образный паз под кляммер с двух сторон, скруглённый верхний край, низ и паз — карамельный слой, торец — светлая крошка.
+// Волокно — выпрямленный кусок верха с того же снимка (img/grain-photo.jpg, 142 × 190 мм, бесшовно по длине). Прежняя модель — board-v1.js (?board=old)
+// 11.12 вечер: оттенки сняты с фотосессии (медиана верха по 5 снимкам каждого цвета, пересчёт в цвет материала по Пеплу).
+// under — нижний слой и паз (у Пепла карамельный, у остальных — в тон).
 const COLORS = {
-  walnut:    { base: '#8d745d', dark: '#6c5541', light: '#a48a73', core: '#5e4a3a' },
-  chocolate: { base: '#6d5b4d', dark: '#4f4136', light: '#82705f', core: '#4a3d33' },
-  graphite:  { base: '#6e6d69', dark: '#52514d', light: '#86857f', core: '#4b4a47' },
-  ash:       { base: '#a29990', dark: '#857c72', light: '#b9b0a6', core: '#7d756c' },
+  walnut:    { base: '#947863', dark: '#86705e', light: '#b09684', core: '#a28a76', under: '#a99583' },
+  chocolate: { base: '#7a6057', dark: '#6a544c', light: '#937a70', core: '#866b61', under: '#6b5148' },
+  graphite:  { base: '#6c6468', dark: '#5e575b', light: '#857e82', core: '#787074', under: '#5d5759' },
+  ash:       { base: '#978d88', dark: '#958880', light: '#c2b7ae', core: '#aa9e96', under: '#b07f58' },   // по снимку IMG_3782: верх #c3b4aa, торец #c8b7af, низ #a8764f
 };
 const LIGHTS = {
   day:     { sun: [4.5, 7, 3],    sc: '#fff3e2', si: 2.7,  hs: '#ffffff', hg: '#d6d0c7', hi: 0.6,  env: 0.55, sh: 0.2 },
@@ -18,7 +22,7 @@ export async function initBoard(root, ui) {
   const THREE = await import('three');
   const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
-  const grain = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = new URL('../assets/3d/grain.jpg', import.meta.url).href; });
+  const grain = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = new URL('img/grain-photo.jpg', import.meta.url).href; });
 
   const weak = (navigator.deviceMemory && navigator.deviceMemory < 4) || matchMedia('(pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: !weak, alpha: true, powerPreference: 'high-performance' });
@@ -51,26 +55,27 @@ export async function initBoard(root, ui) {
   scene.add(ground);
 
   const W = 142, H = 22, L = 420;
-  const geo = new THREE.ExtrudeGeometry(profile(THREE, W, H), { depth: L, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.7, bevelSegments: 3, curveSegments: 8 });
+  const geo = split(THREE, new THREE.ExtrudeGeometry(profile(THREE, W, H), { depth: L, bevelEnabled: false, curveSegments: 10 }), W, H);   // торец срезан ровно, как у настоящей доски
   geo.translate(0, 0, -L / 2);
-  geo.computeVertexNormals();
 
   const TILE = (grain.height / grain.width) * W, aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const bump = new THREE.Texture(grain);
-  bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(1 / W, 1 / TILE); bump.anisotropy = aniso; bump.needsUpdate = true;
+  bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(1 / W, 1 / TILE); bump.offset.set(0.5, 0); bump.anisotropy = aniso; bump.needsUpdate = true;
   const cache = {};
   function textures(key) {
     if (cache[key]) return cache[key];
     const c = COLORS[key];
     const map = new THREE.CanvasTexture(tint(grain, c));
-    map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(1 / W, 1 / TILE); map.anisotropy = aniso;
+    map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(1 / W, 1 / TILE); map.offset.set(0.5, 0); map.anisotropy = aniso;
     const cap = new THREE.CanvasTexture(speckle(c));
     cap.colorSpace = THREE.SRGBColorSpace; cap.wrapS = cap.wrapT = THREE.RepeatWrapping; cap.repeat.set(1 / 40, 1 / 40);
     return (cache[key] = { map, cap });
   }
-  const sideMat = new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0, bumpScale: 2.2 });
+  const sideMat = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, bumpScale: 1.1 });
   const capMat = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0 });
-  const board = new THREE.Mesh(geo, [capMat, sideMat]);
+  const baseMat = new THREE.MeshStandardMaterial({ color: '#b07f58', roughness: 0.8, metalness: 0 });   // нижний слой и паз — карамельный, как на снимке
+  const holeMat = new THREE.MeshStandardMaterial({ color: '#2a1d18', roughness: 1, metalness: 0 });     // внутри камер темно
+  const board = new THREE.Mesh(geo, [capMat, sideMat, baseMat, holeMat]);
   board.castShadow = true; board.receiveShadow = true;
   board.scale.setScalar(0.01);
   board.position.y = H * 0.01 / 2 + 0.002;
@@ -91,6 +96,7 @@ export async function initBoard(root, ui) {
     const t = textures(key);
     sideMat.map = t.map; sideMat.bumpMap = bump; sideMat.needsUpdate = true;
     capMat.map = t.cap; capMat.needsUpdate = true;
+    baseMat.color.set(COLORS[key].under);
     spin += 0.55; wake();
   }
   function setLight(key) { target = LIGHTS[key] || LIGHTS.day; wake(); }
@@ -135,23 +141,26 @@ export async function initBoard(root, ui) {
   Object.keys(COLORS).forEach((k, i) => setTimeout(() => textures(k), 120 * (i + 1)));
   setLight(ui.light || 'day');
   ui.onColor = setColor; ui.onLight = setLight;
+  if (ui.debug) ui.debug({ cam, controls, holder, wake });   // для сверки ракурса со снимками
   const ro = new ResizeObserver(resize); ro.observe(root);
   resize();
   return { dispose() { visible = false; cancelAnimationFrame(raf); ro.disconnect(); clearTimeout(resumeT); controls.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); } };
 }
 
 function profile(THREE, W, H) {
-  const hw = W / 2, hh = H / 2, r = 1.6, gd = 5.5, gh = 3.2;
+  // мм, центр сечения в нуле. Верхний край скруглён R3, нижний R1; нижняя губа паза на 1 мм короче верхней
+  const hw = W / 2, hh = H / 2, rt = 3, rb = 1, lip = 1, sT = 2.2, sB = -4, sD = 6.5, sr = (sT - sB) / 2, sc = (sT + sB) / 2;
   const s = new THREE.Shape();
-  s.moveTo(-hw + r, -hh); s.lineTo(hw - r, -hh); s.quadraticCurveTo(hw, -hh, hw, -hh + r);
-  s.lineTo(hw, -gh); s.lineTo(hw - gd, -gh); s.lineTo(hw - gd, gh); s.lineTo(hw, gh);
-  s.lineTo(hw, hh - r); s.quadraticCurveTo(hw, hh, hw - r, hh);
-  s.lineTo(-hw + r, hh); s.quadraticCurveTo(-hw, hh, -hw, hh - r);
-  s.lineTo(-hw, gh); s.lineTo(-hw + gd, gh); s.lineTo(-hw + gd, -gh); s.lineTo(-hw, -gh);
-  s.lineTo(-hw, -hh + r); s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
-  const n = 7, wall = 3.2, inner = W - 2 * (gd + 4), cw = (inner - (n - 1) * wall) / n, ch = H - 2 * 4.2, x0 = -inner / 2, rr = 2.2;
+  s.moveTo(-hw + lip + rb, -hh); s.lineTo(hw - lip - rb, -hh); s.quadraticCurveTo(hw - lip, -hh, hw - lip, -hh + rb);
+  s.lineTo(hw - lip, sB); s.lineTo(hw - sD + sr, sB); s.absarc(hw - sD + sr, sc, sr, -Math.PI / 2, Math.PI / 2, true); s.lineTo(hw, sT);
+  s.lineTo(hw, hh - rt); s.absarc(hw - rt, hh - rt, rt, 0, Math.PI / 2, false);
+  s.lineTo(-hw + rt, hh); s.absarc(-hw + rt, hh - rt, rt, Math.PI / 2, Math.PI, false);
+  s.lineTo(-hw, sT); s.lineTo(-hw + sD - sr, sT); s.absarc(-hw + sD - sr, sc, sr, Math.PI / 2, -Math.PI / 2, true); s.lineTo(-hw + lip, sB);
+  s.lineTo(-hw + lip, -hh + rb); s.quadraticCurveTo(-hw + lip, -hh, -hw + lip + rb, -hh);
+  // 4 камеры 25 × 12 мм, рёбра 4,5 мм, углы R2,5
+  const n = 4, cw = 25, rib = 4.5, ch = 12, rr = 2.5, x0 = -(n * cw + (n - 1) * rib) / 2, y = -ch / 2;
   for (let i = 0; i < n; i++) {
-    const x = x0 + i * (cw + wall), y = -ch / 2, p = new THREE.Path();
+    const x = x0 + i * (cw + rib), p = new THREE.Path();
     p.moveTo(x + rr, y); p.lineTo(x + cw - rr, y); p.quadraticCurveTo(x + cw, y, x + cw, y + rr);
     p.lineTo(x + cw, y + ch - rr); p.quadraticCurveTo(x + cw, y + ch, x + cw - rr, y + ch);
     p.lineTo(x + rr, y + ch); p.quadraticCurveTo(x, y + ch, x, y + ch - rr);
@@ -159,6 +168,30 @@ function profile(THREE, W, H) {
     s.holes.push(p);
   }
   return s;
+}
+
+// Раскладка по материалам: 0 — торец, 1 — лицевой слой (верх и верхняя губа), 2 — карамельный низ и паз, 3 — внутри камер
+function split(THREE, g, W, H) {
+  g = g.index ? g.toNonIndexed() : g;
+  const pos = g.attributes.position.array, buckets = [[], [], [], []], names = Object.keys(g.attributes);
+  const inner = 57, top = 2.2;
+  for (const gr of g.groups) for (let t = gr.start; t < gr.start + gr.count; t += 3) {
+    let k = 0;
+    if (gr.materialIndex === 1) {
+      const cx = (pos[t * 3] + pos[t * 3 + 3] + pos[t * 3 + 6]) / 3, cy = (pos[t * 3 + 1] + pos[t * 3 + 4] + pos[t * 3 + 7]) / 3;
+      k = Math.abs(cx) < inner && Math.abs(cy) < 6.5 ? 3 : cy > top + 0.05 ? 1 : 2;
+    }
+    buckets[k].push(t);
+  }
+  const out = new THREE.BufferGeometry(); let off = 0;
+  const total = buckets.reduce((a, b) => a + b.length, 0) * 3;
+  const arrs = names.map((nm) => new Float32Array(total * g.attributes[nm].itemSize));
+  buckets.forEach((list, k) => {
+    out.addGroup(off, list.length * 3, k);
+    for (const t of list) { for (let v = 0; v < 3; v++) names.forEach((nm, a) => { const sz = g.attributes[nm].itemSize; for (let c = 0; c < sz; c++) arrs[a][(off + v) * sz + c] = g.attributes[nm].array[(t + v) * sz + c]; }); off += 3; }
+  });
+  names.forEach((nm, a) => out.setAttribute(nm, new THREE.BufferAttribute(arrs[a], g.attributes[nm].itemSize)));
+  return out;
 }
 
 
@@ -183,6 +216,6 @@ function speckle(c) {
   g.fillStyle = c.core; g.fillRect(0, 0, n, n);
   let s = 99;
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 2600; i++) { g.globalAlpha = 0.25 + r() * 0.35; g.fillStyle = r() > 0.5 ? c.dark : c.light; g.fillRect(r() * n, r() * n, 0.8 + r() * 2.2, 0.8 + r() * 1.4); }
+  for (let i = 0; i < 3200; i++) { g.globalAlpha = 0.2 + r() * 0.3; g.fillStyle = r() > 0.5 ? c.dark : c.light; g.fillRect(r() * n, r() * n, 0.5 + r() * 1.2, 0.5 + r() * 0.9); }   // мелкая крошка, как на торце снимка
   return cv;
 }
