@@ -1,5 +1,6 @@
-// GRÜNDECK · версия 7 · 3D-образец доски. Облегчённая копия assets/board3d.js:
-// без автоповорота и фонового цикла — кадр рисуется только пока доску крутят, пока гаснет инерция или меняется свет.
+// GRÜNDECK · версия 7 · 3D-образец доски. Облегчённая копия assets/board3d.js.
+// 11.12: вернула медленный автоповорот, как в версии 5. Его останавливает рука, через 5 с он продолжается.
+// Кадры идут, только пока доска на экране; без автоповорота цикл засыпает, когда всё замерло.
 // Профиль по паспорту: 22 × 142 мм, 7 камер, пазы под кляммер. Тиснение — фото настоящей доски (assets/3d/grain.jpg).
 const COLORS = {
   walnut:    { base: '#8d745d', dark: '#6c5541', light: '#a48a73', core: '#5e4a3a' },
@@ -77,7 +78,9 @@ export async function initBoard(root, ui) {
 
   const controls = new OrbitControls(cam, renderer.domElement);
   controls.target.set(0, 0.02, 0);
-  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.08, minPolarAngle: 0.98, maxPolarAngle: 1.3, rotateSpeed: 0.7 });
+  const auto = ui.auto !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.08, minPolarAngle: 0.98, maxPolarAngle: 1.3, rotateSpeed: 0.7, autoRotate: auto, autoRotateSpeed: 0.7 });
+  let resumeT = 0, visible = true;
 
   let target = LIGHTS.day, spin = 0, raf = 0, last = 0, still = 0;
   const cur = { sun: new THREE.Vector3(...target.sun), sc: new THREE.Color(target.sc), si: target.si, hs: new THREE.Color(target.hs), hg: new THREE.Color(target.hg), hi: target.hi, env: target.env, sh: target.sh };
@@ -110,21 +113,25 @@ export async function initBoard(root, ui) {
     hemi.color.copy(cur.hs); hemi.groundColor.copy(cur.hg); hemi.intensity = cur.hi;
     scene.environmentIntensity = cur.env; ground.material.opacity = cur.sh;
     if (spin > 0.0005) { const s = spin * (1 - Math.pow(0.05, dt)); holder.rotation.y += s; spin -= s; }
-    const moved = controls.update();
+    const moved = controls.update(dt);
     renderer.render(scene, cam);
     still = (lit || moved || spin > 0.0005) ? 0 : still + 1;
-    raf = still < 3 ? requestAnimationFrame(frame) : 0;
+    raf = visible && (still < 3 || controls.autoRotate) ? requestAnimationFrame(frame) : 0;
     if (!raf) last = 0;
+    if (!root.classList.contains('is-ready')) root.classList.add('is-ready');
   }
-  function wake() { still = 0; if (!raf) raf = requestAnimationFrame(frame); }
+  function wake() { still = 0; if (!raf && visible) raf = requestAnimationFrame(frame); }
   controls.addEventListener('change', wake);
-  controls.addEventListener('start', wake);
+  controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeT); wake(); });
+  controls.addEventListener('end', () => { if (auto) resumeT = setTimeout(() => { controls.autoRotate = true; wake(); }, 5000); });
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; last = 0; } }, { threshold: 0 }).observe(root);
 
   setColor(ui.color || 'graphite');
   setLight(ui.light || 'day');
   ui.onColor = setColor; ui.onLight = setLight;
-  new ResizeObserver(resize).observe(root);
+  const ro = new ResizeObserver(resize); ro.observe(root);
   resize();
+  return { dispose() { visible = false; cancelAnimationFrame(raf); ro.disconnect(); clearTimeout(resumeT); controls.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); } };
 }
 
 function profile(THREE, W, H) {

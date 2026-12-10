@@ -43,7 +43,7 @@ ul { list-style: none; }
 .bd__h span { color: var(--grey); }
 .bd__poster { left: 504px; top: 262px; width: 475px; height: 432px; object-fit: cover; transition: opacity .4s; }
 .bd.is-3d .bd__poster { opacity: 0; }
-.bd__hint { left: 34px; top: 427px; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.15; color: var(--grey); }
+.bd__hint { left: 34px; top: 427px; display: flex; align-items: center; gap: 20px; font-size: 13px; line-height: 1.15; color: var(--grey); }
 .bd__hint { transition: opacity .4s; }
 .bd.is-drag .bd__hint { opacity: 0; }
 /* пальчик — как в прелоадере: белый кружок, палец ходит вправо-влево */
@@ -118,6 +118,80 @@ ul { list-style: none; }
 .mode button[aria-pressed="true"] { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .mode i { font-style: normal; }
 
+/* 11.12: плашка «Видео партнёра» +6 %; кружок пальчика дальше от подписи (зазор 20 px: палец ходит на 8 px и не прилипает к тексту) */
+/* ═════════════ 0 · Прелоадер — как в версии 5, но в стиле блока «Покрутите доску»: та же 3D-доска с автоповоротом,
+   подсказка с пальчиком слева по центру, точки цветов без кольца (выбранный — тёмной подписью). Пока 3D грузится — кадр той же доски */
+.pl { display: none; }
+.pl-on .pl { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr auto; padding: max(20px, min(2.78vw, 56px)); background: var(--milk); color: var(--ink); clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76, 0, .24, 1); user-select: none; -webkit-user-select: none; }
+.pl-on, .pl-on body { overflow: hidden; }
+.pl.is-out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.pl.is-gone { display: none !important; }
+.pl__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.pl__logo { width: clamp(104px, 9.2vw, 184px); height: auto; filter: brightness(0); opacity: .93; }
+.pl__about { text-align: right; font-size: clamp(10px, .76vw, 16px); font-weight: 500; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; color: var(--grey); }
+.pl__stage { position: relative; margin: 0 calc(-1 * max(20px, min(2.78vw, 56px))); min-height: 0; }
+.pl__3d { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; cursor: grab; touch-action: none; }
+.pl__3d:active { cursor: grabbing; }
+.pl__3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.pl__3d.is-ready { opacity: 1; }
+.pl__poster { position: absolute; left: 50%; top: 50%; height: 77%; width: auto; max-width: 90%; object-fit: contain; translate: -50% -50%; pointer-events: none; transition: opacity .6s; }
+/* кадр уходит, только когда 3D уже проявилось поверх него — без бледного «полупрозрачного» момента */
+.pl:has(.pl__3d.is-ready) .pl__poster { opacity: 0; transition-delay: .6s; }
+.pl__hint { position: absolute; left: max(20px, min(2.36vw, 48px)); top: 50%; translate: 0 -50%; z-index: 2; display: flex; align-items: center; gap: 20px; margin: 0; font-size: 13px; line-height: 1.15; color: var(--grey); pointer-events: none; transition: opacity .4s; }
+.pl__hint i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--white); box-shadow: 0 7px 17px rgba(0,0,0,.09); animation: tap 2.4s ease-in-out infinite; }
+.pl__hint img { width: 11px; height: 13px; }
+.pl.is-drag .pl__hint { opacity: 0; }
+.pl__bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.pl__num { font-size: clamp(64px, 11.67vw, 220px); line-height: .8; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.pl__num small { margin-left: .12em; font-size: .28em; letter-spacing: 0; vertical-align: top; color: var(--grey); }
+.pl__colors { display: flex; gap: 8px; }
+.pl__colors button { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 84px; font-size: 13px; line-height: 1.15; color: var(--grey); transition: color .2s; }
+.pl__colors img { width: 48px; height: 48px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(18,18,18,.06); transition: transform .25s var(--ease); }
+.pl__colors button:hover img { transform: scale(1.06); }
+.pl__colors button.is-on { color: var(--ink); }
+.pl__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(18,18,18,.08); }
+.pl__bar i { display: block; width: calc(var(--p, 0) * 1%); height: 100%; background: var(--ink); }
+@media (max-width: 899px) {
+  .pl__bot { flex-direction: column-reverse; align-items: stretch; gap: 24px; }
+  .pl__colors { justify-content: space-between; }
+  .pl__colors button { width: auto; flex: 1; }
+  .pl__hint { top: auto; bottom: 8px; left: 50%; translate: -50% 0; }
+  .pl__poster { height: auto; width: 78%; }
+}
+
+/* интро — как в версии 5 (09–10.12): фото и вырезка проявляются из лёгкой дымки, без зума; буквы GRÜNDECK сходятся к центру из размытия;
+   шапка опускается, меню капсулами по очереди, линейка прочерчивается слева направо, строки заголовка проявляются, у фактов сначала линии, потом текст снизу.
+   Один раз при загрузке, только opacity / translate / clip-path и короткое размытие */
+.hero__word .ch { display: inline-block; }
+.hero__h1 .l { display: inline-block; }
+.intro .hero__ph, .intro .hero__cut img, .intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
+.intro .hero__h1 .l, .intro .hero__cta, .intro .hero__list li > *, .intro .mode { opacity: 0; }
+.intro .hero__list, .intro .hero__list li { border-color: transparent; }
+@keyframes i-photo { from { opacity: 0; filter: blur(14px) brightness(1.08); } 60% { opacity: 1; } to { opacity: 1; filter: none; } }
+@keyframes i-track { from { opacity: 0; translate: calc(var(--d, 0) * .16em) 0; filter: blur(12px); } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes i-down { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes i-wipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes i-line { from { opacity: 0; translate: 0 .5em; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes i-rule { from { border-color: transparent; } to { border-color: rgba(255,255,255,.35); } }
+@keyframes i-up { from { opacity: 0; translate: 0 .9em; } to { opacity: 1; translate: 0 0; } }
+@keyframes i-fade { from { opacity: 0; } to { opacity: 1; } }
+.intro-go .hero__ph, .intro-go .hero__cut img { animation: i-photo 1.8s cubic-bezier(.25, .6, .2, 1) both; }
+.intro-go .hero__word .ch { animation: i-track 1.9s cubic-bezier(.16, .8, .2, 1) .35s both; }
+.intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) .9s both; }
+.intro-go .menu .pill { animation: i-down .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.95s + var(--k, 0) * 60ms); }
+.menu .pill:nth-child(2) { --k: 1; } .menu .pill:nth-child(3) { --k: 2; } .menu .pill:nth-child(4) { --k: 3; } .menu .pill:nth-child(5) { --k: 4; } .menu .pill:nth-child(6) { --k: 5; }
+.intro-go .hero__meta { animation: i-wipe 1.4s cubic-bezier(.65, 0, .2, 1) 1s both; }
+.intro-go .hero__h1 .l { animation: i-line 1.1s cubic-bezier(.2, .7, .2, 1) 1.15s both; }
+.intro-go .hero__h1 .l:nth-of-type(2) { animation-delay: 1.27s; }
+.intro-go .hero__h1 .l:nth-of-type(3) { animation-delay: 1.39s; }
+.intro-go .hero__cta { animation: i-line 1s cubic-bezier(.2, .7, .2, 1) 1.55s both; }
+.intro-go .hero__list, .intro-go .hero__list li { animation: i-rule .45s ease 1.2s both; }
+.intro-go .hero__list li > * { animation: i-up .7s cubic-bezier(.2, .75, .2, 1) both; animation-delay: calc(1.4s + var(--r, 0) * 80ms + var(--c, 0) * 40ms); }
+.hero__list li + li { --r: 1; } .hero__list li > :nth-child(2) { --c: 1; } .hero__list li > :nth-child(3) { --c: 2; }
+.intro-go .mode { animation: i-fade .8s ease 2.1s both; }
+/* на телефоне — без размытия фото: дешевле для слабых Android */
+@media (max-width: 899px) { .intro-go .hero__ph, .intro-go .hero__cut img { animation-name: i-fade; animation-duration: 1.2s; } }
+
 /* ═════════════ 2 · Ролики: 3D-кольцо из версии 5 ═════════════ */
 .rl { --u: min(.06944vw, .1111vh); --u: min(.06944vw, .1111svh); position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: max(24px, calc(44 * var(--u))); padding: max(48px, calc(72 * var(--u))) 0; overflow: hidden; background: var(--ink); color: var(--white); contain: layout paint; }
@@ -137,11 +211,11 @@ ul { list-style: none; }
 .rc { position: absolute; inset: 0; pointer-events: auto; border-radius: 10px; overflow: hidden; background: #1e1e1d; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .rc > img, .rc > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 /* плашка партнёра — только при наведении на ролик (на телефоне — на переднем) */
-.who { position: absolute; left: 50%; bottom: 12px; z-index: 2; translate: -50% 6px; display: flex; align-items: center; gap: 9px; padding: 7.5px 15px 7.5px 7.5px; border-radius: 2px; background: rgba(18,18,18,.62); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.24);
-  white-space: nowrap; text-align: left; font-size: 12.5px; font-weight: 500; line-height: 1.2; opacity: 0; transition: opacity .25s, translate .25s var(--ease), background-color .2s; pointer-events: none; }
-.who img { width: 32px; height: 32px; border-radius: 50%; }
-.who small { display: block; font-size: 9.4px; font-weight: 300; color: rgba(255,255,255,.62); }
-.who svg { width: 17px; height: 17px; opacity: .7; }
+.who { position: absolute; left: 50%; bottom: 12px; z-index: 2; translate: -50% 6px; display: flex; align-items: center; gap: 9.5px; padding: 8px 16px 8px 8px; border-radius: 2px; background: rgba(18,18,18,.62); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.24);
+  white-space: nowrap; text-align: left; font-size: 13.25px; font-weight: 500; line-height: 1.2; opacity: 0; transition: opacity .25s, translate .25s var(--ease), background-color .2s; pointer-events: none; }
+.who img { width: 34px; height: 34px; border-radius: 50%; }
+.who small { display: block; font-size: 10px; font-weight: 300; color: rgba(255,255,255,.62); }
+.who svg { width: 18px; height: 18px; opacity: .7; }
 .who:hover { background: rgba(18,18,18,.85); }
 .rc.is-hover .who, .ring.is-touch .rc.is-front .who { opacity: 1; translate: -50% 0; pointer-events: auto; cursor: pointer; }
 .rl__nav { display: flex; gap: 23.75px; }

@@ -3,6 +3,52 @@
   'use strict';
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
+  // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
+  var pl = document.querySelector('.pl');
+  if (pl && root.classList.contains('pl-on')) (function () {
+    var num = pl.querySelector('.pl__num span'), bar = pl.querySelector('.pl__bar'), st = pl.querySelector('.pl__3d');
+    var btns = pl.querySelectorAll('.pl__colors button'), KEYS = ['graphite', 'ash', 'walnut', 'chocolate'];
+    var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    var loaded = 0, total = 4, t0 = performance.now(), manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day' }, board3d = null;
+    var ok = function () { loaded++; };
+    ['../assets/hero-house.jpg', webp ? '../assets/house-cutout.webp' : '../assets/house-cutout.png'].forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
+    var ok3 = function () { ok(); ok3 = function () {}; };
+    import('./board.js?v=4').then(function (m) { return m.initBoard(st, ui); }).then(function (b) { board3d = b; pl.classList.add('has-3d'); ok3(); }).catch(function () { ok3(); });
+    var setColor = function (k) {
+      if (k === ui.color) return; ui.color = k;
+      btns.forEach(function (b) { b.classList.toggle('is-on', b.dataset.k === k); });
+      if (ui.onColor) ui.onColor(k);
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { manual = true; lastTouch = performance.now(); setColor(b.dataset.k); }); });
+    st.addEventListener('pointerdown', function () { pressed = true; lastTouch = performance.now(); pl.classList.add('is-drag'); });
+    var up = function () { if (!pressed) return; pressed = false; lastTouch = performance.now(); pl.classList.remove('is-drag'); };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    var holding = function (now) { return pressed || now - lastTouch < 1600; };
+    function finish() {
+      if (finish.ran) return;
+      var now = performance.now();
+      if (holding(now) && now - t0 < 12000) { setTimeout(finish, 400); return; }
+      finish.ran = true;
+      pl.classList.add('is-out');
+      root.classList.remove('pl-on');
+      document.dispatchEvent(new CustomEvent('pl:done'));
+      setTimeout(function () { pl.classList.add('is-gone'); if (board3d) board3d.dispose(); }, 1050);
+    }
+    function tick(now) {
+      var el = Math.max(0, now - t0), p = Math.min(1, el / 3400), v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
+      if (v >= 100 && loaded < total && el < 5500) v = 99;
+      num.textContent = String(v); bar.style.setProperty('--p', v);
+      if (!manual) setColor(KEYS[Math.floor(el / 1300) % 4]);
+      if (v >= 100 && !done) { done = true; setTimeout(finish, 320); }
+      if (!finish.ran) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    setTimeout(finish, 7000);   // страховка: вкладка в фоне, кадры не идут
+  })();
 
   // ── 1 · Первый экран: «фото / видео». Кадры «видео» грузятся только при первом переключении
   var hero = document.querySelector('.hero');
@@ -15,6 +61,13 @@
     };
     modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
     if (/[?&]v=video\b/.test(location.search)) setMode('video');
+    // интро стартует, когда фото первого экрана готово к показу
+    var go = function () { requestAnimationFrame(function () { document.documentElement.classList.add('intro-go'); }); };
+    var ph = hero.querySelector('.hero__ph');
+    if (root.classList.contains('intro')) {
+      if (root.classList.contains('pl-on')) document.addEventListener('pl:done', function () { setTimeout(go, 150); }, { once: true });
+      else (ph.decode ? ph.decode() : Promise.resolve()).then(go, go);
+    }
   }
 
   // ── 2 · Ролики: 3D-кольцо из версии 5 (15 карточек = 5 роликов × 3), плывёт с ровной скоростью.

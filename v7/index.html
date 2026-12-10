@@ -10,7 +10,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=8">
+<link rel="stylesheet" href="v7.css?v=10">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -23,10 +23,41 @@
     }
     fit(); addEventListener('resize', fit);
   })();
+  // прелоадер с 3D-доской, как в версии 5 (выключить — ?pl=0); интро первого экрана стартует после него, без прелоадера — когда фото готово (v7.js)
+  (function (d) {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, pl = !still && !/[?&]pl=0\b/.test(location.search);
+    if (pl) d.classList.add('pl-on');
+    if (!still) { d.classList.add('intro'); setTimeout(function () { d.classList.add('intro-go'); }, pl ? 13000 : 2500); }
+  })(document.documentElement);
 </script>
+<link rel="modulepreload" href="../assets/vendor/three/build/three.module.min.js">
+<link rel="modulepreload" href="board.js?v=4">
+<link rel="modulepreload" href="../assets/vendor/three/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
+<link rel="preload" href="../assets/3d/grain.jpg" as="image">
+<link rel="preload" href="img/board-graphite.png" as="image">
 <script type="importmap">{ "imports": { "three": "../assets/vendor/three/build/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
 </head>
 <body>
+<!-- прелоадер: та же 3D-доска, что в блоке «Покрутите доску» (подсказка с пальчиком слева, точки цветов), счётчик загрузки -->
+<div class="pl" aria-hidden="true">
+  <div class="pl__top"><img class="pl__logo" src="../assets/logo.png" alt="" width="1832" height="510"><span class="pl__about">Надёжный поставщик<br>террасной доски</span></div>
+  <div class="pl__stage">
+    <img class="pl__poster" src="img/board-graphite.png" alt="" width="660" height="600">
+    <div class="pl__3d"></div>
+    <p class="pl__hint"><i><img src="../assets/finger.svg" alt="" width="9" height="11"></i>Потяните, чтобы<br>повернуть</p>
+  </div>
+  <div class="pl__bot">
+    <div class="pl__num"><span>0</span><small>%</small></div>
+    <div class="pl__colors">
+      <button type="button" data-k="walnut"><img src="img/sw-walnut.png" alt="" width="48" height="48">Орех</button>
+      <button type="button" data-k="chocolate"><img src="img/sw-chocolate.png" alt="" width="48" height="48">Шоколад</button>
+      <button type="button" data-k="graphite" class="is-on"><img src="img/sw-graphite.png" alt="" width="48" height="48">Графит</button>
+      <button type="button" data-k="ash"><img src="img/sw-ash.png" alt="" width="48" height="48">Пепел</button>
+    </div>
+  </div>
+  <div class="pl__bar"><i></i></div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-5 5 5-5-5-5" fill="none" stroke="currentColor" stroke-width=".94"/></symbol>
@@ -40,7 +71,7 @@
 <section class="hero" data-mode="photo" aria-label="Первый экран">
   <div class="hero__media" aria-hidden="true">
     <img class="hero__ph" src="../assets/hero-house.jpg" alt="" width="1280" height="960" fetchpriority="high" decoding="async">
-    <div class="hero__word">GRÜNDECK</div>
+    <div class="hero__word"><span class="ch" style="--d:-3.5">G</span><span class="ch" style="--d:-2.5">R</span><span class="ch" style="--d:-1.5">Ü</span><span class="ch" style="--d:-0.5">N</span><span class="ch" style="--d:0.5">D</span><span class="ch" style="--d:1.5">E</span><span class="ch" style="--d:2.5">C</span><span class="ch" style="--d:3.5">K</span></div>
     <picture class="hero__cut"><source srcset="../assets/house-cutout.webp" type="image/webp"><img src="../assets/house-cutout.png" alt="" width="1280" height="960" decoding="async"></picture>
   </div>
   <div class="hero__reel" aria-hidden="true"><img data-src="../assets/video-poster-378.jpg" alt="" width="2293" height="1285"><img data-src="../assets/hero-stairs-v3.jpg" alt="" width="1920" height="1085"></div>
@@ -66,7 +97,7 @@
     <div class="hero__meta"><span>ДПК</span><span>ВТОРОЕ ПОКОЛЕНИЕ</span><span>СКЛАД В КАЗАНИ</span></div>
     <div class="hero__bottom">
       <div class="hero__row">
-        <h1 class="hero__h1">ТЕРРАСНАЯ ДОСКА<br>ВТОРОГО ПОКОЛЕНИЯ<br><span class="hero__in"><small>ДЛЯ</small>ВАШЕГО БИЗНЕСА</span></h1>
+        <h1 class="hero__h1" aria-label="Террасная доска второго поколения для вашего бизнеса"><span class="l">ТЕРРАСНАЯ ДОСКА</span><br><span class="l">ВТОРОГО ПОКОЛЕНИЯ</span><br><span class="l hero__in"><small>ДЛЯ</small>ВАШЕГО БИЗНЕСА</span></h1>
         <a class="btn btn--light hero__cta" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a>
       </div>
       <ul class="hero__list">
@@ -126,6 +157,6 @@
   </div>
 </section>
 
-<script src="v7.js?v=2" defer></script>
+<script src="v7.js?v=4" defer></script>
 </body>
 </html>
