@@ -542,7 +542,8 @@
       samples: ['Образцы', 'Получить образцы', 'Покажем цвета и фактуры доски вживую — до закупки.'],
       dealer: ['Дилерам', 'Стать дилером', 'Расскажем условия и цены для вашего города.'],
       other: ['Другой бизнес', 'Подберём условия', 'Расскажите, чем занимаетесь, — подберём условия под вашу задачу.'],
-      delivery: ['Доставка', 'Посчитать доставку', 'Подберём транспорт и срок под ваш город и объём.']
+      delivery: ['Доставка', 'Посчитать доставку', 'Подберём транспорт и срок под ваш город и объём.'],
+      docs: ['Документы', 'Запросить документы', 'Пришлём сертификаты, технический лист и руководство по монтажу.']
     };
     var f = fm.querySelector('form'), thx = fm.querySelector('.fm__thx'), chip = fm.querySelector('[data-fm-chip]');
     // 11.12: ответ Булата после отправки — по офферу, с повышением ценности (без выдуманных цифр: склад в Казани, −30 % — из сайта)
@@ -552,7 +553,8 @@
       samples: 'Соберём образцы всех цветов&nbsp;— Орех, Шоколад, Графит, Пепел&nbsp;— и&nbsp;согласуем доставку. Вживую видно фактуру и&nbsp;торец: так проще показать доску клиенту.',
       dealer: 'Расскажем дилерские условия для&nbsp;вашего города: цену до&nbsp;−30% к&nbsp;рыночной, доставку и&nbsp;как передаём вам заявки покупателей из&nbsp;региона.',
       other: 'Разберём вашу задачу и&nbsp;предложим формат: закупка, образцы, совместные объекты. Подберём то, что выгодно именно вам.',
-      delivery: 'Подберём транспорт и&nbsp;срок под&nbsp;ваш город и&nbsp;объём и&nbsp;посчитаем доставку со&nbsp;склада в&nbsp;Казани.'
+      delivery: 'Подберём транспорт и&nbsp;срок под&nbsp;ваш город и&nbsp;объём и&nbsp;посчитаем доставку со&nbsp;склада в&nbsp;Казани.',
+      docs: 'Соберём документы, которые нужны вам или&nbsp;вашему клиенту: сертификаты, технический лист, руководство по&nbsp;монтажу. Пришлём одним письмом.'
     };
     var set = function (key) {
       var o = O[key] || O.calc;
@@ -649,7 +651,7 @@ document.querySelectorAll('[data-try]').forEach(function (i) { if (new RegExp('[
 
 // 11.12: партнёры по городам. Казань — реальный «Терраса №1» (контакты как в карточке роликов). Москва — ДЕМО (ХХ) для варианта «несколько партнёров».
 window.GD_PARTNERS = {
-  'Казань': [{ n: 'Терраса №1', d: 'Партнёр · монтаж террас · Казань', ava: 'img/ava-card.png', main: true, vids: [2, 1, 3],
+  'Казань': [{ n: 'Терраса №1', d: 'Партнёр · монтаж террас&nbsp;·&nbsp;Казань', ava: 'img/ava-card.png', main: true, vids: [2, 1, 3],
     rows: [['Telegram', '@terrasa_nomer1', 'https://t.me/terrasa_nomer1'], ['Телефон', '+7 917 394‑44‑56', 'tel:+79173944456']], btn: ['Все ролики партнёра', 'https://t.me/terrasa_nomer1'] }],
   'Москва': [
     { n: 'Партнёр ХХ', d: 'Монтаж террас · Москва', main: true, vids: [0, 4, 2], rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] },
@@ -663,7 +665,8 @@ window.GD_PARTNERS = {
   var PLAY = '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg>', ARR = '<svg><use href="#arr"/></svg>';
   var card = function (p, k, open) {
     var ava = p.ava ? '<img class="pc2__ava" src="' + p.ava + '" alt="">' : '<span class="pc2__ava">ХХ</span>';
-    var vids = p.vids ? '<div class="pc2__vids">' + p.vids.map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="Ролик партнёра"><img src="' + src[v].dataset.p + '" alt="" loading="lazy"><i>' + PLAY + '</i></button>'; }).join('') + '</div>' : '';
+    var vs = (p.vids || []).filter(function (v) { return src[v]; });   // 12.12: на страницах без кольца роликов — без превью
+    var vids = vs.length ? '<div class="pc2__vids">' + vs.map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="Ролик партнёра"><img src="' + src[v].dataset.p + '" alt="" loading="lazy"><i>' + PLAY + '</i></button>'; }).join('') + '</div>' : '';
     var rows = '<div class="pc2__rows">' + p.rows.map(function (r) { return '<a href="' + r[2] + '"' + (/^http/.test(r[2]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + r[0] + '</span><b>' + r[1] + OUT + '</b></a>'; }).join('') + '</div>';
     return '<article class="pc2' + (open ? ' is-open' : '') + '" data-k="' + k + '"><div class="pc2__top">' + ava + '<div><b>' + p.n + '</b><small>' + p.d + '</small></div>' + (p.main ? '<span class="pc2__tag">Основной</span>' : '<span></span>') + '</div>' +
       '<div class="pc2__more"><div>' + vids + rows + '<a class="btn btn--dark" href="' + p.btn[1] + '"' + (/^http/.test(p.btn[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + p.btn[0] + ARR + '</a></div></div></article>';

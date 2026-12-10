@@ -1029,3 +1029,59 @@ body.pg { background: var(--milk); }
   html.snap .ft { scroll-snap-align: end; }
   html.snap.ov-lock { scroll-snap-type: none; }
 }
+
+/* ═════ 12.12 · Каталог, Дилерам, Документы, Контакты, 404 — только сборки из готовых компонентов и токенов ═════ */
+.csl__fs { display: flex; flex-wrap: wrap; gap: max(8px, calc(8 * var(--u))) max(24px, calc(32 * var(--u))); margin-bottom: calc(24 * var(--u)); }
+.csl__fs .csl__f { margin: 0; }
+.cc__none { display: grid; place-items: center; height: 100%; font-style: normal; font-size: max(13px, calc(14 * var(--u))); color: var(--grey); }
+.csl__grid > .csl__cta { grid-column: span var(--s, 12); margin-top: 0; }
+.csl__grid > .dc { grid-column: span var(--s, 4); }
+.dc .cv2__tags { margin-top: auto; padding-top: max(20px, calc(24 * var(--u))); }
+.doc { min-height: max(300px, calc(360 * var(--u))); }
+/* вкладки карточки товара: тот же сегмент, что фильтры */
+.cv2__tabs { margin-top: calc(24 * var(--u)); flex-wrap: wrap; }
+.cv2__panel { margin-top: calc(24 * var(--u)); }
+.cv2__panel p { margin-top: 0; } .cv2__panel p + p { margin-top: 12px; }
+.cv2__panel .ptab { padding: 0; }
+.cv2__more { margin-top: calc(72 * var(--u)); }
+.cv2__more .h2r { margin-bottom: calc(32 * var(--u)); }
+.cv2__more + .csl__cta { margin-top: calc(16 * var(--u)); }
+/* вопросы: строки как у таблицы свойств, раскрываются */
+.faq__grid { display: grid; grid-template-columns: 5fr 7fr; gap: calc(40 * var(--u)); align-items: start; }
+.faq__l { display: grid; gap: calc(32 * var(--u)); justify-items: start; }
+.faq__list { border-radius: max(12px, calc(12 * var(--u))); background: var(--white); padding: 0 calc(40 * var(--u)); }
+.cv2__panel .faq__list { padding: 0; background: none; }
+.faq__i { border-top: 1px solid var(--line-l); }
+.faq__i:first-child { border-top: 0; }
+.faq__i summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: max(18px, calc(22 * var(--u))) 0; font-size: max(16px, calc(18 * var(--u))); font-weight: 500; letter-spacing: -.01em; cursor: pointer; list-style: none; }
+.faq__i summary::-webkit-details-marker { display: none; }
+.faq__i summary .pk__go { flex: none; transition: rotate .35s var(--ease), background-color .2s, color .2s; rotate: 90deg; }
+.faq__i[open] summary .pk__go { rotate: -90deg; }
+.faq__i summary:hover .pk__go { background: var(--ink); color: var(--white); box-shadow: none; }
+.faq__i p { max-width: 40em; padding-bottom: max(20px, calc(24 * var(--u))); font-size: max(15px, calc(16 * var(--u))); line-height: 1.55; color: #4a4a49; text-wrap: pretty; }
+.faq__i a { text-decoration: underline; text-underline-offset: 2px; }
+.faq .csl__cta { margin-top: calc(16 * var(--u)); }
+.ct__tel { font-size: max(32px, calc(52 * var(--u))); letter-spacing: -.03em; }
+.ct__soc { margin-top: auto; } .ct__soc .msg { width: max(52px, calc(56 * var(--u))); }
+.e404 { min-height: calc(100svh - 120px); display: grid; }
+.e404__card { min-height: max(420px, calc(640 * var(--u))); margin: 0; }
+.e404__card .h2r { margin-top: calc(14 * var(--u)); color: var(--white); font-size: max(40px, calc(96 * var(--u))); }
+.e404__card .h2r span { color: rgba(255,255,255,.6); }
+@media (max-width: 899px) {
+  .csl__fs .csl__f { flex-wrap: nowrap; overflow-x: auto; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none; }
+  .csl__grid > .csl__cta, .csl__grid > .dc { grid-column: auto; }
+  .faq__grid { grid-template-columns: 1fr; } .faq__list { padding: 0 20px; }
+}
+/* неразрывный кусок первой строки заголовка не серый (на главной «ЗАЙМИТЕ СВОЙ ГОРОД» тоже красился серым) */
+.h2r span.nw { color: inherit; padding-left: 0; }
+/* синяя карточка внутри сетки (каталог): текст сверху, кнопка снизу */
+.csl__cta--col { flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.cv2__about > * { min-width: 0; }
+@media (max-width: 899px) { .cv2__about { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .cv2__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .cv2__tabs button { flex: none; } }
+@media (max-width: 899px) {
+  .fm__soc .msg { display: grid; }   /* на телефоне иконки мессенджеров скрыты в шапке — здесь (контакты, «Заявка принята», вопросы) нужны */
+  .csl__fs { flex-direction: column; flex-wrap: nowrap; }
+  .csl__fs .csl__f { flex-wrap: nowrap; }
+}
+@media (max-width: 899px) { .csl__f { display: flex; } .csl__f button { flex: none; padding: 0 16px; } }
