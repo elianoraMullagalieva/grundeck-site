@@ -122,9 +122,13 @@ ul { list-style: none; }
 /* ═════════════ 0 · Прелоадер — как в версии 5, но в стиле блока «Покрутите доску»: та же 3D-доска с автоповоротом,
    подсказка с пальчиком слева по центру, точки цветов без кольца (выбранный — тёмной подписью). Пока 3D грузится — кадр той же доски */
 .pl { display: none; }
-.pl-on .pl { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr auto; padding: max(20px, min(2.78vw, 56px)); background: var(--milk); color: var(--ink); clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76, 0, .24, 1); user-select: none; -webkit-user-select: none; }
-.pl-on, .pl-on body { overflow: hidden; }
-.pl.is-out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.pl-on .pl { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr auto; padding: max(20px, min(2.78vw, 56px)); background: var(--milk); color: var(--ink); transition: transform 1.5s cubic-bezier(.6, 0, .2, 1) .3s; user-select: none; -webkit-user-select: none; }
+.pl-on:not(.pl-leaving), .pl-on:not(.pl-leaving) body { overflow: hidden; }   /* 11.12: пока шторка уезжает, класс pl-on остаётся — иначе прелоадер пропадал мгновенно (тот самый резкий синий кадр) */
+/* 11.12: уход мягче — сначала гаснет содержимое, потом шторка уезжает вверх с размытым нижним краем, фото первого экрана проявляется уже под ней */
+.pl::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 32vh; background: linear-gradient(var(--milk), rgba(245,245,244,.6) 45%, rgba(245,245,244,0)); pointer-events: none; }
+.pl > * { transition: opacity .5s ease, translate .7s var(--ease); }
+.pl.is-out { transform: translateY(calc(-100% - 32vh)); pointer-events: none; }
+.pl.is-out > * { opacity: 0; translate: 0 -20px; }
 .pl.is-gone { display: none !important; }
 .pl__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .pl__logo { width: clamp(104px, 9.2vw, 184px); height: auto; filter: brightness(0); opacity: .93; }
@@ -168,7 +172,7 @@ ul { list-style: none; }
 .intro .hero__ph, .intro .hero__cut img, .intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
 .intro .hero__h1 .l, .intro .hero__cta, .intro .hero__list li > *, .intro .mode { opacity: 0; }
 .intro .hero__list, .intro .hero__list li { border-color: transparent; }
-@keyframes i-photo { from { opacity: 0; filter: blur(14px) brightness(1.08); } 60% { opacity: 1; } to { opacity: 1; filter: none; } }
+@keyframes i-photo { from { opacity: 0; filter: blur(16px) brightness(1.1); } 55% { opacity: 1; } to { opacity: 1; filter: none; } }
 @keyframes i-track { from { opacity: 0; translate: calc(var(--d, 0) * .16em) 0; filter: blur(12px); } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; filter: none; } }
 @keyframes i-down { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
 @keyframes i-wipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
@@ -176,7 +180,7 @@ ul { list-style: none; }
 @keyframes i-rule { from { border-color: transparent; } to { border-color: rgba(255,255,255,.35); } }
 @keyframes i-up { from { opacity: 0; translate: 0 .9em; } to { opacity: 1; translate: 0 0; } }
 @keyframes i-fade { from { opacity: 0; } to { opacity: 1; } }
-.intro-go .hero__ph, .intro-go .hero__cut img { animation: i-photo 1.8s cubic-bezier(.25, .6, .2, 1) both; }
+.intro-go .hero__ph, .intro-go .hero__cut img { animation: i-photo 2.4s cubic-bezier(.3, .5, .2, 1) both; }
 .intro-go .hero__word .ch { animation: i-track 1.9s cubic-bezier(.16, .8, .2, 1) .35s both; }
 .intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) .9s both; }
 .intro-go .menu .pill { animation: i-down .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.95s + var(--k, 0) * 60ms); }

@@ -34,9 +34,9 @@
       if (holding(now) && now - t0 < 12000) { setTimeout(finish, 400); return; }
       finish.ran = true;
       pl.classList.add('is-out');
-      root.classList.remove('pl-on');
+      root.classList.add('pl-leaving');
       document.dispatchEvent(new CustomEvent('pl:done'));
-      setTimeout(function () { pl.classList.add('is-gone'); if (board3d) board3d.dispose(); }, 1050);
+      setTimeout(function () { pl.classList.add('is-gone'); root.classList.remove('pl-on', 'pl-leaving'); if (board3d) board3d.dispose(); }, 1900);
     }
     function tick(now) {
       var el = Math.max(0, now - t0), p = Math.min(1, el / 3400), v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
@@ -68,7 +68,7 @@
     var go = function () { requestAnimationFrame(function () { document.documentElement.classList.add('intro-go'); }); };
     var ph = hero.querySelector('.hero__ph');
     if (root.classList.contains('intro')) {
-      if (root.classList.contains('pl-on')) document.addEventListener('pl:done', function () { setTimeout(go, 150); }, { once: true });
+      if (root.classList.contains('pl-on')) document.addEventListener('pl:done', function () { setTimeout(go, 700); }, { once: true });   // шторка открывает синий экран, фото проявляется уже под ней
       else (ph.decode ? ph.decode() : Promise.resolve()).then(go, go);
     }
   }
