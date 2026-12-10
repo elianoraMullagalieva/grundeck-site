@@ -4,7 +4,7 @@
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=13';   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=14';   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
   // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
@@ -45,7 +45,7 @@
       var el = Math.max(0, now - t0), p = Math.min(1, el / 3400), v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
       if (v >= 100 && loaded < total && el < 5500) v = 99;
       num.textContent = String(v); bar.style.setProperty('--p', v);
-      if (!manual) setColor(KEYS[Math.floor(el / 1300) % 4]);
+      if (!manual && !holding(now)) setColor(KEYS[Math.floor(el / 1300) % 4]);   // 11.12: пока доску держат, цвет сам не меняется — иначе она дёргалась в руке
       if (v >= 100 && !done) { done = true; setTimeout(finish, 320); }
       if (!finish.ran) requestAnimationFrame(tick);
     }

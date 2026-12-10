@@ -163,7 +163,12 @@ export async function initBoard(root, ui) {
       idleT += dt;
       if (auto && idleT > 1.5) { const a = Math.min(1, (idleT - 1.5) / 2); roll.rotation.z += dt * 0.42 * a; qa.setFromAxisAngle(axY.set(0, 1, 0), dt * 0.12 * a); holder.quaternion.premultiply(qa); }   // сама: переворот вокруг длинной оси + лёгкий разворот
     }
-    if (spin > 0.0005) { const s = spin * (1 - Math.pow(0.05, dt)); holder.rotation.y += s; spin -= s; }
+    if (spin > 0.0005) {   // доворот при смене цвета
+      const s = spin * (1 - Math.pow(0.05, dt)); spin -= s;
+      // 11.12: в прелоадере доска повёрнута как угодно — крутим кватернионом вокруг вертикали экрана (через углы Эйлера она дёргалась); пока её держат — не крутим вовсе
+      if (tumble) { if (!drag) { qa.setFromAxisAngle(axY.set(0, 1, 0), s); holder.quaternion.premultiply(qa); } else spin = 0; }
+      else holder.rotation.y += s;
+    }
     const moved = controls.update(dt);
     if (!tumble) {   // 11.12: размер доски на экране почти постоянный при любом повороте — камера отъезжает ровно настолько, чтобы доска не вылезла за свою зону, и не ближе исходного
       cam.updateMatrixWorld(); holder.updateMatrixWorld();
