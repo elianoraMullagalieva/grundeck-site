@@ -101,7 +101,7 @@ export async function initBoard(root, ui) {
   if (tumble) cam.position.y += LIFT;
   const auto = ui.auto !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.08, minPolarAngle: 0.08, maxPolarAngle: Math.PI - 0.1,   /* 11.12: и в блоке доску можно перевернуть почти вверх ногами — снизу тень-плоскость не видна */ rotateSpeed: 0.7, autoRotate: auto, autoRotateSpeed: 0.7 });
-  let resumeT = 0, visible = true, D0 = 0;
+  let resumeT = 0, visible = true, D0 = 0, M0 = 1; const pv = new THREE.Vector3();
   // 11.12 ночь: прелоадер — свободное вращение в любую сторону (как шар-трекбол): тянешь — доска крутится вокруг осей экрана, с инерцией;
   // отпустил — через 1,5 с снова сама медленно переворачивается. OrbitControls тут не крутит: у него «полюса» и доска упиралась
   const vel = new THREE.Vector2(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), axX = new THREE.Vector3(), axY = new THREE.Vector3(), LONG = new THREE.Vector3(0, 0, 1);
@@ -165,10 +165,17 @@ export async function initBoard(root, ui) {
     }
     if (spin > 0.0005) { const s = spin * (1 - Math.pow(0.05, dt)); holder.rotation.y += s; spin -= s; }
     const moved = controls.update(dt);
-    if (!tumble) {   // 11.12: чем сильнее доску наклонили (вид сверху или снизу), тем дальше камера — доска целиком в кадре
-      const c = Math.abs(Math.cos(controls.getPolarAngle())), f = 1 + 0.85 * Math.max(0, c - 0.42) / 0.58;
-      const d = cam.position.distanceTo(controls.target), want = (D0 || (D0 = d)) * f;
-      if (Math.abs(want - d) > 1e-4) cam.position.sub(controls.target).setLength(d + (want - d) * (1 - Math.pow(0.002, dt))).add(controls.target);
+    if (!tumble) {   // 11.12: размер доски на экране почти постоянный при любом повороте — камера отъезжает ровно настолько, чтобы доска не вылезла за свою зону, и не ближе исходного
+      cam.updateMatrixWorld(); holder.updateMatrixWorld();
+      let ex = 0, ey = 0;
+      for (let i = 0; i < 8; i++) {
+        pv.set(i & 1 ? W / 2 : -W / 2, i & 2 ? H / 2 : -H / 2, i & 4 ? L / 2 : -L / 2).applyMatrix4(board.matrixWorld).project(cam);
+        ex = Math.max(ex, Math.abs(pv.x)); ey = Math.max(ey, Math.abs(pv.y));
+      }
+      const m = Math.max(ex / 0.62, ey / 0.46), d = cam.position.distanceTo(controls.target);
+      if (!D0) { D0 = d; M0 = Math.max(m, 1e-3); }
+      const want = Math.min(D0 * 1.6, Math.max(D0, d * m / M0));
+      if (Math.abs(want - d) > 1e-4) cam.position.sub(controls.target).setLength(d + (want - d) * (1 - Math.pow(0.01, dt))).add(controls.target);
     }
     renderer.render(scene, cam);
     still = (lit || moved || spin > 0.0005) ? 0 : still + 1;
