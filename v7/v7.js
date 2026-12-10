@@ -411,6 +411,7 @@
     var MIN = 50000, MAX = 500000, N = 24, region = 'kzn', shown = 0, raf = 0;
     var q = function (s) { return calc.querySelector(s); };
     var vol = q('[data-calc-vol]'), out = q('[data-calc-out]'), earn = q('[data-calc-earn]'), ship = q('[data-calc-ship]'), hint = q('[data-calc-hint]'), bar = q('[data-calc-bar]'), mark = q('[data-calc-mark]'), meters = q('[data-calc-m]'), box = vol.closest('.rng');
+    if (/[?&]clc=b\b/.test(location.search)) calc.classList.add('is-b');   // 11.12: вариант Б — пилюли над суммой
     var buy = q('[data-calc-buy]'), sell = q('[data-calc-sell]'), earn2 = q('[data-calc-earn2]'), ship2 = q('[data-calc-ship2]'), m2 = q('[data-calc-m2]');   // 11.12: расшифровка на небе
     var ppm = parseFloat(calc.dataset.ppm) || 0;
     var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
@@ -429,8 +430,8 @@
       out.textContent = fmt(v) + ' ₽';
       meters.textContent = '≈ ' + (ppm ? fmt(v / ppm) : 'ХХ') + ' пог. м доски';
       tween(Math.round(v * 0.3 / 0.7 / 100) * 100);
-      if (buy) { buy.textContent = fmt(v) + ' ₽'; sell.textContent = '≈ ' + fmt(Math.round(v / 0.7 / 100) * 100) + ' ₽'; earn2.textContent = '≈ ' + fmt(Math.round(v * 0.3 / 0.7 / 100) * 100) + ' ₽'; m2.textContent = meters.textContent; }
-      if (ship2) ship2.textContent = !r.th ? 'Доставку рассчитаем под ваш город' : v >= r.th ? 'Доставка бесплатно · ' + r.days : 'До бесплатной доставки ' + fmt(r.th - v) + ' ₽';
+      if (buy) { buy.textContent = fmt(v) + ' ₽'; sell.textContent = '≈ ' + fmt(Math.round(v / 0.7 / 100) * 100) + ' ₽'; earn2.textContent = '≈ ' + fmt(Math.round(v * 0.3 / 0.7 / 100) * 100) + ' ₽'; m2.textContent = meters.textContent.replace(/\s*доски$/, ''); }
+      if (ship2) ship2.textContent = !r.th ? 'Доставка — рассчитаем' : v >= r.th ? 'Доставка ' + r.days + ' · 0 ₽' : 'Доставка ' + r.days + ' · платно';
       if (!r.th) { mark.hidden = true; sq.forEach(function (i) { i.classList.remove('is-on'); }); ship.textContent = 'Рассчитаем индивидуально'; hint.textContent = 'Подберём транспорт и срок под ваш город'; return; }
       mark.hidden = false;
       box.style.setProperty('--mark', ((r.th - MIN) / (MAX - MIN)) * 100 + '%');
