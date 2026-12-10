@@ -4,7 +4,7 @@
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=8';   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=9';   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
   // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
@@ -13,7 +13,7 @@
     var num = pl.querySelector('.pl__num span'), bar = pl.querySelector('.pl__bar'), st = pl.querySelector('.pl__3d');
     var btns = pl.querySelectorAll('.pl__colors button'), KEYS = ['graphite', 'ash', 'walnut', 'chocolate'];
     var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
-    var loaded = 0, total = 4, t0 = performance.now(), manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day', watch: false }, board3d = null;
+    var loaded = 0, total = 4, t0 = performance.now(), manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day', watch: false, tumble: true }, board3d = null;
     var ok = function () { loaded++; };
     ['../assets/hero-house.jpg', webp ? '../assets/house-cutout.webp' : '../assets/house-cutout.png'].forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
@@ -62,6 +62,7 @@
     var modeBtns = hero.querySelectorAll('.mode button');
     var setMode = function (m) {
       if (m === 'video' && /[?&]reel=old\b/.test(location.search)) hero.querySelectorAll('.hero__reel img[data-old]').forEach(function (im) { im.dataset.src = im.dataset.old; im.removeAttribute('data-old'); });
+      if (m === 'video' && /[?&]reel=v3\b/.test(location.search)) hero.querySelectorAll('.hero__reel img[data-v3]').forEach(function (im) { im.dataset.src = im.dataset.v3; im.removeAttribute('data-v3'); });   // 11.12: прежний кадр из исходника — ?reel=v3
       if (m === 'video') hero.querySelectorAll('.hero__reel img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
       hero.setAttribute('data-mode', m);
       modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });

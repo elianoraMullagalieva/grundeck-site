@@ -77,14 +77,16 @@ ul { list-style: none; }
   font-size: min(calc((100vw - 2 * var(--pad) - 36 * var(--u)) / 4.98), calc(332 * var(--u))); font-weight: 600; line-height: 1; letter-spacing: -.06em; }
 .hero__shade { background: linear-gradient(180deg, rgba(77,102,140,.15) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.6) 100%); pointer-events: none; }
 /* «видео»: пока ролика нет — два кадра плавно сменяют друг друга (только opacity и transform), слово скрыто */
-.hero__reel { visibility: hidden; opacity: 0; transition: opacity .6s, visibility 0s .6s; }
+.hero__reel { visibility: hidden; opacity: 0; transition: opacity 1.6s ease, visibility 0s 1.6s; }
 .hero__reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero[data-mode="video"] .hero__reel { visibility: visible; opacity: 1; transition: opacity .6s; }
-.hero[data-mode="video"] .hero__media { visibility: hidden; }
-.hero[data-mode="video"] .hero__reel img:nth-child(1) { animation: reel-zoom 16s ease-in-out infinite alternate; }
-.hero[data-mode="video"] .hero__reel img:nth-child(2) { opacity: 0; animation: reel-swap 16s ease-in-out infinite; }
-@keyframes reel-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
-@keyframes reel-swap { 0%, 42% { opacity: 0; transform: scale(1.05); } 50%, 92% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+.hero[data-mode="video"] .hero__reel { visibility: visible; opacity: 1; transition: opacity 1.6s ease; }
+.hero[data-mode="video"] .hero__media { visibility: hidden; transition: visibility 0s 1.6s; }   /* фото прячется, только когда кадры уже проявились — без синей вспышки */
+.hero[data-mode="video"] .hero__reel img:nth-child(1) { animation: reel-zoom 28s linear infinite alternate; }
+.hero[data-mode="video"] .hero__reel img:nth-child(2) { opacity: 0; animation: reel-swap 28s linear infinite; }
+/* 11.12 ночь: смена кадров медленная — каждый стоит ~10 с и 4 с перетекает в следующий; приближение едва заметное, без рывков */
+@keyframes reel-zoom { from { transform: scale(1.04); } to { transform: scale(1); } }
+@keyframes reel-swap { 0%, 36% { opacity: 0; transform: scale(1.04); } 50%, 86% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+.hero[data-mode="video"] .hero__reel img:nth-child(2) { animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
 
 .hero__ui { position: absolute; inset: 0; display: flex; flex-direction: column; padding: max(14px, calc(30 * var(--u))) var(--pad) 0; }
 .hd { position: relative; display: flex; align-items: center; justify-content: space-between; }
@@ -173,7 +175,8 @@ ul { list-style: none; }
 .intro .hero__media, .intro .hero__word .ch, .intro .hd__logo, .intro .hd__r, .intro .menu .pill, .intro .hero__meta,
 .intro .hero__h1 .l, .intro .hero__cta, .intro .hero__list li > *, .intro .mode { opacity: 0; }
 .intro .hero__list, .intro .hero__list li { border-color: transparent; }
-@keyframes i-photo { from { opacity: 0; filter: blur(16px) brightness(1.1); } 55% { opacity: 1; } to { opacity: 1; filter: none; } }
+/* 11.12 ночь: без размытия и вспышки — кадр медленно проявляется и чуть-чуть оседает, как в кино */
+@keyframes i-photo { from { opacity: 0; transform: scale(1.035); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 /* буквы выезжают снизу из-за линии кустов (низ слова = линия кустов на фото), из лёгкого размытия в чёткость */
 @keyframes i-rise { from { opacity: 0; translate: 0 105%; filter: blur(10px); } 35% { opacity: 1; } to { opacity: 1; translate: 0 0; filter: none; } }
 @keyframes i-down { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
@@ -183,7 +186,7 @@ ul { list-style: none; }
 @keyframes i-up { from { opacity: 0; translate: 0 .9em; } to { opacity: 1; translate: 0 0; } }
 @keyframes i-fade { from { opacity: 0; } to { opacity: 1; } }
 /* 11.12: фото, слово и вырезка дома проявляются ОДНИМ слоем — дом всегда перекрывает слово, слово никогда не оказывается поверх дома */
-.intro-go .hero__media { animation: i-photo 2.2s cubic-bezier(.3, .5, .2, 1) both; }
+.intro-go .hero__media { animation: i-photo 4.5s cubic-bezier(.25, .1, .25, 1) both; }
 .intro-go .hero__word .ch { animation: i-rise 1.5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.75s + var(--i, 0) * 70ms); }
 .hero__word .ch:nth-child(2) { --i: 1; } .hero__word .ch:nth-child(3) { --i: 2; } .hero__word .ch:nth-child(4) { --i: 3; } .hero__word .ch:nth-child(5) { --i: 4; } .hero__word .ch:nth-child(6) { --i: 5; } .hero__word .ch:nth-child(7) { --i: 6; } .hero__word .ch:nth-child(8) { --i: 7; }
 .intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) .9s both; }
@@ -199,7 +202,7 @@ ul { list-style: none; }
 .hero__list li + li { --r: 1; } .hero__list li > :nth-child(2) { --c: 1; } .hero__list li > :nth-child(3) { --c: 2; }
 .intro-go .mode { animation: i-fade .8s ease 2.1s both; }
 /* на телефоне — без размытия фото: дешевле для слабых Android */
-@media (max-width: 899px) { .intro-go .hero__media { animation-name: i-fade; animation-duration: 1.2s; } }
+@media (max-width: 899px) { .intro-go .hero__media { animation-duration: 3s; } }
 
 /* ═════════════ 2 · Ролики: 3D-кольцо из версии 5 ═════════════ */
 .rl { --u: min(.06944vw, .1111vh); --u: min(.06944vw, .1111svh); position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;

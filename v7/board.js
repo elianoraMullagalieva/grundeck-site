@@ -4,16 +4,17 @@
 // 11.12 вечер: профиль и текстура сняты с фотосессии доски (Пепел, IMG_3782): 22 × 142 мм, 4 прямоугольные камеры,
 // U-образный паз под кляммер с двух сторон, скруглённый верхний край, низ и паз — карамельный слой, торец — светлая крошка.
 // Волокно — выпрямленный кусок верха с того же снимка (img/grain-photo.jpg, 142 × 190 мм, бесшовно по длине). Прежняя модель — board-v1.js (?board=old)
-// 11.12 вечер: оттенки сняты с фотосессии (медиана верха по 5 снимкам каждого цвета, пересчёт в цвет материала по Пеплу).
-// under — нижний слой и паз (у Пепла карамельный, у остальных — в тон).
+// 11.12 ночь: доска двусторонняя (видео «3Д ДОСКИ» от клиента): Пепел ↔ Орех — одна доска, Шоколад ↔ Графит — другая.
+// Лицевая сторона — выбранный цвет, обратная — парный, тоже с текстурой. Граница цветов — посередине паза.
+// base — тон под тиснением (подогнан рендером к верху доски на снимках фотосессии), film — срез плёнки, g — сила рисунка (по контрасту на снимках)
 const COLORS = {
-  walnut:    { base: '#846a55', film: '#b09684', under: '#a3876d' },
-  chocolate: { base: '#6c544b', film: '#937a70', under: '#6b5148' },
-  graphite:  { base: '#5f585a', film: '#857e82', under: '#5d5759' },
-  ash:       { base: '#877d77', film: '#c4bab2', under: '#9a7558' },   // по снимку IMG_3782: верх #c3b4aa, низ #a8764f (в тени)
+  walnut:    { base: '#8e796c', film: '#b09684', pair: 'ash',       g: 0.7 },
+  chocolate: { base: '#745f5a', film: '#937a70', pair: 'graphite',  g: 1.6 },
+  graphite:  { base: '#6a696e', film: '#857e82', pair: 'chocolate', g: 1.7 },
+  ash:       { base: '#938e8e', film: '#c4bab2', pair: 'walnut',    g: 0.4 },
 };
-// ядро ДПК одно на все цвета: бежево-коричневое, с частичками древесной муки
-const CORE = { core: '#8a7664', dark: '#62503f', light: '#b7a48f' };
+// ядро ДПК одно на все цвета: серовато-коричневое, с частичками древесной муки и следами пилы на срезе
+const CORE = { core: '#857a6e', dark: '#5f554b', light: '#b3a796' };
 const LIGHTS = {
   day:     { sun: [4.5, 7, 3],    sc: '#fff6ec', si: 1.8,  hs: '#ffffff', hg: '#d9d4cc', hi: 0.85, env: 0.95, sh: 0.13 },   // 11.12: мягче, как студийный свет фотосессии
   evening: { sun: [-6, 2.0, 2.5], sc: '#ffad66', si: 2.6,  hs: '#ffd6ad', hg: '#7d6b5a', hi: 0.25, env: 0.22, sh: 0.3 },
@@ -58,9 +59,9 @@ export async function initBoard(root, ui) {
 
   const W = 142, H = 22, L = 420;
   // 11.12 ночь: два слоя, как у настоящей доски — ядро ДПК с древесной крошкой и плёнка 0,7 мм по контуру (сверху цвет доски, снизу — орех)
-  const FILM = 0.7, lay = layers(THREE, W, H, FILM);
+  const FILM = 0.7, SPLIT = -0.5, lay = layers(THREE, W, H, FILM);
   const ext = (sh) => new THREE.ExtrudeGeometry(sh, { depth: L, bevelEnabled: false, curveSegments: 10 });   // торец срезан ровно
-  const filmGeo = split(THREE, ext(lay.film), (m, cx, cy) => m === 0 ? (cy > 2.2 ? 4 : 5) : (cy > 2.25 ? 1 : 2));
+  const filmGeo = split(THREE, ext(lay.film), (m, cx, cy) => m === 0 ? (cy > SPLIT ? 4 : 5) : (cy > SPLIT ? 1 : 2));
   const coreGeo = split(THREE, ext(lay.core), (m) => m === 0 ? 0 : 3);
   filmGeo.translate(0, 0, -L / 2); coreGeo.translate(0, 0, -L / 2);
 
@@ -71,7 +72,7 @@ export async function initBoard(root, ui) {
   function textures(key) {
     if (cache[key]) return cache[key];
     const c = COLORS[key];
-    const map = new THREE.CanvasTexture(tint(grain, c));
+    const map = new THREE.CanvasTexture(tint(grain, c, c.g));
     map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(1 / W, 1 / TILE); map.offset.set(0.5, 0); map.anisotropy = aniso;
     const cap = cache.core || (cache.core = new THREE.CanvasTexture(speckle(CORE)));
     cap.colorSpace = THREE.SRGBColorSpace; cap.wrapS = cap.wrapT = THREE.RepeatWrapping; cap.repeat.set(1 / 30, 1 / 30);
@@ -79,7 +80,7 @@ export async function initBoard(root, ui) {
   }
   const sideMat = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, bumpScale: 0.8 });
   const capMat = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0 });
-  const baseMat = new THREE.MeshStandardMaterial({ color: '#b07f58', roughness: 0.8, metalness: 0 });   // нижний слой и паз — карамельный, как на снимке
+  const baseMat = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, bumpScale: 0.8 });   // обратная сторона — парный цвет, тоже с рисунком
   const holeMat = new THREE.MeshStandardMaterial({ color: '#2a1d18', roughness: 1, metalness: 0 });     // внутри камер темно
   const filmTopMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 });   // срез плёнки сверху
   const filmBotMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 });   // срез плёнки снизу
@@ -87,14 +88,17 @@ export async function initBoard(root, ui) {
   const board = new THREE.Group();
   for (const g of [filmGeo, coreGeo]) { const m = new THREE.Mesh(g, mats); m.castShadow = true; m.receiveShadow = true; board.add(m); }
   board.scale.setScalar(0.01);
-  board.position.y = H * 0.01 / 2 + 0.002;
-  const holder = new THREE.Group(); holder.add(board); holder.rotation.y = 0.40;
+  // 11.12 ночь: roll — поворот вокруг длинной оси доски. В прелоадере (ui.tumble) доска поднята над тенью и переворачивается целиком — видно обе лицевые стороны
+  const tumble = !!ui.tumble, LIFT = tumble ? 0.95 : H * 0.01 / 2 + 0.002;
+  const roll = new THREE.Group(); roll.add(board); roll.position.y = LIFT;
+  const holder = new THREE.Group(); holder.add(roll); holder.rotation.y = 0.40;
   scene.add(holder);
 
   const controls = new OrbitControls(cam, renderer.domElement);
-  controls.target.set(0, 0.02, 0);
+  controls.target.set(0, tumble ? LIFT : 0.02, 0);
+  if (tumble) cam.position.y += LIFT;
   const auto = ui.auto !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.08, minPolarAngle: 0.98, maxPolarAngle: 1.3, rotateSpeed: 0.7, autoRotate: auto, autoRotateSpeed: 0.7 });
+  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: 0.08, minPolarAngle: tumble ? 0.08 : 0.98, maxPolarAngle: tumble ? Math.PI - 0.08 : 1.3, rotateSpeed: 0.7, autoRotate: auto, autoRotateSpeed: 0.7 });
   let resumeT = 0, visible = true;
 
   let target = LIGHTS.day, spin = 0, raf = 0, last = 0, still = 0;
@@ -105,7 +109,9 @@ export async function initBoard(root, ui) {
     const t = textures(key);
     sideMat.map = t.map; sideMat.bumpMap = bump; sideMat.needsUpdate = true;
     capMat.map = t.cap; capMat.needsUpdate = true;
-    baseMat.color.set(COLORS[key].under); filmTopMat.color.set(COLORS[key].film); filmBotMat.color.set(COLORS[key].under);
+    const pk = COLORS[key].pair, tp = textures(pk);
+    baseMat.map = tp.map; baseMat.bumpMap = bump; baseMat.needsUpdate = true;
+    filmTopMat.color.set(COLORS[key].film); filmBotMat.color.set(COLORS[pk].film);
     spin += 0.55; wake();
   }
   function setLight(key) { target = LIGHTS[key] || LIGHTS.day; wake(); }
@@ -129,6 +135,7 @@ export async function initBoard(root, ui) {
     sun.position.copy(cur.sun); sun.color.copy(cur.sc); sun.intensity = cur.si;
     hemi.color.copy(cur.hs); hemi.groundColor.copy(cur.hg); hemi.intensity = cur.hi;
     scene.environmentIntensity = cur.env; ground.material.opacity = cur.sh;
+    if (tumble && controls.autoRotate) roll.rotation.z += dt * 0.42;   // медленный переворот: лицо → обратная сторона → лицо
     if (spin > 0.0005) { const s = spin * (1 - Math.pow(0.05, dt)); holder.rotation.y += s; spin -= s; }
     const moved = controls.update(dt);
     renderer.render(scene, cam);
@@ -157,8 +164,9 @@ export async function initBoard(root, ui) {
 }
 
 function profile(THREE, W, H) {
-  // мм, центр сечения в нуле. Верхний край скруглён R3, нижний R1; нижняя губа паза на 1 мм короче верхней
-  const hw = W / 2, hh = H / 2, rt = 3, rb = 1, lip = 1, sT = 2.2, sB = -4, sD = 6.5, sr = (sT - sB) / 2, sc = (sT + sB) / 2;
+  // мм, центр сечения в нуле. Сняты с торца в видео клиента (кадр 0:47, ≈10 px/мм): обе стороны лицевые — края R3 и R2,5;
+  // паз 6,6 мм по высоте, центр на 0,5 мм ниже середины, глубина 7 мм; нижняя губа на 1 мм короче верхней
+  const hw = W / 2, hh = H / 2, rt = 3, rb = 2.5, lip = 1, sT = 2.8, sB = -3.8, sD = 7, sr = (sT - sB) / 2, sc = (sT + sB) / 2;
   const s = new THREE.Shape();
   s.moveTo(-hw + lip + rb, -hh); s.lineTo(hw - lip - rb, -hh); s.quadraticCurveTo(hw - lip, -hh, hw - lip, -hh + rb);
   s.lineTo(hw - lip, sB); s.lineTo(hw - sD + sr, sB); s.absarc(hw - sD + sr, sc, sr, -Math.PI / 2, Math.PI / 2, true); s.lineTo(hw, sT);
@@ -166,8 +174,8 @@ function profile(THREE, W, H) {
   s.lineTo(-hw + rt, hh); s.absarc(-hw + rt, hh - rt, rt, Math.PI / 2, Math.PI, false);
   s.lineTo(-hw, sT); s.lineTo(-hw + sD - sr, sT); s.absarc(-hw + sD - sr, sc, sr, Math.PI / 2, -Math.PI / 2, true); s.lineTo(-hw + lip, sB);
   s.lineTo(-hw + lip, -hh + rb); s.quadraticCurveTo(-hw + lip, -hh, -hw + lip + rb, -hh);
-  // 4 камеры 25 × 12 мм, рёбра 4,5 мм, углы R2,5
-  const n = 4, cw = 25, rib = 4.5, ch = 12, rr = 2.5, x0 = -(n * cw + (n - 1) * rib) / 2, y = -ch / 2;
+  // 4 камеры 26 × 11 мм, рёбра 5 мм, углы R2
+  const n = 4, cw = 26, rib = 5, ch = 11, rr = 2, x0 = -(n * cw + (n - 1) * rib) / 2, y = -ch / 2;
   for (let i = 0; i < n; i++) {
     const x = x0 + i * (cw + rib), p = new THREE.Path();
     p.moveTo(x + rr, y); p.lineTo(x + cw - rr, y); p.quadraticCurveTo(x + cw, y, x + cw, y + rr);
@@ -221,13 +229,14 @@ function layers(THREE, W, H, t) {
 
 
 // Цвет доски: заливка тоном + настоящее тиснение поверх (overlay)
-function tint(img, c) {
+function tint(img, c, g = 0.9) {
   const cv = document.createElement('canvas');
   cv.width = img.width; cv.height = img.height;
-  const g = cv.getContext('2d');
-  g.fillStyle = c.base; g.fillRect(0, 0, cv.width, cv.height);
-  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.7; g.drawImage(img, 0, 0);   // волокно мягче, как на снимке
-  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  const x = cv.getContext('2d');
+  x.fillStyle = c.base; x.fillRect(0, 0, cv.width, cv.height);
+  x.globalCompositeOperation = 'overlay';
+  for (let k = g; k > 0.001; k -= 1) { x.globalAlpha = Math.min(1, k); x.drawImage(img, 0, 0); }   // g > 1 — рисунок контрастнее (Шоколад, Графит)
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
   return cv;
 }
 
@@ -242,5 +251,9 @@ function speckle(c) {
   let s = 99;
   const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 4200; i++) { g.globalAlpha = 0.3 + r() * 0.4; g.fillStyle = r() > 0.5 ? c.dark : c.light; g.fillRect(r() * n, r() * n, 0.5 + r() * 1.2, 0.5 + r() * 0.9); }   // мелкая крошка, как на торце снимка
+  // следы пилы — тонкие косые царапины, как на срезе в видео
+  g.lineWidth = 0.6;
+  for (let i = 0; i < 90; i++) { const x0 = r() * n, y0 = r() * n, l = 20 + r() * 60, a = -0.55 + r() * 0.25; g.globalAlpha = 0.08 + r() * 0.12; g.strokeStyle = c.light; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + Math.cos(a) * l, y0 + Math.sin(a) * l); g.stroke(); }
+  g.globalAlpha = 1;
   return cv;
 }

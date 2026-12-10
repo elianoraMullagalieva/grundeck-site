@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=19">
+<link rel="stylesheet" href="v7.css?v=20">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -33,10 +33,10 @@
   })(document.documentElement);
 </script>
 <link rel="modulepreload" href="../assets/vendor/three/build/three.module.min.js">
-<link rel="modulepreload" href="board.js?v=8">
+<link rel="modulepreload" href="board.js?v=9">
 <link rel="modulepreload" href="../assets/vendor/three/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
-<link rel="preload" href="../assets/3d/grain.jpg" as="image">
+<link rel="preload" href="img/grain-photo.jpg" as="image" crossorigin>
 <link rel="preload" href="img/board-graphite.webp" as="image">
 </head>
 <body>
@@ -76,7 +76,7 @@
     <picture class="hero__cut"><source srcset="../assets/house-cutout.webp" type="image/webp"><img src="../assets/house-cutout.png" alt="" width="1280" height="960" decoding="async"></picture>
   </div>
   <!-- 11.12: «видео» — кадр с правильным направлением доски (фото 2), цвет как у прежнего кадра. Прежний кадр video-poster-378.jpg — архив, ?reel=old -->
-  <div class="hero__reel" aria-hidden="true"><img data-src="img/hero-terrace-v3.jpg" data-old="../assets/video-poster-378.jpg" alt="" width="2560" height="1426"><img data-src="../assets/hero-stairs-v3.jpg" alt="" width="1920" height="1085"></div>
+  <div class="hero__reel" aria-hidden="true"><img data-src="img/hero-terrace-v4.jpg" data-old="../assets/video-poster-378.jpg" data-v3="img/hero-terrace-v3.jpg" alt="" width="2560" height="1440"><img data-src="../assets/hero-stairs-v3.jpg" alt="" width="1920" height="1085"></div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__ui">
     <header class="hd">
@@ -96,7 +96,7 @@
         <a class="hd__dealer" href="../?ver=4#dealers">Стать дилером</a>
       </div>
     </header>
-    <div class="hero__meta"><span>ДПК</span><span>ВТОРОЕ ПОКОЛЕНИЕ</span><span>СКЛАД В КАЗАНИ</span></div>
+    <div class="hero__meta"><span>ДПК</span><span></span><span>СКЛАД В КАЗАНИ</span></div>
     <div class="hero__bottom">
       <div class="hero__row">
         <h1 class="hero__h1" aria-label="Террасная доска второго поколения для вашего бизнеса"><span class="l">ТЕРРАСНАЯ ДОСКА</span><br><span class="l">ВТОРОГО ПОКОЛЕНИЯ</span><br><span class="l hero__in"><small>ДЛЯ</small>ВАШЕГО БИЗНЕСА</span></h1>
@@ -210,6 +210,6 @@
     <a class="btn btn--light clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </article>
 </section>
-<script src="v7.js?v=12" defer></script>
+<script src="v7.js?v=13" defer></script>
 </body>
 </html>
