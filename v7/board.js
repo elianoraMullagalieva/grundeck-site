@@ -91,8 +91,9 @@ export async function initBoard(root, ui) {
   board.scale.setScalar(0.01);
   // 11.12 ночь: roll — поворот вокруг длинной оси доски. В прелоадере (ui.tumble) доска поднята над тенью и переворачивается целиком — видно обе лицевые стороны
   const tumble = !!ui.tumble, LIFT = tumble ? 0.95 : H * 0.01 / 2 + 0.002;
-  const roll = new THREE.Group(); roll.add(board); roll.position.y = LIFT;
+  const roll = new THREE.Group(); roll.add(board);
   const holder = new THREE.Group(); holder.add(roll); holder.rotation.y = 0.40;
+  if (tumble) holder.position.y = LIFT; else roll.position.y = LIFT;   // в прелоадере центр вращения — центр доски: крутится на месте, никуда не уезжает
   scene.add(holder);
 
   const controls = new OrbitControls(cam, renderer.domElement);
@@ -135,12 +136,12 @@ export async function initBoard(root, ui) {
 
   function resize() {
     const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(maxDpr, Math.sqrt(2.4e6 / (w * h))));   // 11.12: большой холст (прелоадер на весь экран) — не больше ~2,4 Мп, иначе кадры тяжёлые
+    renderer.setPixelRatio(Math.min(maxDpr, Math.sqrt((tumble ? 1.6e6 : 2.4e6) / (w * h))));   // прелоадер на весь экран — холст полегче, чтобы не лагало   // 11.12: большой холст (прелоадер на весь экран) — не больше ~2,4 Мп, иначе кадры тяжёлые
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.fov = w >= 600 ? 24 : 27; cam.updateProjectionMatrix();
     if (tumble) {   // доска целиком в кадре при любом повороте: сфера вокруг неё вписана в меньший угол обзора с запасом под логотип и цифры
       const R = Math.hypot(L / 2, W / 2, H / 2) * 0.01, vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect);
-      const d = R / Math.sin(Math.min(vf, hf)) * (w >= 600 ? 1.42 : 1.2);
+      const d = R / Math.sin(Math.min(vf, hf)) * (w >= 600 ? 1.0 : 1.12);
       cam.position.sub(controls.target).setLength(d).add(controls.target);
     }
     wake();

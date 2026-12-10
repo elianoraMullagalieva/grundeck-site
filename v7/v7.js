@@ -4,7 +4,7 @@
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=10';   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : './board.js?v=11';   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
   // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
