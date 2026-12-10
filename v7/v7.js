@@ -496,11 +496,21 @@
       delivery: ['Доставка', 'Посчитать доставку', 'Подберём транспорт и срок под ваш город и объём.']
     };
     var f = fm.querySelector('form'), thx = fm.querySelector('.fm__thx'), chip = fm.querySelector('[data-fm-chip]');
+    // 11.12: ответ Булата после отправки — по офферу, с повышением ценности (без выдуманных цифр: склад в Казани, −30 % — из сайта)
+    var bm = fm.querySelector('[data-fm-bm]'), bmTxt = fm.querySelector('[data-fm-msg]');
+    var M = {
+      calc: 'Посчитаем закупку под ваш объём: цену, доставку со&nbsp;склада в&nbsp;Казани и&nbsp;ваш заработок. Пришлём расчёт с&nbsp;вариантами цветов&nbsp;— останется выбрать.',
+      samples: 'Соберём образцы всех цветов&nbsp;— Орех, Шоколад, Графит, Пепел&nbsp;— и&nbsp;согласуем доставку. Вживую видно фактуру и&nbsp;торец: так проще показать доску клиенту.',
+      dealer: 'Расскажем дилерские условия для&nbsp;вашего города: цену до&nbsp;−30% к&nbsp;рыночной, доставку и&nbsp;как передаём вам заявки покупателей из&nbsp;региона.',
+      other: 'Разберём вашу задачу и&nbsp;предложим формат: закупка, образцы, совместные объекты. Подберём то, что выгодно именно вам.',
+      delivery: 'Подберём транспорт и&nbsp;срок под&nbsp;ваш город и&nbsp;объём и&nbsp;посчитаем доставку со&nbsp;склада в&nbsp;Казани.'
+    };
     var set = function (key) {
       var o = O[key] || O.calc;
       fm.querySelector('[data-fm-kick]').textContent = o[0]; fm.querySelector('[data-fm-h]').textContent = o[1]; fm.querySelector('[data-fm-p]').textContent = o[2];
       var c = document.querySelector('[data-calc]'), r = c && c.querySelector('[data-calc-region] .is-on'), vo = c && c.querySelector('[data-calc-out]');
       chip.hidden = !(key === 'calc' && r && vo); if (!chip.hidden) chip.textContent = r.textContent.replace(/\s+/g, ' ') + ' · ' + vo.textContent;
+      bm.hidden = true; fm.classList.remove('is-thx');
       f.hidden = false; thx.hidden = true; f.dataset.offer = key;
     };
     document.addEventListener('click', function (e) {
@@ -529,6 +539,12 @@
       bad.forEach(function (i) { i.closest('.fm__l, .fm__ok').classList.add('is-err'); });
       if (bad.length) { if (bad[0].focus) bad[0].focus(); return; }
       // ОТПРАВКА НЕ ПОДКЛЮЧЕНА: сюда — бот/почта клиента (данные: имя, телефон, город, кто вы, оффер f.dataset.offer)
+      var nm = f.elements.name.value.trim().split(/\s+/)[0], key = f.dataset.offer || 'calc';
+      fm.querySelector('[data-fm-kick]').textContent = 'Заявка принята';
+      fm.querySelector('[data-fm-h]').textContent = nm ? 'Спасибо, ' + nm + '!' : 'Спасибо!';
+      fm.querySelector('[data-fm-p]').textContent = 'Наша команда свяжется с вами в рабочее время.';
+      chip.hidden = true; bmTxt.innerHTML = (M[key] || M.calc) + '<br><br>А пока посмотрите, как доска выглядит на&nbsp;реальных объектах: собрали для&nbsp;вас несколько кейсов.';
+      bm.hidden = false; fm.classList.add('is-thx');
       f.hidden = true; thx.hidden = false; f.reset();
     });
   }

@@ -845,3 +845,50 @@ html.ov-lock { overflow: hidden; }
 .ft__nav a { white-space: nowrap; }
 @media (min-width: 900px) and (max-width: 1279px) { .ft__top { flex-wrap: wrap; } .ft__nav { order: 3; width: 100%; } }
 @media (max-width: 899px) { .ov.lb.is-on { background: rgba(12,12,12,.96); } }
+
+/* ═════ 11.12 · «Заявка принята»: слева сообщение Булата на небе, справа превью кейсов ═════ */
+.fm__bm { position: absolute; left: 32px; right: 32px; bottom: 32px; animation: thx 1s .25s var(--ease) both; }
+.fm__bm[hidden] { display: none; }
+.fm__bm .bm { max-width: none; }
+.fm__bm .bm figcaption { flex: 1; }
+.fm.is-thx .fm__r { justify-content: flex-start; padding: 56px 40px 36px; }
+.fm__thx { gap: 0; width: 100%; }
+.fm__thx-h { display: grid; gap: 10px; margin-bottom: 20px; }
+.fm__k { font-size: 13px; color: var(--grey); }
+.fm__thx .fm__thx-h h3 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); }
+.cv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.cv__i { position: relative; display: grid; gap: 0; padding: 6px; border-radius: var(--r-out); background: var(--white); transition: box-shadow .35s var(--ease); animation: thx .9s var(--ease) both; }
+.cv__i:nth-child(2) { animation-delay: .08s; } .cv__i:nth-child(3) { animation-delay: .16s; } .cv__i:nth-child(4) { animation-delay: .24s; }
+.cv__ph { aspect-ratio: 16 / 10; border-radius: var(--r-in); overflow: hidden; background: #e9e9e7; }
+.cv__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.cv__b { display: grid; gap: 3px; padding: 10px 40px 6px 6px; }
+.cv__b b { font-size: 14px; font-weight: 500; line-height: 1.25; }
+.cv__b small { font-size: 12px; color: var(--grey); }
+.cv__go { position: absolute; right: 12px; bottom: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-l); color: var(--grey); transition: background-color .3s, color .3s, box-shadow .3s; }
+.cv__go svg { width: 13px; height: 13px; transition: translate .35s var(--ease); }
+.cv__i:hover { box-shadow: 0 8px 24px rgba(18,18,18,.07); }
+.cv__i:hover .cv__ph img { transform: scale(1.05); }
+.cv__i:hover .cv__go { background: var(--ink); color: var(--white); box-shadow: none; }
+.cv__i:hover .cv__go svg { translate: 1px -1px; }
+.fm.is-thx .fm__thx-row { margin-top: 20px; gap: 18px; }
+.fm.is-thx .fm__thx-row .btn { width: 260px; }
+@media (max-width: 899px) {
+  .fm.is-thx .fm__sky { min-height: 520px; }
+  .fm__bm { left: 16px; right: 16px; bottom: 16px; }
+  .fm.is-thx .fm__r { padding: 28px 16px 40px; }
+  .cv { gap: 8px; } .cv__b { padding: 8px 6px 4px 4px; } .cv__go { display: none; }
+  .fm.is-thx .fm__thx-row .btn { width: auto; }
+}
+/* реплика внутри .fm__sky: гасим правила подписи и фото неба */
+.fm__sky .fm__bm .bm__ava { position: static; inset: auto; width: 40px; height: 40px; object-position: 50% 50%; }
+.fm__sky .fm__bm figcaption { position: relative; inset: auto; left: auto; right: auto; top: auto; display: block; padding: 14px 18px 15px; color: var(--ink); background: var(--white); }
+.fm__sky .fm__bm p { max-width: none; color: var(--ink); text-wrap: pretty; }
+.fm__sky .fm__bm .bm__name span { color: var(--grey); }
+.fm__sky .fm__bm .bm__txt { font-size: 14.5px; line-height: 1.45; }
+@media (min-width: 900px) and (max-height: 780px) {
+  .fm.is-thx .fm__r { padding-top: 44px; padding-bottom: 28px; }
+  .fm__thx-h { margin-bottom: 14px; }
+  .cv__ph { aspect-ratio: 16 / 8; }
+  .cv__b { padding-top: 8px; }
+  .fm.is-thx .fm__thx-row { margin-top: 14px; }
+}
