@@ -397,7 +397,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .t-m { display: none; }
 .tm p, .pk p, .lead { text-wrap: balance; }   /* 11.12: строки примерно одной длины, без дыр */
 .bm__ok { display: inline-block; white-space: nowrap; width: 17px; height: 10px; margin-left: 8px; color: var(--grey); vertical-align: baseline; }
-.ptn__row { --gap: calc(16 * var(--u)); display: flex; gap: var(--gap); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.ptn__row { display: flex; gap: var(--gap); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
 .ptn__row::-webkit-scrollbar { display: none; }
 .ptn__row.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .ptn__row.is-drag .pk { pointer-events: none; }
@@ -532,8 +532,18 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .avs { display: inline-flex; vertical-align: .02em; margin-right: .22em; }
 .avs i { width: .78em; height: .78em; border-radius: 50%; background: #d9d6d1; box-shadow: 0 0 0 .07em var(--milk); }
 .avs i + i { margin-left: -.24em; } .avs i:nth-child(2) { background: #c7c3bc; } .avs i:nth-child(3) { background: #b3aea6; }
-.ptn .h2r span { padding-left: .6em; }
+.ptn .h2r span { padding-left: 0; }   /* 11.12: кружки — ровно по левой линии сетки, как первая карточка */
 .blk__head--row .bm { flex: 0 1 460px; }
+/* 11.12: сетка блока = колонки карточек (3,5 на экран). Сообщение Булата — от левого края третьей карточки до правого поля */
+.ptn { --gap: calc(16 * var(--u)); --cw: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 3.5); }
+@media (min-width: 1200px) {   /* уже 1200 — сообщение по-старому, текст переносится сам */
+  .ptn .blk__head--row .bm { flex: none; width: calc(100% - 2 * (var(--cw) + var(--gap))); max-width: none; }
+  .ptn .bm figcaption { flex: 1; }
+  .ptn .bm__d > span { display: block; white-space: nowrap; }   /* две ровные строки, размер чуть ужимается на узких ноутбуках */
+  .ptn .bm__txt { font-size: clamp(13px, 1.05vw, 15px); }
+  .ptn .h2r { white-space: nowrap; }   /* заголовок всегда в две строки */
+  .ptn .blk__head--row { gap: 0; }   /* расстояние задаёт сетка: сообщение начинается ровно с третьей колонки */
+}
 @media (max-width: 899px) {
   .blk__head--row { flex-direction: column; align-items: flex-start; }
   .h2r { font-size: clamp(24px, 6.9vw, 44px); }
