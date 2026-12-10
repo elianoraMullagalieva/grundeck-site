@@ -15,8 +15,14 @@
   var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
   var urls = ['assets/hero-house.jpg', webp ? 'assets/house-cutout.webp' : 'assets/house-cutout.png', 'assets/hero-stairs-v3.jpg'];
   if (root.classList.contains('ver4') && !root.classList.contains('ver5')) urls.push('assets/blocks/pill-walnut.jpg', 'assets/blocks/pill-sky.jpg', 'assets/blocks/pill-terrasa.jpg', 'assets/reels/tg-2676.jpg', 'assets/reels/tg-2658.jpg');
+  // 11.12 · доска появлялась поздно: three.js → OrbitControls → RoomEnvironment → тиснение грузились цепочкой, по очереди, и делили канал с фото.
+  // Теперь все части 3D качаются сразу и параллельно, а кадр ступеней (нужен только для «видео») — с низким приоритетом
+  if (root.classList.contains('ver3')) {
+    ['assets/board3d.js?v=1013a', 'assets/vendor/three/addons/controls/OrbitControls.js', 'assets/vendor/three/addons/environments/RoomEnvironment.js'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = h; document.head.appendChild(l); });
+    var gr = new Image(); gr.fetchPriority = 'high'; gr.src = 'assets/3d/grain.jpg';
+  }
   var loaded = 0, total = urls.length + 1;
-  urls.forEach(function (u) { var im = new Image(); im.onload = im.onerror = function () { loaded++; }; im.src = u; });
+  urls.forEach(function (u) { var im = new Image(); if (/stairs/.test(u)) im.fetchPriority = 'low'; im.onload = im.onerror = function () { loaded++; }; im.src = u; });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { loaded++; });
   var t0 = performance.now(), shown = 0, ci = -1, done = false;
   var v3 = root.classList.contains('ver3'), ui3 = null, KEYS = ['walnut', 'chocolate', 'graphite', 'ash'];
@@ -49,7 +55,7 @@
     pl.addEventListener('pointermove', function () { if (pressed) lastTouch = performance.now(); });
     var up3 = function () { pressed = false; lastTouch = performance.now(); pl.classList.remove('is-drag'); };
     pl.addEventListener('pointerup', up3); pl.addEventListener('pointercancel', up3);
-    setTimeout(function () { if (!pl.classList.contains('has-3d')) pl.classList.add('no-3d'); }, 4500);   // 3D не успело — показываем CSS-доску
+    setTimeout(function () { if (!pl.classList.contains('has-3d')) pl.classList.add('no-3d'); }, 1200);   // 11.12: 3D не успело за 1,2 с — пока показываем CSS-доску (раньше пустая сцена висела до 4,5 с)
   }
   // 10.12 поздно · Доску можно крутить мышью и пальцем: вращение ведёт JS (раньше — CSS-анимация pl-spin).
   // Пока доску держат и ещё 1,6 с после — шторка ждёт (не дольше 12 с), цвета продолжают меняться по кругу.

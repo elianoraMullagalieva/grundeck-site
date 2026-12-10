@@ -65,10 +65,11 @@
 .ver3 .pl:not(.no-3d) .pl__board, .ver3 .pl:not(.no-3d) .pl__shadow, .ver3 .pl.has-3d .pl__board, .ver3 .pl.has-3d .pl__shadow { display: none; }
 .ver3 .pl.no-3d:not(.has-3d) .pl__board { animation: pl-spin 3.2s cubic-bezier(.45, .05, .25, 1) infinite, pl-bob 3.2s ease-in-out infinite; }
 /* пальчик — как в «Нейропрактикуме»: белый кружок с тенью + подпись */
-.ver3 .pl__tip { display: flex; position: absolute; left: 50%; bottom: clamp(8px, 3vh, 36px); translate: -50% 0; align-items: center; gap: 16px; margin: 0; font-size: 13px; line-height: 1.2; color: #5c5c58; pointer-events: none; transition: opacity .4s ease; opacity: 0; }
+/* 11.12: подсказка — как на блоке «Покрутите доску» версии 7: слева по середине сцены, тот же кружок, шрифт и перенос */
+.ver3 .pl__tip { display: flex; position: absolute; left: clamp(16px, calc(100vw / 1440 * 34), 48px); top: 50%; translate: 0 -50%; align-items: center; gap: 10px; margin: 0; font-size: 13px; line-height: 1.15; color: #8c8c8b; pointer-events: none; transition: opacity .4s ease; opacity: 0; z-index: 2; }
 .ver3 .pl.has-3d .pl__tip, .ver3 .pl.no-3d .pl__tip { opacity: 1; }
 .ver3 .pl.is-drag .pl__tip { opacity: 0; }
-.pl__tip-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 7px 17px rgba(0,0,0,.09); animation: pl-tap 2.4s ease-in-out infinite; }
+.pl__tip-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 7px 17px rgba(0,0,0,.09); animation: pl-tap 2.4s ease-in-out infinite; }
 .pl__tip-ic img { width: 11px; height: 13px; }
 @keyframes pl-tap { 0%, 100% { translate: 0 0; } 40% { translate: 8px 0; } 60% { translate: 8px 0; } }
 /* выбор цвета — свотчи с подписью, выбранный в тонком кольце (как компонент «Выбор цвета» на сайте) */
@@ -77,13 +78,14 @@
 .pl__sw-cap b { font-weight: 500; color: #121212; }
 .pl__sw-row { display: flex; gap: clamp(10px, calc(100vw / 1440 * 14), 20px); }
 .pl__sw-row button { display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; font: 400 12px/1.2 inherit; font-family: inherit; color: #7d7d79; cursor: pointer; }
-.pl__sw-row img { --s: clamp(36px, calc(100vw / 1440 * 44), 60px); width: var(--s); height: var(--s); margin: 5px; border-radius: 50%; object-fit: cover; outline: 1px solid transparent; outline-offset: 4px; transition: outline-color .25s ease-out; }
-.pl__sw-row button:hover img { outline-color: #8c8c8b; }
-.pl__sw-row button[aria-pressed="true"] { color: #121212; font-weight: 500; }
-.pl__sw-row button[aria-pressed="true"] img { outline-color: #121212; }
+/* 11.12: точки — как на блоке «Покрутите доску»: без кольца, выбранный цвет — только тёмной подписью; при наведении кружок чуть растёт */
+.pl__sw-row button { gap: 10px; font-size: 13px; line-height: 1.15; color: #8c8c8b; transition: color .2s; }
+.pl__sw-row img { --s: clamp(40px, calc(100vw / 1440 * 48), 64px); width: var(--s); height: var(--s); margin: 0; border-radius: 50%; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(18,18,18,.06); transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.pl__sw-row button:hover img { transform: scale(1.06); }
+.pl__sw-row button[aria-pressed="true"] { color: #121212; }
 @media (max-width: 899px) {
   .ver3 .pl__top .pl__about-v3 { display: block; font-size: 10px; }
   .ver3 .pl__bot { flex-direction: column; align-items: stretch; gap: 20px; }
   .ver3 .pl__sw { justify-items: start; order: -1; }
-  .ver3 .pl__tip { bottom: 4px; }
+  .ver3 .pl__tip { top: auto; bottom: 4px; left: 50%; translate: -50% 0; }
 }

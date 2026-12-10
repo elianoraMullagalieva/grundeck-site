@@ -32,7 +32,7 @@
 <!-- 11.12 · three.js лежит на самом сайте (assets/vendor/three, та же версия 0.165.0): с jsdelivr в России грузилось медленно, прелоадер ждал -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
 <link rel="modulepreload" href="assets/vendor/three/build/three.module.min.js">
-<link rel="stylesheet" href="preloader.css?v=1013b">
+<link rel="stylesheet" href="preloader.css?v=1111a">
 <link rel="stylesheet" href="plflip.css?v=1013b">
 <!-- 09.12 ночь: прелоадер — 3D-доска + счётчик. Выключить: ?pl=0 -->
 <script>if(!/[?&]pl=0/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pl-on');var q=location.search;if(/[?&]pl=flip/.test(q)||(!/[?&]pl=board/.test(q)&&!/[?&]ver=[2345]/.test(q)))document.documentElement.classList.add('pl-flip')}</script>
@@ -47,7 +47,7 @@
   <div class="pl__stage">
     <p class="pl__hint">Покрутите доску</p>
     <div class="pl__3d" data-center data-fov="21"></div>
-    <p class="pl__tip"><span class="pl__tip-ic"><img src="assets/finger.svg" alt="" width="9" height="11"></span><span>Потяните,<br>чтобы повернуть</span></p>
+    <p class="pl__tip"><span class="pl__tip-ic"><img src="assets/finger.svg" alt="" width="9" height="11"></span><span>Потяните, чтобы<br>повернуть</span></p>
     <div class="pl__shadow"></div>
     <div class="pl__board">
       <div class="pl__f pl__top-f"><i class="pl__tex" style="background-image:url(assets/cat/sw-walnut.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-chocolate.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-graphite.jpg)"></i><i class="pl__tex" style="background-image:url(assets/cat/sw-ash.jpg)"></i></div>
@@ -63,7 +63,7 @@
   </div>
   <div class="pl__bar"><i></i></div>
 </div>
-<script src="preloader.js?v=1013by"></script>
+<script src="preloader.js?v=1111a"></script>
 <!-- 10.12 · Прелоадер «Перелистывание» по рефу (plflip.css / plflip.js) — на варианте 1; на ver=2/3 — доска. Принудительно: ?pl=flip / ?pl=board -->
 <div class="plf" aria-hidden="true">
   <div class="plf__top"><img class="plf__logo" src="assets/logo.png" alt="GRÜNDECK" width="1832" height="510"><span>/ Террасная доска ДПК<br>/ Склад в Казани</span></div>
