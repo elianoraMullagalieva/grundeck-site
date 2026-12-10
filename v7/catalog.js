@@ -56,7 +56,8 @@
       sel[key] = b.dataset.v; drawList();
     });
   };
-  segs(ft, [['', 'Все позиции'], ['terrace', 'Террасная доска'], ['finish', 'Завершающая доска'], ['clip', 'Крепёж']], 't');
+  // 12.12: на телефоне — короткие подписи в одну строку, фильтр по цвету скрыт (товаров немного)
+  segs(ft, [['', '<span class="t-d">Все позиции</span><span class="t-m">Все</span>'], ['terrace', '<span class="t-d">Террасная доска</span><span class="t-m">Террасная</span>'], ['finish', '<span class="t-d">Завершающая доска</span><span class="t-m">Завершающая</span>'], ['clip', 'Крепёж']], 't');
   segs(fc, [['', 'Все цвета']].concat(Object.keys(COL).map(function (c) { return [c, sw(c) + COL[c].n]; })), 'c');
   grid.addEventListener('click', function (e) {
     if (!e.target.closest('[data-reset]')) return;

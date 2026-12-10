@@ -1086,3 +1086,16 @@ body.pg { background: var(--milk); }
 }
 @media (max-width: 899px) { .csl__f { display: flex; } .csl__f button { flex: none; padding: 0 16px; } }
 .fm__err { font-size: 13px; line-height: 1.45; color: #b3261e; } .fm__err a { text-decoration: underline; text-underline-offset: 2px; }
+/* 12.12 · Каталог на телефоне: без реплики Булата, без фильтра по цвету, тип — одной строкой короткими подписями */
+@media (max-width: 899px) {
+  .cat .blk__head .bm, .cat [data-fcolor] { display: none; }
+  .cat .blk__head { margin-bottom: 24px; }
+  .cat .csl__fs { margin-bottom: 16px; }
+  .cat [data-ftype] { gap: 6px; }
+  .cat [data-ftype] button { flex: 1 0 auto; padding: 0 12px; }
+  .cat [data-ftype] .t-m { display: inline; }
+}
+@media (max-width: 389px) {
+  .cat [data-ftype] { gap: 4px; }
+  .cat [data-ftype] button { padding: 0 8px; font-size: 12px; }
+}
