@@ -226,22 +226,34 @@
       };
       raf = requestAnimationFrame(step);
     };
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, stop, { passive: true }); });
-    var settle = function (any) {
-      if (busy || !desk.matches || root.classList.contains('pl-on') || document.querySelector('.is-drag')) return;
+    // 11.12 поздно: без паузы. Подхватываем на хвосте инерции тачпада (дельты затухают) или сразу после щелчка колеса (тишина 90 мс),
+    // остаток инерции во время доезда гасим, новый жест (дельта снова растёт) — сразу отдаём управление.
+    var lastAbs = 0;
+    addEventListener('wheel', function (e) {
+      var a = Math.abs(e.deltaY);
+      if (busy) { if (a > lastAbs * 1.5 + 6) { stop(); lastAbs = a; return; } e.preventDefault(); lastAbs = a; return; }
+      if (e.deltaY) dir = e.deltaY > 0 ? 1 : -1;
+      if (a > 0 && a <= 8 && a < lastAbs) settle();   // инерция затухает — подтягиваем, не дожидаясь остановки
+      lastAbs = a;
+    }, { passive: false });
+    ['touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, stop, { passive: true }); });
+    // какой блок занимает экран: соседнего видно меньше 30 % — доводим до целого блока (вперёд или чуть назад); 30–70 % — человек в переходе, не трогаем
+    var settle = function () {
+      if (busy || !desk.matches || root.classList.contains('pl-on') || root.classList.contains('ov-lock') || document.querySelector('.is-drag')) return;
       var vh = innerHeight;
-      for (var k = 0; k < secs.length; k++) {
-        var r = secs[k].getBoundingClientRect();
-        if ((any || dir > 0) && r.top > 2 && r.top < vh * .4) return glide(scrollY + r.top);                    // следующий блок виден на 60–99 % — доезжаем до его верха
-        if ((any || dir < 0) && r.bottom > vh * .6 && r.bottom < vh - 2) return glide(scrollY + r.bottom - vh);  // предыдущий виден на 60–99 % — доезжаем до его низа
+      for (var k = 1; k < secs.length; k++) {
+        var top = secs[k].getBoundingClientRect().top;
+        if (top <= 2 || top >= vh - 2) continue;
+        var f = top / vh;
+        if (f < .35) return glide(scrollY + top);            // новый блок занял больше 70 % — доезжаем до его верха
+        if (f > .7) return glide(scrollY + top - vh);       // нового видно меньше 30 % — убираем «хвост», остаёмся в своём блоке
+        return;
       }
     };
     addEventListener('scroll', function () {
       if (busy) return;
       var y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
-      clearTimeout(t); t = setTimeout(settle, 140);
-      // замерли между блоками дольше 0,7 с (например, чуть вернулись назад) — доводим к тому блоку, которого на экране больше
-      clearTimeout(t2); t2 = setTimeout(function () { settle(true); }, 700);
+      clearTimeout(t); t = setTimeout(function () { lastAbs = 0; settle(); }, 90);
     }, { passive: true });
   })();
 
@@ -310,7 +322,10 @@
     }
     var layout = function () {
       var small = innerWidth < 900;
-      CW = small ? Math.round(Math.min(innerWidth * .7, 320)) : Math.round(Math.max(320, Math.min(620, innerWidth * .31, innerHeight * .64)));
+      // 11.12: по высоте экрана — видимая часть карточки (90%) влезает от заголовка до низа экрана; низкий экран → карточки компактнее
+      var sec = th.closest('section'), off = sec ? th.getBoundingClientRect().top - sec.getBoundingClientRect().top : 300;
+      var fitH = Math.round((innerHeight - off - 24) / .9 * 3 / 4);
+      CW = small ? Math.round(Math.min(innerWidth * .7, 320, Math.max(220, fitH))) : Math.round(Math.max(240, Math.min(620 * Math.max(1, Math.min(innerWidth / 1440, innerHeight / 900)), innerWidth * .31, innerHeight * .64, fitH)))   // на 4К потолок растёт вместе с экраном;
       CH = Math.round(CW * 4 / 3);
       R = Math.round((CW + CW * (small ? .07 : .06)) / (2 * Math.sin(Math.PI / count)));
       th.style.height = Math.round(CH * (small ? .92 : .9)) + 'px';   // 11.12: срез снизу меньше — доска в кадре видна   // низ карточек уходит за край блока
@@ -538,3 +553,6 @@
 
 // 11.12: пробные кадры карточек — ?p01=1 (не утверждены, по умолчанию заглушка)
 document.querySelectorAll('[data-try]').forEach(function (i) { if (new RegExp('[?&]' + i.dataset.try + '=1').test(location.search)) { i.src = i.dataset.src; i.hidden = false; } });
+
+// 11.12 эксперимент: ?hs=8 — заголовки на 8 % ниже и на 4 % шире
+(function () { var m = location.search.match(/[?&]hs=(\d+)/); if (!m) return; var k = +m[1] / 100, r = document.documentElement; r.classList.add('hsq'); r.style.setProperty('--hsy', (1 - k).toFixed(3)); r.style.setProperty('--hsx', (1 + k / 2).toFixed(3)); })();
