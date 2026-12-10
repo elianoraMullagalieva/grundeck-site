@@ -212,7 +212,39 @@
   // Прокрутка затихла (140 мс), и край соседнего блока заехал на экран меньше чем на 40 % — мягко доезжаем:
   // вниз — до верха следующего блока, вверх — до низа предыдущего. Любое касание колеса, клавиш или мыши во время доезда — отдаём управление сразу.
   var secs = [].slice.call(document.querySelectorAll('body > section, main > section'));
-  if (secs.length > 1 && fine && !reduced) (function () {
+  // 12.12: по умолчанию — встроенная привязка браузера (scroll-snap proximity, класс .snap в v7.css): её считает браузер
+  // отдельно от скриптов, она не спорит с инерцией тачпада и не подлагивает. Прежний JS-магнит — по ссылке ?mg=js.
+  var mg = (location.search.match(/[?&]mg=(\w+)/) || [])[1], jsMag = mg === 'js';
+  if (secs.length > 1 && fine && !reduced && mg === 'css') root.classList.add('snap');   // встроенная привязка: залипает на колесе мыши — только для сравнения
+  // 12.12 · Лёгкий доводчик (по умолчанию). Пока человек листает — не вмешиваемся вообще: никаких перехватов колеса, браузер крутит сам.
+  // Прокрутка полностью остановилась — если край блока совсем рядом (только по ходу движения, до ¼ экрана; назад — никогда), доезжаем
+  // встроенной плавной прокруткой браузера. Далеко не тянем никогда.
+  if (secs.length > 1 && fine && !reduced && !mg) (function () {
+    var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, t = 0, mine = false;
+    var targets = function () {
+      var vh = innerHeight, out = [];
+      secs.forEach(function (s) { var top = s.getBoundingClientRect().top + scrollY, h = s.offsetHeight; out.push(top); if (h > vh * 1.1) out.push(top + h - vh); });
+      return out;
+    };
+    var settle = function () {
+      if (mine) { mine = false; return; }
+      if (!desk.matches || root.classList.contains('pl-on') || root.classList.contains('ov-lock') || document.querySelector('.is-drag')) return;
+      var y = scrollY, vh = innerHeight, best = null, bd = 1e9;
+      targets().forEach(function (ty) {
+        var d = ty - y, ad = Math.abs(d); if (ad < 3) { best = null; bd = -1; return; }
+        if (bd < 0) return;
+        var lim = (d > 0) === (dir > 0) ? vh * .25 : 0;   // назад — никогда
+        if (ad <= lim && ad < bd) { best = ty; bd = ad; }
+      });
+      if (best !== null && bd > 0) { mine = true; scrollTo({ top: best, behavior: 'smooth' }); }
+    };
+    addEventListener('scroll', function () {
+      var y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+      clearTimeout(t); t = setTimeout(settle, 180);
+    }, { passive: true });
+    if ('onscrollend' in window) addEventListener('scrollend', function () { clearTimeout(t); settle(); }, { passive: true });
+  })();
+  if (secs.length > 1 && fine && !reduced && jsMag) (function () {
     var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, busy = false, raf = 0, t = 0;
     // 12.12: кривая «с хода» (только торможение) — человек уже в движении, разгон в начале доезда ощущался как подлагивание
     var ease = function (k) { return 1 - Math.pow(1 - k, 3); };
@@ -283,11 +315,18 @@
     // пока доску держат — подсказка с пальчиком гаснет
     stage.addEventListener('pointerdown', function () { bd.classList.add('is-drag'); });
     addEventListener('pointerup', function () { bd.classList.remove('is-drag'); });
-    var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect();
+    var booted = false, boot3 = function () {
+      if (booted) return; booted = true; io.disconnect();
       import(BOARD).then(function (m) { return m.initBoard(stage, ui); }).then(function () { bd.classList.add('is-3d'); }).catch(function (e) { console.warn('3D недоступно', e); });
-    }, { rootMargin: '600px 0px' });
+    };
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) boot3(); }, { rootMargin: '600px 0px' });
     io.observe(bd);
+    // 12.12: на ПК доску собираем заранее, пока смотрят первый экран — сборка шейдеров на прокрутке давала заминку 80–120 мс
+    if (fine && innerWidth >= 1024) {
+      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); };
+      var go3 = function () { idle(boot3, { timeout: 2500 }); };
+      if (document.readyState === 'complete') go3(); else addEventListener('load', go3);
+    }
   }
 
   // ── 4–5 · Ленты карточек (тесты, «Для кого») — стрелки и перетаскивание мышью (на телефоне — обычная прокрутка пальцем)
@@ -311,6 +350,7 @@
     row.addEventListener('wheel', function (e) {
       var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, max = row.scrollWidth - row.clientWidth;
       if (!d || (d < 0 && row.scrollLeft <= 0) || (d > 0 && row.scrollLeft >= max - 1)) return;
+      if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) { var rr = row.getBoundingClientRect(), cy = (rr.top + rr.bottom) / 2; if (cy < innerHeight * .2 || cy > innerHeight * .8) return; }   // 12.12: лента не на середине экрана — страница листается дальше, не залипает
       e.preventDefault(); row.classList.add('is-drag'); row.scrollLeft += d;
       clearTimeout(wt); wt = setTimeout(function () { row.classList.remove('is-drag'); snap(); }, 160);
     }, { passive: false });

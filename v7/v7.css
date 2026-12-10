@@ -1017,3 +1017,12 @@ body.pg { background: var(--milk); }
 .cc small, .cv2__next small { text-wrap: pretty; }
 /* 12.12: слово-подпись не ловит курсор — на 2К/4К его область текста перекрывала иконки и ссылки подвала */
 .ft__word { pointer-events: none; } .ft__top { position: relative; z-index: 1; }
+
+/* ═════ 12.12 · Привязка к экрану — встроенная в браузер (класс .snap ставит v7.js только на ПК с мышью/тачпадом).
+   proximity: доводит, только если край блока уже рядом; длинные блоки листаются свободно; браузер считает её отдельно от скриптов — без подлагиваний ═════ */
+@media (min-width: 1024px) {
+  html.snap { scroll-snap-type: y proximity; }
+  html.snap body > section, html.snap main > section { scroll-snap-align: start; }
+  html.snap .ft { scroll-snap-align: end; }
+  html.snap.ov-lock { scroll-snap-type: none; }
+}
