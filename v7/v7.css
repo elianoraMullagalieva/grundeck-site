@@ -1085,3 +1085,4 @@ body.pg { background: var(--milk); }
   .csl__fs .csl__f { flex-wrap: nowrap; }
 }
 @media (max-width: 899px) { .csl__f { display: flex; } .csl__f button { flex: none; padding: 0 16px; } }
+.fm__err { font-size: 13px; line-height: 1.45; color: #b3261e; } .fm__err a { text-decoration: underline; text-underline-offset: 2px; }

@@ -535,6 +535,9 @@
   }
 
   // форма — один шаблон, тексты по офферу
+  // ── Куда уходят заявки: Telegram-бот клиента. Вставить токен от @BotFather и chat_id получателя (личный чат или группа).
+  // Пока пусто — заявки никуда не уходят, человек видит «Спасибо» (демо).
+  var TG = { token: '', chat: '' };
   var fm = document.getElementById('form');
   if (fm) {
     var O = {
@@ -589,7 +592,30 @@
       if (!f.elements.ok.checked) bad.push(f.elements.ok);
       bad.forEach(function (i) { i.closest('.fm__l, .fm__ok').classList.add('is-err'); });
       if (bad.length) { if (bad[0].focus) bad[0].focus(); return; }
-      // ОТПРАВКА НЕ ПОДКЛЮЧЕНА: сюда — бот/почта клиента (данные: имя, телефон, город, кто вы, оффер f.dataset.offer)
+      var nm = f.elements.name.value.trim().split(/\s+/)[0], key = f.dataset.offer || 'calc';
+      // 12.12: отправка в Telegram-бота. Токен и chat_id — в TG ниже (пока пусто — форма показывает «Спасибо» без отправки, как раньше).
+      // Сообщение: что за заявка, имя, телефон, город, кто вы, расчёт из калькулятора, страница. Не дошло — показываем ошибку и телефон, данные в форме остаются.
+      var who = fm.querySelector('.fm__seg .is-on'), esc = function (x) { return String(x || '—').replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }); };
+      var msg = '<b>Заявка с сайта · ' + esc((O[key] || O.calc)[1]) + '</b>\n\nИмя: ' + esc(f.elements.name.value.trim()) + '\nТелефон: ' + esc(tel.value) +
+        '\nГород: ' + esc(f.elements.city.value.trim()) + '\nКто: ' + esc(who && who.dataset.who) + (key === 'calc' && !chip.hidden ? '\nРасчёт: ' + esc(chip.textContent) : '') +
+        '\n\nСтраница: ' + esc(location.href.split('#')[0]);
+      var btn = f.querySelector('.fm__btn'), err = f.querySelector('.fm__err');
+      if (TG.token && TG.chat) {
+        btn.disabled = true; if (err) err.hidden = true;
+        var body = new URLSearchParams({ chat_id: TG.chat, text: msg, parse_mode: 'HTML', disable_web_page_preview: 'true' });
+        fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', { method: 'POST', body: body })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { btn.disabled = false; if (!j.ok) throw new Error(j.description); done(); })
+          .catch(function () {
+            btn.disabled = false;
+            if (!err) { err = document.createElement('p'); err.className = 'fm__err'; btn.after(err); }
+            err.innerHTML = 'Не получилось отправить. Позвоните нам: <a href="tel:+79173944456">+7&nbsp;917&nbsp;394‑44‑56</a> или&nbsp;напишите в&nbsp;<a href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Telegram</a>.'; err.hidden = false;
+          });
+        return;
+      }
+      done();
+    });
+    var done = function () {
       var nm = f.elements.name.value.trim().split(/\s+/)[0], key = f.dataset.offer || 'calc';
       fm.querySelector('[data-fm-kick]').textContent = 'Заявка принята';
       fm.querySelector('[data-fm-h]').textContent = nm ? 'Спасибо, ' + nm + '!' : 'Спасибо!';
@@ -597,7 +623,7 @@
       chip.hidden = true; bmTxt.innerHTML = (M[key] || M.calc) + '<br><br>А пока посмотрите, как доска выглядит на&nbsp;реальных объектах: собрали для&nbsp;вас несколько кейсов.';
       bm.hidden = false; fm.classList.add('is-thx');
       f.hidden = true; thx.hidden = false; f.reset();
-    });
+    };
   }
 
   // мобильное меню
