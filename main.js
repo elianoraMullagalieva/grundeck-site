@@ -661,7 +661,7 @@ if (new URLSearchParams(location.search).get('pal') === 'sky') document.document
   if (!root.classList.contains('ver3') || /[?&]st=0/.test(location.search)) return;
   var list = document.querySelector('.d3__list'); if (!list) return;
   var STEPS = [['Проливаем вино', 'Вытираем', 'Пятна нет'], ['Льём кипяток', 'Ждём минуту', 'Ни пятен, ни вздутия'], ['Царапаем ключом', 'С нажимом', 'Следов нет']];
-  var AVA = '<span class="who__ava" data-i="Б"><img src="assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy" onerror="this.remove()"></span>';
+  var AVA = '<span class="who__ava" data-i="Б"><img src="assets/team/bulat.jpg?v=2" alt="" width="160" height="160" loading="lazy" onerror="this.remove()"></span>';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.body.classList.add('st-reels');
   [].forEach.call(list.querySelectorAll('.test'), function (t, k) {

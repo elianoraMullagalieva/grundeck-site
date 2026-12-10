@@ -16,7 +16,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     reels.querySelectorAll('.rlr__card').forEach(function (c) {
       var s = document.createElement('span'); s.className = 'v5who';
-      s.innerHTML = '<span class="v5who__ava"><img src="assets/team/bulat.jpg" alt="" width="64" height="64" draggable="false"></span><span><small>Видео партнёра</small><b>Терраса №1</b></span>';
+      s.innerHTML = '<span class="v5who__ava"><img src="assets/team/bulat.jpg?v=2" alt="" width="64" height="64" draggable="false"></span><span><small>Видео партнёра</small><b>Терраса №1</b></span>';
       c.appendChild(s);
     });
     // 11.12 · блок ровно во весь экран: кольцо забирает всю высоту, что осталась под заголовком и над стрелками
