@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru" class="is-desk kit-page">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>GRÜNDECK · кит компонентов v7</title>
+<link rel="stylesheet" href="v7.css?v=48">
+<style>
+/* стили только самой страницы-кита (раскладка), компоненты — из v7.css */
+.kit { padding-top: 64px; }
+.kit h1 { font-size: 44px; font-weight: 500; letter-spacing: -.03em; }
+.kit > p { margin-top: 12px; max-width: 46em; color: var(--grey); line-height: 1.45; }
+.kit section { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line-l); }
+.kit h2.k { margin-bottom: 20px; font-size: 13px; font-weight: 500; color: var(--grey); }
+.kit .row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.kit .tile { display: grid; gap: 8px; }
+.kit .tile > small { font-size: 12px; color: var(--grey); }
+.kit .sw { width: 120px; height: 80px; border-radius: var(--r-out); box-shadow: inset 0 0 0 1px var(--line-l); }
+.kit .dark { padding: 24px; border-radius: var(--r-out); background: var(--ink); color: var(--white); }
+.kit .photo { position: relative; width: 420px; height: 280px; border-radius: var(--r-out); overflow: hidden; }
+.kit .photo > img { width: 100%; height: 100%; object-fit: cover; }
+.kit .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+.kit .cs { left: 16px; bottom: 16px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-5 5 5-5-5-5" fill="none" stroke="currentColor" stroke-width=".94"/></symbol>
+  <symbol id="arl" viewBox="0 0 32 16"><path d="M1 8h29.5m-6 6 6-6-6-6" fill="none" stroke="currentColor" stroke-width=".94"/></symbol>   <!-- 11.12: вытянутая стрелка для кнопок-листалок -->
+  <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="tg" viewBox="0 0 48 48"><path fill="currentColor" d="M23.95 13A11 11 0 1 0 24 13h-.05Zm4.55 6.62c.09 0 .3.02.43.13.08.08.14.18.15.3.02.08.04.28.02.43-.17 1.74-.88 5.96-1.25 7.9-.15.83-.46 1.1-.75 1.13-.64.06-1.12-.42-1.74-.83-.97-.63-1.52-1.03-2.45-1.65-1.09-.71-.39-1.11.24-1.75.16-.17 2.97-2.73 3.03-2.96 0-.03.01-.14-.05-.2-.07-.05-.16-.03-.23-.02-.1.02-1.64 1.05-4.64 3.07-.44.3-.84.45-1.19.44-.4 0-1.15-.22-1.71-.4-.69-.23-1.24-.35-1.19-.73.03-.2.3-.4.82-.61 3.2-1.4 5.34-2.32 6.41-2.76 3.06-1.27 3.69-1.5 4.1-1.5Z"/></symbol>
+  <symbol id="wa" viewBox="0 0 48 48"><path fill="currentColor" d="M29.02 26.18c-.28-.13-1.61-.79-1.86-.88-.25-.1-.43-.14-.62.13-.18.28-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.19-1.35a8.2 8.2 0 0 1-1.52-1.89c-.16-.27-.02-.42.12-.56.13-.12.28-.31.41-.47.14-.16.18-.27.27-.46.1-.18.05-.34-.02-.47-.07-.14-.61-1.48-.84-2.02-.22-.53-.45-.46-.61-.47h-.53c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.64 1.11 2.82c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.56.58.65.2 1.24.18 1.71.1.53-.07 1.61-.65 1.84-1.29.23-.63.23-1.18.16-1.3-.07-.11-.25-.18-.52-.31ZM24.05 32.97a9.1 9.1 0 0 1-4.62-1.26l-.33-.2-3.43.9.92-3.34-.22-.34a9.06 9.06 0 1 1 7.68 4.24Zm7.71-16.77A10.8 10.8 0 0 0 24.05 13a10.9 10.9 0 0 0-9.45 16.35L13.05 35l5.78-1.52a10.9 10.9 0 0 0 16.12-9.57 10.9 10.9 0 0 0-3.19-7.71Z"/></symbol>
+  <symbol id="mx" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M24.24 34.89c-2.16 0-3.17-.32-4.91-1.58-1.1 1.42-4.6 2.53-4.75.63 0-1.42-.31-2.62-.67-3.94-.43-1.62-.91-3.42-.91-6.03 0-6.23 5.12-10.92 11.18-10.92A10.9 10.9 0 0 1 35 24.03a10.85 10.85 0 0 1-10.76 10.86Zm.09-16.45c-2.95-.16-5.26 1.89-5.77 5.09-.42 2.65.33 5.88.96 6.05.31.07 1.07-.55 1.55-1.02a5.4 5.4 0 0 0 2.67.95 5.6 5.6 0 0 0 5.88-5.24 5.6 5.6 0 0 0-5.3-5.83Z"/></symbol>
+</svg>
+<main class="blk kit">
+  <h1>Кит компонентов · GRÜNDECK v7</h1>
+  <p>Все элементы главной берутся из одного файла стилей v7.css. Меняем компонент там — он меняется везде на сайте и здесь. Токены (радиусы, стекло, линии, небо) — в начале v7.css, блок «ТОКЕНЫ».</p>
+
+  <section><h2 class="k">Цвета и токены</h2><div class="row">
+    <div class="tile"><span class="sw" style="background:var(--ink)"></span><small>--ink #121212</small></div>
+    <div class="tile"><span class="sw" style="background:var(--milk)"></span><small>--milk #f5f5f4</small></div>
+    <div class="tile"><span class="sw" style="background:var(--grey)"></span><small>--grey #8c8c8b</small></div>
+    <div class="tile"><span class="sw" style="background:var(--white)"></span><small>--white</small></div>
+    <div class="tile"><span class="sw" style="background:var(--sky)"></span><small>--sky небо</small></div>
+    <div class="tile"><span class="sw" style="border-radius:var(--r-out);background:var(--white)"></span><small>--r-out · 8</small></div>
+    <div class="tile"><span class="sw" style="border-radius:var(--r-in);background:var(--white)"></span><small>--r-in · 4</small></div>
+  </div></section>
+
+  <section><h2 class="k">Типографика</h2>
+    <h2 class="h2r">ЗАГОЛОВОК БЛОКА<br><span>ВТОРАЯ СТРОКА СЕРЫМ</span></h2>
+    <p class="lead" style="margin-top:20px">Лид — серый, межстрочный 1.4, строки ровные.</p>
+    <div class="row" style="margin-top:20px"><a class="rl__kick" style="position:static;color:var(--ink)" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><img src="img/ava-kicker.png" alt="" width="36" height="36"><span>ВИДЕО ИЗ СОЦСЕТЕЙ<br>НАШИХ ПАРТНЁРОВ</span><svg><use href="#out"/></svg></a></div>
+  </section>
+
+  <section><h2 class="k">Кнопки и навигация</h2><div class="row">
+    <a class="btn btn--dark" href="#form" data-form="calc" style="width:300px">Получить точный расчёт<svg><use href="#arr"/></svg></a>
+    <div class="dark"><a class="btn btn--light" href="#form" data-form="dealer" style="width:260px">Стать дилером<svg><use href="#arr"/></svg></a></div>
+    <div class="blk__nav" style="margin:0"><button type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
+    <div class="seg seg--auto" style="margin:0"><button type="button" class="is-on">Казань</button><button type="button">По&nbsp;России</button><button type="button">Другой регион</button></div>
+  </div></section>
+
+  <section><h2 class="k">Пилюли и плашки на фото</h2><div class="row">
+    <div class="photo"><img src="img/calc-sky.jpg" alt="" style="object-position:50% 100%"><span class="chip">Терраса</span><a class="cs" href="#"><img src="img/case-ava-calc.jpg" alt=""><span><b>КЕЙС ПАРТНЁРА · ХХ</b><em>ТЕРРАСА · ШОКОЛАД</em></span></a></div>
+    <div class="photo" style="background:var(--sky);display:grid;place-items:center"><span class="clc__chips" style="width:360px"><span class="clc__chip">Доставка 1&nbsp;день · 0&nbsp;₽</span><span class="clc__chip">≈&nbsp;444 пог.&nbsp;м</span><span class="clc__chip">Доход до&nbsp;30%</span></span></div>
+    <div class="photo"><img src="img/st-wine.webp" alt=""><div class="tm" style="left:12px;bottom:12px;top:auto"><b>Вино не&nbsp;оставляет пятен</b><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></div></div>
+  </div></section>
+
+  <section><h2 class="k">Реплика Булата</h2><div style="max-width:620px"><figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg" alt="" width="160" height="160" loading="lazy"><figcaption><p class="bm__name">Булат <span>сооснователь GRÜNDECK</span></p><p class="bm__txt"><span class="bm__d"><span>Мы не продаём в розницу — работаем с теми, кто сам ставит</span> <span>террасы, продаёт материал или благоустраивает участки.</span></span><span class="bm__m" aria-hidden="true"><span>Мы не продаём в розницу.</span><span>Работаем с теми, кто сам ставит</span><span>террасы, продаёт материал</span><span>или благоустраивает участки.</span></span></p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure></div></section>
+
+  <section><h2 class="k">Карточки</h2><div class="grid3">
+    <a class="pk" href="#" style="width:auto"><div class="pk__ph"><img class="pk__img" src="img/blok5-01-montazhniki-test1.png" alt=""><span class="chip">Крыльцо</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Монтажные компании</h3><p>Продавайте материал вместе с&nbsp;монтажом.</p></div></a>
+    <a class="pk pk--ask" href="#form" data-form="other" style="width:auto;min-height:420px"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой<br>бизнес?</h3><p>Подберём условия под&nbsp;вашу задачу.</p></div></a>
+    <article class="dc"><span class="dc__n">01</span><h3>По&nbsp;Казани</h3><b class="dc__big">1&nbsp;день</b><p>Бесплатно при&nbsp;закупке от&nbsp;150&nbsp;000&nbsp;₽</p></article>
+  </div></section>
+
+  <section><h2 class="k">Карточки партнёра: макси и мини · карточка «небо»</h2><div class="grid3"><article class="pc2 is-open"><div class="pc2__top"><img class="pc2__ava" src="img/ava-card.png" alt=""><div><b>Терраса №1</b><small>Партнёр · монтаж террас · Казань</small></div><span class="pc2__tag">Основной</span></div><div class="pc2__more"><div><div class="pc2__vids"><button type="button"><img src="../assets/reels/tg-2676.jpg" alt=""><i><svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg></i></button><button type="button"><img src="../assets/reels/tg-2666.jpg" alt=""><i><svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg></i></button><button type="button"><img src="../assets/reels/tg-2673.jpg" alt=""><i><svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg></i></button></div><div class="pc2__rows"><a href="#"><span>Telegram</span><b>@terrasa_nomer1<svg><use href="#out"/></svg></b></a><a href="#"><span>Телефон</span><b>+7 917 394‑44‑56<svg><use href="#out"/></svg></b></a></div><a class="btn btn--dark" href="#">Все ролики партнёра<svg><use href="#arr"/></svg></a></div></div></article><article class="pc2"><div class="pc2__top"><span class="pc2__ava">ХХ</span><div><b>Партнёр ХХ</b><small>Строительный магазин · Москва</small></div><span></span></div><div class="pc2__more"><div><div class="pc2__rows"><a href="#"><span>Telegram</span><b>@XX<svg><use href="#out"/></svg></b></a><a href="#"><span>Телефон</span><b>+7 XXX XXX‑XX‑XX<svg><use href="#out"/></svg></b></a></div><a class="btn btn--dark" href="#">Связаться с партнёром<svg><use href="#arr"/></svg></a></div></div></article><article class="dc dc--sky"><span class="dc__n">03</span><h3>Ниже порога</h3><b class="dc__big">Под&nbsp;ваш объём</b><p>Подберём транспорт и&nbsp;срок.</p><a class="btn btn--light dc__btn" href="#form" data-form="delivery">Посчитать доставку<svg><use href="#arr"/></svg></a></article></div></section>
+
+  <section><h2 class="k">Поп-апы</h2><div class="row">
+    <a class="btn btn--dark" href="#form" data-form="calc" style="width:280px">Форма · расчёт<svg><use href="#arr"/></svg></a>
+    <a class="btn btn--dark" href="#form" data-form="samples" style="width:280px">Форма · образцы<svg><use href="#arr"/></svg></a>
+    <a class="btn btn--dark" href="#form" data-form="dealer" style="width:280px">Форма · дилерам<svg><use href="#arr"/></svg></a>
+    <button class="btn btn--dark" type="button" onclick="gdLightbox(2)" style="width:280px">Просмотр ролика<svg><use href="#arr"/></svg></button>
+  </div></section>
+  <div hidden><ul class="ring__src" hidden>
+      <li data-v="../assets/reels/tg-2658.mp4" data-p="../assets/reels/tg-2658.jpg">Ступени</li>
+      <li data-v="../assets/reels/tg-2666.mp4" data-p="../assets/reels/tg-2666.jpg">Как сэкономить</li>
+      <li data-v="../assets/reels/tg-2676.mp4" data-p="../assets/reels/tg-2676.jpg" data-front>Сочетания цветов</li>
+      <li data-v="../assets/reels/tg-2673.mp4" data-p="../assets/reels/tg-2673.jpg">Ошибка на 200 000 ₽</li>
+      <li data-v="../assets/team/bulat-2657.mp4" data-p="../assets/reels/tg-2657.jpg">Реечная стена</li>
+    </ul></div>
+</main>
+<!-- ═════ Просмотр ролика: почти во весь экран, поля по 100 px, стрелки по бокам, фон гаснет ═════ -->
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Ролик партнёра" hidden>
+  <button class="ov__x" type="button" data-close>Закрыть<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  <button class="sq lb__nav lb__prev" type="button" data-lb="-1" aria-label="Предыдущий ролик"><svg style="rotate:180deg"><use href="#arr"/></svg></button>
+  <figure class="ov__p lb__fig"><video playsinline loop preload="none"></video>
+    <figcaption class="lb__cap"><img src="img/ava-card.png" alt="" width="44" height="44"><b>Терраса №1</b><span data-lb-t></span></figcaption>
+  </figure>
+  <button class="sq lb__nav lb__next" type="button" data-lb="1" aria-label="Следующий ролик"><svg><use href="#arr"/></svg></button>
+</div>
+
+<!-- ═════ Форма заявки — один шаблон под все офферы (заголовок и подпись — из data-form), слева небо как в калькуляторе.
+     ОТПРАВКА НЕ ПОДКЛЮЧЕНА: нужен бот/почта клиента. Сейчас — только проверка полей и окно «Спасибо» ═════ -->
+<div class="ov fm" id="form" role="dialog" aria-modal="true" aria-labelledby="fm-h" hidden>
+  <div class="ov__p fm__p">
+    <figure class="fm__sky"><img src="img/calc-sky.jpg" alt="" width="2720" height="2833" loading="lazy" decoding="async">
+      <figcaption><span class="fm__kick" data-fm-kick>Заявка</span><h3 id="fm-h" data-fm-h>Точный расчёт</h3><p data-fm-p></p><span class="clc__chip fm__chip" data-fm-chip hidden></span></figcaption>
+    </figure>
+    <div class="fm__r">
+      <button class="ov__x fm__x" type="button" data-close>Закрыть<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <form class="fm__f" novalidate>
+        <label class="fm__l"><span>Имя</span><input name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+        <label class="fm__l"><span>Телефон</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label>
+        <label class="fm__l"><span>Город</span><input name="city" autocomplete="address-level2" placeholder="Например, Казань"></label>
+        <div class="fm__l"><span>Кто вы</span><div class="seg seg--auto fm__seg" role="group" aria-label="Кто вы"><button type="button" class="is-on" data-who="Монтаж">Монтаж</button><button type="button" data-who="Магазин">Магазин</button><button type="button" data-who="Ландшафт">Ландшафт</button><button type="button" data-who="Другое">Другое</button></div></div>
+        <label class="fm__ok"><input type="checkbox" name="ok" required><i></i><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="#" target="_blank">политике</a></span></label>
+        <button class="btn btn--dark fm__btn" type="submit">Отправить заявку<svg><use href="#arr"/></svg></button>
+      </form>
+      <div class="fm__thx" hidden>
+        <span class="fm__mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <h3>Заявка принята</h3>
+        <p data-fm-thx>Свяжемся с&nbsp;вами в&nbsp;рабочее время.</p>
+        <div class="fm__thx-row"><a class="btn btn--dark" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Написать в&nbsp;Telegram<svg><use href="#out"/></svg></a><button class="fm__back" type="button" data-close>Вернуться на&nbsp;сайт</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="v7.js?v=34" defer></script>
+</body>
+</html>

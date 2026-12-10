@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=46">
+<link rel="stylesheet" href="v7.css?v=48">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -274,6 +274,21 @@
   </div>
 </section>
 
+<!-- ═════ 11.12 · Подвал: фирменное слово GRÜNDECK как на первом экране, контакты, разделы ═════ -->
+<footer class="ft">
+  <div class="ft__top">
+    <a class="ft__logo" href="#" aria-label="GRÜNDECK — наверх"><img src="../assets/logo.png" alt="GRÜNDECK" width="1832" height="510"></a>
+    <nav class="ft__nav" aria-label="Разделы"><a href="#samples">Образцы</a><a href="#test">Тесты доски</a><a href="#partners">Кому подходит</a><a href="#calc">Расчёт</a><a href="#delivery">Доставка</a><a href="#dealers">Дилерам</a></nav>
+    <div class="ft__r">
+      <a class="ft__tel" href="tel:+79173944456">+7&nbsp;917&nbsp;394‑44‑56</a>
+      <div class="ft__soc"><a class="msg" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#tg"/></svg></a><a class="msg" href="https://wa.me/79173944456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a><a class="msg" href="#" aria-label="MAX"><svg><use href="#mx"/></svg></a></div>
+      <a class="btn btn--light ft__btn" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+  <div class="ft__word" aria-hidden="true">GRÜNDECK</div>
+  <div class="ft__bot"><span>© 2026 GRÜNDECK · Террасная доска ДПК · Склад в&nbsp;Казани</span><a href="#">Политика конфиденциальности</a></div>
+</footer>
+
 <!-- ═════ Просмотр ролика: почти во весь экран, поля по 100 px, стрелки по бокам, фон гаснет ═════ -->
 <div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Ролик партнёра" hidden>
   <button class="ov__x" type="button" data-close>Закрыть<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
@@ -323,6 +338,6 @@
     <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
   </div>
 </nav>
-<script src="v7.js?v=33" defer></script>
+<script src="v7.js?v=34" defer></script>
 </body>
 </html>
