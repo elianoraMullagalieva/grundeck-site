@@ -254,6 +254,8 @@
   // ── 4–5 · Ленты карточек (тесты, «Для кого») — стрелки и перетаскивание мышью (на телефоне — обычная прокрутка пальцем)
   document.querySelectorAll('[data-row]').forEach(function (row) {
     var sec = row.closest('section');
+    // доводка к ближайшей карточке; у самого края — остаёмся на краю
+    var snap = function () { var w = stepW(), max = row.scrollWidth - row.clientWidth, x = row.scrollLeft; row.scrollTo({ left: x >= max - 2 ? max : Math.round(x / w) * w, behavior: 'smooth' }); };
     var stepW = function () { var c = row.querySelector('.pk'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 16) : 300; };
     var pv = sec.querySelector('.row__prev'), nx = sec.querySelector('.row__next');
     if (pv) pv.addEventListener('click', function () { row.scrollBy({ left: -stepW(), behavior: 'smooth' }); });
@@ -262,9 +264,17 @@
       var dx0 = 0, sx0 = 0, down = false, moved = false;
       row.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; moved = false; dx0 = e.clientX; sx0 = row.scrollLeft; });
       addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - dx0; if (!moved && Math.abs(d) > 5) { moved = true; row.classList.add('is-drag'); } if (moved) row.scrollLeft = sx0 - d; });
-      addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { row.classList.remove('is-drag'); var w = stepW(); row.scrollTo({ left: Math.round(row.scrollLeft / w) * w, behavior: 'smooth' }); } });
+      addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { row.classList.remove('is-drag'); snap(); } });
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
+    // 11.12: колесо мыши / тачпад над лентой листают её вбок; дошли до края — дальше листается страница
+    var wt = 0;
+    row.addEventListener('wheel', function (e) {
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, max = row.scrollWidth - row.clientWidth;
+      if (!d || (d < 0 && row.scrollLeft <= 0) || (d > 0 && row.scrollLeft >= max - 1)) return;
+      e.preventDefault(); row.classList.add('is-drag'); row.scrollLeft += d;
+      clearTimeout(wt); wt = setTimeout(function () { row.classList.remove('is-drag'); snap(); }, 160);
+    }, { passive: false });
   });
   // ── 4 · Тесты: 3D-карусель во весь экран (по мотивам кольца роликов). Сама: карточка встаёт вперёд и держится ~4 с со стеклянным сообщением, потом плавно — следующая.
   // Наведение мышью — сообщение и видео на этой карточке, листание на паузе. Тянуть мышью или пальцем — крутится, после броска докручивается до ближайшей
@@ -285,7 +295,7 @@
       CW = small ? Math.round(Math.min(innerWidth * .7, 320)) : Math.round(Math.max(320, Math.min(620, innerWidth * .31, innerHeight * .64)));
       CH = Math.round(CW * 4 / 3);
       R = Math.round((CW + CW * (small ? .07 : .06)) / (2 * Math.sin(Math.PI / count)));
-      th.style.height = Math.round(CH * (small ? .84 : .74)) + 'px';   // низ карточек уходит за край блока
+      th.style.height = Math.round(CH * (small ? .92 : .9)) + 'px';   // 11.12: срез снизу меньше — доска в кадре видна   // низ карточек уходит за край блока
       th.style.setProperty('--ch', CH + 'px'); th.style.perspective = (small ? 1500 : 2400) + 'px';
       arc.style.width = CW + 'px'; arc.style.height = CH + 'px';
       cards.forEach(function (c, k) { c.style.transform = 'rotateY(' + (k * step) + 'deg) translateZ(' + R + 'px)'; });

@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=29">
+<link rel="stylesheet" href="v7.css?v=30">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -127,7 +127,7 @@
       <li data-v="../assets/team/bulat-2657.mp4" data-p="../assets/reels/tg-2657.jpg">Реечная стена</li>
     </ul>
   </div>
-  <div class="rl__nav"><button class="sq" data-go="-1" aria-label="Предыдущий ролик"><svg><use href="#arl"/></svg></button><button class="sq" data-go="1" aria-label="Следующий ролик"><svg><use href="#arl"/></svg></button></div>
+  <div class="rl__nav"><button class="sq" data-go="-1" aria-label="Предыдущий ролик"><svg><use href="#arr"/></svg></button><button class="sq" data-go="1" aria-label="Следующий ролик"><svg><use href="#arr"/></svg></button></div>
   <div class="pc" id="rl-card" hidden>
     <div class="pc__top"><img src="img/ava-card.png" alt="" width="44" height="44"><div><b>Терраса №1</b><span>Партнёр · монтаж террас · Казань</span></div></div>
     <a class="pc__row" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><span>Telegram</span><b>@terrasa_nomer1<svg><use href="#out"/></svg></b></a>
@@ -164,8 +164,8 @@
 <!-- 4 · «Проверили доску» — как в версии 5, в дизайне 7-й: тёмный, как ролики; заголовок по центру капсом; карточки-фото без видео — ничего не тормозит -->
 <section class="blk blk--dark tst" id="test" aria-labelledby="tst-h">
   <div class="blk__head">
-    <h2 class="h2c" id="tst-h">ПРОВЕРИЛИ ДОСКУ ТАК,<br><span>КАК&nbsp;ЕЁ&nbsp;ПРОВЕРИТ ВАШ&nbsp;КЛИЕНТ</span></h2>
-    <p class="lead"><span class="t-d">Четыре теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</span><span class="t-m" aria-hidden="true"><span>Четыре теста, которые клиент</span><span>повторит на образцах у себя</span><span>на объекте. Без монтажа и обработки.</span></span></p>
+    <h2 class="h2c" id="tst-h"><img class="h2__ava" src="../assets/team/bulat.jpg" alt="" width="160" height="160">ПРОВЕРИЛИ ДОСКУ ТАК,<br><span>КАК&nbsp;ЕЁ&nbsp;ПРОВЕРИТ ВАШ&nbsp;КЛИЕНТ</span></h2>
+    <!-- 11.12: подзаголовок убран — заголовок компактнее, видео выше -->
   </div>
   <!-- 11.12: тесты — 3D-карусель во весь экран (как ролики во втором блоке), карточки 3:4, низ уходит за край блока.
        Карусель сама медленно листает: карточка встаёт вперёд, на ней проявляется стеклянное сообщение «что проверили», затем следующая. Наведение — сообщение на этой карточке.
@@ -186,7 +186,7 @@
     <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-key.webp" data-src="video/st-key.mp4" aria-label="По доске GRÜNDECK цвета Графит царапают ключом"></video><span class="tk__tag">Тест: ключ</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Ключ</h3><p>Царапаем ключом с&nbsp;нажимом. Следов не&nbsp;остаётся.</p></div></article>
     <article class="pk tk"><div class="pk__ph tk__ph"><video muted loop playsinline preload="none" poster="img/st-boil.webp" data-src="video/st-boil.mp4" aria-label="На доску GRÜNDECK цвета Орех льют кипяток"></video><span class="tk__tag">Тест: кипяток</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span></div><h3>Кипяток</h3><p>Льём кипяток на&nbsp;доску. Ни&nbsp;пятен, ни&nbsp;вздутия.</p></div></article>
   </div>
-  <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arl"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arl"/></svg></button></div>
+  <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
   <div class="tst__foot"><p class="note">Все тесты сняты на&nbsp;серийной доске GRÜNDECK без&nbsp;монтажа и&nbsp;обработки.</p><a class="btn btn--light" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a></div>
 </section>
 
@@ -202,7 +202,7 @@
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Купель</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Бассейны и&nbsp;ландшафт</h3><p>Предложите клиенту готовую зону у&nbsp;бассейна или&nbsp;купели и&nbsp;заработайте на&nbsp;благоустройстве.</p></div></a>
     <a class="pk pk--ask" href="../?ver=4#form"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой<br>бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
   </div>
-  <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arl"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arl"/></svg></button></div>
+  <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
 </section>
 
 <!-- 6 · Калькулятор — механика из версии 5 (пороги как на первом экране: Казань 150 000 ₽ · 1 день, Россия 300 000 ₽ · 3 дня; заработок ≈ объём × 0,3 / 0,7).
@@ -237,6 +237,6 @@
     <a class="btn btn--dark clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </div>
 </section>
-<script src="v7.js?v=18" defer></script>
+<script src="v7.js?v=19" defer></script>
 </body>
 </html>
