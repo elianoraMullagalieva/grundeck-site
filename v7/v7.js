@@ -408,8 +408,8 @@
       box.style.setProperty('--mark', ((r.th - MIN) / (MAX - MIN)) * 100 + '%');
       var on = Math.min(N, Math.round(v / r.th * N));
       sq.forEach(function (i, k) { i.classList.toggle('is-on', k < on); });
-      if (v >= r.th) { ship.textContent = 'Бесплатно · ' + r.days; hint.textContent = 'Порог ' + fmt(r.th) + ' ₽ пройден'; }
-      else { ship.textContent = 'Платно · ' + r.days; hint.textContent = 'До бесплатной доставки ещё ' + fmt(r.th - v) + ' ₽'; }
+      if (v >= r.th) { ship.textContent = 'Бесплатно · ' + r.days; hint.textContent = 'Бесплатно от ' + fmt(r.th) + ' ₽ — порог пройден'; }
+      else { ship.textContent = 'Платно · ' + r.days; hint.textContent = 'Бесплатно от ' + fmt(r.th) + ' ₽ — добавьте ещё ' + fmt(r.th - v) + ' ₽'; }
     };
     vol.addEventListener('input', update);
     calc.querySelectorAll('[data-calc-region] button').forEach(function (b) {

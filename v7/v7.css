@@ -390,6 +390,8 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .bm__name span { margin-left: 4px; font-weight: 400; color: var(--grey); }
 .bm__txt { margin-top: 4px; font-size: 15px; line-height: 1.4; }
 .bm__m { display: none; }
+.t-m { display: none; }
+.tm p, .pk p, .lead { text-wrap: balance; }   /* 11.12: строки примерно одной длины, без дыр */
 .bm__ok { display: inline-block; white-space: nowrap; width: 17px; height: 10px; margin-left: 8px; color: var(--grey); vertical-align: baseline; }
 .ptn__row { --gap: calc(16 * var(--u)); display: flex; gap: var(--gap); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
 .ptn__row::-webkit-scrollbar { display: none; }
@@ -406,7 +408,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .pk:hover .pk__go { background: var(--ink); color: var(--white); }
 .pk h3 { font-size: max(18px, calc(22 * var(--u))); font-weight: 500; letter-spacing: -.02em; }
 .pk p { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--grey); }
-.blk__nav { display: flex; justify-content: center; gap: 24px; margin-top: calc(40 * var(--u)); }
+.blk__nav { display: flex; justify-content: center; gap: 24px; margin-top: max(32px, calc(40 * var(--u))); }
 .blk__nav button { display: grid; place-items: center; width: 64px; height: 44px; box-shadow: inset 0 0 0 1px rgba(18,18,18,.15); transition: box-shadow .2s; }
 .blk__nav button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .blk__nav svg { width: 30px; height: 15px; }   /* 11.12: кнопки-листалки вытянуты по ширине */
@@ -442,21 +444,21 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .clc__row > .kick { display: block; color: var(--grey); }
 .seg--auto { margin-left: -4px; }
 .seg--auto button { width: auto; padding: 0 18px; }
+/* 11.12: объём без сжатия — подпись и метры слева, сумма справа по нижней линии; над шкалой ничего не висит, порог — засечка на шкале */
 .clc__vol { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.clc__vl { display: flex; flex-direction: column; gap: 6px; }
 .clc__vol .kick { color: var(--grey); }
-.clc__vol span { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.clc__vol output { font-size: max(22px, calc(28 * var(--u))); font-weight: 500; letter-spacing: -.02em; }
+.clc__vol output { font-size: max(26px, calc(32 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .clc__vol em { font-style: normal; font-size: 13px; color: var(--grey); }
-.rng { position: relative; height: 40px; margin-top: 18px; }
+.rng { position: relative; height: 40px; margin-top: 20px; }
 .rng input { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .rng::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; translate: 0 -50%; background: linear-gradient(90deg, var(--ink) var(--p), rgba(18,18,18,.12) var(--p)); pointer-events: none; }
 .rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 4px; background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
 .rng input::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; background: var(--white); }
 .rng__mark { position: absolute; left: var(--mark); top: 50%; pointer-events: none; }
-.rng__mark i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 1px; background: var(--ink); }
-.rng__mark em { position: absolute; left: 0; bottom: 12px; translate: -50% 0; font-style: normal; font-size: 12px; color: var(--grey); white-space: nowrap; }
+.rng__mark i { position: absolute; left: -.75px; top: -8px; width: 1.5px; height: 16px; background: var(--ink); }
 .rng__mark[hidden] { display: none; }
-.rng__ticks { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--grey); }
+.rng__ticks { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--grey); }
 .clc__card { display: flex; flex-direction: column; gap: 16px; padding: calc(40 * var(--u)); background: var(--ink); color: var(--white); }
 .clc__card > .kick { color: var(--grey); }
 .clc__card .clc__big { font-size: max(44px, calc(72 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
@@ -481,6 +483,16 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
   .clc { grid-template-columns: 1fr; gap: 0; min-height: 0; }
   .clc__ph { aspect-ratio: 4 / 5.4; }
   .clc__h { text-align: left; }
+  /* 11.12: мобилка — воздух и свои переносы */
+  .t-d { display: none; } .t-m { display: block; } .t-m > span { display: block; white-space: nowrap; }
+  .blk__head { gap: 16px; }
+  .clc .lead { margin-top: 16px; }
+  .clc__row { margin-top: 32px; }
+  .clc__row > .kick { margin-bottom: 10px; }
+  .seg--auto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0; }
+  .seg--auto button { width: auto; height: 44px; padding: 0 8px; white-space: nowrap; font-size: 13px; }
+  .clc__ship { margin-top: 28px; }
+  .clc__btn { margin-top: 32px; }
   .clc__chips { display: none; }
   .clc__sky .clc__big { font-size: 40px; }
   .clc__math { width: 100%; padding: 2px 14px; } .clc__math div { font-size: 13px; padding: 10px 0; }

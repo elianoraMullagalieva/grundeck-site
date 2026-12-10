@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=28">
+<link rel="stylesheet" href="v7.css?v=29">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -165,14 +165,14 @@
 <section class="blk blk--dark tst" id="test" aria-labelledby="tst-h">
   <div class="blk__head">
     <h2 class="h2c" id="tst-h">ПРОВЕРИЛИ ДОСКУ ТАК,<br><span>КАК&nbsp;ЕЁ&nbsp;ПРОВЕРИТ ВАШ&nbsp;КЛИЕНТ</span></h2>
-    <p class="lead">Четыре теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</p>
+    <p class="lead"><span class="t-d">Четыре теста, которые клиент повторит на&nbsp;образцах у&nbsp;себя на&nbsp;объекте. Без&nbsp;монтажа и&nbsp;обработки.</span><span class="t-m" aria-hidden="true"><span>Четыре теста, которые клиент</span><span>повторит на образцах у себя</span><span>на объекте. Без монтажа и обработки.</span></span></p>
   </div>
   <!-- 11.12: тесты — 3D-карусель во весь экран (как ролики во втором блоке), карточки 3:4, низ уходит за край блока.
        Карусель сама медленно листает: карточка встаёт вперёд, на ней проявляется стеклянное сообщение «что проверили», затем следующая. Наведение — сообщение на этой карточке.
        Прежняя лента карточек — ?tst=row -->
   <div class="tring" data-tring tabindex="0" aria-label="Видео тестов: потяните, чтобы листать">
     <ul class="tring__src" hidden>
-      <li data-v="video/st-car.mp4" data-p="img/st-car.webp" data-t="Выдерживает машину" data-d="Наезжаем колесом автомобиля&nbsp;— доска не&nbsp;ломается и&nbsp;не&nbsp;прогибается."></li>
+      <li data-v="video/st-car.mp4" data-p="img/st-car.webp" data-t="Выдерживает машину" data-d="Наезжаем колесом машины&nbsp;— доска не&nbsp;ломается."></li>
       <li data-v="video/st-wine.mp4" data-p="img/st-wine.webp" data-t="Вино не оставляет пятен" data-d="Проливаем красное вино и&nbsp;вытираем&nbsp;— следа нет."></li>
       <li data-v="video/st-key.mp4" data-p="img/st-key.webp" data-t="Ключ не царапает" data-d="Ведём ключом с&nbsp;нажимом&nbsp;— на&nbsp;поверхности ни&nbsp;следа."></li>
       <li data-v="video/st-boil.mp4" data-p="img/st-boil.webp" data-t="Кипяток не страшен" data-d="Льём кипяток из&nbsp;чайника&nbsp;— ни&nbsp;пятен, ни&nbsp;вздутия."></li>
@@ -225,11 +225,11 @@
   </figure>
   <div class="clc__r">
     <h2 class="rl__h clc__h" id="clc-h">ПОСЧИТАЙТЕ<br><span>СВОЙ ЗАРАБОТОК<br>С&nbsp;GRÜNDECK</span></h2>
-    <p class="lead">Выберите регион и&nbsp;объём закупки&nbsp;— покажем заработок и&nbsp;условия доставки.</p>
+    <p class="lead"><span class="t-d">Выберите регион и&nbsp;объём закупки&nbsp;— покажем заработок и&nbsp;условия доставки.</span><span class="t-m" aria-hidden="true"><span>Выберите регион и объём закупки —</span><span>покажем заработок и доставку.</span></span></p>
     <div class="clc__row"><span class="kick">Регион</span><div class="seg seg--auto" role="group" aria-label="Регион" data-calc-region><button type="button" class="is-on" data-r="kzn">Казань</button><button type="button" data-r="ru">По&nbsp;России</button><button type="button" data-r="other">Другой регион</button></div></div>
     <div class="clc__row">
-      <div class="clc__vol"><label class="kick" for="calc-vol">Объём закупки</label><span><output for="calc-vol" data-calc-out>200&nbsp;000&nbsp;₽</output><em data-calc-m>≈&nbsp;ХХ&nbsp;пог.&nbsp;м доски</em></span></div>
-      <div class="rng" style="--p:33.3%;--mark:22.2%"><input type="range" id="calc-vol" min="50000" max="500000" step="10000" value="200000" data-calc-vol><span class="rng__mark" data-calc-mark><i></i><em>бесплатная доставка</em></span></div>
+      <div class="clc__vol"><span class="clc__vl"><label class="kick" for="calc-vol">Объём закупки</label><em data-calc-m>≈&nbsp;ХХ&nbsp;пог.&nbsp;м доски</em></span><output for="calc-vol" data-calc-out>200&nbsp;000&nbsp;₽</output></div>
+      <div class="rng" style="--p:33.3%;--mark:22.2%"><input type="range" id="calc-vol" min="50000" max="500000" step="10000" value="200000" data-calc-vol><span class="rng__mark" data-calc-mark title="Порог бесплатной доставки"><i></i></span></div>
       <div class="rng__ticks" aria-hidden="true"><span>50 тыс.</span><span>200 тыс.</span><span>350 тыс.</span><span>500 тыс.</span></div>
     </div>
     <div class="clc__ship"><span class="kick">Доставка</span><b data-calc-ship>Бесплатно · 1&nbsp;день</b><p data-calc-hint>Порог 150&nbsp;000&nbsp;₽ пройден</p><div class="sqb" data-calc-bar aria-hidden="true" hidden></div></div>
@@ -237,6 +237,6 @@
     <a class="btn btn--dark clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
   </div>
 </section>
-<script src="v7.js?v=17" defer></script>
+<script src="v7.js?v=18" defer></script>
 </body>
 </html>
