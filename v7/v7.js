@@ -207,23 +207,41 @@
     addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); paint(); closeCard(); });
   }
 
-  // ── 2½ · Прилипание первого экрана к роликам — только ПК с мышью (на телефонах и планшетах выключено).
-  // Докрутили до ролика на 60–95 % — страница сама мягко доезжает до начала блока и на полсекунды «держит» его; вверх — так же к первому экрану.
-  var rlSec = document.querySelector('.rl');
-  if (hero && rlSec && fine && !reduced) (function () {
-    var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, busy = false, hold = 0, t = 0;
-    var stopWheel = function (e) { if (performance.now() < hold) e.preventDefault(); };
-    addEventListener('wheel', stopWheel, { passive: false });
-    var go = function (y) { busy = true; scrollTo({ top: y, behavior: 'smooth' }); setTimeout(function () { busy = false; hold = performance.now() + 450; }, 650); };
-    var settle = function () {
-      if (busy || !desk.matches || root.classList.contains('pl-on')) return;
-      var vh = innerHeight, top = rlSec.getBoundingClientRect().top;
-      if (dir > 0 && top > 2 && top < vh * .4) go(scrollY + top);          // ролики видны на 60–99 % — доезжаем до них
-      else if (dir < 0 && top > vh * .6 && top < vh - 2) go(scrollY + top - vh);   // первый экран виден на 60–99 % — возвращаемся к нему
+  // ── 2½ · Магнит экранов — только ПК с мышью или тачпадом (на телефонах и планшетах выключено).
+  // 11.12: каждый блок — свой экран, как уровень в игре. Пока человек крутит, мы ничего не трогаем.
+  // Прокрутка затихла (140 мс), и край соседнего блока заехал на экран меньше чем на 40 % — мягко доезжаем:
+  // вниз — до верха следующего блока, вверх — до низа предыдущего. Любое касание колеса, клавиш или мыши во время доезда — отдаём управление сразу.
+  var secs = [].slice.call(document.querySelectorAll('body > section, main > section'));
+  if (secs.length > 1 && fine && !reduced) (function () {
+    var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, busy = false, raf = 0, t = 0, t2 = 0;
+    var ease = function (k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+    var stop = function () { if (!busy) return; cancelAnimationFrame(raf); busy = false; lastY = scrollY; };
+    var glide = function (y) {
+      var y0 = scrollY, d = y - y0, dur = Math.max(420, Math.min(760, Math.abs(d) * 1.4)), t0 = performance.now();
+      if (Math.abs(d) < 2) return; busy = true;
+      var step = function (now) {
+        var k = Math.min(1, (now - t0) / dur);
+        scrollTo({ top: y0 + d * ease(k), behavior: 'instant' });
+        if (k < 1) raf = requestAnimationFrame(step); else { busy = false; lastY = scrollY; clearTimeout(t); clearTimeout(t2); }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, stop, { passive: true }); });
+    var settle = function (any) {
+      if (busy || !desk.matches || root.classList.contains('pl-on') || document.querySelector('.is-drag')) return;
+      var vh = innerHeight;
+      for (var k = 0; k < secs.length; k++) {
+        var r = secs[k].getBoundingClientRect();
+        if ((any || dir > 0) && r.top > 2 && r.top < vh * .4) return glide(scrollY + r.top);                    // следующий блок виден на 60–99 % — доезжаем до его верха
+        if ((any || dir < 0) && r.bottom > vh * .6 && r.bottom < vh - 2) return glide(scrollY + r.bottom - vh);  // предыдущий виден на 60–99 % — доезжаем до его низа
+      }
     };
     addEventListener('scroll', function () {
+      if (busy) return;
       var y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
-      clearTimeout(t); t = setTimeout(settle, 140);   // прокрутка затихла — решаем, доезжать ли
+      clearTimeout(t); t = setTimeout(settle, 140);
+      // замерли между блоками дольше 0,7 с (например, чуть вернулись назад) — доводим к тому блоку, которого на экране больше
+      clearTimeout(t2); t2 = setTimeout(function () { settle(true); }, 700);
     }, { passive: true });
   })();
 
