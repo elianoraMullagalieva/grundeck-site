@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="v7.css?v=37">
+<link rel="stylesheet" href="v7.css?v=38">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -94,7 +94,7 @@
         <a class="msg" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#tg"/></svg></a>
         <a class="msg" href="https://wa.me/79173944456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
         <a class="msg" href="#" aria-label="MAX"><svg><use href="#mx"/></svg></a>
-        <a class="hd__dealer" href="../?ver=4#dealers">Стать дилером</a>
+        <a class="hd__dealer" href="#form" data-form="dealer">Стать дилером</a>
       </div>
     </header>
     <div class="hero__meta"><span>ДПК</span><span></span><span>СКЛАД В КАЗАНИ</span></div>
@@ -156,7 +156,7 @@
       <button data-color="graphite" class="is-on"><img src="img/sw-graphite.png" alt="" width="48" height="48" loading="lazy">Графит</button>
       <button data-color="ash"><img src="img/sw-ash.png" alt="" width="48" height="48" loading="lazy">Пепел</button>
     </div>
-    <a class="btn btn--dark bd__cta" href="../?ver=4#form">Получить образцы<svg><use href="#arr"/></svg></a>
+    <a class="btn btn--dark bd__cta" href="#form" data-form="samples">Получить образцы<svg><use href="#arr"/></svg></a>
   </div>
 </section>
 
@@ -200,7 +200,7 @@
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Крыльцо</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Монтажные компании</h3><p>Продавайте материал вместе с&nbsp;монтажом и&nbsp;зарабатывайте на&nbsp;обеих частях заказа.</p></div></a>
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Терраса</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Строительные магазины</h3><p>Добавьте доску для&nbsp;террас и&nbsp;крылец в&nbsp;ассортимент. Склад в&nbsp;Казани&nbsp;— меньше денег в&nbsp;запасах.</p></div></a>
     <a class="pk" href="#calc"><div class="pk__ph"><span class="chip">Купель</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Бассейны и&nbsp;ландшафт</h3><p>Предложите клиенту готовую зону у&nbsp;бассейна или&nbsp;купели и&nbsp;заработайте на&nbsp;благоустройстве.</p></div></a>
-    <a class="pk pk--ask" href="../?ver=4#form"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой<br>бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
+    <a class="pk pk--ask" href="#form" data-form="other"><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Другой<br>бизнес?</h3><p>Расскажите, чем занимаетесь,&nbsp;— подберём условия под&nbsp;вашу задачу.</p></div></a>
   </div>
   <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
 </section>
@@ -209,7 +209,7 @@
      Погонные метры: data-ppm = цена 1 пог. м, ₽ — ЗАМЕНИТЬ, когда Булат даст цену; пока пусто — показываем ХХ -->
 <!-- 11.12: расчёт во весь экран (баннер: небо ~55% кадра достроено локально — calc-sky.jpg; ждём версию от дизайна) — слева 60% фото дома с небом, заработок крупно на небе (фирменный элемент); справа 40% — расчёт. Квадратики доставки убраны.
      Фото — кроп k10-glavnyj-vrazbezhku.jpg, ждём версию с поднятым небом от дизайна -->
-<section class="blk clc" id="calc" aria-labelledby="clc-h" data-calc data-ppm="">
+<section class="blk clc" id="calc" aria-labelledby="clc-h" data-calc data-ppm="450">
   <figure class="clc__ph">
     <img src="img/calc-sky.jpg" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии под ясным небом" width="2720" height="2833" loading="lazy" decoding="async">
     <figcaption class="clc__sky">
@@ -233,10 +233,93 @@
       <div class="rng__ticks" aria-hidden="true"><span>50 тыс.</span><span>200 тыс.</span><span>350 тыс.</span><span>500 тыс.</span></div>
     </div>
     <div class="clc__ship"><span class="kick">Доставка</span><b data-calc-ship>Бесплатно · 1&nbsp;день</b><p data-calc-hint>Порог 150&nbsp;000&nbsp;₽ пройден</p><div class="sqb" data-calc-bar aria-hidden="true" hidden></div></div>
-    <p class="clc__sub">Расчёт ориентировочный, точный&nbsp;— у&nbsp;менеджера.</p>
-    <a class="btn btn--dark clc__btn" href="../?ver=4#form">Получить точный расчёт<svg><use href="#arr"/></svg></a>
+    <!-- 11.12: data-ppm 450 ₽/пог. м — ориентир, среднее по нише для дилерской цены; ЗАМЕНИТЬ ценой клиента -->
+    <div class="clc__foot"><a class="btn btn--dark clc__btn" href="#form" data-form="calc">Получить точный расчёт<svg><use href="#arr"/></svg></a><p class="clc__sub">Расчёт ориентировочный, точный&nbsp;— у&nbsp;менеджера</p></div>
   </div>
 </section>
-<script src="v7.js?v=25" defer></script>
+
+<!-- ═════ 7 · Доставка — по прототипу (блок 07): пороги как на первом экране и в калькуляторе. Карточки по сетке блока «Три типа компаний»: две колонки и полторы ═════ -->
+<section class="blk dlv" id="delivery" aria-labelledby="dlv-h">
+  <div class="blk__head blk__head--row">
+    <h2 class="h2r" id="dlv-h">БЕСПЛАТНАЯ ДОСТАВКА<br><span>СО&nbsp;СКЛАДА В&nbsp;КАЗАНИ</span></h2>
+    <p class="lead dlv__lead">Отгружаем со&nbsp;своего склада, без&nbsp;предзаказа. Порог бесплатной доставки зависит от&nbsp;региона.</p>
+  </div>
+  <div class="dlv__scale" aria-hidden="true"><i style="--x:0"><b>Казань</b></i><i style="--x:20"><b>200 км</b></i><i style="--x:40"><b>400 км</b></i><i style="--x:60"><b>600 км</b></i><i style="--x:80"><b>Москва · 800 км</b></i><i style="--x:100"><b>1&nbsp;000 км</b></i><span class="dlv__zone"></span></div>
+  <div class="dlv__grid">
+    <article class="dc"><span class="dc__n">01</span><h3>По&nbsp;Казани</h3><b class="dc__big">1&nbsp;день</b><p>Бесплатно при&nbsp;закупке от&nbsp;150&nbsp;000&nbsp;₽</p></article>
+    <article class="dc"><span class="dc__n">02</span><h3>По&nbsp;России</h3><b class="dc__big">3&nbsp;дня</b><p>Бесплатно при&nbsp;закупке от&nbsp;300&nbsp;000&nbsp;₽</p></article>
+    <article class="dc dc--sky"><span class="dc__n">03</span><h3>Ниже порога</h3><b class="dc__big">Под&nbsp;ваш объём</b><p>Подберём транспорт и&nbsp;срок, если закупка меньше порога или&nbsp;регион далеко.</p><a class="btn btn--light dc__btn" href="#form" data-form="delivery">Посчитать доставку<svg><use href="#arr"/></svg></a></article>
+  </div>
+</section>
+
+<!-- ═════ 8 · Дилеры — по прототипу (блок 08). Статусы городов и цифры — ЗАГЛУШКА (ХХ): списка дилеров от клиента нет, все города «свободно». Занятый город — класс .is-busy на li ═════ -->
+<section class="blk dlr" id="dealers" aria-labelledby="dlr-h">
+  <div class="blk__head blk__head--row">
+    <h2 class="h2r" id="dlr-h">ЗАЙМИТЕ СВОЙ ГОРОД<br><span>ПЕРВЫМ</span></h2>
+    <p class="lead dlv__lead">Мы не&nbsp;продаём в&nbsp;розницу. Заявки покупателей из&nbsp;вашего региона передаём вам.</p>
+  </div>
+  <div class="dlr__grid">
+    <div class="dlr__board">
+      <div class="dlr__legend"><span><i class="is-busy"></i>Есть партнёр</span><span><i></i>Свободно</span></div>
+      <ul class="dlr__list"><li>Москва</li><li>Санкт-Петербург</li><li>Казань</li><li>Нижний&nbsp;Новгород</li><li>Самара</li><li>Уфа</li><li>Екатеринбург</li><li>Пермь</li><li>Чебоксары</li><li>Ульяновск</li><li>Набережные&nbsp;Челны</li><li>Ижевск</li><li>Йошкар-Ола</li><li>Саранск</li><li>Пенза</li><li>Оренбург</li><li>Тольятти</li><li>Краснодар</li><li>Ростов-на-Дону</li><li>Воронеж</li></ul>
+    </div>
+    <aside class="dlr__cta">
+      <div class="dlr__nums"><div><b>ХХ</b><span>городов с&nbsp;партнёрами</span></div><div><b>ХХ</b><span>городов свободно</span></div></div>
+      <p>Дилерская цена до&nbsp;−30% к&nbsp;рыночной и&nbsp;заявки из&nbsp;вашего города.</p>
+      <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
+    </aside>
+  </div>
+</section>
+
+<!-- ═════ Просмотр ролика: почти во весь экран, поля по 100 px, стрелки по бокам, фон гаснет ═════ -->
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Ролик партнёра" hidden>
+  <button class="ov__x" type="button" data-close>Закрыть<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  <button class="sq lb__nav lb__prev" type="button" data-lb="-1" aria-label="Предыдущий ролик"><svg style="rotate:180deg"><use href="#arr"/></svg></button>
+  <figure class="ov__p lb__fig"><video playsinline loop preload="none"></video>
+    <figcaption class="lb__cap"><img src="img/ava-card.png" alt="" width="44" height="44"><b>Терраса №1</b><span data-lb-t></span></figcaption>
+  </figure>
+  <button class="sq lb__nav lb__next" type="button" data-lb="1" aria-label="Следующий ролик"><svg><use href="#arr"/></svg></button>
+</div>
+
+<!-- ═════ Форма заявки — один шаблон под все офферы (заголовок и подпись — из data-form), слева небо как в калькуляторе.
+     ОТПРАВКА НЕ ПОДКЛЮЧЕНА: нужен бот/почта клиента. Сейчас — только проверка полей и окно «Спасибо» ═════ -->
+<div class="ov fm" id="form" role="dialog" aria-modal="true" aria-labelledby="fm-h" hidden>
+  <div class="ov__p fm__p">
+    <figure class="fm__sky"><img src="img/calc-sky.jpg" alt="" width="2720" height="2833" loading="lazy" decoding="async">
+      <figcaption><span class="fm__kick" data-fm-kick>Заявка</span><h3 id="fm-h" data-fm-h>Точный расчёт</h3><p data-fm-p></p><span class="clc__chip fm__chip" data-fm-chip hidden></span></figcaption>
+    </figure>
+    <div class="fm__r">
+      <button class="ov__x fm__x" type="button" data-close>Закрыть<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <form class="fm__f" novalidate>
+        <label class="fm__l"><span>Имя</span><input name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+        <label class="fm__l"><span>Телефон</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label>
+        <label class="fm__l"><span>Город</span><input name="city" autocomplete="address-level2" placeholder="Например, Казань"></label>
+        <div class="fm__l"><span>Кто вы</span><div class="seg seg--auto fm__seg" role="group" aria-label="Кто вы"><button type="button" class="is-on" data-who="Монтаж">Монтаж</button><button type="button" data-who="Магазин">Магазин</button><button type="button" data-who="Ландшафт">Ландшафт</button><button type="button" data-who="Другое">Другое</button></div></div>
+        <label class="fm__ok"><input type="checkbox" name="ok" required><i></i><span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="#" target="_blank">политике</a></span></label>
+        <button class="btn btn--dark fm__btn" type="submit">Отправить заявку<svg><use href="#arr"/></svg></button>
+      </form>
+      <div class="fm__thx" hidden>
+        <span class="fm__mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        <h3>Заявка принята</h3>
+        <p data-fm-thx>Свяжемся с&nbsp;вами в&nbsp;рабочее время.</p>
+        <div class="fm__thx-row"><a class="btn btn--dark" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Написать в&nbsp;Telegram<svg><use href="#out"/></svg></a><button class="fm__back" type="button" data-close>Вернуться на&nbsp;сайт</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════ Мобилка: закреплена только кнопка меню; меню — стекло, разделы, телефон, мессенджеры ═════ -->
+<button class="mb" type="button" aria-label="Меню" aria-controls="mm" aria-expanded="false"><i></i><i></i></button>
+<nav class="mm" id="mm" aria-label="Меню" hidden>
+  <ul class="mm__list">
+    <li><a href="#samples">Образцы</a></li><li><a href="#test">Тесты доски</a></li><li><a href="#partners">Кому подходит</a></li><li><a href="#calc">Расчёт заработка</a></li><li><a href="#delivery">Доставка</a></li><li><a href="#dealers">Дилерам</a></li>
+  </ul>
+  <div class="mm__foot">
+    <a class="mm__tel" href="tel:+79173944456">+7&nbsp;917&nbsp;394‑44‑56</a>
+    <div class="mm__soc"><a class="msg" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#tg"/></svg></a><a class="msg" href="https://wa.me/79173944456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a><a class="msg" href="#" aria-label="MAX"><svg><use href="#mx"/></svg></a></div>
+    <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
+  </div>
+</nav>
+<script src="v7.js?v=26" defer></script>
 </body>
 </html>

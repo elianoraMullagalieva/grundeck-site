@@ -181,7 +181,7 @@
         var badge = grab.el.closest('.who'), c = grab.el.closest('.rc'), k = c ? cards.indexOf(c) : -1;
         if (badge && +getComputedStyle(badge).opacity > .5) openCard(badge);
         else if (k >= 0 && k !== front && !(fine && k === hover)) goTo(k);
-        else if (k >= 0 && vids[k]) { vids[k].muted = !vids[k].muted; if (!vids[k].muted) vids[k].play(); }   // клик по играющему ролику — звук
+        else if (k >= 0 && window.gdLightbox) { if (vids[k]) vids[k].pause(); window.gdLightbox(k % n); }   // 11.12: клик по ролику — просмотр во весь экран
       }
       grab.el = null;
     };
@@ -437,8 +437,8 @@
       box.style.setProperty('--mark', ((r.th - MIN) / (MAX - MIN)) * 100 + '%');
       var on = Math.min(N, Math.round(v / r.th * N));
       sq.forEach(function (i, k) { i.classList.toggle('is-on', k < on); });
-      if (v >= r.th) { ship.textContent = 'Бесплатно · ' + r.days; hint.textContent = 'Бесплатно от ' + fmt(r.th) + ' ₽ — порог пройден'; }
-      else { ship.textContent = 'Платно · ' + r.days; hint.textContent = 'Бесплатно от ' + fmt(r.th) + ' ₽ — добавьте ещё ' + fmt(r.th - v) + ' ₽'; }
+      if (v >= r.th) { ship.textContent = 'Бесплатно · ' + r.days; hint.textContent = ''; }   // 11.12: порог пройден — без лишней строки
+      else { ship.textContent = 'Платно · ' + r.days; hint.textContent = 'Бесплатно от ' + fmt(r.th) + ' ₽'; }
     };
     vol.addEventListener('input', update);
     calc.querySelectorAll('[data-calc-region] button').forEach(function (b) {
@@ -446,4 +446,91 @@
     });
     update();
   })();
+})();
+
+/* ═════ 11.12 · оверлеи: просмотр роликов, форма заявки, мобильное меню ═════ */
+(function () {
+  var root = document.documentElement, last = null;
+  var open = function (ov) { last = document.activeElement; ov.hidden = false; root.classList.add('ov-lock'); requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('is-on'); }); }); };
+  var close = function (ov, after) { if (ov.hidden) return; ov.classList.remove('is-on'); setTimeout(function () { ov.hidden = true; root.classList.remove('ov-lock'); if (after) after(); if (last && last.focus) last.focus({ preventScroll: true }); }, 650); };
+
+  // просмотр ролика
+  var lb = document.getElementById('lb'), src = [].slice.call(document.querySelectorAll('.ring__src li'));
+  if (lb && src.length) {
+    var v = lb.querySelector('video'), cap = lb.querySelector('[data-lb-t]'), cur = 0;
+    var show = function (k) { cur = (k + src.length) % src.length; var li = src[cur]; v.poster = li.dataset.p; v.src = li.dataset.v; v.muted = false; cap.textContent = 'Партнёр · ' + li.textContent.trim(); var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); }); };   // смена ролика — склейка, без наплыва
+    window.gdLightbox = function (k) { open(lb); show(k); };
+    var shut = function () { close(lb, function () { v.pause(); v.removeAttribute('src'); v.load(); }); };
+    lb.querySelectorAll('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { show(cur + +b.dataset.lb); }); });
+    lb.querySelector('[data-close]').addEventListener('click', shut);
+    lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+    v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+    document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1); });
+    var sx = 0; v.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    v.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+  }
+
+  // форма — один шаблон, тексты по офферу
+  var fm = document.getElementById('form');
+  if (fm) {
+    var O = {
+      calc: ['Расчёт', 'Точный расчёт заработка', 'Менеджер посчитает цену, доставку и заработок под ваш объём.'],
+      samples: ['Образцы', 'Получить образцы', 'Покажем цвета и фактуры доски вживую — до закупки.'],
+      dealer: ['Дилерам', 'Стать дилером', 'Расскажем условия и цены для вашего города.'],
+      other: ['Другой бизнес', 'Подберём условия', 'Расскажите, чем занимаетесь, — подберём условия под вашу задачу.'],
+      delivery: ['Доставка', 'Посчитать доставку', 'Подберём транспорт и срок под ваш город и объём.']
+    };
+    var f = fm.querySelector('form'), thx = fm.querySelector('.fm__thx'), chip = fm.querySelector('[data-fm-chip]');
+    var set = function (key) {
+      var o = O[key] || O.calc;
+      fm.querySelector('[data-fm-kick]').textContent = o[0]; fm.querySelector('[data-fm-h]').textContent = o[1]; fm.querySelector('[data-fm-p]').textContent = o[2];
+      var c = document.querySelector('[data-calc]'), r = c && c.querySelector('[data-calc-region] .is-on'), vo = c && c.querySelector('[data-calc-out]');
+      chip.hidden = !(key === 'calc' && r && vo); if (!chip.hidden) chip.textContent = r.textContent.replace(/\s+/g, ' ') + ' · ' + vo.textContent;
+      f.hidden = false; thx.hidden = true; f.dataset.offer = key;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href="#form"], [data-form]'); if (!a || fm.contains(a)) return;
+      e.preventDefault(); set(a.dataset.form); open(fm);
+      setTimeout(function () { var i = f.querySelector('input'); if (i && matchMedia('(pointer: fine)').matches) i.focus({ preventScroll: true }); }, 400);
+    });
+    var shutF = function () { close(fm); };
+    fm.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', shutF); });
+    fm.addEventListener('click', function (e) { if (e.target === fm) shutF(); });
+    document.addEventListener('keydown', function (e) { if (!fm.hidden && e.key === 'Escape') shutF(); });
+    fm.querySelectorAll('.fm__seg button').forEach(function (b) { b.addEventListener('click', function () { fm.querySelectorAll('.fm__seg button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); }); });
+    var tel = f.elements.tel;
+    tel.addEventListener('input', function () {   // маска +7 (XXX) XXX-XX-XX
+      var d = tel.value.replace(/\D/g, '').replace(/^[78]/, '').slice(0, 10), o = '+7';
+      if (d.length) o += ' (' + d.slice(0, 3); if (d.length >= 3) o += ') ' + d.slice(3, 6); if (d.length >= 6) o += '-' + d.slice(6, 8); if (d.length >= 8) o += '-' + d.slice(8, 10);
+      tel.value = d.length ? o : '';
+    });
+    f.addEventListener('input', function (e) { var l = e.target.closest('.fm__l, .fm__ok'); if (l) l.classList.remove('is-err'); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = [];
+      if (!f.elements.name.value.trim()) bad.push(f.elements.name);
+      if (tel.value.replace(/\D/g, '').length < 11) bad.push(tel);
+      if (!f.elements.ok.checked) bad.push(f.elements.ok);
+      bad.forEach(function (i) { i.closest('.fm__l, .fm__ok').classList.add('is-err'); });
+      if (bad.length) { if (bad[0].focus) bad[0].focus(); return; }
+      // ОТПРАВКА НЕ ПОДКЛЮЧЕНА: сюда — бот/почта клиента (данные: имя, телефон, город, кто вы, оффер f.dataset.offer)
+      f.hidden = true; thx.hidden = false; f.reset();
+    });
+  }
+
+  // мобильное меню
+  var mb = document.querySelector('.mb'), mm = document.getElementById('mm');
+  if (mb && mm) {
+    var tog = function (on) {
+      mb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { mm.hidden = false; root.classList.add('ov-lock'); requestAnimationFrame(function () { requestAnimationFrame(function () { mm.classList.add('is-on'); }); }); }
+      else { mm.classList.remove('is-on'); setTimeout(function () { if (!mm.classList.contains('is-on')) { mm.hidden = true; root.classList.remove('ov-lock'); } }, 700); }
+    };
+    mb.addEventListener('click', function () { tog(mm.hidden || !mm.classList.contains('is-on')); });
+    mm.addEventListener('click', function (e) { if (e.target.closest('a')) { mm.classList.remove('is-on'); mm.hidden = true; root.classList.remove('ov-lock'); mb.setAttribute('aria-expanded', 'false'); } });
+  }
+
+  // шкала доставки — дорисовывается, когда блок в кадре
+  var dl = document.querySelector('.dlv');
+  if (dl && 'IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { dl.classList.add('is-in'); o.disconnect(); } }, { threshold: .3 }).observe(dl);
 })();
