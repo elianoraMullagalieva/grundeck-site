@@ -355,7 +355,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
   background: rgba(18,18,18,.14); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22);
   clip-path: inset(0 0 100% 0 round 4px); translate: 0 -10px; transition: clip-path .7s var(--ease), translate .7s var(--ease); pointer-events: none; }
 .tq.is-msg .tm { clip-path: inset(0 0 0 0 round 4px); translate: 0 0; }   /* 11.12: стекло мягче, радиусы: карточка 8, стекло 4 */
-.tm b { grid-column: 2; grid-row: 1; font-size: max(16px, calc(20 * var(--u))); font-weight: 400; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.tm b { grid-column: 2; grid-row: 1; font-size: max(16px, calc(20 * var(--u))); font-weight: 400; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }   /* длинная фраза — в две ровные строки */
 .tm p { display: none; }   /* пояснение осталось в разметке для доступности (aria), на экране — только фраза */
 .tm i { grid-row: 1; grid-column: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.35); }
 .tm i svg { width: 14px; height: 14px; color: rgba(189,198,199,.7); }
