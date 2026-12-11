@@ -326,20 +326,12 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
    --pad: max(20px, calc(40 * var(--u))); position: relative; padding: calc(120 * var(--u)) var(--pad); background: var(--milk); color: var(--ink); }
 .blk--dark { background: var(--ink); color: var(--white); }
 .blk__head { display: flex; flex-direction: column; align-items: center; gap: calc(24 * var(--u)); text-align: center; margin-bottom: calc(64 * var(--u)); }
-.h2c, .h2l { font-size: max(30px, calc(55 * var(--u)));   /* 11.12: все заголовки блоков одного размера — 55 на 1440, как во втором блоке */ font-weight: 500; line-height: 1.04; letter-spacing: -.03em; }
-.h2c span, .h2l span { color: var(--grey); }
+.h2c { font-size: max(30px, calc(55 * var(--u)));   /* 11.12: все заголовки блоков одного размера — 55 на 1440, как во втором блоке */ font-weight: 500; line-height: 1.04; letter-spacing: -.03em; }
+.h2c span { color: var(--grey); }
 .lead { max-width: 30em; font-size: max(15px, calc(16 * var(--u))); line-height: 1.4; color: var(--grey); }
 .chip { position: absolute; left: max(10px, calc(10 * var(--u, 0px))); top: max(10px, calc(10 * var(--u, 0px))); padding: max(7px, calc(7 * var(--u, 0px))) max(11px, calc(11 * var(--u, 0px))); border-radius: var(--r-pill); background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); font-size: max(12px, calc(12 * var(--u, 0px))); font-weight: 500; line-height: 1; }
 
 /* 4 · тесты: три фото в ряд, подпись компактно под фото */
-.tst__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--u)); }
-.tc__ph { position: relative; aspect-ratio: 4 / 4.6; overflow: hidden; border-radius: max(10px, calc(10 * var(--u, 0px))); background: #1d1d1d; }
-.tc__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.tc:hover .tc__ph img { transform: scale(1.03); }
-.tc__cap { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 6px; padding-top: max(16px, calc(16 * var(--u, 0px))); }
-.tc__n { grid-row: span 2; padding-top: .35em; font-size: max(12px, calc(12 * var(--u, 0px))); color: var(--grey); }
-.tc h3 { font-size: max(18px, calc(22 * var(--u))); font-weight: 500; letter-spacing: -.02em; }
-.tc p { font-size: max(14px, calc(14 * var(--u, 0px))); line-height: 1.4; color: var(--grey); }
 /* 11.12 ночь: тесты — карточки как в «Для кого», на тёмном фоне на полтона светлее; видео 4:5 сверху, подпись снизу */
 .tst .ptn__row { margin-top: calc(8 * var(--u)); }
 .tst .pk { background: #1f1f1f; }
@@ -415,7 +407,6 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .bm__m { display: none; }
 .t-m { display: none; }
 .tm p, .pk p, .lead { text-wrap: balance; }   /* 11.12: строки примерно одной длины, без дыр */
-.bm__ok { display: inline-block; white-space: nowrap; width: max(17px, calc(17 * var(--u, 0px))); height: max(10px, calc(10 * var(--u, 0px))); margin-left: max(8px, calc(8 * var(--u, 0px))); color: var(--grey); vertical-align: baseline; }
 .ptn__row { display: flex; gap: var(--gap); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
 .ptn__row::-webkit-scrollbar { display: none; }
 .ptn__row.is-drag { cursor: grabbing; scroll-snap-type: none; }
@@ -494,13 +485,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .rng__mark i { position: absolute; left: -.75px; top: -8px; width: 1.5px; height: max(16px, calc(16 * var(--u, 0px))); background: var(--ink); }
 .rng__mark[hidden] { display: none; }
 .rng__ticks { display: flex; justify-content: space-between; margin-top: max(4px, calc(4 * var(--u, 0px))); font-size: max(12px, calc(12 * var(--u, 0px))); color: var(--grey); }
-.clc__card { display: flex; flex-direction: column; gap: max(16px, calc(16 * var(--u, 0px))); padding: calc(40 * var(--u)); background: var(--ink); color: var(--white); }
-.clc__card > .kick { color: var(--grey); }
-.clc__card .clc__big { font-size: max(44px, calc(72 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .clc__sub { max-width: 26em; font-size: max(13px, calc(13 * var(--u, 0px))); line-height: 1.45; color: var(--grey); }
-.clc__srow { display: flex; justify-content: space-between; align-items: center; gap: max(12px, calc(12 * var(--u, 0px))); }
-.clc__srow .kick { color: var(--grey); }
-.clc__srow b { font-size: max(16px, calc(16 * var(--u, 0px))); font-weight: 500; }
 .sqb { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; height: max(8px, calc(8 * var(--u, 0px))); margin: max(14px, calc(14 * var(--u, 0px))) 0 max(10px, calc(10 * var(--u, 0px))); }
 .sqb i { border-radius: 1px; background: var(--white); opacity: .16; transition: opacity .3s; }
 .sqb i.is-on { opacity: 1; }
@@ -508,10 +493,8 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 
 @media (max-width: 899px) {
   .blk { padding: 72px var(--pad); }
-  .h2c, .h2l { font-size: clamp(24px, 6.9vw, 44px); }
+  .h2c { font-size: clamp(24px, 6.9vw, 44px); }
   .blk__head { margin-bottom: 36px; }
-  .tst__list { grid-template-columns: 1fr; gap: 32px; }
-  .tc__ph { aspect-ratio: 4 / 3; }
   .tst__foot { flex-direction: column; align-items: stretch; }
   .tst__foot .btn { width: auto; }
   .pk { width: 78vw; }
@@ -537,7 +520,6 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
   /* 11.12: на телефоне свои переносы — строки примерно равной длины, без дыр; сообщению больше воздуха */
   .bm__d { display: none; } .bm__m { display: block; } .bm__m span { display: block; white-space: nowrap; }
   .bm figcaption { padding: 16px 20px 17px; } .bm__txt { font-size: 14.5px; line-height: 1.45; } .bm__name { margin-bottom: 2px; }
-  .clc__card { padding: 24px; }
   .clc__btn { max-width: none; }
   .clc__foot { flex-direction: column; align-items: stretch; gap: 12px; } .clc__foot .clc__btn { width: auto; } .clc__foot .clc__sub { max-width: none; }
 }
@@ -586,7 +568,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 
 /* ═════ 11.12 · Доставка и Дилеры — по сетке блока «Три типа компаний» ═════ */
 .dlv, .dlr { --gap: calc(16 * var(--u)); --cw: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 3.5); }
-.dlv .h2r span, .dlr .h2r span { padding-left: 0; color: var(--grey); }
+.dlv .h2r span, .dlr .h2r span, .rv .h2r span, .stp .h2r span { padding-left: 0; color: var(--grey); }
 .dlv__lead { max-width: 25em; text-align: left; text-wrap: balance; }
 .dlv__scale { position: relative; height: max(44px, calc(44 * var(--u, 0px))); margin-bottom: calc(24 * var(--u)); border-bottom: 1px solid rgba(18,18,18,.14); }
 .dlv__scale i { position: absolute; left: calc(var(--x) * 1%); bottom: -1px; width: 1px; height: max(12px, calc(12 * var(--u, 0px))); background: var(--ink); }
@@ -617,17 +599,11 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .dlr__list li { display: flex; align-items: center; gap: max(8px, calc(8 * var(--u, 0px))); height: max(40px, calc(40 * var(--u, 0px))); padding: 0 max(16px, calc(16 * var(--u, 0px))) 0 max(14px, calc(14 * var(--u, 0px))); border-radius: var(--r-pill); background: rgba(18,18,18,.045); font-size: max(14px, calc(14 * var(--u, 0px))); transition: background-color .2s; }
 .dlr__list li::before { content: ""; flex: none; }
 .dlr__list li:hover { background: rgba(18,18,18,.08); }
-.dlr__cta { display: flex; flex-direction: column; padding: max(20px, calc(28 * var(--u))); border-radius: var(--r-out); background: var(--ink); color: var(--white); }
-.dlr__nums { display: grid; grid-template-columns: 1fr 1fr; gap: max(16px, calc(16 * var(--u, 0px))); }
-.dlr__nums b { display: block; font-size: max(40px, calc(72 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
-.dlr__nums span { display: block; margin-top: max(8px, calc(8 * var(--u, 0px))); font-size: max(13px, calc(13 * var(--u, 0px))); color: rgba(255,255,255,.6); }
-.dlr__cta p { margin: auto 0 max(20px, calc(20 * var(--u, 0px))); padding-top: max(32px, calc(32 * var(--u, 0px))); max-width: 20em; font-size: max(15px, calc(15 * var(--u, 0px))); line-height: 1.4; color: rgba(255,255,255,.78); text-wrap: balance; }
-.dlr__cta .btn { max-width: max(300px, calc(300 * var(--u, 0px))); }
 @media (max-width: 899px) {
   .dlv__grid, .dlr__grid { grid-template-columns: 1fr; gap: 10px; }
   .dlv__scale { display: none; }
   .dc { min-height: 0; } .dc__big { margin-top: 28px; }
-  .dc__btn, .dlr__cta .btn { max-width: none; }
+  .dc__btn { max-width: none; }
   .dlv .blk__head--row, .dlr .blk__head--row { flex-direction: column; align-items: flex-start; gap: 16px; }
 }
 
@@ -1019,9 +995,6 @@ body.pg { background: var(--milk); }
 }
 
 /* ═════ 12.12 · Каталог, Дилерам, Документы, Контакты, 404 — только сборки из готовых компонентов и токенов ═════ */
-.csl__fs { display: flex; flex-wrap: wrap; gap: max(8px, calc(8 * var(--u))) max(24px, calc(32 * var(--u))); margin-bottom: calc(24 * var(--u)); }
-.csl__fs .csl__f { margin: 0; }
-.cc__none { display: grid; place-items: center; height: 100%; font-style: normal; font-size: max(13px, calc(14 * var(--u))); color: var(--grey); }
 .csl__grid > .csl__cta { grid-column: span var(--s, 12); margin-top: 0; }
 .csl__grid > .dc { grid-column: span var(--s, 4); }
 .dc .cv2__tags { margin-top: auto; padding-top: max(20px, calc(24 * var(--u))); }
@@ -1056,21 +1029,17 @@ body.pg { background: var(--milk); }
 .e404__card .h2r { margin-top: calc(14 * var(--u)); color: var(--white); font-size: max(40px, calc(96 * var(--u))); }
 .e404__card .h2r span { color: rgba(255,255,255,.6); }
 @media (max-width: 899px) {
-  .csl__fs .csl__f { flex-wrap: nowrap; overflow-x: auto; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding: 0 var(--pad); scrollbar-width: none; }
   .csl__grid > .csl__cta, .csl__grid > .dc { grid-column: auto; }
   .faq__grid { grid-template-columns: 1fr; } .faq__list { padding: 0 20px; }
 }
 /* неразрывный кусок первой строки заголовка не серый (на главной «ЗАЙМИТЕ СВОЙ ГОРОД» тоже красился серым) */
 .h2r span.nw { color: inherit; padding-left: 0; }
 /* синяя карточка внутри сетки (каталог): текст сверху, кнопка снизу */
-.csl__cta--col { flex-direction: column; align-items: flex-start; justify-content: space-between; }
 .cv2__about > * { min-width: 0; }
 @media (max-width: 899px) { .cv2__about { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 899px) { .cv2__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .cv2__tabs button { flex: none; } }
 @media (max-width: 899px) {
   .fm__soc .msg { display: grid; }   /* на телефоне иконки мессенджеров скрыты в шапке — здесь (контакты, «Заявка принята», вопросы) нужны */
-  .csl__fs { flex-direction: column; flex-wrap: nowrap; }
-  .csl__fs .csl__f { flex-wrap: nowrap; }
 }
 @media (max-width: 899px) { .csl__f { display: flex; } .csl__f button { flex: none; padding: 0 16px; } }
 .fm__err { font-size: 13px; line-height: 1.45; color: #b3261e; } .fm__err a { text-decoration: underline; text-underline-offset: 2px; }
@@ -1078,7 +1047,6 @@ body.pg { background: var(--milk); }
 @media (max-width: 899px) {
   .cat .blk__head .bm, .cat [data-fcolor] { display: none; }
   .cat .blk__head { margin-bottom: 24px; }
-  .cat .csl__fs { margin-bottom: 16px; }
   .cat [data-ftype] { gap: 6px; }
   .cat [data-ftype] button { flex: 1 0 auto; padding: 0 12px; }
   .cat [data-ftype] .t-m { display: inline; }
@@ -1180,7 +1148,7 @@ body.pg { background: var(--milk); }
 .cv2__sw { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: calc(24 * var(--u)); }
 .cv2__sw .dc__sw { margin-top: 0; width: max(200px, calc(220 * var(--u))); }
 /* комплектация */
-.kit__lead, .stk .lead { text-align: left; text-wrap: balance; }
+.kit__lead { text-align: left; text-wrap: balance; }
 .kit__grid { display: grid; grid-template-columns: 7fr 5fr; gap: calc(16 * var(--u)); }
 .kit__card, .stk__card { padding: calc(40 * var(--u)); border-radius: max(12px, calc(12 * var(--u))); background: var(--white); }
 .kit__row { display: grid; grid-template-columns: 1.35fr auto 1fr 1fr; align-items: center; gap: calc(16 * var(--u)); }
@@ -1198,36 +1166,21 @@ body.pg { background: var(--milk); }
 .kit__order dd b { color: var(--ink); }
 /* остатки */
 .stk__card { padding-top: calc(28 * var(--u)); padding-bottom: calc(28 * var(--u)); }
-.stk__t { width: 100%; border-collapse: collapse; font-size: max(14px, calc(15 * var(--u))); line-height: 1.35; font-variant-numeric: tabular-nums; }
-.stk__t th { padding: 0 0 max(12px, calc(14 * var(--u))); font-weight: 400; text-align: left; color: var(--grey); }
-.stk__t td { padding: max(14px, calc(16 * var(--u))) 0; border-top: 1px solid var(--line-l); vertical-align: middle; }
-.stk__t th:nth-child(n+2), .stk__t td:nth-child(n+2) { width: 18%; text-align: right; }
-.stk__t td:last-child { font-weight: 500; }
-.stk__t td a { display: grid; gap: 3px; }
-.stk__t td b { font-weight: 500; }
-.stk__t td small { color: var(--grey); }
-.stk__t .sw + .sw { margin-left: -9px; }
-.stk__t tr:hover td a b { text-decoration: underline; text-underline-offset: 3px; }
-.stk .csl__cta { margin-top: calc(16 * var(--u)); }
 @media (max-width: 899px) {
   .kit__grid, .cv2__about--pr { grid-template-columns: 1fr; }
   .kit__card, .stk__card { padding: 20px; border-radius: var(--r-out); }
   .kit__row { grid-template-columns: 1fr 1fr; gap: 12px var(--gap-m); }
   .kit__t--main { grid-column: 1 / -1; grid-template-columns: 44% 1fr; align-items: center; }
   .kit__eq { display: none; }
-  .stk__t { font-size: 14px; }
-  .stk__t th:nth-child(n+2), .stk__t td:nth-child(n+2) { width: 22%; }
   .cv2__shot { padding: 8px; } .cv2__shot .cc__ph { aspect-ratio: 4 / 3; height: auto; }
   .cc__opt .dc__sw { width: 184px; }
 }
 /* каталог v2: разделы идут одним потоком — без двойных отступов; фото в схеме одного размера */
 .cat { padding-bottom: calc(56 * var(--u)); }
-.kit, .stk { padding-top: calc(56 * var(--u)); padding-bottom: calc(56 * var(--u)); }
-.stk { padding-bottom: calc(120 * var(--u)); }
+.kit { padding-top: calc(56 * var(--u)); padding-bottom: calc(56 * var(--u)); }
 .kit__row { grid-template-columns: 1fr auto 1fr 1fr; align-items: start; }
 .kit__eq { align-self: start; margin: 0; padding-top: 12%; }
 .kit__card { align-self: start; }
-.stk__t td { padding-top: max(12px, calc(13 * var(--u))); padding-bottom: max(12px, calc(13 * var(--u))); }
 @media (max-width: 899px) {
   .cat { padding-bottom: 28px; } .kit, .stk { padding-top: 28px; padding-bottom: 28px; } .stk { padding-bottom: var(--sec-m); }
   .kit__row { grid-template-columns: 1fr 1fr; }
@@ -1319,3 +1272,20 @@ body.pg { background: var(--milk); }
 .pc2__take::before { display: none; }
 .dlr__all[hidden] { display: none; }
 .pp__cta:not(:has(p)) { padding: 0; background: none; }
+
+/* 12.12 · Отзывы, четыре шага, «Станьте дилером» — из карточек .pk и .dc, новых систем нет */
+@media (min-width: 900px) { .ptn__row--fit .pk { width: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 4); } }
+.pk--step .pk__ph { display: flex; align-items: flex-end; padding: max(14px, calc(16 * var(--u, 0px))); background: var(--milk); }
+.pk--step .dc__big { margin: 0; }
+.pk--step.pk--ask .pk__ph { background: none; }
+.rv .pk p, .stp .pk p { text-wrap: pretty; }
+.jn__card { display: grid; gap: max(28px, calc(40 * var(--u))); min-height: 0; padding: max(24px, calc(48 * var(--u))); }
+@media (min-width: 900px) { .jn__card { grid-template-columns: 1fr 1fr; align-items: end; } }
+.jn__h { margin-top: max(10px, calc(12 * var(--u, 0px))); font-size: max(32px, calc(64 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: -.035em; }
+.jn__r { display: grid; gap: max(12px, calc(14 * var(--u, 0px))); }
+.jn__who { display: flex; flex-wrap: wrap; gap: max(6px, calc(8 * var(--u, 0px))); }
+.jn__who a { display: flex; align-items: center; height: max(40px, calc(44 * var(--u, 0px))); padding: 0 max(16px, calc(18 * var(--u, 0px))); border-radius: var(--r-pill); background: var(--glass-d); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); font-size: max(14px, calc(15 * var(--u, 0px))); transition: background .25s, color .25s; }
+.jn__who a:hover { background: var(--white); color: var(--ink); }
+.jn .dc__btn { margin-top: max(8px, calc(10 * var(--u, 0px))); }
+.pk--step .pk__ph { aspect-ratio: 2 / 1; }
+.pk--step:not(.pk--ask) .pk__body { padding-top: max(16px, calc(18 * var(--u, 0px))); }

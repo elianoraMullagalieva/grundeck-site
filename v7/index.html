@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
 <link rel="icon" href="../assets/mark.png">
-<link rel="stylesheet" href="v7.css?v=86">
+<link rel="stylesheet" href="v7.css?v=87">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -88,7 +88,7 @@
         <a class="pill" href="dealers.html">Дистрибьюторы</a>
         <a class="pill" href="docs.html">Документы</a>
         <a class="pill" href="cases.html">Кейсы</a>
-        <a class="pill" href="../?ver=4#reviews">Отзывы</a>
+        <a class="pill" href="#reviews">Отзывы</a>
         <a class="pill" href="contacts.html">Контакты</a>
       </nav>
       <div class="hd__r">
@@ -275,6 +275,49 @@
   </div>
 </section>
 
+<!-- ═════ 12.12 · Три блока из прототипа (Figma «Булат», страница 01): отзывы и документы, четыре шага, «Станьте дилером».
+     Карточки — те же .pk, что в «С GRÜNDECK зарабатывают» (её просьба: «максимально опираясь по стилю на этот пример»). Отзывы — ХХ, ждём тексты от клиента ═════ -->
+<section class="blk ptn rv" id="reviews" aria-labelledby="rv-h">
+  <div class="blk__head blk__head--row">
+    <h2 class="h2r" id="rv-h">ГОВОРЯТ ПАРТНЁРЫ<br><span>И&nbsp;ДОКУМЕНТЫ</span></h2>
+    <p class="lead dlv__lead">Отзывы тех, кто уже ставит GRÜNDECK, и&nbsp;документы для&nbsp;ваших клиентов в&nbsp;открытом доступе.</p>
+  </div>
+  <div class="ptn__row ptn__row--fit" data-row>
+    <a class="pk" href="cases.html#/case-07" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="img/cases/w800/b43143da.jpg" alt="Входные группы и терраса из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Отзыв 01 · Казань</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Терраса №1</h3><p>Отзыв партнёра&nbsp;— ХХ, запрашиваем текст и&nbsp;разрешение на&nbsp;публикацию.</p></div></a>
+    <a class="pk" href="cases.html#/case-06" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="img/cases/w800/abb4f539.jpg" alt="Входная группа и две террасы из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Отзыв 02 · Город ХХ</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Партнёр ХХ</h3><p>Отзыв партнёра&nbsp;— ХХ, запрашиваем текст и&nbsp;разрешение на&nbsp;публикацию.</p></div></a>
+    <a class="pk" href="cases.html#/case-04" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="img/cases/w800/1184c498.jpg" alt="Терраса из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Отзыв 03 · Город ХХ</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Партнёр ХХ</h3><p>Отзыв партнёра&nbsp;— ХХ, запрашиваем текст и&nbsp;разрешение на&nbsp;публикацию.</p></div></a>
+    <a class="pk pk--ask" href="docs.html"><div class="pk__ph pk__ph--void" aria-hidden="true"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">PDF</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Сертификаты и&nbsp;инструкции</h3><p>Сертификат, технический лист и&nbsp;руководство по&nbsp;монтажу&nbsp;— для&nbsp;вас и&nbsp;ваших клиентов.</p></div></a>
+  </div>
+</section>
+
+<section class="blk ptn stp" id="steps" aria-labelledby="st-h">
+  <div class="blk__head blk__head--row">
+    <h2 class="h2r" id="st-h">ЧЕТЫРЕ ШАГА<br><span>ДО&nbsp;ПЕРВОЙ ОТГРУЗКИ</span></h2>
+    <p class="lead dlv__lead">От&nbsp;заявки до&nbsp;машины с&nbsp;доской у&nbsp;вашего склада.</p>
+  </div>
+  <div class="ptn__row ptn__row--fit" data-row>
+    <article class="pk pk--step"><div class="pk__ph pk__ph--void"><b class="dc__big">01</b></div><div class="pk__body"><h3>Оставьте заявку</h3><p>Укажите город и&nbsp;примерный объём. Менеджер свяжется в&nbsp;течение ХХ.</p></div></article>
+    <article class="pk pk--step"><div class="pk__ph pk__ph--void"><b class="dc__big">02</b></div><div class="pk__body"><h3>Получите образцы</h3><p>Четыре цвета у&nbsp;вас на&nbsp;столе. Повторите тесты на&nbsp;прочность сами.</p></div></article>
+    <article class="pk pk--step"><div class="pk__ph pk__ph--void"><b class="dc__big">03</b></div><div class="pk__body"><h3>Подпишите договор</h3><p>Фиксируем условия и&nbsp;закрепляем ваш город на&nbsp;карте дилеров.</p></div></article>
+    <a class="pk pk--step pk--ask" href="#form" data-form="dealer"><div class="pk__ph pk__ph--void"><b class="dc__big">04</b></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Заявка</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Первая отгрузка</h3><p>Со&nbsp;склада в&nbsp;Казани, бесплатно от&nbsp;порога закупки.</p></div></a>
+  </div>
+</section>
+
+<section class="blk jn" id="join" aria-labelledby="jn-h">
+  <div class="dc dc--sky jn__card">
+    <div>
+      <span class="dc__n">Дилерам</span>
+      <h2 class="jn__h" id="jn-h">Станьте дилером<br>GRÜNDECK</h2>
+      <p>Оставьте контакты&nbsp;— менеджер расскажет об&nbsp;условиях для&nbsp;вашего города и&nbsp;объёма.</p>
+    </div>
+    <div class="jn__r">
+      <span class="dc__n">Ваш бизнес</span>
+      <div class="jn__who"><a href="#form" data-form="dealer" data-who="Монтаж">Монтаж</a><a href="#form" data-form="dealer" data-who="Магазин">Магазин</a><a href="#form" data-form="dealer" data-who="Ландшафт">Бассейны и&nbsp;ландшафт</a><a href="#form" data-form="dealer" data-who="Другое">Другое</a></div>
+      <a class="btn btn--light dc__btn" href="#form" data-form="dealer">Оставить заявку<svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ═════ 11.12 · Подвал: фирменное слово GRÜNDECK как на первом экране, контакты, разделы ═════ -->
 <footer class="ft">
   <div class="ft__top">
@@ -341,6 +384,6 @@
     <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
   </div>
 </nav>
-<script src="v7.js?v=57" defer></script>
+<script src="v7.js?v=58" defer></script>
 </body>
 </html>

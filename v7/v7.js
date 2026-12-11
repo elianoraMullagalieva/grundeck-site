@@ -60,7 +60,7 @@
   // 12.12 · фото появляются по очереди при прокрутке (реф osmo queued-scroll-reveal): что вошло в экран — встаёт в очередь, шаг 90 мс
   (function () {
     if (reduced || !('IntersectionObserver' in window)) return;
-    var SEL = '.ptn__row > .pk, .clc__ph, .dlv__ph, .bd__ph, .kit__card, .stk__card, .cv2__about, .cv2__more .csl__grid > *, .cv2__more .cc, .csl__grid > *, .ptab, .dc, .cv__i';
+    var SEL = '.ptn__row > .pk, .jn__card, .clc__ph, .dlv__ph, .bd__ph, .kit__card, .cv2__about, .cv2__more .csl__grid > *, .cv2__more .cc, .csl__grid > *, .ptab, .dc, .cv__i';
     var queue = [], timer = 0;
     var flush = function () { var el = queue.shift(); if (!el) { timer = 0; return; } el.classList.add('q-in'); timer = setTimeout(flush, queue.length > 5 ? 50 : 90); };
     var io = new IntersectionObserver(function (es) {
@@ -619,6 +619,7 @@
       // 12.12: «Стать партнёром в Перми» — город уже выбран на карте, второй раз его не спрашиваем
       var ci = f.querySelector('[name="city"]'), cl = ci && ci.closest('.fm__l'), city = a.dataset.city;
       if (ci) { ci.value = city || ''; cl.hidden = !!city; }
+      if (a.dataset.who) fm.querySelectorAll('.fm__seg button').forEach(function (b) { b.classList.toggle('is-on', b.dataset.who === a.dataset.who); });   // 12.12: «Ваш бизнес» из блока «Станьте дилером»
       if (city) { fm.querySelector('[data-fm-h]').innerHTML = 'Стать партнёром ' + (window.GD_IN && window.GD_IN[city] || 'в&nbsp;' + city); chip.hidden = false; chip.textContent = 'Город · ' + city; }
       open(fm);
       setTimeout(function () { var i = f.querySelector('input'); if (i && matchMedia('(pointer: fine)').matches) i.focus({ preventScroll: true }); }, 400);
