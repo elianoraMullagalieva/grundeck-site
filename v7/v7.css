@@ -208,20 +208,20 @@ ul { list-style: none; }
 @keyframes i-fade { from { opacity: 0; } to { opacity: 1; } }
 /* 11.12: фото, слово и вырезка дома проявляются ОДНИМ слоем — дом всегда перекрывает слово, слово никогда не оказывается поверх дома */
 /* 11.12: фото первого экрана без какой-либо анимации появления — оно просто стоит на месте, когда прелоадер исчезает */
-.intro-go .hero__word .ch { animation: i-rise 1.3s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(0.25s + var(--i, 0) * 70ms); }
+.intro-go .hero__word .ch { animation: i-rise 1.3s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(0.15s + var(--i, 0) * 42ms); }   /* 12.12: старт на 40% раньше, длительность та же */
 .hero__word .ch:nth-child(2) { --i: 1; } .hero__word .ch:nth-child(3) { --i: 2; } .hero__word .ch:nth-child(4) { --i: 3; } .hero__word .ch:nth-child(5) { --i: 4; } .hero__word .ch:nth-child(6) { --i: 5; } .hero__word .ch:nth-child(7) { --i: 6; } .hero__word .ch:nth-child(8) { --i: 7; }
-.intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) 0.4s both; }
-.intro-go .menu .pill { animation: i-down .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(0.45s + var(--k, 0) * 60ms); }
+.intro-go .hd__logo, .intro-go .hd__r { animation: i-down .9s cubic-bezier(.2, .7, .2, 1) 0.24s both; }
+.intro-go .menu .pill { animation: i-down .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(0.27s + var(--k, 0) * 36ms); }
 .menu .pill:nth-child(2) { --k: 1; } .menu .pill:nth-child(3) { --k: 2; } .menu .pill:nth-child(4) { --k: 3; } .menu .pill:nth-child(5) { --k: 4; } .menu .pill:nth-child(6) { --k: 5; }
-.intro-go .hero__meta { animation: i-wipe 1.2s cubic-bezier(.65, 0, .2, 1) 0.5s both; }
-.intro-go .hero__h1 .l { animation: i-line 1s cubic-bezier(.2, .7, .2, 1) 0.65s both; }
-.intro-go .hero__h1 .l:nth-of-type(2) { animation-delay: 0.77s; }
-.intro-go .hero__h1 .l:nth-of-type(3) { animation-delay: 0.89s; }
-.intro-go .hero__cta { animation: i-line 1s cubic-bezier(.2, .7, .2, 1) 1.05s both; }
-.intro-go .hero__list, .intro-go .hero__list li { animation: i-rule .45s ease 0.7s both; }
-.intro-go .hero__list li > * { animation: i-up .7s cubic-bezier(.2, .75, .2, 1) both; animation-delay: calc(0.9s + var(--r, 0) * 80ms + var(--c, 0) * 40ms); }
+.intro-go .hero__meta { animation: i-wipe 1.2s cubic-bezier(.65, 0, .2, 1) 0.3s both; }
+.intro-go .hero__h1 .l { animation: i-line 1s cubic-bezier(.2, .7, .2, 1) 0.39s both; }
+.intro-go .hero__h1 .l:nth-of-type(2) { animation-delay: 0.46s; }
+.intro-go .hero__h1 .l:nth-of-type(3) { animation-delay: 0.53s; }
+.intro-go .hero__cta { animation: i-line 1s cubic-bezier(.2, .7, .2, 1) 0.63s both; }
+.intro-go .hero__list, .intro-go .hero__list li { animation: i-rule .45s ease 0.42s both; }
+.intro-go .hero__list li > * { animation: i-up .7s cubic-bezier(.2, .75, .2, 1) both; animation-delay: calc(0.54s + var(--r, 0) * 48ms + var(--c, 0) * 24ms); }
 .hero__list li + li { --r: 1; } .hero__list li > :nth-child(2) { --c: 1; } .hero__list li > :nth-child(3) { --c: 2; }
-.intro-go .mode { animation: i-fade .8s ease 1.6s both; }
+.intro-go .mode { animation: i-fade .8s ease 0.96s both; }
 /* 11.12 поздно: все задержки интро −0.5 с — после фото текст идёт почти сразу, без статичной паузы */
 /* на телефоне — без размытия фото: дешевле для слабых Android */
 
