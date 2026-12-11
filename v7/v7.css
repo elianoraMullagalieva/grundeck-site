@@ -1246,3 +1246,7 @@ body.pg { background: var(--milk); }
 }
 .cv2__more .cc--pr .cc__ph--st { aspect-ratio: 16 / 9; }
 @media (max-width: 899px) { .seg--auto.cv2__tabs { display: flex; } }
+/* 12.12: таблицу остатков убрали — синий блок закрывает раздел комплектации */
+.kit .csl__cta { margin-top: calc(16 * var(--u)); }
+.kit { padding-bottom: calc(120 * var(--u)); }
+@media (max-width: 899px) { .kit { padding-bottom: var(--sec-m); } }

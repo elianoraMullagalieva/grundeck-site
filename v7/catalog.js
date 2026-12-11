@@ -1,7 +1,7 @@
 // 12.12 · Каталог v2 для дилеров: три позиции вместо восьми карточек.
 // Террасная доска двусторонняя — две позиции на четыре цвета (Графит / Шоколад, Пепел / Орех), завершающая — четыре цвета, крепёж — кляймеры.
 // Фото — студийная съёмка «фотосессия Антон / Обработка 2» в одном ракурсе (img/cat/…, оригиналы в assets/_orig-img/cat). Кляймер — рендер со старого сайта.
-// Остатки — со старого сайта (выгрузка 23.10.2026). Неподтверждённое — ХХ. Компоненты — из v7.css (.cc, .cv2, .ptab, .faq, .dc__sw, .csl__cta).
+// 12.12: таблицу остатков убрали по её решению (данные были со старого сайта, 23.10.2026 — см. историю git). Неподтверждённое — ХХ. Компоненты — из v7.css (.cc, .cv2, .ptab, .faq, .dc__sw, .csl__cta).
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var ARR = '<svg><use href="#arr"/></svg>';
@@ -14,10 +14,6 @@
   // реальные объекты партнёров в каждом цвете (img/cases)
   var CASE = { terrace: { walnut: '79fc5f77', chocolate: '6c251aa8', graphite: 'a5a069d9', ash: '05619dd7' },
                finish: { walnut: 'f347244f', chocolate: 'b9db6f40', graphite: 'a5a069d9', ash: '17ca6861' } };
-  // свободный остаток, шт. Выгрузка 23.10.2026, резерв исключён
-  var STOCK_DATE = '23.10.2026';
-  var STOCK = [['terrace', 'graphite', '3 м', 770], ['terrace', 'ash', '3 м', 708], ['terrace', 'graphite', '4 м', 225], ['terrace', 'ash', '4 м', 208],
-               ['finish', 'graphite', '4 м', 170], ['finish', 'walnut', '4 м', 214], ['finish', 'ash', '4 м', 164], ['finish', 'chocolate', '4 м', 31]];
   var P = {
     terrace: { n: '01', title: 'Террасная доска', sub: 'Двусторонняя', colors: ['graphite', 'chocolate', 'ash', 'walnut'],
       spec: 'Co&#8209;Extrusion · 22 × 142 мм · 3 и&nbsp;4 м', len: '3&nbsp;000 и&nbsp;4&nbsp;000 мм',
@@ -45,10 +41,6 @@
   var swName = function (id, c) {
     return id === 'terrace' ? '<b>' + COL[c].n + '</b> · оборот ' + COL[PAIR[c]].n : '<b>' + COL[c].n + '</b>';
   };
-  var stockOf = function (id, c) {
-    return STOCK.filter(function (r) { return r[0] === id && (id === 'terrace' ? (r[1] === c || r[1] === PAIR[c]) : r[1] === c); });
-  };
-
   // ── список: три позиции
   var card = function (id, k, span) {
     var p = P[id], c = p.colors[0];
@@ -91,15 +83,6 @@
       pr.map(function (c) { return '<a class="kit__t" href="#/p/finish/' + c + '"><span class="kit__ph">' + shot('finish', c, '200px', 'loading="lazy"') + '</span><span class="kit__tx"><small>Завершающая</small><b>' + COL[c].n + '</b></span></a>'; }).join('') + '</div>';
   }).join('');
 
-  // ── остатки
-  var stk = $('[data-stock]');
-  if (stk) stk.innerHTML = '<thead><tr><th>Позиция</th><th>Длина</th><th><span class="t-d">Свободно, шт.</span><span class="t-m">Шт.</span></th></tr></thead><tbody>' + STOCK.map(function (r) {
-    var cl = r[0] === 'terrace' ? '<i class="sw" style="background-image:url(img/sw-' + r[1] + '.png)"></i><i class="sw" style="background-image:url(img/sw-' + PAIR[r[1]] + '.png)"></i>' + pairName(r[1])
-      : '<i class="sw" style="background-image:url(img/sw-' + r[1] + '.png)"></i>' + COL[r[1]].n;
-    return '<tr><td><a href="#/p/' + r[0] + '/' + r[1] + '"><b>' + P[r[0]].title + '</b><small>' + cl + '</small></a></td><td>' + r[2] + '</td><td>' + r[3].toLocaleString('ru-RU') + '</td></tr>';
-  }).join('') + '</tbody>';
-  document.querySelectorAll('[data-stock-date]').forEach(function (n) { n.textContent = STOCK_DATE; });
-
   // ── страница позиции: #/p/terrace, #/p/terrace/graphite (старые ссылки #/p/terrace-walnut тоже открываются)
   var view = $('#case'), listEls = document.querySelectorAll('[data-listview]');
   var row = function (k, v) { return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>'; };
@@ -126,12 +109,10 @@
         ['Какая минимальная партия для&nbsp;дилера?', 'ХХ']])
     };
   };
-  // блок «Для дилера»: остаток выбранного цвета
+  // блок «Для дилера»
   drawSide = function (id, c) {
     var el = $('[data-side]', view); if (!el) return;
-    var st = c ? stockOf(id, c) : [];
-    el.innerHTML = row('Позиция', id === 'terrace' ? pairName(c) : c ? COL[c].n : P.clip.spec) +
-      (st.length ? row('Свободно на&nbsp;' + STOCK_DATE, st.map(function (r) { return r[2] + '&nbsp;— ' + r[3].toLocaleString('ru-RU') + '&nbsp;шт.'; }).join('<br>')) : row('Наличие', 'По&nbsp;запросу')) +
+    el.innerHTML = row('Позиция', id === 'terrace' ? pairName(c) : c ? COL[c].n : P.clip.spec) + row('Наличие', 'Уточняем перед заказом') +
       row('Цена', 'Для&nbsp;дилеров&nbsp;— по&nbsp;запросу') + (c ? row('Образцы', 'Пришлём набор цветов') : '');
   };
   var drawItem = function (id, c) {
