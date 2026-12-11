@@ -724,10 +724,10 @@
 window.GD_PARTNERS = {
   // 12.12: превью-карточка партнёра. reels — индексы роликов из кольца (откроются в просмотре); нет роликов — превью сайта (shot) и Instagram (ig: 6 кадров).
   // soc — какие соцсети есть у партнёра: tg, wa, mx, ig, yt. Пока материалы наши; Москва — ДЕМО (ХХ), чтобы показать второй вид карточки.
-  'Казань': [{ n: 'Терраса №1', d: 'Монтаж террас', loc: 'Казань и Татарстан', ava: 'img/ava-terrasa1.jpg', tel: ['+7 917 394‑44‑56', 'tel:+79173944456'],
+  'Казань': [{ n: 'Терраса №1', d: 'Монтаж террас', loc: 'Казань и Татарстан', ava: 'img/ava-terrasa1-v2.jpg', tel: ['+7 917 394‑44‑56', 'tel:+79173944456'],
     site: '#', reels: [0, 1, 2, 3], soc: [['tg', 'https://t.me/terrasa_nomer1'], ['wa', 'https://wa.me/79173944456']] }],
   'Москва': [
-    { n: 'Партнёр ХХ', d: 'Монтаж террас', loc: 'Москва и область', ava: 'img/cases/w800/b43143da.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-terrace.ru',
+    { n: 'Партнёр ХХ', d: 'Монтаж террас', loc: 'Москва и область', ava: 'img/cases/w800/abb4f539.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-terrace.ru',
       shot: 'img/hero-terrace-v3.jpg', ig: ['b43143da', 'abb4f539', '1184c498', '79fc5f77', '7f4c8005', '90d21421'], igh: '@xx_terrace', soc: [['ig', '#'], ['tg', '#']] },
     { n: 'Партнёр ХХ', d: 'Строительный магазин', loc: 'Москва', ava: 'img/blok5-02-magazin-2.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-stroy.ru',
       shot: 'img/blok5-02-magazin-2.jpg', ig: ['a5a069d9', '9de0a7c1', '8a6e6d46', '821cb8a6', '7491f6b3', '6c251aa8'], igh: '@xx_stroy', soc: [['tg', '#'], ['mx', '#'], ['yt', '#']] }
@@ -753,8 +753,8 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
       '<div class="pc3__links"><a class="pc3__site" href="' + p.site + '"' + ext(p.site) + '>Посетить веб-сайт' + ARR + '</a><span class="pc3__soc">' + p.soc.map(function (x) { return '<a class="msg" href="' + x[1] + '"' + ext(x[1]) + ' aria-label="' + x[0] + '"><svg><use href="#' + x[0] + '"/></svg></a>'; }).join('') + '</span></div></article>';
   };
   var free = function (city, i) {
-    return '<article class="pc3 pc3--free"><span class="pc3__k">Место ' + (i + 1) + '</span><div class="pc3__top"><span class="pc3__ava"></span><div><b>Свободное место</b><small>Ваша компания · ' + city + '</small></div>' +
-      '<a class="pc2__tag pc2__take" href="#form" data-form="dealer" data-city="' + city + '">Занять место</a></div></article>';
+    return '<article class="pc3 pc3--free"><span class="pc3__k">Место ' + (i + 1) + '</span><div class="pc3__top"><span class="pc3__ava pc3__dot" style="background-image:url(img/dot-' + (i % 2 ? 'sky' : 'pine') + '.jpg)"></span><div><b>Свободное место</b><small>Ваша компания · ' + city + '</small></div>' +
+      '<a class="pc3__take" href="#form" data-form="dealer" data-city="' + city + '">Занять место</a></div></article>';
   };
   var zoomed = null;
   var show = function (city) {
