@@ -373,16 +373,7 @@
       addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { row.classList.remove('is-drag'); snap(); } });
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
-    // тачпад вбок листает ленту; дошли до края — дальше листается страница
-    var wt = 0;
-    row.addEventListener('wheel', function (e) {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // 12.12: обычное колесо мыши ленту не листает — только жест тачпада вбок или зажатая мышь
-      var d = e.deltaX, max = row.scrollWidth - row.clientWidth;
-      if (!d || (d < 0 && row.scrollLeft <= 0) || (d > 0 && row.scrollLeft >= max - 1)) return;
-      if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) { var rr = row.getBoundingClientRect(), cy = (rr.top + rr.bottom) / 2; if (cy < innerHeight * .2 || cy > innerHeight * .8) return; }   // 12.12: лента не на середине экрана — страница листается дальше, не залипает
-      e.preventDefault(); row.classList.add('is-drag'); row.scrollLeft += d;
-      clearTimeout(wt); wt = setTimeout(function () { row.classList.remove('is-drag'); snap(); }, 160);
-    }, { passive: false });
+    // 12.12: колёсико и тачпад ленту не листают (из-за этого карточки дёргались при прокрутке страницы) — только зажатая мышь и стрелки
   });
   // ── 4 · Тесты: 3D-карусель во весь экран (по мотивам кольца роликов). Сама: карточка встаёт вперёд и держится ~4 с со стеклянным сообщением, потом плавно — следующая.
   // Наведение мышью — сообщение и видео на этой карточке, листание на паузе. Тянуть мышью или пальцем — крутится, после броска докручивается до ближайшей
@@ -731,62 +722,67 @@
 
 // 11.12: партнёры по городам. Казань — реальный «Терраса №1» (контакты как в карточке роликов). Москва — ДЕМО (ХХ) для варианта «несколько партнёров».
 window.GD_PARTNERS = {
-  // 12.12: карточка компактная — без роликов; аватар — фото террасы партнёра; Сайт / Telegram / Телефон (сайт Терраса №1 — ХХ, уточнить)
-  'Казань': [{ n: 'Терраса №1', d: 'Монтаж террас · Казань', ava: 'img/ava-terrasa1.jpg',
-    rows: [['Сайт', 'ХХ', '#'], ['Telegram', '@terrasa_nomer1', 'https://t.me/terrasa_nomer1'], ['Телефон', '+7 917 394‑44‑56', 'tel:+79173944456']] }],
+  // 12.12: превью-карточка партнёра. reels — индексы роликов из кольца (откроются в просмотре); нет роликов — превью сайта (shot) и Instagram (ig: 6 кадров).
+  // soc — какие соцсети есть у партнёра: tg, wa, mx, ig, yt. Пока материалы наши; Москва — ДЕМО (ХХ), чтобы показать второй вид карточки.
+  'Казань': [{ n: 'Терраса №1', d: 'Монтаж террас', loc: 'Казань и Татарстан', ava: 'img/ava-terrasa1.jpg', tel: ['+7 917 394‑44‑56', 'tel:+79173944456'],
+    site: '#', reels: [0, 1, 2, 3], soc: [['tg', 'https://t.me/terrasa_nomer1'], ['wa', 'https://wa.me/79173944456']] }],
   'Москва': [
-    { n: 'Партнёр ХХ', d: 'Монтаж террас · Москва', rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']] },
-    { n: 'Партнёр ХХ', d: 'Строительный магазин · Москва', rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']] }
+    { n: 'Партнёр ХХ', d: 'Монтаж террас', loc: 'Москва и область', ava: 'img/cases/w800/b43143da.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-terrace.ru',
+      shot: 'img/hero-terrace-v3.jpg', ig: ['b43143da', 'abb4f539', '1184c498', '79fc5f77', '7f4c8005', '90d21421'], igh: '@xx_terrace', soc: [['ig', '#'], ['tg', '#']] },
+    { n: 'Партнёр ХХ', d: 'Строительный магазин', loc: 'Москва', ava: 'img/blok5-02-magazin-2.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-stroy.ru',
+      shot: 'img/blok5-02-magazin-2.jpg', ig: ['a5a069d9', '9de0a7c1', '8a6e6d46', '821cb8a6', '7491f6b3', '6c251aa8'], igh: '@xx_stroy', soc: [['tg', '#'], ['mx', '#'], ['yt', '#']] }
   ]
 };
 // «в Перми», «в Самаре» — для кнопки «Стать партнёром в …»
 window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петербург': 'в&nbsp;Санкт-Петербурге', 'Казань': 'в&nbsp;Казани', 'Нижний Новгород': 'в&nbsp;Нижнем Новгороде', 'Самара': 'в&nbsp;Самаре', 'Уфа': 'в&nbsp;Уфе', 'Екатеринбург': 'в&nbsp;Екатеринбурге', 'Пермь': 'в&nbsp;Перми', 'Чебоксары': 'в&nbsp;Чебоксарах', 'Ульяновск': 'в&nbsp;Ульяновске', 'Набережные Челны': 'в&nbsp;Набережных Челнах', 'Ижевск': 'в&nbsp;Ижевске', 'Йошкар-Ола': 'в&nbsp;Йошкар-Оле', 'Саранск': 'в&nbsp;Саранске', 'Пенза': 'в&nbsp;Пензе', 'Оренбург': 'в&nbsp;Оренбурге', 'Тольятти': 'в&nbsp;Тольятти', 'Краснодар': 'в&nbsp;Краснодаре', 'Ростов-на-Дону': 'в&nbsp;Ростове-на-Дону', 'Воронеж': 'в&nbsp;Воронеже' };
 (function () {
   var panel = document.querySelector('[data-panel]'), map = document.querySelector('[data-map]'); if (!panel || !map) return;
-  var OUT = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>', ARR = '<svg><use href="#arr"/></svg>';
-  var card = function (p, k, open) {
-    var ava = p.ava ? '<img class="pc2__ava" src="' + p.ava + '" alt="">' : '<span class="pc2__ava">ХХ</span>';
-    var rows = '<div class="pc2__rows">' + p.rows.map(function (r) { return '<a href="' + r[2] + '"' + (/^http/.test(r[2]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + r[0] + '</span><b>' + r[1] + OUT + '</b></a>'; }).join('') + '</div>';
-    return '<article class="pc2' + (open ? ' is-open' : '') + '" data-k="' + k + '"><div class="pc2__top">' + ava + '<div><b>' + p.n + '</b><small>' + p.d + '</small></div><span class="pc2__tag">Партнёр</span></div>' +
-      '<div class="pc2__more"><div>' + rows + '</div></div></article>';
+  var ARR = '<svg><use href="#arr"/></svg>', SLOTS = 3, ext = function (u) { return /^http/.test(u) ? ' target="_blank" rel="noopener"' : ''; };
+  var reels = [].slice.call(document.querySelectorAll('.ring__src li'));
+  // превью: ролики партнёра — или превью сайта и Instagram, если роликов нет
+  var media = function (p) {
+    if (p.reels && reels.length) return '<div class="pc3__m pc3__m--reels">' + p.reels.slice(0, 4).map(function (k) { var li = reels[k]; return li ? '<button type="button" class="pc3__reel" data-reel="' + k + '" style="background-image:url(' + li.dataset.p + ')" aria-label="Смотреть ролик"><i></i></button>' : ''; }).join('') + '</div>';
+    if (p.shot) return '<div class="pc3__m"><a class="pc3__site-p" href="' + p.site + '"' + ext(p.site) + '><span class="pc3__bar"><i></i><i></i><i></i><em>' + p.host + '</em></span><img src="' + p.shot + '" alt="" loading="lazy"></a>' +
+      '<a class="pc3__ig" href="' + ((p.soc.filter(function (x) { return x[0] === 'ig'; })[0] || [0, '#'])[1]) + '"><span class="pc3__igh"><svg><use href="#ig"/></svg>' + p.igh + '</span><span class="pc3__igg">' + p.ig.map(function (h) { return '<img src="img/cases/w800/' + h + '.jpg" alt="" loading="lazy">'; }).join('') + '</span></a></div>';
+    return '';
   };
-  // 12.12: в каждом городе три места (как store locator у Osmo): занятые — карточка партнёра, свободные — «Занять место» (форма с городом)
-  var SLOTS = 3;
+  var card = function (p, i) {
+    return '<article class="pc3"><span class="pc3__k">Партнёр ' + (i + 1) + '</span>' +
+      '<div class="pc3__top"><img class="pc3__ava" src="' + p.ava + '" alt=""><div><b>' + p.n + '</b><small>' + p.d + ' · ' + p.loc + '</small></div><a class="pc3__tel" href="' + p.tel[1] + '">' + p.tel[0] + '</a></div>' +
+      media(p) +
+      '<div class="pc3__links"><a class="pc3__site" href="' + p.site + '"' + ext(p.site) + '>Посетить веб-сайт' + ARR + '</a><span class="pc3__soc">' + p.soc.map(function (x) { return '<a class="msg" href="' + x[1] + '"' + ext(x[1]) + ' aria-label="' + x[0] + '"><svg><use href="#' + x[0] + '"/></svg></a>'; }).join('') + '</span></div></article>';
+  };
   var free = function (city, i) {
-    return '<article class="pc2 pc2--ghost"><div class="pc2__top"><span class="pc2__ava">' + (i + 1) + '</span><div><b>Свободное место</b><small>Ваша компания · ' + city + '</small></div>' +
+    return '<article class="pc3 pc3--free"><span class="pc3__k">Место ' + (i + 1) + '</span><div class="pc3__top"><span class="pc3__ava"></span><div><b>Свободное место</b><small>Ваша компания · ' + city + '</small></div>' +
       '<a class="pc2__tag pc2__take" href="#form" data-form="dealer" data-city="' + city + '">Занять место</a></div></article>';
   };
+  var zoomed = null;
   var show = function (city) {
-    var list = window.GD_PARTNERS[city] || [], n = list.length, cin = window.GD_IN[city] || ('в&nbsp;' + city), slots = [];
+    var list = window.GD_PARTNERS[city] || [], n = list.length, cin = window.GD_IN[city] || ('в&nbsp;' + city), out = [];
+    panel.dataset.city = city;
     map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === city); });
-    for (var i = 0; i < Math.max(SLOTS, n); i++) slots.push(i < n ? card(list[i], i, i === 0) : free(city, i));
-    panel.innerHTML = '<div class="pp__head"><b>' + city + '</b><span class="pp__st' + (n ? ' is-busy' : '') + '">' + (n >= SLOTS ? 'Все места заняты' : 'Свободно ' + (SLOTS - n) + ' из&nbsp;' + SLOTS) + '</span></div>' + slots.join('') +
-      '<div class="pp__cta">' + (n >= SLOTS ? '<p>Мест ' + cin + ' нет&nbsp;— оставьте заявку, сообщим, когда освободится.</p>' : '') +
-      '<a class="btn btn--dark" href="#form" data-form="dealer" data-city="' + city + '">' + (n >= SLOTS ? 'В&nbsp;лист ожидания' : 'Стать партнёром ' + cin) + ARR + '</a></div>';
+    for (var i = 0; i < Math.max(SLOTS, n); i++) out.push(i < n ? card(list[i], i) : free(city, i));
+    panel.innerHTML = '<div class="pp__head"><b>' + city + '</b><span class="pp__st' + (n ? ' is-busy' : '') + '">' + (n >= SLOTS ? 'Все места заняты' : 'Свободно ' + (SLOTS - n) + ' из&nbsp;' + SLOTS) + '</span></div>' + out.join('') +
+      '<a class="btn btn--dark pp__btn" href="#form" data-form="dealer" data-city="' + city + '">' + (n >= SLOTS ? 'В&nbsp;лист ожидания' : 'Стать партнёром ' + cin) + ARR + '</a>';
     [].forEach.call(panel.children, function (el, i) { el.classList.add('pp-in'); el.style.animationDelay = (i * 60 + 40) + 'ms'; });
+    panel.scrollTop = 0;
     zoom();
   };
-  // приближение к выбранному городу: карта плавно едет и увеличивается, как у Osmo; «Вся карта» — обратно
-  var zoomed = null, back = document.createElement('button');
+  // приближение: живая карта — перелёт (map._fly), SVG — масштаб; «Вся карта» — обратно
+  var back = document.createElement('button');
   back.type = 'button'; back.className = 'pc2__tag dlr__all'; back.textContent = 'Вся карта'; back.hidden = true; map.parentNode.appendChild(back);
   var zoom = map._zoom = function () {
-    if (map._fly) { back.hidden = !zoomed; return map._fly(zoomed); }   // живая карта: перелёт к городу
+    back.hidden = !zoomed;
+    if (map._fly) return map._fly(zoomed);
     var svg = map.querySelector('svg'), g = zoomed && map.querySelector('.ct[data-city="' + zoomed + '"]'); if (!svg) return;
-    back.hidden = !g;
     if (!g) { svg.style.transform = ''; return; }
     var xy = g.dataset.xy.split(',').map(Number), k = 1.7, w = map.clientWidth, h = map.clientHeight;
-    svg.style.transformOrigin = '0 0';
-    svg.style.transform = 'translate(' + (w / 2 - xy[0] * k) + 'px,' + (h / 2 - xy[1] * k) + 'px) scale(' + k + ')';
+    svg.style.transformOrigin = '0 0'; svg.style.transform = 'translate(' + (w / 2 - xy[0] * k) + 'px,' + (h / 2 - xy[1] * k) + 'px) scale(' + k + ')';
   };
   back.addEventListener('click', function () { zoomed = null; zoom(); });
-  panel.addEventListener('click', function (e) {
-    var c = e.target.closest('.pc2'); if (!c || c.classList.contains('is-open') || c.classList.contains('pc2--ghost') || e.target.closest('a')) return;
-    panel.querySelectorAll('.pc2').forEach(function (x) { x.classList.toggle('is-open', x === c); });   // в городе с несколькими партнёрами раскрыта одна карточка
-  });
   map.addEventListener('click', function (e) { var g = e.target.closest('.ct'); if (g) { zoomed = g.dataset.city; show(g.dataset.city); } });
-  var mo = new MutationObserver(function () { var sel = panel.dataset.city || 'Казань'; map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); }); });
-  mo.observe(map, { childList: true });
-  var _show = show; show = function (c) { panel.dataset.city = c; _show(c); };
+  panel.addEventListener('click', function (e) { var r = e.target.closest('[data-reel]'); if (r && window.gdLightbox) window.gdLightbox(+r.dataset.reel); });
+  new MutationObserver(function () { var sel = panel.dataset.city; map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); }); }).observe(map, { childList: true });
   show('Казань');
 })();
 
@@ -838,10 +834,10 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
       m.getStyle().layers.forEach(function (l) { if (l.type === 'symbol') m.setLayoutProperty(l.id, 'visibility', 'none'); });
       [['background', 'background-color', '#f7f7f6'], ['water', 'fill-color', '#e6e9ec']].forEach(function (x) { if (m.getLayer(x[0])) m.setPaintProperty(x[0], x[1], x[2]); });
       pts.forEach(function (p) {
-        var quiet = /Чебоксары|Йошкар|Ульяновск|Тольятти|Саранск|Пенза|Набережные|Ижевск|Самара/.test(p.n);   // плотно у Казани — подпись по наведению или при приближении
+        var quiet = /Чебоксары|Йошкар|Ульяновск|Тольятти|Саранск|Пенза|Набережные|Ижевск|Самара|Нижний/.test(p.n);   // плотно у Казани — подпись по наведению или при приближении
         var k = document.createElement('div'); k.className = 'ct mk' + (p.busy ? ' is-busy' : '') + (p.hq ? ' hq is-busy' : '') + (quiet ? ' is-q' : ''); k.dataset.city = p.n;
-        k.innerHTML = '<i></i><span>' + (p.hq ? 'Склад · Казань' : p.n) + '</span>';
-        new ML.Marker({ element: k, anchor: 'left', offset: [-6, 0] }).setLngLat(p.c).addTo(m);
+        k.innerHTML = '<span>' + (p.hq ? 'Склад · Казань' : p.n) + '</span>';
+        new ML.Marker({ element: k, anchor: 'center' }).setLngLat(p.c).addTo(m);
       });
       box._gl = m; box.classList.add('is-gl');
       var near = function () { box.classList.toggle('is-near', m.getZoom() > 5.6); }; m.on('zoom', near); near();

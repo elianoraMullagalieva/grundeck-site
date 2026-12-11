@@ -774,11 +774,6 @@ html.ov-lock { overflow: hidden; }
 .dlr__map .ct.is-sel text { fill: var(--ink); opacity: 1; font-weight: 500; }
 .pp-in { animation: ppin .7s var(--ease) both; }
 @keyframes ppin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (min-width: 900px) {
-  .dlr__grid { align-items: start; }
-  .dlr__board { height: max(520px, calc(600 * var(--u))); }
-  .dlr__panel { max-height: max(520px, calc(600 * var(--u))); overflow-y: auto; scrollbar-width: none; }
-}
 
 /* ═════ 11.12 · Подвал ═════ */
 .ft { --u: min(.06944vw, .1111vh); --u: min(.06944vw, .1111svh); --pad: max(20px, calc(40 * var(--u))); position: relative; overflow: hidden; padding: calc(64 * var(--u)) var(--pad) calc(28 * var(--u)); background: var(--ink); color: var(--white); }
@@ -1249,10 +1244,6 @@ body.pg { background: var(--milk); }
 @media (prefers-reduced-motion: reduce) { .sm, .sm__drop, .sm .sm__it { transition: none; } }
 
 /* 12.12 · Карта как store locator: список мест слева, карта справа (половина экрана), в городе три места */
-@media (min-width: 900px) {
-  .dlr__grid { grid-template-columns: 1fr calc(2 * var(--cw) + var(--gap)); }
-  .dlr__panel { order: -1; }
-}
 .dlr__map { overflow: hidden; }
 .dlr__map svg { transition: transform 1s var(--ease); will-change: transform; }
 .dlr__all { position: absolute; z-index: 2; top: max(20px, calc(28 * var(--u))); right: max(20px, calc(28 * var(--u))); cursor: pointer; }
@@ -1302,3 +1293,74 @@ body.pg { background: var(--milk); }
 .avs i:nth-child(1) { background-image: url(img/dot-pine.jpg); }
 .avs i:nth-child(2) { background-image: url(img/dot-mist.jpg); }
 .avs i:nth-child(3) { background-image: url(img/dot-sky.jpg?v=2); }
+
+/* 12.12 · «Займите свой город»: слева заголовок и партнёры, справа карта во всю высоту экрана; города — просто текст */
+.dlr { padding-block: max(20px, calc(40 * var(--u))); }
+.dlr__grid { display: grid; gap: var(--gap); }
+.dlr__side { display: flex; flex-direction: column; min-height: 0; }
+.dlr__side .blk__head { align-items: flex-start; gap: 0; text-align: left; margin-bottom: max(24px, calc(32 * var(--u))); }
+.dlr__side .dlv__lead { margin-top: max(16px, calc(20 * var(--u))); max-width: 26em; }
+.dlr__board { padding: 0; }
+.dlr__board .dlr__map { position: absolute; inset: 0; margin: 0; min-height: 0; border-radius: var(--r-out); }
+.dlr__panel { scrollbar-width: none; }
+@media (min-width: 900px) { .dlr__panel { padding-bottom: 32px; -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent); mask: linear-gradient(#000 calc(100% - 40px), transparent); } }
+.dlr__map .ct circle { display: none; }   /* запасная SVG-карта тоже без кружков: города просто текстом */
+.dlr__map .ct text { fill: var(--grey); }
+.dlr__map .ct.is-busy text { fill: var(--ink); font-weight: 500; }
+.dlr__panel::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) {
+  .dlr__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); height: calc(100svh - 2 * max(20px, calc(40 * var(--u)))); min-height: 620px; }
+  .dlr__panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 899px) {
+  .dlr__side { display: contents; }
+  .dlr__side .blk__head { order: 1; }
+  .dlr__board { order: 2; height: 62svh; }
+  .dlr__panel { order: 3; margin-top: 12px; }
+}
+.ptn__row { overscroll-behavior-x: none; }
+@media (pointer: fine) { .ptn__row { overflow-x: hidden; } }   /* колесо и тачпад ленту не трогают — только зажатая мышь и стрелки */
+
+/* метки живой карты: просто текст; есть партнёр — чёрным, свободно — серым; выбранный — чёрная пилюля */
+.mk { gap: 0; font-size: max(12px, calc(13 * var(--u))); }
+.mk span { padding: 3px 8px; background: none; color: var(--grey); }
+.mk.is-busy span { color: var(--ink); font-weight: 500; }
+.mk:hover span { background: none; color: var(--ink); }
+.mk.is-sel span, .mk.hq.is-sel span { background: var(--ink); color: var(--white); }
+.dlr__map:not(.is-near) .mk.is-q:not(:hover):not(.is-sel) span { opacity: 0; }
+
+/* превью-карточка партнёра */
+.pc3 { display: grid; gap: max(12px, calc(14 * var(--u))); padding: max(16px, calc(20 * var(--u))); border-radius: var(--r-out); background: var(--white); }
+.dlr__panel { gap: max(8px, calc(10 * var(--u))); }
+.pc3__k { font-size: 12px; color: var(--grey); }
+.pc3__top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: max(12px, calc(14 * var(--u))); }
+.pc3__ava { width: max(40px, calc(44 * var(--u))); height: max(40px, calc(44 * var(--u))); border-radius: 50%; object-fit: cover; background: var(--milk); }
+.pc3__top b { display: block; font-size: max(17px, calc(20 * var(--u))); font-weight: 500; letter-spacing: -.01em; }
+.pc3__top small { display: block; margin-top: 3px; font-size: max(12px, calc(13 * var(--u))); color: var(--grey); }
+.pc3__tel { font-size: max(13px, calc(14 * var(--u))); white-space: nowrap; }
+.pc3__m { display: grid; grid-template-columns: 1.35fr 1fr; gap: max(6px, calc(8 * var(--u))); }
+.pc3__m--reels { grid-template-columns: repeat(4, 1fr); }
+.pc3__reel { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-in); background: var(--milk) center / cover no-repeat; cursor: pointer; overflow: hidden; }
+.pc3__reel i { position: absolute; left: 8px; bottom: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--glass-d); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.pc3__reel i::after { content: ""; position: absolute; left: 9px; top: 7px; border: 5px solid transparent; border-left: 8px solid var(--white); border-right: 0; }
+.pc3__reel:hover i { background: var(--ink); }
+.pc3__site-p, .pc3__ig { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-in); background: var(--milk); }
+.pc3__bar { display: flex; align-items: center; gap: 4px; padding: 6px 8px; font-size: 11px; color: var(--grey); }
+.pc3__bar i { width: 5px; height: 5px; border-radius: 50%; background: rgba(18,18,18,.18); }
+.pc3__bar em { margin-left: 6px; font-style: normal; }
+.pc3__site-p img { flex: 1; width: 100%; min-height: 0; aspect-ratio: 16 / 10; object-fit: cover; }
+.pc3__igh { display: flex; align-items: center; gap: 4px; padding: 4px 8px 4px 4px; font-size: 11px; color: var(--grey); }
+.pc3__igh svg { width: 20px; height: 20px; color: var(--ink); }
+.pc3__igg { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 2px; min-height: 0; }
+.pc3__igg img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.pc3__links { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: max(12px, calc(14 * var(--u))); border-top: 1px solid rgba(18,18,18,.08); }
+.pc3__site { display: flex; align-items: center; gap: 8px; font-size: max(14px, calc(15 * var(--u))); font-weight: 500; }
+.pc3__site svg { width: 16px; height: 16px; transition: translate .3s var(--ease); }
+.pc3__site:hover svg { translate: 3px 0; }
+.pc3__soc { display: flex; gap: 6px; }
+.pc3__soc .msg { display: grid; }   /* на телефоне .msg шапки скрыты — у партнёра соцсети нужны */
+.pc3__soc .msg { width: 32px; height: 32px; border-color: rgba(18,18,18,.14); color: var(--ink); }
+.pc3__soc .msg:hover { background: var(--ink); color: var(--white); }
+.pc3--free { background: transparent; box-shadow: inset 0 0 0 1px rgba(18,18,18,.14); }
+.pc3--free .pc3__ava { background: transparent; box-shadow: inset 0 0 0 1px rgba(18,18,18,.18); }
+.pp__btn { width: 100%; flex: none; }
