@@ -1259,7 +1259,6 @@ body.pg { background: var(--milk); }
 .pc2--ghost { cursor: default; background: transparent; box-shadow: inset 0 0 0 1px rgba(18,18,18,.14); }
 .pc2--ghost:hover { box-shadow: inset 0 0 0 1px rgba(18,18,18,.14); }
 .pc2--ghost .pc2__ava { background: transparent; box-shadow: inset 0 0 0 1px rgba(18,18,18,.18); }
-.pc2--ghost .pc2__rows a b { color: var(--grey); }
 .pc2--ghost .pc2__tag::before { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
 .pp__cta { display: grid; gap: max(14px, calc(16 * var(--u))); margin-top: auto; padding: max(18px, calc(22 * var(--u))); border-radius: var(--r-out); background: var(--white); }
 .pp__cta p { max-width: 26em; font-size: max(14px, calc(15 * var(--u))); line-height: 1.4; color: var(--grey); text-wrap: pretty; }
@@ -1304,3 +1303,19 @@ body.pg { background: var(--milk); }
 @media (max-width: 899px) { .sm { display: none; } }   /* на телефоне своя кнопка меню */
 @media (prefers-reduced-motion: reduce) { .sm, .sm__drop, .sm .sm__it { transition: none; } }
 .sm__msg .msg { width: 34px; height: 34px; padding: 0; } .sm__tel { white-space: nowrap; }
+
+/* 12.12 · Карта как store locator: список мест слева, карта справа (половина экрана), в городе три места */
+@media (min-width: 900px) {
+  .dlr__grid { grid-template-columns: 1fr calc(2 * var(--cw) + var(--gap)); }
+  .dlr__panel { order: -1; }
+}
+.dlr__map { overflow: hidden; }
+.dlr__map svg { transition: transform 1s var(--ease); will-change: transform; }
+.dlr__all { position: absolute; z-index: 2; top: max(20px, calc(28 * var(--u))); right: max(20px, calc(28 * var(--u))); cursor: pointer; }
+.dlr__all::before { display: none; }
+.dlr__all:hover, .pc2__take:hover { background: var(--ink); color: var(--white); }
+.pc2--ghost .pc2__ava { font-size: max(12px, calc(13 * var(--u))); color: var(--grey); }
+.pc2__take { transition: background .25s, color .25s; }
+.pc2__take::before { display: none; }
+.dlr__all[hidden] { display: none; }
+.pp__cta:not(:has(p)) { padding: 0; background: none; }
