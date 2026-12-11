@@ -373,10 +373,11 @@
       addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { row.classList.remove('is-drag'); snap(); } });
       row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
     }
-    // 11.12: колесо мыши / тачпад над лентой листают её вбок; дошли до края — дальше листается страница
+    // тачпад вбок листает ленту; дошли до края — дальше листается страница
     var wt = 0;
     row.addEventListener('wheel', function (e) {
-      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, max = row.scrollWidth - row.clientWidth;
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // 12.12: обычное колесо мыши ленту не листает — только жест тачпада вбок или зажатая мышь
+      var d = e.deltaX, max = row.scrollWidth - row.clientWidth;
       if (!d || (d < 0 && row.scrollLeft <= 0) || (d > 0 && row.scrollLeft >= max - 1)) return;
       if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) { var rr = row.getBoundingClientRect(), cy = (rr.top + rr.bottom) / 2; if (cy < innerHeight * .2 || cy > innerHeight * .8) return; }   // 12.12: лента не на середине экрана — страница листается дальше, не залипает
       e.preventDefault(); row.classList.add('is-drag'); row.scrollLeft += d;

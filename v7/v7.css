@@ -411,8 +411,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .ptn__row::-webkit-scrollbar { display: none; }
 .ptn__row.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .ptn__row.is-drag .pk { pointer-events: none; }
-.pk { flex: none; width: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 3.5); scroll-snap-align: start; padding: max(10px, calc(10 * var(--u, 0px))); border-radius: max(12px, calc(12 * var(--u, 0px))); background: var(--white); transition: transform .3s var(--ease); }
-.pk:hover { transform: translateY(-3px); }
+.pk { flex: none; width: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 3.5); scroll-snap-align: start; padding: max(10px, calc(10 * var(--u, 0px))); border-radius: max(12px, calc(12 * var(--u, 0px))); background: var(--white); }
 .pk__ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-in); background: #f0f0ef; }   /* заглушка: чуть темнее белого — пока нет кадров */
 .pk__body { padding: max(12px, calc(12 * var(--u, 0px))) max(10px, calc(10 * var(--u, 0px))) max(12px, calc(12 * var(--u, 0px))); }   /* 11.12: компактнее по высоте */
 .pk__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: max(8px, calc(8 * var(--u, 0px))); }
@@ -709,7 +708,6 @@ html.ov-lock { overflow: hidden; }
 }
 
 /* 11.12: фото в карточках «Три типа компаний» (пробы — за параметром) */
-.pk__img[hidden] { display: none; }
 .pk__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-in); }
 .pk__ph .chip { position: absolute; z-index: 1; }
 
@@ -1298,3 +1296,9 @@ body.pg { background: var(--milk); }
 .dlr__map:not(.is-near) .mk.is-q:not(:hover):not(.is-sel) span { opacity: 0; }
 .mk span { transition: background .2s, color .2s, opacity .25s; }
 .mk.hq.is-sel span, .mk.hq:hover span { color: var(--white); }
+
+/* 12.12 · Фирменные точки перед строкой заголовка (Figma «Булат» 686:4215): хвоя · туман · небо, каждая с обводкой фона */
+.avs i { background: #e9e9e7 center / cover no-repeat; box-shadow: 0 0 0 .07em var(--milk); }
+.avs i:nth-child(1) { background-image: url(img/dot-pine.jpg); }
+.avs i:nth-child(2) { background-image: url(img/dot-mist.jpg); }
+.avs i:nth-child(3) { background-image: url(img/dot-sky.jpg?v=2); }
