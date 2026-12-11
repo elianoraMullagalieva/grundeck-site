@@ -773,3 +773,27 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
   var _show = show; show = function (c) { panel.dataset.city = c; _show(c); };
   show('Казань');
 })();
+
+// 12.12 · Закреплённое меню (белая плашка, как «Стать дилером»): появляется, когда шапка ушла с экрана.
+// По «Меню» плашка раскрывается вниз, как у osmo.supply: высота растёт плавно, пункты поднимаются по очереди, бургер → крестик.
+(function () {
+  var hd = document.querySelector('.hd'); if (!hd || !('IntersectionObserver' in window)) return;
+  var links = [].slice.call(hd.querySelectorAll('.menu a')), msgs = [].slice.call(hd.querySelectorAll('.hd__r .msg'));
+  var logo = hd.querySelector('.hd__logo img'), home = /\/v7\/(index\.html)?$/.test(location.pathname) ? '#' : 'index.html';
+  var sm = document.createElement('div'); sm.className = 'sm'; sm.setAttribute('data-sm', '');
+  sm.innerHTML = '<div class="sm__bar"><button class="sm__tg" type="button" aria-expanded="false"><span class="sm__burger"><i></i><i></i></span><span>Меню</span></button>' +
+    '<a class="sm__logo" href="' + home + '" aria-label="GRÜNDECK"><img src="' + (logo ? logo.getAttribute('src') : '../assets/logo.png') + '" alt=""></a>' +
+    '<a class="sm__cta" href="#form" data-form="dealer">Стать дилером</a></div>' +
+    '<div class="sm__drop"><div class="sm__clip"><div class="sm__in">' +
+      '<div class="sm__card"><span class="sm__k">Разделы</span><nav>' + links.map(function (a, i) { return '<a class="sm__it" style="--i:' + i + '" href="' + a.getAttribute('href') + '">' + a.textContent + '<svg><use href="#arr"/></svg></a>'; }).join('') + '</nav></div>' +
+      '<div class="sm__foot sm__it" style="--i:' + links.length + '"><a class="sm__tel" href="tel:+79173944456">+7 917 394‑44‑56</a><div class="sm__msg">' + msgs.map(function (m) { return m.outerHTML; }).join('') + '</div></div>' +
+    '</div></div></div>';
+  document.body.appendChild(sm);
+  var tg = sm.querySelector('.sm__tg');
+  var set = function (on) { sm.classList.toggle('is-open', on); tg.setAttribute('aria-expanded', String(on)); };
+  tg.addEventListener('click', function () { set(!sm.classList.contains('is-open')); });
+  sm.addEventListener('click', function (e) { if (e.target.closest('.sm__it a, a.sm__it, .sm__cta, .sm__logo')) set(false); });
+  document.addEventListener('pointerdown', function (e) { if (sm.classList.contains('is-open') && !sm.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  new IntersectionObserver(function (es) { var out = !es[0].isIntersecting; sm.classList.toggle('is-on', out); if (!out) set(false); }, { rootMargin: '-40px 0px 0px 0px' }).observe(hd);
+})();
