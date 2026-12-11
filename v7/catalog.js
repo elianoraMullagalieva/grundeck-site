@@ -47,7 +47,7 @@
   // ── список: три позиции
   var card = function (id, k, span) {
     var p = P[id], c = p.colors[0];
-    return '<article class="cc cc--pr" style="--s:' + span + ';animation-delay:' + (k * 60) + 'ms" data-id="' + id + '">' +
+    return '<article class="cc cc--pr" style="--s:' + span + '" data-id="' + id + '">' +
       '<a class="cc__a" href="#/p/' + id + '"><span class="cc__ph cc__ph--st">' + shot(id, c, '(max-width: 899px) 100vw, 33vw') + '</span>' +
       '<span class="cc__b"><span class="cc__top"><span class="pk__n">' + p.tag + '</span><span class="pk__go">' + ARR + '</span></span>' +
       '<b>' + ttl(id, c) + '</b><small>' + p.spec.join('<br>') + '</small></span></a>' +

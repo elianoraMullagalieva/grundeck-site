@@ -24,7 +24,7 @@
   var grid = $('[data-grid]'), filt = $('[data-filter]');
   var card = function (c, span, k) {
     var meta = [place(c), c.area, c.days].filter(function (x) { return x && x !== 'ХХ'; }).join(' · ');
-    return '<a class="cc" href="#/case-' + c.n + '" style="--s:' + span + ';animation-delay:' + (k * 60) + 'ms">' +
+    return '<a class="cc" href="#/case-' + c.n + '" style="--s:' + span + '">' +
       '<span class="cc__ph"><img ' + pic(c.cover || c.hero, '(max-width: 899px) 100vw, ' + Math.round(span / 12 * 100) + 'vw', k < 2 ? 'fetchpriority="high"' : 'loading="lazy"') + ' alt="' + c.title + '"></span>' +
       '<span class="cc__b"><span class="cc__top"><span class="pk__n">Кейс ' + c.n + '</span><span class="pk__go">' + ARR + '</span></span>' +
       '<b>' + nb(COPY[c.n] ? COPY[c.n].v : c.title) + '</b><small>' + nb(meta) + '</small><small class="cc__c">' + colors(c) + '</small></span></a>';

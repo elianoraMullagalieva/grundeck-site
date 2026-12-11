@@ -57,6 +57,28 @@
   })();
 
   // ── 1 · Первый экран: «фото / видео». Кадры «видео» грузятся только при первом переключении
+  // 12.12 · фото появляются по очереди при прокрутке (реф osmo queued-scroll-reveal): что вошло в экран — встаёт в очередь, шаг 90 мс
+  (function () {
+    if (reduced || !('IntersectionObserver' in window)) return;
+    var SEL = '.ptn__row > .pk, .clc__ph, .dlv__ph, .bd__ph, .kit__card, .stk__card, .cv2__about, .cv2__more .csl__grid > *, .cv2__more .cc, .csl__grid > *, .ptab, .dc, .cv__i';
+    var queue = [], timer = 0;
+    var flush = function () { var el = queue.shift(); if (!el) { timer = 0; return; } el.classList.add('q-in'); timer = setTimeout(flush, queue.length > 5 ? 50 : 90); };
+    var io = new IntersectionObserver(function (es) {
+      es.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left); })
+        .forEach(function (e) { io.unobserve(e.target); queue.push(e.target); });
+      if (!timer && queue.length) flush();
+    }, { rootMargin: '0px 0px -6% 0px' });
+    var scan = function () {
+      [].forEach.call(document.querySelectorAll(SEL), function (el) {
+        if (el.classList.contains('q') || el.closest('.hero, .rl, .tring, .fm, .ov, [hidden]')) return;
+        el.classList.add('q'); io.observe(el);
+      });
+    };
+    root.classList.add('q-on'); scan();
+    var pend = 0;   // каталог и кейсы рисуют карточки скриптом — подхватываем новые сами
+    new MutationObserver(function () { if (!pend) pend = requestAnimationFrame(function () { pend = 0; scan(); }); }).observe(document.body, { childList: true, subtree: true });
+  })();
   var hero = document.querySelector('.hero');
   if (hero) {
     var modeBtns = hero.querySelectorAll('.mode button');
