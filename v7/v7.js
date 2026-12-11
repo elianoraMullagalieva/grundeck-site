@@ -615,7 +615,12 @@
     };
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href="#form"], [data-form]'); if (!a || fm.contains(a)) return;
-      e.preventDefault(); set(a.dataset.form); open(fm);
+      e.preventDefault(); set(a.dataset.form);
+      // 12.12: «Стать партнёром в Перми» — город уже выбран на карте, второй раз его не спрашиваем
+      var ci = f.querySelector('[name="city"]'), cl = ci && ci.closest('.fm__l'), city = a.dataset.city;
+      if (ci) { ci.value = city || ''; cl.hidden = !!city; }
+      if (city) { fm.querySelector('[data-fm-h]').innerHTML = 'Стать партнёром ' + (window.GD_IN && window.GD_IN[city] || 'в&nbsp;' + city); chip.hidden = false; chip.textContent = 'Город · ' + city; }
+      open(fm);
       setTimeout(function () { var i = f.querySelector('input'); if (i && matchMedia('(pointer: fine)').matches) i.focus({ preventScroll: true }); }, 400);
     });
     var shutF = function () { close(fm); };
@@ -723,40 +728,43 @@ document.querySelectorAll('[data-try]').forEach(function (i) { if (new RegExp('[
 
 // 11.12: партнёры по городам. Казань — реальный «Терраса №1» (контакты как в карточке роликов). Москва — ДЕМО (ХХ) для варианта «несколько партнёров».
 window.GD_PARTNERS = {
-  'Казань': [{ n: 'Терраса №1', d: 'Партнёр · монтаж террас&nbsp;·&nbsp;Казань', ava: 'img/ava-card.png', main: true, vids: [2, 1, 3],
-    rows: [['Telegram', '@terrasa_nomer1', 'https://t.me/terrasa_nomer1'], ['Телефон', '+7 917 394‑44‑56', 'tel:+79173944456']], btn: ['Все ролики партнёра', 'https://t.me/terrasa_nomer1'] }],
+  // 12.12: карточка компактная — без роликов; аватар — фото террасы партнёра; Сайт / Telegram / Телефон (сайт Терраса №1 — ХХ, уточнить)
+  'Казань': [{ n: 'Терраса №1', d: 'Монтаж террас · Казань', ava: 'img/ava-terrasa1.jpg',
+    rows: [['Сайт', 'ХХ', '#'], ['Telegram', '@terrasa_nomer1', 'https://t.me/terrasa_nomer1'], ['Телефон', '+7 917 394‑44‑56', 'tel:+79173944456']] }],
   'Москва': [
-    { n: 'Партнёр ХХ', d: 'Монтаж террас · Москва', main: true, vids: [0, 4, 2], rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] },
-    { n: 'Партнёр ХХ', d: 'Строительный магазин · Москва', rows: [['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] },
-    { n: 'Партнёр ХХ', d: 'Ландшафт и бассейны · Москва', rows: [['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']], btn: ['Связаться с партнёром', '#'] }
+    { n: 'Партнёр ХХ', d: 'Монтаж террас · Москва', rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']] },
+    { n: 'Партнёр ХХ', d: 'Строительный магазин · Москва', rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']] },
+    { n: 'Партнёр ХХ', d: 'Ландшафт и бассейны · Москва', rows: [['Сайт', 'XX.ru', '#'], ['Telegram', '@XX', '#'], ['Телефон', '+7 XXX XXX‑XX‑XX', '#']] }
   ]
 };
+// «в Перми», «в Самаре» — для кнопки «Стать партнёром в …»
+window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петербург': 'в&nbsp;Санкт-Петербурге', 'Казань': 'в&nbsp;Казани', 'Нижний Новгород': 'в&nbsp;Нижнем Новгороде', 'Самара': 'в&nbsp;Самаре', 'Уфа': 'в&nbsp;Уфе', 'Екатеринбург': 'в&nbsp;Екатеринбурге', 'Пермь': 'в&nbsp;Перми', 'Чебоксары': 'в&nbsp;Чебоксарах', 'Ульяновск': 'в&nbsp;Ульяновске', 'Набережные Челны': 'в&nbsp;Набережных Челнах', 'Ижевск': 'в&nbsp;Ижевске', 'Йошкар-Ола': 'в&nbsp;Йошкар-Оле', 'Саранск': 'в&nbsp;Саранске', 'Пенза': 'в&nbsp;Пензе', 'Оренбург': 'в&nbsp;Оренбурге', 'Тольятти': 'в&nbsp;Тольятти', 'Краснодар': 'в&nbsp;Краснодаре', 'Ростов-на-Дону': 'в&nbsp;Ростове-на-Дону', 'Воронеж': 'в&nbsp;Воронеже' };
 (function () {
   var panel = document.querySelector('[data-panel]'), map = document.querySelector('[data-map]'); if (!panel || !map) return;
-  var src = [].slice.call(document.querySelectorAll('.ring__src li')), OUT = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
-  var PLAY = '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg>', ARR = '<svg><use href="#arr"/></svg>';
+  var OUT = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 7.5V7H9.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>', ARR = '<svg><use href="#arr"/></svg>';
   var card = function (p, k, open) {
     var ava = p.ava ? '<img class="pc2__ava" src="' + p.ava + '" alt="">' : '<span class="pc2__ava">ХХ</span>';
-    var vs = (p.vids || []).filter(function (v) { return src[v]; });   // 12.12: на страницах без кольца роликов — без превью
-    var vids = vs.length ? '<div class="pc2__vids">' + vs.map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="Ролик партнёра"><img src="' + src[v].dataset.p + '" alt="" loading="lazy"><i>' + PLAY + '</i></button>'; }).join('') + '</div>' : '';
     var rows = '<div class="pc2__rows">' + p.rows.map(function (r) { return '<a href="' + r[2] + '"' + (/^http/.test(r[2]) ? ' target="_blank" rel="noopener"' : '') + '><span>' + r[0] + '</span><b>' + r[1] + OUT + '</b></a>'; }).join('') + '</div>';
-    return '<article class="pc2' + (open ? ' is-open' : '') + '" data-k="' + k + '"><div class="pc2__top">' + ava + '<div><b>' + p.n + '</b><small>' + p.d + '</small></div>' + (p.main ? '<span class="pc2__tag">Основной</span>' : '<span></span>') + '</div>' +
-      '<div class="pc2__more"><div>' + vids + rows + '<a class="btn btn--dark" href="' + p.btn[1] + '"' + (/^http/.test(p.btn[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + p.btn[0] + ARR + '</a></div></div></article>';
+    return '<article class="pc2' + (open ? ' is-open' : '') + '" data-k="' + k + '"><div class="pc2__top">' + ava + '<div><b>' + p.n + '</b><small>' + p.d + '</small></div><span class="pc2__tag">Партнёр</span></div>' +
+      '<div class="pc2__more"><div>' + rows + '</div></div></article>';
+  };
+  // свободный город — превью карточки: «здесь может быть ваша компания»
+  var ghost = function (city) {
+    return '<article class="pc2 pc2--ghost is-open"><div class="pc2__top"><span class="pc2__ava"></span><div><b>Ваша компания</b><small>Партнёр GRÜNDECK · ' + city + '</small></div><span class="pc2__tag">Свободно</span></div>' +
+      '<div class="pc2__more"><div><div class="pc2__rows"><a><span>Сайт</span><b>ваш-сайт.ru</b></a><a><span>Telegram</span><b>@ваша_компания</b></a><a><span>Телефон</span><b>ваш номер</b></a></div></div></div></article>';
   };
   var word = function (n) { return n % 10 === 1 && n % 100 !== 11 ? 'партнёр' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'партнёра' : 'партнёров'; };
   var show = function (city) {
-    var list = window.GD_PARTNERS[city];
+    var list = window.GD_PARTNERS[city], cin = window.GD_IN[city] || ('в&nbsp;' + city);
     map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === city); });
-    if (!list) {
-      panel.innerHTML = '<div class="pp__free pp-in"><span class="pp__city">' + city + '</span><span class="pp__st">Город свободен</span><p>Станьте первым партнёром GRÜNDECK в&nbsp;городе: дилерская цена до&nbsp;−30% и&nbsp;заявки покупателей из&nbsp;вашего региона.</p><a class="btn btn--light" href="#form" data-form="dealer">Стать дилером' + ARR + '</a></div>';
-      return;
-    }
-    panel.innerHTML = '<div class="pp__head pp-in"><b>' + city + '</b><span>' + list.length + ' ' + word(list.length) + '</span></div>' + list.map(function (p, k) { return card(p, k, k === 0); }).join('');
-    [].forEach.call(panel.querySelectorAll('.pc2'), function (el, i) { el.classList.add('pp-in'); el.style.animationDelay = (i * 70 + 60) + 'ms'; });
+    panel.innerHTML = '<div class="pp__head pp-in"><b>' + city + '</b><span class="pp__st' + (list ? ' is-busy' : '') + '">' + (list ? list.length + ' ' + word(list.length) : 'Город свободен') + '</span></div>' +
+      (list ? list.map(function (p, k) { return card(p, k, k === 0); }).join('') : ghost(city)) +
+      '<div class="pp__cta pp-in"><p>' + (list ? 'Работайте с&nbsp;GRÜNDECK ' + cin + ': дилерская цена и&nbsp;заявки покупателей из&nbsp;региона.' : 'Станьте первым партнёром ' + cin + ': дилерская цена до&nbsp;−30% и&nbsp;заявки покупателей из&nbsp;вашего региона.') + '</p>' +
+      '<a class="btn btn--dark" href="#form" data-form="dealer" data-city="' + city + '">Стать партнёром ' + cin + ARR + '</a></div>';
+    [].forEach.call(panel.querySelectorAll('.pc2, .pp__cta'), function (el, i) { el.classList.add('pp-in'); el.style.animationDelay = (i * 70 + 60) + 'ms'; });
   };
   panel.addEventListener('click', function (e) {
-    var v = e.target.closest('[data-v]'); if (v) { if (window.gdLightbox) window.gdLightbox(+v.dataset.v); return; }
-    var c = e.target.closest('.pc2'); if (!c || c.classList.contains('is-open') || e.target.closest('a')) return;
+    var c = e.target.closest('.pc2'); if (!c || c.classList.contains('is-open') || c.classList.contains('pc2--ghost') || e.target.closest('a')) return;
     panel.querySelectorAll('.pc2').forEach(function (x) { x.classList.toggle('is-open', x === c); });   // в городе с несколькими партнёрами раскрыта одна карточка
   });
   map.addEventListener('click', function (e) { var g = e.target.closest('.ct'); if (g) show(g.dataset.city); });
