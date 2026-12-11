@@ -708,6 +708,7 @@
   var P = lis.map(function (li) { var ll = li.dataset.ll.split(',').map(Number); return { li: li, n: li.textContent, x: (ll[1] - K[1]) * cos * 111.32, y: -(ll[0] - K[0]) * 111.32, busy: li.classList.contains('is-busy'), hq: ll[0] === K[0] }; });
   var NS = 'http://www.w3.org/2000/svg';
   var draw = function () {
+    if (box._gl) return;   // 12.12: поверх уже живая карта MapLibre — SVG не перерисовываем
     var w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     var minX = -1250, maxX = 820, minY = -520, maxY = 1260, sc = Math.min(w / (maxX - minX), h / (maxY - minY));
     var ox = (w - (maxX - minX) * sc) / 2 - minX * sc, oy = (h - (maxY - minY) * sc) / 2 - minY * sc;
@@ -768,6 +769,7 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
   var zoomed = null, back = document.createElement('button');
   back.type = 'button'; back.className = 'pc2__tag dlr__all'; back.textContent = 'Вся карта'; back.hidden = true; map.parentNode.appendChild(back);
   var zoom = map._zoom = function () {
+    if (map._fly) { back.hidden = !zoomed; return map._fly(zoomed); }   // живая карта: перелёт к городу
     var svg = map.querySelector('svg'), g = zoomed && map.querySelector('.ct[data-city="' + zoomed + '"]'); if (!svg) return;
     back.hidden = !g;
     if (!g) { svg.style.transform = ''; return; }
@@ -807,4 +809,49 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
   document.addEventListener('pointerdown', function (e) { if (sm.classList.contains('is-open') && !sm.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   new IntersectionObserver(function (es) { var out = !es[0].isIntersecting; sm.classList.toggle('is-on', out); if (!out) set(false); }, { rootMargin: '-40px 0px 0px 0px' }).observe(hd);
+})();
+
+
+// 12.12 · Живая карта как у Osmo (store locator): MapLibre GL + бесплатные тайлы OpenFreeMap, без ключей и оплаты (Mapbox платный и ограничен в РФ).
+// Грузится, только когда блок дилеров подъезжает к экрану. Не загрузилась за 10 с — остаётся SVG-карта. ?map=svg — всегда SVG (прежний вариант).
+(function () {
+  var box = document.querySelector('[data-map]'); if (!box || /[?&]map=svg/.test(location.search) || !('IntersectionObserver' in window)) return;
+  var lis = [].slice.call(box.parentNode.querySelectorAll('.dlr__list li[data-ll]'));
+  var CDN = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.';
+  var start = function () {
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = CDN + 'css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = CDN + 'js'; js.onload = init; document.head.appendChild(js);
+  };
+  var init = function () {
+    var ML = window.maplibregl; if (!ML) return;
+    var el = document.createElement('div'); el.className = 'dlr__gl'; box.appendChild(el);
+    var pts = lis.map(function (li) { var ll = li.dataset.ll.split(',').map(Number), hq = li.textContent === 'Казань'; return { n: li.textContent.replace(/\u00a0/g, ' '), c: [ll[1], ll[0]], busy: li.classList.contains('is-busy'), hq: hq }; });
+    var bounds = pts.reduce(function (b, p) { return b.extend(p.c); }, new ML.LngLatBounds(pts[0].c, pts[0].c));
+    var m = new ML.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds, fitBoundsOptions: { padding: 48 }, attributionControl: { compact: true },
+      dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true,
+      locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + колесо — приблизить карту', 'CooperativeGesturesHandler.MacHelpText': '⌘ + колесо — приблизить карту', 'CooperativeGesturesHandler.MobileHelpText': 'Двигайте карту двумя пальцами' } });
+    var fail = setTimeout(function () { m.remove(); el.remove(); }, 10000);
+    m.on('load', function () {
+      clearTimeout(fail);
+      // монохром сайта: без подписей и значков подложки, вода и земля тоном фона
+      m.getStyle().layers.forEach(function (l) { if (l.type === 'symbol') m.setLayoutProperty(l.id, 'visibility', 'none'); });
+      [['background', 'background-color', '#f7f7f6'], ['water', 'fill-color', '#e6e9ec']].forEach(function (x) { if (m.getLayer(x[0])) m.setPaintProperty(x[0], x[1], x[2]); });
+      pts.forEach(function (p) {
+        var quiet = /Чебоксары|Йошкар|Ульяновск|Тольятти|Саранск|Пенза|Набережные|Ижевск|Самара/.test(p.n);   // плотно у Казани — подпись по наведению или при приближении
+        var k = document.createElement('div'); k.className = 'ct mk' + (p.busy ? ' is-busy' : '') + (p.hq ? ' hq is-busy' : '') + (quiet ? ' is-q' : ''); k.dataset.city = p.n;
+        k.innerHTML = '<i></i><span>' + (p.hq ? 'Склад · Казань' : p.n) + '</span>';
+        new ML.Marker({ element: k, anchor: 'left', offset: [-6, 0] }).setLngLat(p.c).addTo(m);
+      });
+      box._gl = m; box.classList.add('is-gl');
+      var near = function () { box.classList.toggle('is-near', m.getZoom() > 5.6); }; m.on('zoom', near); near();
+      var sel = document.querySelector('[data-panel]'); sel = sel && sel.dataset.city;
+      box.querySelectorAll('.ct.mk').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); });
+      box._fly = function (city) {
+        var p = city && pts.filter(function (x) { return x.n === city; })[0];
+        if (p) m.flyTo({ center: p.c, zoom: 7.2, speed: .9, curve: 1.4, essential: true }); else m.fitBounds(bounds, { padding: 48, duration: 1400 });
+      };
+    });
+  };
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '1200px 0px' });
+  io.observe(box);
 })();

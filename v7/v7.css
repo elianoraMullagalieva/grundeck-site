@@ -1282,3 +1282,19 @@ body.pg { background: var(--milk); }
 .jn .dc__btn { margin-top: max(8px, calc(10 * var(--u, 0px))); }
 .pk--step .pk__ph { aspect-ratio: 2 / 1; }
 .pk--step:not(.pk--ask) .pk__body { padding-top: max(16px, calc(18 * var(--u, 0px))); }
+
+/* 12.12 · Живая карта MapLibre поверх SVG (SVG — запасной вариант, пока карта грузится) */
+.dlr__map > .dlr__gl, .dlr__map > .dlr__gl.maplibregl-map { position: absolute; inset: 0; border-radius: var(--r-in); opacity: 0; transition: opacity .8s ease; }
+.dlr__map.is-gl .dlr__gl { opacity: 1; }
+.dlr__map.is-gl > svg { visibility: hidden; }
+.mk { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: max(11px, calc(12.5 * var(--u))); color: var(--grey); white-space: nowrap; }
+.mk i { width: 10px; height: 10px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform .3s var(--ease), background .2s; }
+.mk.is-busy i { background: var(--ink); }
+.mk span { padding: 2px 6px; border-radius: var(--r-pill); background: rgba(255,255,255,.7); transition: background .2s, color .2s; }
+.mk:hover span, .mk.is-sel span { background: var(--ink); color: var(--white); }
+.mk.is-sel i { transform: scale(1.4); background: var(--ink); }
+.mk.hq span { color: var(--ink); font-weight: 500; }
+.dlr__gl .maplibregl-ctrl-attrib { font-size: 10px; }
+.dlr__map:not(.is-near) .mk.is-q:not(:hover):not(.is-sel) span { opacity: 0; }
+.mk span { transition: background .2s, color .2s, opacity .25s; }
+.mk.hq.is-sel span, .mk.hq:hover span { color: var(--white); }
