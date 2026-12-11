@@ -19,8 +19,11 @@ sprite = idx[idx.index('<svg width="0" height="0"'):idx.index('</svg>', idx.rind
 footer = cut('<!-- ═════ 11.12 · Подвал', '<!-- ═════ Просмотр ролика')
 form = cut('<!-- ═════ Форма заявки', '<!-- ═════ Мобилка')
 mobile = idx[idx.index('<!-- ═════ Мобилка'):idx.index('<script', idx.index('<!-- ═════ Мобилка'))]
-fix = lambda s: re.sub(r'href="#(?!form"|")([\w-]+)"', r'href="./#\1"', s)
-NAV = [('catalog', 'catalog.html', 'Каталог'), ('dealers', 'dealers.html', 'Дилерам'), ('cases', 'cases.html', 'Кейсы'), ('docs', 'docs.html', 'Документы'), ('contacts', 'contacts.html', 'Контакты')]
+# только ссылки <a> ведут на главную; значки <use href="#tg"> не трогаем (12.12: из-за этого пропадали иконки в подвале)
+fix = lambda s: re.sub(r'(<a\b[^>]*?\bhref=")#(?!form"|")([\w-]+)"', r'\1./#\2"', s)
+# 12.12: меню берётся из шапки главной — те же пункты, названия и порядок на всех страницах
+_menu = re.search(r'<nav class="menu"[^>]*>(.*?)</nav>', idx, re.S).group(1)
+NAV = [((h.split('/')[-1].split('.html')[0] if h.endswith('.html') else 'reviews'), h, t) for h, t in re.findall(r'<a class="pill[^"]*" href="([^"]+)">([^<]+)</a>', _menu)]
 def header(m):
     on = m.group(1)
     nav = ''.join('<a class="pill%s" href="%s">%s</a>' % (' is-on' if k == on else '', h, t) for k, h, t in NAV)
@@ -40,6 +43,9 @@ for t in sorted((D / '_tpl').glob('*.html')):
         s = s.replace('{{' + k + '}}', v)
     s = re.sub(r'\{\{SEC:([\w-]+)(?:\|(\w+))?\}\}', sec, s)
     s = re.sub(r'\{\{HEADER:(\w+)\}\}', header, s)
+    # якорь на блок, который есть на этой же странице, остаётся здесь, а не уводит на главную
+    ids = set(re.findall(r'\bid="([\w-]+)"', s))
+    s = re.sub(r'href="\./#([\w-]+)"', lambda m: 'href="#%s"' % m.group(1) if m.group(1) in ids else m.group(0), s)
     (D / t.name).write_text(s); print('собрано', t.name)
     if t.name == '404.html':
         (D.parent / '404.html').write_text(s.replace('<head>', '<head>\n<base href="/grundeck-site/v7/">', 1)); print('собрано ../404.html')

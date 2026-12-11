@@ -1162,3 +1162,5 @@ body.pg { background: var(--milk); }
   .ptn .h2r > span, .dlv .h2r > span, .dlr .h2r > span { padding-left: 0; }
   .e404 .h2r > span { padding-left: 1.69em; }
 }
+/* 12.12 · Карта: метки городов кругами (квадратики её напрягали) */
+.dlr__legend i, .dlr__list li::before { border-radius: 50%; }

@@ -541,6 +541,8 @@
     var pick = function (b) { g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); if (nm) nm.textContent = b.dataset.n; };
     g.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { pick(b); }); b.addEventListener('mouseenter', function () { pick(b); }); });
   });
+  // 12.12: ссылки-заглушки (MAX, политика) пока без адреса — не прыгаем наверх и не сбрасываем карточку каталога
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#"]'); if (a && !a.dataset.form && !a.matches('.hd__logo, .ft__logo')) e.preventDefault(); });
   // ── Куда уходят заявки: Telegram-бот клиента. Вставить токен от @BotFather и chat_id получателя (личный чат или группа).
   // Пока пусто — заявки никуда не уходят, человек видит «Спасибо» (демо).
   var TG = { token: '', chat: '' };
@@ -673,8 +675,8 @@ document.querySelectorAll('[data-try]').forEach(function (i) { if (new RegExp('[
       var nm = p.n.replace(/\u00a0/g, ' '), near = { 'Нижний Новгород': [-1, 0], 'Казань': [1, -1], 'Самара': [1, 1], 'Чебоксары': [-1, -1], 'Ульяновск': [-1, 0], 'Тольятти': [-1, 0], 'Саранск': [-1, 0], 'Пенза': [-1, 0] }[nm] || [1, 0];
       var quiet = /Чебоксары|Йошкар|Ульяновск|Тольятти|Саранск|Пенза|Набережные|Ижевск/.test(nm);   // плотное кольцо у Казани — подпись по наведению
       var tx = x + near[0] * (sq / 2 + 6), ty = y + (near[1] ? near[1] * (sq / 2 + 6) + (near[1] > 0 ? 6 : 0) : 4), anc = near[0] > 0 ? 'start' : 'end';
-      o += '<g data-city="' + (p.hq ? 'Казань' : nm) + '" class="ct' + (p.busy ? ' is-busy' : '') + (p.hq ? ' hq' : '') + (quiet ? ' is-q' : '') + '">' + (p.hq ? '<rect class="ps" x="' + (x - sq / 2) + '" y="' + (y - sq / 2) + '" width="' + sq + '" height="' + sq + '" rx="1"/>' : '') +
-        '<rect x="' + (x - sq / 2) + '" y="' + (y - sq / 2) + '" width="' + sq + '" height="' + sq + '" rx="1"/><text x="' + tx + '" y="' + ty + '" text-anchor="' + anc + '">' + (p.hq ? 'Склад · Казань' : p.n.replace(/ /g, ' ')) + '</text></g>';
+      o += '<g data-city="' + (p.hq ? 'Казань' : nm) + '" class="ct' + (p.busy ? ' is-busy' : '') + (p.hq ? ' hq' : '') + (quiet ? ' is-q' : '') + '">' + (p.hq ? '<rect class="ps" x="' + (x - sq / 2) + '" y="' + (y - sq / 2) + '" width="' + sq + '" height="' + sq + '" rx="' + sq / 2 + '"/>' : '') +
+        '<rect x="' + (x - sq / 2) + '" y="' + (y - sq / 2) + '" width="' + sq + '" height="' + sq + '" rx="' + sq / 2 + '"/><text x="' + tx + '" y="' + ty + '" text-anchor="' + anc + '">' + (p.hq ? 'Склад · Казань' : p.n.replace(/ /g, ' ')) + '</text></g>';
     });
     box.innerHTML = o + '</svg>';
   };
