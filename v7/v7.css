@@ -359,7 +359,7 @@ html:not(.is-desk) .bd__cta { order: 7; width: auto; margin: 24px var(--pad) 0; 
 .tst:not(.is-row) .tst__row, .tst:not(.is-row) .tst__row + .blk__nav, .tst:not(.is-row) .tst__foot { display: none; }
 .tst.is-row .tring { display: none; }
 @media (max-width: 899px) { .tst { min-height: 0; } }
-.tst:not(.is-row) .blk__head { margin-bottom: calc(56 * var(--u)); }   /* 11.12: капельку больше воздуха до видео */
+.tst:not(.is-row) .blk__head { margin-bottom: calc(40 * var(--u)); }   /* 12.12: блок чуть выше — под каруселью воздух */
 /* аватар Булата перед «ПРОВЕРИЛИ» */
 .h2__ava { display: inline-block; width: .82em; height: .82em; margin-right: .22em; border-radius: 50%; object-fit: cover; vertical-align: -.06em; }
 .tring { position: relative; margin: 0 calc(-1 * var(--pad)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }

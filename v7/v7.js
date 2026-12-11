@@ -373,11 +373,13 @@
       var small = innerWidth < 900;
       // 11.12: по высоте экрана — видимая часть карточки (90%) влезает от заголовка до низа экрана; низкий экран → карточки компактнее
       var sec = th.closest('section'), off = sec ? th.getBoundingClientRect().top - sec.getBoundingClientRect().top : 300;
-      var fitH = Math.round((innerHeight - off - 24) / .9 * 3 / 4);
-      CW = small ? Math.round(Math.min(innerWidth * .7, 320, Math.max(220, fitH))) : Math.round(Math.max(240, Math.min(620 * Math.max(1, Math.min(innerWidth / 1440, innerHeight / 900)), innerWidth * .31, innerHeight * .64, fitH)))   // на 4К потолок растёт вместе с экраном;
+      // 12.12: карточки видны целиком, под каруселью воздух (её просьба: «как будто обрезаются внизу»)
+      var air = small ? 40 : Math.round(64 * Math.min(innerWidth / 1440, innerHeight / 900));
+      var fitH = Math.round((innerHeight - off - air) * 3 / 4);
+      CW = small ? Math.round(Math.min(innerWidth * .7, 320, Math.max(220, fitH))) : Math.round(Math.max(240, Math.min(620 * Math.max(1, Math.min(innerWidth / 1440, innerHeight / 900)), innerWidth * .31, innerHeight * .64, fitH)) * .94)   // на 4К потолок растёт вместе с экраном;
       CH = Math.round(CW * 4 / 3);
       R = Math.round((CW + CW * (small ? .07 : .06)) / (2 * Math.sin(Math.PI / count)));
-      th.style.height = Math.round(CH * (small ? .92 : .9)) + 'px';   // 11.12: срез снизу меньше — доска в кадре видна   // низ карточек уходит за край блока
+      th.style.height = (CH + air) + 'px';   // 12.12: низ карточек больше не уходит за край — под ними воздух   // 11.12: срез снизу меньше — доска в кадре видна   // низ карточек уходит за край блока
       th.style.setProperty('--ch', CH + 'px'); th.style.perspective = (small ? 1500 : 2400) + 'px';
       arc.style.width = CW + 'px'; arc.style.height = CH + 'px';
       cards.forEach(function (c, k) { c.style.transform = 'rotateY(' + (k * step) + 'deg) translateZ(' + R + 'px)'; });
