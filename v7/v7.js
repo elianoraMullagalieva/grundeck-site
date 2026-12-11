@@ -140,20 +140,22 @@
     var rotFor = function (k) { var f = norm(rot + k * step); if (f > 180) f -= 360; return rot - f; };
     var syncVideo = function () {
       var on = hover >= 0 ? hover : front;
-      vids.forEach(function (v, k) { if (v && (k !== on || !visible)) v.pause(); });
+      vids.forEach(function (v, k) { if (v && (k !== on || !visible)) { v.pause(); if (k !== on) { v.removeAttribute('src'); v.load(); v.remove(); vids[k] = null; } } });   // 12.12: не держим 15 декодеров в памяти
       if (on < 0 || !visible) return;
       var v = vids[on];
       if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     };
+    var painted = null;
     var paint = function () {
+      if (painted === rot) return; painted = rot;   // 12.12: кольцо стоит — кадр не пересчитываем
       arc.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + rot + 'deg)';
       for (var k = 0; k < count; k++) {
         var el = cards[k], f = norm(rot + k * step), turn = f > 180 ? 360 - f : f;
         if (turn > 92) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; continue; }
         if (el.style.visibility === 'hidden') el.style.visibility = '';
         var fade = Math.min(1, Math.max(0, (turn - clear) / (92 - clear))), soft = fade * fade * (3 - 2 * fade);
-        el.style.opacity = (1 - soft * soft * .98).toFixed(3);
+        var op = (1 - soft * soft * .98).toFixed(2); if (el._op !== op) { el._op = op; el.style.opacity = op; }
       }
       var fi = frontIndex();
       if (fi !== front) { if (front >= 0) cards[front].classList.remove('is-front'); front = fi; cards[fi].classList.add('is-front'); syncVideo(); }
@@ -175,6 +177,7 @@
         else { spin += ((hover < 0 && !held && now > holdUntil ? 1 : 0) - spin) * Math.min(1, dt * 3); rot += speed * spin * dt; }
       }
       paint();
+      if (ptr && now - hitT > 120) { hitT = now; hitTest(); }
       requestAnimationFrame(tick);
     };
     new IntersectionObserver(function (es) {
@@ -189,7 +192,10 @@
       grab.on = true; grab.x = grab.x0 = e.clientX; grab.el = e.target; vel = 0; snap = null; dragged = false;
       try { host.setPointerCapture(e.pointerId); } catch (_) {}
     });
+    var ptr = null, hitT = 0;   // 12.12: курсор стоит, кольцо плывёт — подпись всё равно появляется
+    var hitTest = function () { if (!ptr || grab.on || !fine) return; var el = document.elementFromPoint(ptr.x, ptr.y), c = el && el.closest('.rc'), k = c ? cards.indexOf(c) : -1; if (k >= 0 && +cards[k].style.opacity < .6) k = -1; setHover(k); };
     host.addEventListener('pointermove', function (e) {
+      ptr = { x: e.clientX, y: e.clientY };
       if (grab.on) { var d = (e.clientX - grab.x) * .2; grab.x = e.clientX; if (Math.abs(e.clientX - grab.x0) > 6) { dragged = true; closeCard(); } rot += d; vel = d * 60; return; }
       if (!fine) return;
       var c = e.target.closest('.rc'), k = c ? cards.indexOf(c) : -1;
@@ -208,7 +214,7 @@
       grab.el = null;
     };
     host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
-    host.addEventListener('pointerleave', function () { if (!grab.on) setHover(-1); });
+    host.addEventListener('pointerleave', function () { ptr = null; if (!grab.on) setHover(-1); });
     host.addEventListener('dragstart', function (e) { e.preventDefault(); });
     rl.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { shift(+b.dataset.go); }); });
     host.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') shift(1); else if (e.key === 'ArrowLeft') shift(-1); });
@@ -226,7 +232,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); });
 
     var lw = innerWidth;
-    addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); paint(); closeCard(); });
+    addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); painted = null; paint(); closeCard(); });
   }
 
   // ── 2½ · Магнит экранов — только ПК с мышью или тачпадом (на телефонах и планшетах выключено).
@@ -389,6 +395,7 @@
     for (var i = 0; i < count; i++) {
       var s = src[i % n], c = document.createElement('div'); c.className = 'tq';
       c.innerHTML = '<img src="' + s.dataset.p + '" alt="" draggable="false" loading="lazy" decoding="async"><div class="tm"><b>' + s.dataset.t + '</b><p>' + s.dataset.d + '</p><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></div>';
+      var dim = document.createElement('i'); dim.className = 'tq__dim'; c.appendChild(dim); c._dim = dim;
       arc.appendChild(c); cards.push(c); vids.push(null);
     }
     var layout = function () {
@@ -415,19 +422,21 @@
     var setMsg = function (k) { if (k === msg) return; if (cards[msg]) cards[msg].classList.remove('is-msg'); msg = k; if (k >= 0) cards[k].classList.add('is-msg'); };
     var syncVideo = function () {
       var on = hover >= 0 ? hover : (snap === null && !grab.on ? front : -1);
-      vids.forEach(function (v, k) { if (v && (k !== on || !visible)) v.pause(); });
+      vids.forEach(function (v, k) { if (v && (k !== on || !visible)) { v.pause(); if (k !== on) { v.removeAttribute('src'); v.load(); v.remove(); vids[k] = null; } } });
       if (on < 0 || !visible || reduced) return;
       var v = vids[on];
       if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = src[on % n].dataset.p; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
       if (v.paused) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     };
+    var painted = null;
     var paint = function () {
+      if (painted === rot) return; painted = rot;
       arc.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + rot + 'deg)';
       for (var k = 0; k < count; k++) {
         var el = cards[k], f = norm(rot + k * step), t = f > 180 ? 360 - f : f;
         if (t > 95) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; continue; }
         if (el.style.visibility === 'hidden') el.style.visibility = '';
-        var d = Math.min(1, Math.max(0, (t - 14) / 70)); el.style.setProperty('--dim', (d * d * .78).toFixed(3));
+        var d = Math.min(1, Math.max(0, (t - 14) / 70)), dm = (d * d * .78).toFixed(2); if (el._dm !== dm) { el._dm = dm; el._dim.style.opacity = dm; }   // 12.12: без CSS-переменной — без пересчёта стилей каждый кадр
       }
       var fi = frontIndex(); if (fi !== front) { if (front >= 0) cards[front].classList.remove('is-front'); front = fi; cards[fi].classList.add('is-front'); }
     };
@@ -443,13 +452,18 @@
         else if (hover < 0) { holdT += dt; if (holdT > HOLD && !reduced) { snap = rotFor(front) - step; setMsg(-1); syncVideo(); } }
       }
       paint();
+      if (ptr && now - hitT > 120) { hitT = now; hitTest(); }
       setMsg(hover >= 0 ? hover : (snap === null && !grab.on && holdT > .25 ? front : -1));
       requestAnimationFrame(tick);
     };
     new IntersectionObserver(function (es) { var was = visible; visible = es[0].isIntersecting; if (visible && !was) { holdT = 0; requestAnimationFrame(tick); } syncVideo(); }, { threshold: .25 }).observe(th);
     var setHover = function (k) { if (k === hover) return; hover = k; holdT = 0; syncVideo(); };
     th.addEventListener('pointerdown', function (e) { if (e.button) return; grab.on = true; grab.x = grab.x0 = e.clientX; vel = 0; snap = null; dragged = false; setMsg(-1); try { th.setPointerCapture(e.pointerId); } catch (_) {} });
+    var ptr = null, hitT = 0;   // 12.12: подпись появляется и когда мышь стоит, а карточка подъезжает под курсор
+    var hitTest = function () { if (!ptr || grab.on || !fine) return; var el = document.elementFromPoint(ptr.x, ptr.y), c = el && el.closest('.tq'), k = c ? cards.indexOf(c) : -1; if (k >= 0) { var f = norm(rot + k * step), t = f > 180 ? 360 - f : f; if (t > 40) k = -1; } setHover(k); };
+    th.addEventListener('pointerenter', function (e) { ptr = { x: e.clientX, y: e.clientY }; hitTest(); });
     th.addEventListener('pointermove', function (e) {
+      ptr = { x: e.clientX, y: e.clientY };
       if (grab.on) { var d = (e.clientX - grab.x) * .14; grab.x = e.clientX; if (Math.abs(e.clientX - grab.x0) > 6) { dragged = true; if (hover >= 0) setHover(-1); } rot += d; vel = d * 60; return; }
       if (!fine) return;
       var c = e.target.closest('.tq'), k = c ? cards.indexOf(c) : -1;
@@ -463,10 +477,10 @@
       syncVideo();
     };
     th.addEventListener('pointerup', up); th.addEventListener('pointercancel', up);
-    th.addEventListener('pointerleave', function () { if (!grab.on) setHover(-1); });
+    th.addEventListener('pointerleave', function () { ptr = null; if (!grab.on) setHover(-1); });
     th.addEventListener('dragstart', function (e) { e.preventDefault(); });
     th.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { setHover(-1); snap = rotFor(front) + (e.key === 'ArrowRight' ? -step : step); setMsg(-1); } });
-    var lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); paint(); });
+    var lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); painted = null; paint(); });
   })();
 
   if (/[?&]tst=light\b/.test(location.search)) { var tsec = document.getElementById('test'); if (tsec) tsec.classList.add('is-light'); }   // 11.12: светлый вариант блока тестов
