@@ -1164,3 +1164,85 @@ body.pg { background: var(--milk); }
 }
 /* 12.12 · Карта: метки городов кругами (квадратики её напрягали) */
 .dlr__legend i, .dlr__list li::before { border-radius: 50%; }
+/* ═════ 12.12 · Каталог v2 для дилеров: студийные кадры в одном ракурсе, комплектация, остатки ═════
+   Фон фото = фон студийной съёмки (#f4f5f7), кляймер (рендер без фона) стоит на том же фоне. Свотчи — тот же .dc__sw, что в «Образцах». */
+.cc__ph--st { height: auto; aspect-ratio: 4 / 3; background: #f4f5f7; }
+.cc__ph--st img.is-cut { object-fit: contain; padding: 9% 14%; }
+.cc--pr { padding-bottom: max(14px, calc(14 * var(--u))); }
+.cc__a { display: flex; flex-direction: column; }
+.cc__a:hover .pk__go { background: var(--ink); color: var(--white); box-shadow: none; }
+.cc__a:hover .cc__ph img { transform: scale(1.03); }
+.cc--pr:hover .pk__go { background: none; color: inherit; box-shadow: inset 0 0 0 1px rgba(18,18,18,.14); }
+.cc--pr .cc__a:hover .pk__go { background: var(--ink); color: var(--white); box-shadow: none; }
+.cc__opt { display: flex; flex-wrap: wrap; align-items: center; gap: max(8px, calc(8 * var(--u))) max(14px, calc(16 * var(--u))); margin-top: auto; padding: max(6px, calc(6 * var(--u))) max(10px, calc(10 * var(--u))) 0; }
+.cc__opt .dc__sw { margin-top: 0; width: max(168px, calc(184 * var(--u))); }
+.dc__sw--pairs { grid-template-columns: 1fr 1fr max(4px, calc(6 * var(--u))) 1fr 1fr; }
+.dc__sw--pairs button:nth-child(3) { grid-column: 4; }
+.dc__sw--pairs button:nth-child(4) { grid-column: 5; }
+.cc__swn { font-size: max(13px, calc(14 * var(--u))); color: var(--grey); }
+.cc__swn b { font-size: inherit; font-weight: 500; letter-spacing: 0; color: var(--ink); }
+.cc--pr .cc__opt .cc__swn + .cc__swn { flex-basis: 100%; }
+.cc--obj { padding: max(10px, calc(10 * var(--u))); }
+/* страница позиции */
+.cv2__about--pr { grid-template-columns: 7fr 5fr; margin-top: 0; }
+.cv2__shot { padding: max(10px, calc(10 * var(--u))); border-radius: max(12px, calc(12 * var(--u))); background: var(--white); }
+.cv2__shot .cc__ph { height: 100%; min-height: 100%; aspect-ratio: auto; }
+.cv2__shot .cc__ph img { width: 100%; height: 100%; object-fit: cover; }
+.cv2__shot .cc__ph img.is-cut { object-fit: contain; }
+.cv2__sw { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: calc(24 * var(--u)); }
+.cv2__sw .dc__sw { margin-top: 0; width: max(200px, calc(220 * var(--u))); }
+/* комплектация */
+.kit__lead, .stk .lead { text-align: left; text-wrap: balance; }
+.kit__grid { display: grid; grid-template-columns: 7fr 5fr; gap: calc(16 * var(--u)); }
+.kit__card, .stk__card { padding: calc(40 * var(--u)); border-radius: max(12px, calc(12 * var(--u))); background: var(--white); }
+.kit__row { display: grid; grid-template-columns: 1.35fr auto 1fr 1fr; align-items: center; gap: calc(16 * var(--u)); }
+.kit__row + .kit__row { margin-top: calc(24 * var(--u)); padding-top: calc(24 * var(--u)); border-top: 1px solid var(--line-l); }
+.kit__t { display: grid; gap: max(10px, calc(10 * var(--u))); }
+.kit__ph { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-in); overflow: hidden; background: #f4f5f7; }
+.kit__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.kit__t:hover .kit__ph img { transform: scale(1.04); }
+.kit__tx { display: grid; gap: 2px; }
+.kit__tx small { font-size: max(12px, calc(13 * var(--u))); color: var(--grey); }
+.kit__tx b { font-size: max(15px, calc(17 * var(--u))); font-weight: 500; letter-spacing: -.01em; }
+.kit__eq { align-self: center; margin-bottom: max(34px, calc(40 * var(--u))); font-size: max(20px, calc(24 * var(--u))); color: var(--grey); }
+.kit__order dd b { display: block; margin-bottom: 2px; font-weight: 500; }
+.kit__order dd { color: var(--grey); }
+.kit__order dd b { color: var(--ink); }
+/* остатки */
+.stk__card { padding-top: calc(28 * var(--u)); padding-bottom: calc(28 * var(--u)); }
+.stk__t { width: 100%; border-collapse: collapse; font-size: max(14px, calc(15 * var(--u))); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.stk__t th { padding: 0 0 max(12px, calc(14 * var(--u))); font-weight: 400; text-align: left; color: var(--grey); }
+.stk__t td { padding: max(14px, calc(16 * var(--u))) 0; border-top: 1px solid var(--line-l); vertical-align: middle; }
+.stk__t th:nth-child(n+2), .stk__t td:nth-child(n+2) { width: 18%; text-align: right; }
+.stk__t td:last-child { font-weight: 500; }
+.stk__t td a { display: grid; gap: 3px; }
+.stk__t td b { font-weight: 500; }
+.stk__t td small { color: var(--grey); }
+.stk__t .sw + .sw { margin-left: -9px; }
+.stk__t tr:hover td a b { text-decoration: underline; text-underline-offset: 3px; }
+.stk .csl__cta { margin-top: calc(16 * var(--u)); }
+@media (max-width: 899px) {
+  .kit__grid, .cv2__about--pr { grid-template-columns: 1fr; }
+  .kit__card, .stk__card { padding: 20px; border-radius: var(--r-out); }
+  .kit__row { grid-template-columns: 1fr 1fr; gap: 12px var(--gap-m); }
+  .kit__t--main { grid-column: 1 / -1; grid-template-columns: 44% 1fr; align-items: center; }
+  .kit__eq { display: none; }
+  .stk__t { font-size: 14px; }
+  .stk__t th:nth-child(n+2), .stk__t td:nth-child(n+2) { width: 22%; }
+  .cv2__shot { padding: 8px; } .cv2__shot .cc__ph { aspect-ratio: 4 / 3; height: auto; }
+  .cc__opt .dc__sw { width: 184px; }
+}
+/* каталог v2: разделы идут одним потоком — без двойных отступов; фото в схеме одного размера */
+.cat { padding-bottom: calc(56 * var(--u)); }
+.kit, .stk { padding-top: calc(56 * var(--u)); padding-bottom: calc(56 * var(--u)); }
+.stk { padding-bottom: calc(120 * var(--u)); }
+.kit__row { grid-template-columns: 1fr auto 1fr 1fr; align-items: start; }
+.kit__eq { align-self: start; margin: 0; padding-top: 12%; }
+.kit__card { align-self: start; }
+.stk__t td { padding-top: max(12px, calc(13 * var(--u))); padding-bottom: max(12px, calc(13 * var(--u))); }
+@media (max-width: 899px) {
+  .cat { padding-bottom: 28px; } .kit, .stk { padding-top: 28px; padding-bottom: 28px; } .stk { padding-bottom: var(--sec-m); }
+  .kit__row { grid-template-columns: 1fr 1fr; }
+}
+.cv2__more .cc--pr .cc__ph--st { aspect-ratio: 16 / 9; }
+@media (max-width: 899px) { .seg--auto.cv2__tabs { display: flex; } }

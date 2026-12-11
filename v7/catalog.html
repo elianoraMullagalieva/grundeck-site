@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRÜNDECK · Каталог: террасная и завершающая доска, крепёж</title>
+<title>GRÜNDECK · Каталог для дилеров: террасная и завершающая доска, крепёж</title>
 <meta name="description" content="Террасная доска Co-Extrusion 22 × 142 мм длиной 3 и 4 м, завершающая доска и кляймеры. Четыре цвета: Орех, Шоколад, Графит, Пепел.">
-<meta property="og:title" content="GRÜNDECK · Каталог: террасная и завершающая доска, крепёж">
+<meta property="og:title" content="GRÜNDECK · Каталог для дилеров: террасная и завершающая доска, крепёж">
 <meta property="og:description" content="Террасная доска Co-Extrusion 22 × 142 мм длиной 3 и 4 м, завершающая доска и кляймеры. Четыре цвета: Орех, Шоколад, Графит, Пепел.">
 <meta property="og:locale" content="ru_RU">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../assets/mark.png">
-<link rel="stylesheet" href="v7.css?v=76">
+<link rel="stylesheet" href="v7.css?v=77">
 </head>
 <body class="pg">
 <!-- СОБРАНО v7/_build.py из v7/_tpl/catalog.html и общих кусков v7/index.html. Правьте шаблон и главную, потом: python3 v7/_build.py -->
@@ -34,17 +34,40 @@
 </div></header>
 
 <main>
-  <!-- ═════ Каталог: список с фильтром по типу и цвету ═════ -->
-  <section class="blk csl cat" id="list" aria-labelledby="cat-h">
+  <!-- ═════ 12.12 · Каталог v2 для дилеров: три позиции (catalog.js) ═════ -->
+  <section class="blk csl cat" id="list" data-listview aria-labelledby="cat-h">
     <div class="blk__head blk__head--row">
       <h1 class="h2r" id="cat-h">КАТАЛОГ<br><span>GRÜNDECK</span></h1>
-      <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg?v=2" alt="" width="160" height="160"><figcaption><p class="bm__name">Булат <span>сооснователь&nbsp;GRÜNDECK</span></p><p class="bm__txt">Террасная и&nbsp;завершающая доска Co&#8209;Extrusion в&nbsp;четырёх цветах и&nbsp;крепёж. Цены для&nbsp;дилеров&nbsp;— по&nbsp;запросу.</p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure>
-    </div>
-    <div class="csl__fs">
-      <div class="seg seg--auto csl__f" data-ftype role="group" aria-label="Тип"></div>
-      <div class="seg seg--auto csl__f" data-fcolor role="group" aria-label="Цвет доски"></div>
+      <figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg?v=2" alt="" width="160" height="160"><figcaption><p class="bm__name">Булат <span>сооснователь&nbsp;GRÜNDECK</span></p><p class="bm__txt">Две доски и&nbsp;крепёж закрывают всю террасу: настил, край и&nbsp;ступени. Цены и&nbsp;остатки для&nbsp;дилеров&nbsp;— по&nbsp;запросу.</p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure>
     </div>
     <div class="csl__grid" data-grid></div>
+  </section>
+
+  <!-- ═════ Комплектация: что с чем заказывать ═════ -->
+  <section class="blk kit" id="kit" data-listview aria-labelledby="kit-h">
+    <div class="blk__head blk__head--row">
+      <h2 class="h2r" id="kit-h">КАЖДАЯ ДЕТАЛЬ<br><span>НА&nbsp;СВОЁМ МЕСТЕ</span></h2>
+      <p class="lead kit__lead">Терраса собирается из&nbsp;трёх позиций. Завершающая доска&nbsp;— в&nbsp;тон лицевой стороны террасной, кляймеры&nbsp;— по&nbsp;площади настила.</p>
+    </div>
+    <div class="kit__grid">
+      <div class="kit__card" data-kit></div>
+      <dl class="ptab kit__order">
+        <div><dt>Настил</dt><dd><b>Террасная доска</b>по&nbsp;площади, длина 3 или 4&nbsp;м</dd></div>
+        <div><dt>Край и&nbsp;ступени</dt><dd><b>Завершающая доска</b>по&nbsp;периметру и&nbsp;ступеням, 4&nbsp;м</dd></div>
+        <div><dt>Первая доска</dt><dd><b>Стартовый кляймер</b>на&nbsp;каждую лагу под&nbsp;первой доской</dd></div>
+        <div><dt>Между досками</dt><dd><b>Рядовой кляймер</b>расход ХХ&nbsp;шт. на&nbsp;м²</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═════ Свободный остаток ═════ -->
+  <section class="blk stk" id="stock" data-listview aria-labelledby="stk-h">
+    <div class="blk__head blk__head--row">
+      <h2 class="h2r" id="stk-h">СВОБОДНЫЙ<br><span>ОСТАТОК</span></h2>
+      <p class="lead">Выгрузка на&nbsp;<span data-stock-date></span>, резерв уже исключён. Перед заказом уточняем наличие.</p>
+    </div>
+    <div class="stk__card"><table class="stk__t" data-stock></table></div>
+    <div data-cta></div>
   </section>
 
   <!-- ═════ Карточка товара (по ссылке #/p/terrace-walnut) ═════ -->
@@ -110,7 +133,7 @@
   </div>
 </nav>
 
-<script src="v7.js?v=48" defer></script>
-<script src="catalog.js?v=48" defer></script>
+<script src="v7.js?v=49" defer></script>
+<script src="catalog.js?v=49" defer></script>
 </body>
 </html>
