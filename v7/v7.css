@@ -1250,3 +1250,8 @@ body.pg { background: var(--milk); }
 .kit .csl__cta { margin-top: calc(16 * var(--u)); }
 .kit { padding-bottom: calc(120 * var(--u)); }
 @media (max-width: 899px) { .kit { padding-bottom: var(--sec-m); } }
+/* 12.12 · Кружок-небо и на телефоне: перед второй строкой заголовка, без отступа, по левому краю */
+@media (max-width: 899px) {
+  .h2r > span:not(.nw)::before { content: ''; display: inline-block; width: .72em; height: .72em; margin-right: .2em; vertical-align: -.04em; border-radius: 50%; background: #5d8fc6 url(img/dot-sky.jpg?v=2) center / cover; }
+  .ptn .h2r > span::before, .dlv .h2r > span::before, .dlr .h2r > span::before, .rl .h2r > span::before, .e404 .h2r > span::before { content: none; }
+}

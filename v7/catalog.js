@@ -15,14 +15,14 @@
   var CASE = { terrace: { walnut: '79fc5f77', chocolate: '6c251aa8', graphite: 'a5a069d9', ash: '05619dd7' },
                finish: { walnut: 'f347244f', chocolate: 'b9db6f40', graphite: 'a5a069d9', ash: '17ca6861' } };
   var P = {
-    terrace: { n: '01', title: 'Террасная доска', sub: 'Двусторонняя', colors: ['graphite', 'chocolate', 'ash', 'walnut'],
-      spec: 'Co&#8209;Extrusion · 22 × 142 мм · 3 и&nbsp;4 м', len: '3&nbsp;000 и&nbsp;4&nbsp;000 мм',
+    terrace: { tag: 'GRÜNDECK · ДПК', title: 'Террасная доска', h1: ['ТЕРРАСНАЯ', 'ДОСКА'], colors: ['graphite', 'chocolate', 'ash', 'walnut'],
+      spec: ['Двухцветная, пустотелая', 'Co&#8209;Extrusion · 22&nbsp;×&nbsp;142&nbsp;мм · 3&nbsp;и&nbsp;4&nbsp;м'], len: '3&nbsp;000 и&nbsp;4&nbsp;000 мм',
       lead: 'Одна доска&nbsp;— два цвета. Две позиции на&nbsp;складе закрывают всю палитру, сторону выбирают при&nbsp;укладке.' },
-    finish: { n: '02', title: 'Завершающая доска', sub: 'Скруглённый край', colors: ['walnut', 'chocolate', 'graphite', 'ash'],
-      spec: 'Co&#8209;Extrusion · 22 × 142 × 4000 мм', len: '4&nbsp;000 мм',
+    finish: { tag: 'GRÜNDECK · ДПК', title: 'Завершающая доска', h1: ['ЗАВЕРШАЮЩАЯ', 'ДОСКА'], colors: ['walnut', 'chocolate', 'graphite', 'ash'],
+      spec: ['Пустотелая, скруглённый край', 'Co&#8209;Extrusion · 22&nbsp;×&nbsp;142&nbsp;×&nbsp;4000&nbsp;мм'], len: '4&nbsp;000 мм',
       lead: 'Доска со&nbsp;скруглённым краем для&nbsp;периметра настила и&nbsp;ступеней. Четыре цвета&nbsp;— в&nbsp;тон любой стороне террасной.' },
-    clip: { n: '03', title: 'Крепёж', sub: 'Кляймеры', colors: [],
-      spec: 'Стартовый и&nbsp;рядовой кляймер',
+    clip: { tag: 'GRÜNDECK · Крепёж', title: 'Кляймеры', h1: ['КРЕПЁЖ', 'КЛЯЙМЕРЫ'], colors: [],
+      spec: ['Стартовый и&nbsp;рядовой кляймер', 'Скрытое крепление к&nbsp;лагам'],
       lead: 'Стартовый фиксирует первую доску к&nbsp;лаге, рядовые скрыто держат доски между собой.' }
   };
   var ORDER = ['terrace', 'finish', 'clip'];
@@ -39,15 +39,18 @@
     }).join('') + '</div>';
   };
   var swName = function (id, c) {
-    return id === 'terrace' ? '<b>' + COL[c].n + '</b> · оборот ' + COL[PAIR[c]].n : '<b>' + COL[c].n + '</b>';
+    return id === 'terrace' ? '<b>' + COL[c].n + '</b> · вторая сторона ' + COL[PAIR[c]].n : '<b>' + COL[c].n + '</b>';
   };
+  // название как в прайсе: тип + цвет позиции (у террасной позиция — пара сторон)
+  var clr = function (id, c) { return !c ? '' : id === 'terrace' ? pairName(c) : COL[c].n; };
+  var ttl = function (id, c) { return P[id].title + (c ? ' <span class="cc__clr">' + clr(id, c) + '</span>' : ''); };
   // ── список: три позиции
   var card = function (id, k, span) {
     var p = P[id], c = p.colors[0];
     return '<article class="cc cc--pr" style="--s:' + span + ';animation-delay:' + (k * 60) + 'ms" data-id="' + id + '">' +
       '<a class="cc__a" href="#/p/' + id + '"><span class="cc__ph cc__ph--st">' + shot(id, c, '(max-width: 899px) 100vw, 33vw') + '</span>' +
-      '<span class="cc__b"><span class="cc__top"><span class="pk__n">' + p.n + ' · ' + p.sub + '</span><span class="pk__go">' + ARR + '</span></span>' +
-      '<b>' + p.title + '</b><small>' + p.spec + '</small></span></a>' +
+      '<span class="cc__b"><span class="cc__top"><span class="pk__n">' + p.tag + '</span><span class="pk__go">' + ARR + '</span></span>' +
+      '<b>' + ttl(id, c) + '</b><small>' + p.spec.join('<br>') + '</small></span></a>' +
       '<div class="cc__opt">' + (c ? swBtns(id, c) + '<small class="cc__swn">' + swName(id, c) + '</small>'
         : '<small class="cc__swn"><b>Рядовой</b> · нержавеющая сталь · 7&nbsp;мм</small><small class="cc__swn"><b>Стартовый</b> · ХХ</small>') + '</div></article>';
   };
@@ -68,6 +71,7 @@
     var img = own('[data-shot]')[0];
     own('.dc__sw button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
     own('.cc__swn').forEach(function (n) { n.innerHTML = swName(id, c); });
+    own('.cc__clr').forEach(function (n) { n.innerHTML = clr(id, c); });
     if (img) { var f = src(id, c); img.srcset = 'img/cat/w800/' + f + ' 800w, img/cat/w1600/' + f + ' 1600w'; img.src = 'img/cat/w1600/' + f; img.alt = P[id].title + ' ' + COL[c].n; }
     var a = box.querySelector('.cc__a'); if (a) a.href = '#/p/' + id + '/' + c;
     if (box.id === 'case') { history.replaceState('', '', '#/p/' + id + '/' + c); drawSide(id, c); }
@@ -112,7 +116,7 @@
   // блок «Для дилера»
   drawSide = function (id, c) {
     var el = $('[data-side]', view); if (!el) return;
-    el.innerHTML = row('Позиция', id === 'terrace' ? pairName(c) : c ? COL[c].n : P.clip.spec) + row('Наличие', 'Уточняем перед заказом') +
+    el.innerHTML = row('Позиция', c ? P[id].title + ' ' + clr(id, c) : P.clip.spec[0]) + row('Наличие', 'Уточняем перед заказом') +
       row('Цена', 'Для&nbsp;дилеров&nbsp;— по&nbsp;запросу') + (c ? row('Образцы', 'Пришлём набор цветов') : '');
   };
   var drawItem = function (id, c) {
@@ -121,16 +125,16 @@
     view.dataset.id = id;
     view.innerHTML =
       '<a class="cv2__back" href="#"><span class="pk__go"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></span>Весь каталог</a>' +
-      '<div class="cv2__head"><h1 class="h2r">' + p.title.toUpperCase().replace(' ', '&nbsp;') + '<br><span>' + p.sub.toUpperCase() + '</span></h1>' +
-      '<div class="cv2__pills"><span class="cv2__pill">' + p.spec + '</span></div></div>' +
+      '<div class="cv2__head"><h1 class="h2r">' + p.h1[0] + '<br><span>' + p.h1[1] + '</span></h1>' +
+      '<div class="cv2__pills">' + p.spec.map(function (x) { return '<span class="cv2__pill">' + x + '</span>'; }).join('') + '</div></div>' +
       '<div class="cv2__about cv2__about--pr"><div class="cv2__shot"><span class="cc__ph cc__ph--st">' + shot(id, c, '(max-width: 899px) 100vw, 50vw', 'fetchpriority="high"') + '</span></div>' +
-      '<div class="cv2__txt"><span class="pk__n">' + p.n + ' · ' + p.sub + '</span><h2>' + p.title + '</h2>' +
+      '<div class="cv2__txt"><span class="pk__n">' + p.tag + '</span><h2>' + ttl(id, c) + '</h2>' +
       (c ? '<div class="cv2__sw">' + swBtns(id, c) + '<small class="cc__swn">' + swName(id, c) + '</small></div>' : '') +
       '<div class="seg seg--auto cv2__tabs" role="tablist">' + keys.map(function (k, i) { return '<button type="button" role="tab"' + (i ? '' : ' class="is-on"') + ' data-tab="' + i + '">' + k + '</button>'; }).join('') + '</div>' +
       keys.map(function (k, i) { return '<div class="cv2__panel" data-pane="' + i + '"' + (i ? ' hidden' : '') + '>' + tb[k] + '</div>'; }).join('') +
       '<div class="cv2__btns"><a class="btn btn--dark" href="#form" data-form="dealer">Запросить прайс' + ARR + '</a><a class="csl__lnk" href="#form" data-form="samples">Получить образцы</a></div></div></div>' +
       '<div class="cv2__about"><dl class="ptab" data-side></dl>' +
-      '<dl class="ptab">' + row('Тип', p.title) + (c ? row('Цвета', p.colors.map(function (x) { return COL[x].n; }).join(', ')) + row('Сечение', '22 × 142 мм') + row('Длина', p.len) + row('Технология', 'Co&#8209;Extrusion') : row('Состав', p.spec)) + '</dl></div>' +
+      '<dl class="ptab">' + row('Тип', p.title) + (c ? row('Цвета', p.colors.map(function (x) { return COL[x].n; }).join(', ')) + row('Сечение', '22 × 142 мм') + row('Длина', p.len) + row('Технология', 'Co&#8209;Extrusion') : row('Состав', p.spec[0])) + '</dl></div>' +
       (CASE[id] ? '<div class="cv2__more"><h2 class="h2r">НА&nbsp;ОБЪЕКТАХ<br><span>ПАРТНЁРОВ</span></h2><div class="csl__grid">' + p.colors.map(function (x) {
         return '<figure class="cc cc--obj" style="--s:3"><span class="cc__ph"><img src="img/cases/w800/' + CASE[id][x] + '.jpg" loading="lazy" decoding="async" alt="' + p.title + ' ' + COL[x].n + ' на объекте"></span>' +
           '<figcaption class="cc__b"><small class="cc__c"><i class="sw" style="background-image:url(img/sw-' + x + '.png)"></i>' + COL[x].n + '</small></figcaption></figure>';
