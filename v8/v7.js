@@ -111,6 +111,9 @@
     var arc = document.createElement('div'); arc.className = 'ring__arc';
     tilt.appendChild(arc); host.appendChild(tilt);
     if (!fine) host.classList.add('is-touch');
+    // 15.12 v8: лёгкие копии роликов 540×960 без звука (кольцо всегда без звука) — в 2–2,5 раза меньше, на размере карточки без видимой разницы.
+    // Исходник 720×1280 — только на ПК, где карточка шире 600 точек экрана (большой монитор с ретиной).
+    var light = function (u) { if (fine && CW * (devicePixelRatio || 1) > 600) return u; return 'video/rl-' + u.split('/').pop().replace('.mp4', '-540.mp4'); };
     var cards = [], vids = [];
     for (var i = 0; i < count; i++) {
       var s = src[i % n], a = document.createElement('div');
@@ -143,7 +146,7 @@
       vids.forEach(function (v, k) { if (v && (k !== on || !visible)) { v.pause(); if (k !== on) { v.removeAttribute('src'); v.load(); v.remove(); vids[k] = null; } } });   // 12.12: не держим 15 декодеров в памяти
       if (on < 0 || !visible) return;
       var v = vids[on];
-      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
+      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = light(src[on % n].dataset.v); cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     };
     var painted = null;
