@@ -143,7 +143,7 @@
       vids.forEach(function (v, k) { if (v && (k !== on || !visible)) { v.pause(); if (k !== on) { v.removeAttribute('src'); v.load(); v.remove(); vids[k] = null; } } });   // 12.12: не держим 15 декодеров в памяти
       if (on < 0 || !visible) return;
       var v = vids[on];
-      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.addEventListener('timeupdate', function () { var t = this.currentTime; if (t < (this._t || 0) - .5) this._done = true; this._t = t; }); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
+      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     };
     var painted = null;
@@ -419,7 +419,7 @@
       vids.forEach(function (v, k) { if (v && (k !== on || !visible)) { v.pause(); if (k !== on) { v.removeAttribute('src'); v.load(); v.remove(); vids[k] = null; } } });
       if (on < 0 || !visible || reduced) return;
       var v = vids[on];
-      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = src[on % n].dataset.p; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
+      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.addEventListener('timeupdate', function () { var t = this.currentTime; if (t < (this._t || 0) - .5) this._done = true; this._t = t; }); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.poster = src[on % n].dataset.p; v.src = src[on % n].dataset.v; cards[on].insertBefore(v, cards[on].children[1]); vids[on] = v; }
       if (v.paused) { try { v.currentTime = 0; } catch (e) {} v._done = false; v._t = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     };
     var painted = null;
@@ -854,4 +854,18 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
   };
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '1200px 0px' });
   io.observe(box);
+})();
+
+// 15.12 v8: слово GRÜNDECK на первом экране поднято выше (её просьба), но точки над Ü не заходят на линию «ДПК — Склад в Казани»:
+// на любой ширине держим зазор 6 px под линией. 0.15em — где начинаются точки от верха блока слова (замерено в браузере).
+(function () {
+  var w = document.querySelector('.hero__word'), m = document.querySelector('.hero__meta');
+  if (!w || !m) return;
+  var fit = function () {
+    w.style.marginTop = '';
+    if (innerWidth < 900) return;
+    var fs = parseFloat(getComputedStyle(w).fontSize), dots = w.getBoundingClientRect().top + fs * .15, line = m.getBoundingClientRect().bottom;
+    var need = line + 6 - dots; if (need > 0) w.style.marginTop = Math.ceil(need) + 'px';
+  };
+  fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();

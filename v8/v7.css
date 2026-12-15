@@ -89,9 +89,10 @@ ul { list-style: none; }
   position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: var(--white); background: #6b8bb0; contain: layout paint; }
 .hero__media, .hero__reel, .hero__shade, .hero__cut { position: absolute; inset: 0; }
 /* фото как в Figma: заливка «cover» в рамке на 5% выше экрана от верха — дом стоит там же, где в макете; вырезка дома — точно поверх */
-.hero__ph, .hero__cut img { position: absolute; left: 0; top: 0; width: 100%; height: 105.27%; object-fit: cover; object-position: 50% 50%; pointer-events: none; }
+/* 15.12 v8: дом капельку ниже — кадр сдвинут вверх по кадрированию (фото и вырезка вместе) */
+.hero__ph, .hero__cut img { position: absolute; left: 0; top: 0; width: 100%; height: 105.27%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
 /* 15.12 v8: слово чуть выше (клиент: «большую часть не видно за домом»; целиком открывать не нужно) */
-.hero__word { position: absolute; left: 50%; top: calc(151 * var(--u) - .25em); translate: -50% 0; white-space: nowrap; pointer-events: none; overflow: hidden; padding: .2em .06em 0;
+.hero__word { position: absolute; left: 50%; top: calc(151 * var(--u) - .27em); translate: -50% 0; white-space: nowrap; pointer-events: none; overflow: hidden; padding: .2em .06em 0;
   font-size: min(calc((100vw - 2 * var(--pad) - 36 * var(--u)) / 4.98), calc(332 * var(--u))); font-weight: 600; line-height: 1; letter-spacing: -.06em; }
 .hero__shade { background: linear-gradient(180deg, rgba(77,102,140,.15) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.6) 100%); pointer-events: none; }
 /* «видео»: пока ролика нет — два кадра плавно сменяют друг друга (только opacity и transform), слово скрыто */
@@ -274,7 +275,7 @@ ul { list-style: none; }
 @media (max-width: 899px) {
   .hero { --u: 1px; --pad: clamp(16px, 5vw, 32px); }
   .hero__ph, .hero__cut img { height: 100%; object-position: 62% 40%; }
-  .hero__word { top: clamp(118px, 18svh, 170px); font-size: calc((100vw - 2 * var(--pad)) / 4.98); }
+  .hero__word { top: clamp(118px, 18svh, 170px); font-size: calc((100vw - 2 * var(--pad)) / 4.98); font-size: calc((100vw - 20px) / 4.98); }   /* 15.12 v8: на телефоне слово крупнее — почти до краёв экрана, по 10 px */
   .hero__ui { padding-top: 14px; }
   .menu, .msg { display: none; }
   .hd__logo { width: 104px; }
@@ -1382,3 +1383,12 @@ body.pg { background: var(--milk); }
 /* 15.12 v8: кнопка документа, пока файла нет */
 .dc__btn.is-soon { background: var(--milk, #f4f4f2); color: var(--grey); pointer-events: none; }
 .dc__btn.is-soon svg { display: none; }
+
+/* 15.12 v8: реальные вертикальные фото «Больших Кабанов» — в плитке галереи держим в кадре настил (он в нижней части снимка) */
+.cv2__gal img[src*="/kab0"] { object-position: 50% 80%; }
+
+/* 15.12 v8: строки «Бесплатная доставка» / «Спецусловия дилерам» — номер, заголовок и текст ровно по центру между линиями (на ПК, где они в одну строку) */
+@media (min-width: 900px) {
+  .hero__list li { align-items: center; }
+  .hero__n { padding-top: 0; }
+}
