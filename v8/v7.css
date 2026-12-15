@@ -1392,3 +1392,6 @@ body.pg { background: var(--milk); }
   .hero__list li { align-items: center; }
   .hero__n { padding-top: 0; }
 }
+
+/* 15.12 v8: пока открыт ролик, фото или форма — плавающая кнопка меню прячется, чтобы не просвечивать рядом с крестиком */
+.ov-lock .sm { opacity: 0; pointer-events: none; }

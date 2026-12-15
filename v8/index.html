@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
 <link rel="icon" href="../assets/mark.png">
-<link rel="stylesheet" href="v7.css?v=97">
+<link rel="stylesheet" href="v7.css?v=99">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -37,7 +37,7 @@
 <link rel="modulepreload" href="board.js?v=14">
 <link rel="modulepreload" href="../assets/vendor/three/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
-<link rel="preload" href="../v7/img/grain-photo.jpg" as="image" crossorigin>
+<link rel="preload" href="../v7/img/grain-photo.jpg" as="image">
 <link rel="preload" href="../v7/img/board-graphite.webp" as="image">
 </head>
 <body>
@@ -201,9 +201,9 @@
   </div>
   <div class="ptn__row" data-row>
     <!-- 15.12 v8: типы компаний — как у клиента (их список с прошлого сайта): магазины и дилеры, строительные компании, дизайнеры и архитекторы, региональные партнёры. Прежние 3 типа + «Другой бизнес?» — в v7 -->
-    <a class="pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="../v7/img/blok5-02-magazin-2.jpg" alt="Полки строительного магазина с вёдрами краски и кистями у синей стены" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Магазины и&nbsp;дилеры</h3><p>Расширяйте ассортимент востребованным продуктом и&nbsp;увеличивайте прибыль.</p></div></a>
-    <a class="pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="../v7/img/blok5-01-montazhniki-test1.png" alt="Строители на объекте у дома с террасой из доски GRÜNDECK" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Строительные компании</h3><p>Комплектуйте объекты надёжными материалами и&nbsp;экономьте время.</p></div></a>
-    <a class="pk" href="#form" data-form="samples"><div class="pk__ph"><img class="pk__img" src="../v7/img/blok5-03-dizajner-1.png" alt="Дизайнер с планом на участке у дома" width="2352" height="1760" loading="lazy" decoding="async" style="object-position:60% 60%"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Дизайнеры и&nbsp;архитекторы</h3><p>Получайте образцы, консультации и&nbsp;техническую поддержку.</p></div></a>
+    <a class="pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="img/pk-magazin.jpg" alt="Полки строительного магазина с вёдрами краски и кистями у синей стены" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Магазины и&nbsp;дилеры</h3><p>Расширяйте ассортимент востребованным продуктом и&nbsp;увеличивайте прибыль.</p></div></a>
+    <a class="pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="img/pk-montazhniki.jpg" alt="Строители на объекте у дома с террасой из доски GRÜNDECK" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Строительные компании</h3><p>Комплектуйте объекты надёжными материалами и&nbsp;экономьте время.</p></div></a>
+    <a class="pk" href="#form" data-form="samples"><div class="pk__ph"><img class="pk__img" src="img/pk-dizajner.jpg" alt="Дизайнер с планом на участке у дома" width="2352" height="1760" loading="lazy" decoding="async" style="object-position:60% 60%"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Дизайнеры и&nbsp;архитекторы</h3><p>Получайте образцы, консультации и&nbsp;техническую поддержку.</p></div></a>
     <a class="pk pk--ask" href="#form" data-form="dealer"><div class="pk__ph pk__ph--void" aria-hidden="true"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Региональные партнёры</h3><p>Становитесь представителем бренда в&nbsp;своём регионе.</p></div></a>
   </div>
   <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
@@ -215,7 +215,7 @@
      Фото — кроп k10-glavnyj-vrazbezhku.jpg, ждём версию с поднятым небом от дизайна -->
 <section class="blk clc" id="calc" aria-labelledby="clc-h" data-calc data-ppm="450">
   <figure class="clc__ph">
-    <img src="../v7/img/calc-sky.jpg" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии под ясным небом" width="2720" height="2833" loading="lazy" decoding="async">
+    <img src="img/calc-sky.jpg" srcset="img/calc-sky.jpg 2000w, ../v7/img/calc-sky.jpg 2720w" sizes="(max-width: 899px) 100vw, 66vw" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии под ясным небом" width="2720" height="2833" loading="lazy" decoding="async">
     <figcaption class="clc__sky">
       <span class="clc__cap">Ваш заработок с&nbsp;закупки</span>
       <span class="clc__big"><span data-calc-earn>≈&nbsp;85&nbsp;700</span>&nbsp;₽</span>
@@ -337,7 +337,7 @@
 
 <!-- ═════ Просмотр ролика: почти во весь экран, поля по 100 px, стрелки по бокам, фон гаснет ═════ -->
 <div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Ролик партнёра" hidden>
-  <button class="ov__x" type="button" data-close>Закрыть<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+  <button class="ov__x plb__x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
   <button class="sq lb__nav lb__prev" type="button" data-lb="-1" aria-label="Предыдущий ролик"><svg style="rotate:180deg"><use href="#arr"/></svg></button>
   <figure class="ov__p lb__fig"><video playsinline loop preload="none"></video>
     <figcaption class="lb__cap"><img src="../v7/img/ava-card.png" alt="" width="44" height="44"><b>Терраса №1</b><span data-lb-t></span></figcaption>
@@ -349,7 +349,7 @@
      ОТПРАВКА НЕ ПОДКЛЮЧЕНА: нужен бот/почта клиента. Сейчас — только проверка полей и окно «Спасибо» ═════ -->
 <div class="ov fm" id="form" role="dialog" aria-modal="true" aria-labelledby="fm-h" hidden>
   <div class="ov__p fm__p">
-    <figure class="fm__sky"><img src="../v7/img/calc-sky.jpg" alt="" width="2720" height="2833" loading="lazy" decoding="async">
+    <figure class="fm__sky"><img src="img/calc-sky.jpg" srcset="img/calc-sky.jpg 2000w, ../v7/img/calc-sky.jpg 2720w" sizes="(max-width: 899px) 100vw, 50vw" alt="" width="2720" height="2833" loading="lazy" decoding="async">
       <figcaption><span class="fm__kick" data-fm-kick>Заявка</span><h3 id="fm-h" data-fm-h>Точный расчёт</h3><p data-fm-p></p><span class="clc__chip fm__chip" data-fm-chip hidden></span></figcaption>
       <!-- 11.12: после отправки — сообщение Булата (компонент .bm, как реплика в блоке «Кто зарабатывает»), текст по офферу из v7.js -->
       <div class="fm__bm" data-fm-bm hidden><figure class="bm"><img class="bm__ava" src="../assets/team/bulat.jpg?v=2" alt="" width="160" height="160" loading="lazy"><figcaption><p class="bm__name">Булат <span>сооснователь&nbsp;GRÜNDECK</span></p><p class="bm__txt" data-fm-msg></p><svg class="bm__tail" viewBox="0 0 11 18" aria-hidden="true"><path d="M11 0v18H0c4.6-1.3 7.6-3.9 9.4-7.8C10.6 7.6 11 4.3 11 0Z" fill="currentColor"/></svg></figcaption></figure></div>
