@@ -1,5 +1,5 @@
 // GRÜNDECK · v8 · 3D-образец доски С ГРАВИРОВКОЙ (16.12, новая копия board.js — сам board.js не тронут; включается ?board=grav).
-// Гравировка — как на настоящей доске (фото клиента): надпись GRÜNDECK из логотипа вдоль длины, на наружной грани верхней губы, с обеих сторон.
+// Гравировка — как на настоящей доске (фото клиента): надпись GRÜNDECK из логотипа вдоль длины, в пазу под кляммер (задняя стенка), с обеих сторон.
 // GRÜNDECK · версия 7 · 3D-образец доски. Облегчённая копия assets/board3d.js.
 // 11.12: вернула медленный автоповорот, как в версии 5. Его останавливает рука, через 5 с он продолжается.
 // Кадры идут, только пока доска на экране; без автоповорота цикл засыпает, когда всё замерло.
@@ -97,10 +97,10 @@ export async function initBoard(root, ui) {
     const eg = engrave(logo), tex = new THREE.CanvasTexture(eg.map), bmp = new THREE.CanvasTexture(eg.bump);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = bmp.anisotropy = aniso;
     gMat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bmp, bumpScale: 1.2, transparent: true, depthWrite: false, roughness: 0.9, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    const GH = 4.2 * eg.h / eg.cap, GL = GH * eg.w / eg.h, gy = (2.8 + (H / 2 - 3)) / 2;   // высота наклейки с полями, чтобы сами буквы были 4,2 мм
+    const GH = 4.2 * eg.h / eg.cap, GL = GH * eg.w / eg.h, gy = -0.5;   // высота наклейки с полями, чтобы сами буквы были 4,2 мм; 16.12 вечер (её отметка на скрине): надпись в пазу — на задней стенке, центр паза на 0,5 мм ниже середины
     for (const sg of [1, -1]) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(GL, GH), gMat);
-      m.position.set(sg * (W / 2 + 0.04), gy, sg * 70); m.rotation.y = sg * Math.PI / 2; m.renderOrder = 2;
+      m.position.set(sg * (W / 2 - 7 + 0.04), gy, sg * 70); m.rotation.y = sg * Math.PI / 2; m.renderOrder = 2;   // задняя стенка паза: 7 мм вглубь от края
       board.add(m);
     }
   } catch (e) { /* без гравировки, если логотип не загрузился */ }
