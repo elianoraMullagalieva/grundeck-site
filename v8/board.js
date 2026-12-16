@@ -141,7 +141,7 @@ export async function initBoard(root, ui) {
     cam.aspect = w / h; cam.fov = w >= 600 ? 24 : 27; cam.updateProjectionMatrix();
     if (tumble) {   // доска целиком в кадре при любом повороте: сфера вокруг неё вписана в меньший угол обзора с запасом под логотип и цифры
       const R = Math.hypot(L / 2, W / 2, H / 2) * 0.01, vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect);
-      const d = R / Math.sin(Math.min(vf, hf)) * (w >= 600 ? 1.0 : 1.12);
+      const d = R / Math.sin(Math.min(vf, hf)) * (w >= 600 ? 1.0 : 1.12) * (w > h && h < 560 ? 1.4 : 1);   // 17.12: низкий горизонтальный экран (телефон боком, окно в Notion) — доска мельче, чтобы не задевать подсказку и цифру
       cam.position.sub(controls.target).setLength(d).add(controls.target);
     }
     wake();

@@ -1420,3 +1420,14 @@ body.pg { background: var(--milk); }
     column-gap: clamp(8px, 4vw, 16px); }
   .pl__colors button { width: auto; flex: none; align-items: flex-start; gap: 8px; text-align: left; }
 }
+/* 17.12: прелоадер на низком горизонтальном экране (телефон боком, окно в Notion ~820×370) — раскладка как на компьютере:
+   подсказка слева по центру, внизу цифра слева и оттенки справа. Телефонная колонка сюда не влезает и налезает на доску */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 560px) {
+  .pl__hint { position: absolute; top: 50%; bottom: auto; left: max(20px, min(2.36vw, 48px)); translate: 0 -50%; gap: 16px; }
+  .pl__bot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .pl__num { font-size: clamp(56px, 22vh, 98px); }
+  .pl__colors { display: flex; gap: 4px; padding-left: 0; }
+  .pl__colors button { width: 64px; flex: none; align-items: center; gap: 8px; text-align: center; }
+  .pl__colors img { width: 40px; height: 40px; }
+  .pl__poster { height: 77%; width: auto; }
+}
