@@ -1414,9 +1414,9 @@ body.pg { background: var(--milk); }
 .fm__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }   /* 16.12: ловушка для спам-ботов в форме */
 /* 16.12: прелоадер на телефоне — «Потяните» над доской, оттенки компактной группой от левого края цифры */
 @media (max-width: 899px) {
-  .pl__hint { position: fixed; top: calc(50% - 24vw - 60px); bottom: auto; left: 50%; translate: -50% 0; gap: 12px; }
+  .pl__hint { position: fixed; top: calc(50% - 30vw - 80px);   /* 16.12: выше самой высокой точки доски, когда она встаёт вертикально, плюс воздух */ bottom: auto; left: calc(max(20px, min(2.78vw, 56px)) + 1px); translate: 0; gap: 12px; }   /* левая линия — как у логотипа и цифры */
   .pl__bot { gap: 28px; }
-  .pl__colors { display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); justify-content: start; padding-left: 2px;   /* 2px — левый край кружка «Ореха» по краю цифры, не по её рамке */
+  .pl__colors { display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); justify-content: start; padding-left: 1px;   /* 1px — кружок «Ореха» на одной линии с логотипом и цифрой (по видимому краю, не по рамке) */
     column-gap: clamp(8px, 4vw, 16px); }
   .pl__colors button { width: auto; flex: none; align-items: flex-start; gap: 8px; text-align: left; }
 }
