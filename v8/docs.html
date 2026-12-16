@@ -10,7 +10,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../assets/mark.png">
-<link rel="stylesheet" href="v7.css?v=103">
+<link rel="stylesheet" href="v7.css?v=104">
 </head>
 <body class="pg">
 <!-- СОБРАНО v8/_build.py из v8/_tpl/docs.html и общих кусков v8/index.html. Правьте шаблон и главную, потом: python3 v8/_build.py -->
@@ -109,7 +109,7 @@
   </div>
 </nav>
 
-<script src="v7.js?v=75" defer></script>
+<script src="v7.js?v=76" defer></script>
 <script>/* 15.12 v8: документы — свободное скачивание. Пока PDF не положили в v8/files/ — кнопка «Файл скоро» без перехода (клиент: файлов пока нет) */
 document.querySelectorAll('[data-file]').forEach(function (a) { fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { a.classList.add('is-soon'); a.removeAttribute('href'); a.removeAttribute('download'); a.setAttribute('aria-disabled', 'true'); a.firstChild.nodeValue = 'Файл скоро'; }); });</script>
 </body>

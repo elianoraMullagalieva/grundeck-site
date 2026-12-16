@@ -33,7 +33,7 @@
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
     var holding = function (now) { return pressed || now - lastTouch < 1600; };
     function finish() {
-      if (finish.ran) return;
+      if (finish.ran || /[?&]pl=hold\b/.test(location.search)) return;   // 16.12: ?pl=hold — прелоадер остаётся на экране, чтобы его рассмотреть
       var now = performance.now();
       if (holding(now) && now - t0 < 12000) { setTimeout(finish, 400); return; }
       finish.ran = true;

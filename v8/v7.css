@@ -1412,3 +1412,11 @@ body.pg { background: var(--milk); }
 /* 16.12: вариант 2 первого экрана — без надписи GRÜNDECK за домом (?word=0): только фото дома, вырезка не нужна */
 .no-word .hero__word, .no-word .hero__cut { display: none; }
 .fm__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }   /* 16.12: ловушка для спам-ботов в форме */
+/* 16.12: прелоадер на телефоне — «Потяните» над доской, оттенки компактной группой от левого края цифры */
+@media (max-width: 899px) {
+  .pl__hint { position: fixed; top: calc(50% - 24vw - 60px); bottom: auto; left: 50%; translate: -50% 0; gap: 12px; }
+  .pl__bot { gap: 28px; }
+  .pl__colors { display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); justify-content: start; padding-left: 2px;   /* 2px — левый край кружка «Ореха» по краю цифры, не по её рамке */
+    column-gap: clamp(8px, 4vw, 16px); }
+  .pl__colors button { width: auto; flex: none; align-items: flex-start; gap: 8px; text-align: left; }
+}
