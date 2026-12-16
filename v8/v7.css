@@ -1409,3 +1409,5 @@ body.pg { background: var(--milk); }
    900–979: прячем три иконки мессенджеров (они есть в «Контактах», подвале и плавающем меню); 980–1139: меню по центру свободного места */
 @media (min-width: 900px) and (max-width: 979px) { .hd .msg { display: none; } }
 @media (min-width: 980px) and (max-width: 1139px) { .menu { translate: calc(-50% - 66px) -50%; } }
+/* 16.12: вариант 2 первого экрана — без надписи GRÜNDECK за домом (?word=0): только фото дома, вырезка не нужна */
+.no-word .hero__word, .no-word .hero__cut { display: none; }

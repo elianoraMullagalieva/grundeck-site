@@ -95,7 +95,7 @@ export async function initBoard(root, ui) {
     const logo = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = new URL('../assets/logo.png', import.meta.url).href; });
     const eg = engrave(logo), tex = new THREE.CanvasTexture(eg.map), bmp = new THREE.CanvasTexture(eg.bump);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = bmp.anisotropy = aniso;
-    const gMat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bmp, bumpScale: 1.2, transparent: true, depthWrite: false, roughness: 0.9, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const gMat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bmp, bumpScale: 1.6, transparent: true, depthWrite: false, roughness: 0.9, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     const GH = 4.2 * eg.h / eg.cap, GL = GH * eg.w / eg.h, gy = (2.8 + (H / 2 - 3)) / 2;   // высота наклейки с полями, чтобы сами буквы были 4,2 мм
     for (const sg of [1, -1]) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(GL, GH), gMat);
@@ -318,21 +318,26 @@ function speckle(c) {
 }
 
 // 16.12: гравировка из логотипа. В logo.png слово GRÜNDECK — x 520…1824, буквы с точками y 132…396 (замерено по прозрачности).
-// map — затемнение букв (подходит к любому цвету доски), bump — буквы ниже поверхности
+// 16.12 вечер: как на фото доски — тиснение тон в тон: внутри буквы цвет доски и её рисунок, по контуру светлый срез плёнки,
+// с одной стороны — тонкая тень от бортика; контур неровный, как от пресса по живой плёнке. Без серой заливки (выглядела наклейкой)
 function engrave(img) {
   const sx = 512, sy = 120, sw = 1320, sh = 290, k = 0.75, w = Math.round(sw * k), h = Math.round(sh * k);
-  const mask = document.createElement('canvas'); mask.width = w; mask.height = h;
-  const mg = mask.getContext('2d'); mg.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-  mg.globalCompositeOperation = 'source-in'; mg.fillStyle = '#000'; mg.fillRect(0, 0, w, h);
-  const map = document.createElement('canvas'); map.width = w; map.height = h;
-  const g = map.getContext('2d');
-  // как на фото доски: тон в тон, буквы чуть темнее плёнки, по нижнему краю — светлый срез, по верхнему — тень от бортика
-  const lit = document.createElement('canvas'); lit.width = w; lit.height = h;
-  const lg = lit.getContext('2d'); lg.drawImage(mask, 0, 0); lg.globalCompositeOperation = 'source-in'; lg.fillStyle = '#fff'; lg.fillRect(0, 0, w, h);
-  g.globalAlpha = 0.24; g.drawImage(lit, 0, 3);
-  g.globalAlpha = 0.26; g.drawImage(mask, 0, 0);
-  g.globalAlpha = 0.16; g.drawImage(mask, 0, -2);
-  const bump = document.createElement('canvas'); bump.width = w; bump.height = h;
-  const b = bump.getContext('2d'); b.fillStyle = '#fff'; b.fillRect(0, 0, w, h); b.filter = 'blur(1px)'; b.drawImage(mask, 0, 0);
+  const cv = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const mask = cv(), mg = mask.getContext('2d'); mg.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+  const paint = (col) => { const c = cv(), x = c.getContext('2d'); x.drawImage(mask, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, w, h); return c; };
+  // контур снаружи буквы: маска, размноженная по кругу радиуса r, минус сама буква
+  const ring = (src, r, dx = 0, dy = 0) => { const c = cv(), x = c.getContext('2d'); for (let a = 0; a < 16; a++) x.drawImage(src, dx + Math.cos(a * Math.PI / 8) * r, dy + Math.sin(a * Math.PI / 8) * r); x.globalCompositeOperation = 'destination-out'; x.drawImage(mask, 0, 0); return c; };
+  const cream = paint('#ffe9d2'), brown = paint('#3b2416');
+  const map = cv(), g = map.getContext('2d');
+  g.globalAlpha = 0.07; g.drawImage(brown, 0, 0);                     // дно чуть темнее — едва заметно
+  g.globalAlpha = 0.78; g.drawImage(ring(cream, 4), 0, 0);            // светлый срез по контуру
+  g.globalAlpha = 0.4; g.drawImage(ring(brown, 3, 0, -3), 0, 0);     // тень от верхнего бортика
+  // неровный прожим: альфа гуляет пятнами 0,55…1
+  const nz = cv(), nx = nz.getContext('2d'); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  nx.fillStyle = '#000'; nx.fillRect(0, 0, w, h);
+  nx.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 2600; i++) { nx.globalAlpha = rnd() * 0.45; nx.beginPath(); nx.arc(rnd() * w, rnd() * h, 1 + rnd() * 5, 0, 7); nx.fill(); }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in'; g.drawImage(nz, 0, 0);
+  const bump = cv(), b = bump.getContext('2d'); b.fillStyle = '#fff'; b.fillRect(0, 0, w, h); b.filter = 'blur(2px)'; b.globalAlpha = 0.8; b.drawImage(paint('#000'), 0, 0);
   return { map, bump, w, h, cap: (396 - 132) * k };
 }
