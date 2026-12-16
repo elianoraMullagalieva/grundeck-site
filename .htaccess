@@ -1,0 +1,5 @@
+# 16.12 GRÜNDECK: на хостинге с PHP — файл .env с ключами никому не отдаём, даже если он оказался в папке сайта
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+Options -Indexes

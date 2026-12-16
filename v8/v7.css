@@ -1411,3 +1411,4 @@ body.pg { background: var(--milk); }
 @media (min-width: 980px) and (max-width: 1139px) { .menu { translate: calc(-50% - 66px) -50%; } }
 /* 16.12: вариант 2 первого экрана — без надписи GRÜNDECK за домом (?word=0): только фото дома, вырезка не нужна */
 .no-word .hero__word, .no-word .hero__cut { display: none; }
+.fm__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }   /* 16.12: ловушка для спам-ботов в форме */

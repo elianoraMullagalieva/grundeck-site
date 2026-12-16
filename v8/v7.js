@@ -580,9 +580,8 @@
   });
   // 12.12: ссылки-заглушки (MAX, политика) пока без адреса — не прыгаем наверх и не сбрасываем карточку каталога
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#"]'); if (a && !a.dataset.form && !a.matches('.hd__logo, .ft__logo')) e.preventDefault(); });
-  // ── Куда уходят заявки: Telegram-бот клиента. Вставить токен от @BotFather и chat_id получателя (личный чат или группа).
-  // Пока пусто — заявки никуда не уходят, человек видит «Спасибо» (демо).
-  var TG = { token: '', chat: '' };
+  // ── Куда уходят заявки: 16.12 — через почтальона send.php на сервере (ключ бота в .env рядом с public_html, в коде его нет).
+  // На GitHub Pages сервера нет (POST → 405) — там, как и раньше, человек видит «Спасибо» без отправки (демо).
   var fm = document.getElementById('form');
   if (fm) {
     var O = {
@@ -644,27 +643,19 @@
       bad.forEach(function (i) { i.closest('.fm__l, .fm__ok').classList.add('is-err'); });
       if (bad.length) { if (bad[0].focus) bad[0].focus(); return; }
       var nm = f.elements.name.value.trim().split(/\s+/)[0], key = f.dataset.offer || 'calc';
-      // 12.12: отправка в Telegram-бота. Токен и chat_id — в TG ниже (пока пусто — форма показывает «Спасибо» без отправки, как раньше).
-      // Сообщение: что за заявка, имя, телефон, город, кто вы, расчёт из калькулятора, страница. Не дошло — показываем ошибку и телефон, данные в форме остаются.
-      var who = fm.querySelector('.fm__seg .is-on'), esc = function (x) { return String(x || '—').replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }); };
-      var msg = '<b>Заявка с сайта · ' + esc((O[key] || O.calc)[1]) + '</b>\n\nИмя: ' + esc(f.elements.name.value.trim()) + '\nТелефон: ' + esc(tel.value) +
-        '\nГород: ' + esc(f.elements.city.value.trim()) + '\nКто: ' + esc(who && who.dataset.who) + (key === 'calc' && !chip.hidden ? '\nРасчёт: ' + esc(chip.textContent) : '') +
-        '\n\nСтраница: ' + esc(location.href.split('#')[0]);
-      var btn = f.querySelector('.fm__btn'), err = f.querySelector('.fm__err');
-      if (TG.token && TG.chat) {
-        btn.disabled = true; if (err) err.hidden = true;
-        var body = new URLSearchParams({ chat_id: TG.chat, text: msg, parse_mode: 'HTML', disable_web_page_preview: 'true' });
-        fetch('https://api.telegram.org/bot' + TG.token + '/sendMessage', { method: 'POST', body: body })
-          .then(function (r) { return r.json(); })
-          .then(function (j) { btn.disabled = false; if (!j.ok) throw new Error(j.description); done(); })
-          .catch(function () {
-            btn.disabled = false;
-            if (!err) { err = document.createElement('p'); err.className = 'fm__err'; btn.after(err); }
-            err.innerHTML = 'Не получилось отправить. Позвоните нам: <a href="tel:+79173944456">+7&nbsp;917&nbsp;394‑44‑56</a> или&nbsp;напишите в&nbsp;<a href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Telegram</a>.'; err.hidden = false;
-          });
-        return;
-      }
-      done();
+      // 16.12: заявка уходит почтальону send.php, он собирает сообщение и шлёт в Telegram. Не дошло — показываем ошибку и телефон, данные в форме остаются.
+      var who = fm.querySelector('.fm__seg .is-on'), btn = f.querySelector('.fm__btn'), err = f.querySelector('.fm__err');
+      var data = { offer: (O[key] || O.calc)[1], name: f.elements.name.value.trim(), tel: tel.value, city: f.elements.city.value.trim(), who: who ? who.dataset.who : '',
+        calc: key === 'calc' && !chip.hidden ? chip.textContent : '', page: location.href.split('#')[0], website: f.elements.website ? f.elements.website.value : '' };
+      btn.disabled = true; if (err) err.hidden = true;
+      fetch('send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return [404, 405, 501].indexOf(r.status) > -1 ? { demo: true } : r.json(); })   // сервера нет (GitHub Pages) — демо, как раньше
+        .then(function (j) { btn.disabled = false; if (!j.demo && !j.ok) throw new Error(j.error); done(); })
+        .catch(function () {
+          btn.disabled = false;
+          if (!err) { err = document.createElement('p'); err.className = 'fm__err'; btn.after(err); }
+          err.innerHTML = 'Не получилось отправить. Позвоните нам: <a href="tel:+79173944456">+7&nbsp;917&nbsp;394‑44‑56</a> или&nbsp;напишите в&nbsp;<a href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Telegram</a>.'; err.hidden = false;
+        });
     });
     var done = function () {
       var nm = f.elements.name.value.trim().split(/\s+/)[0], key = f.dataset.offer || 'calc';
