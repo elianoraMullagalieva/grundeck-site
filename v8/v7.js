@@ -872,3 +872,20 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
   };
   fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// 16.12: кадр первого экрана подбирается так, чтобы полоса кустов (на фото 465–537 из 960 px) стояла ровно за первой строкой заголовка —
+// белый текст читается на тёмной зелени. Сдвиг только в пределах запаса кадра: 0–30 % (30 % — как в макете 1440×900).
+(function () {
+  var ph = document.querySelector('.hero__ph'), cut = document.querySelector('.hero__cut img'), h1 = document.querySelector('.hero__h1');
+  if (!ph || !h1) return;
+  var fit = function () {
+    ph.style.objectPosition = ''; if (cut) cut.style.objectPosition = '';
+    if (innerWidth < 900) return;
+    var r = ph.getBoundingClientRect(), s = Math.max(r.width / 1280, r.height / 960), ov = 960 * s - r.height;
+    if (ov < 1) return;
+    var hr = h1.getBoundingClientRect(), lh = parseFloat(getComputedStyle(h1).fontSize) * .98, line = hr.top + lh / 2 - r.top;
+    var y = Math.max(0, Math.min(.3, (501 * s - line) / ov)), v = '50% ' + (y * 100).toFixed(1) + '%';
+    ph.style.objectPosition = v; if (cut) cut.style.objectPosition = v;
+  };
+  fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();

@@ -1397,8 +1397,14 @@ body.pg { background: var(--milk); }
 .ov-lock .sm { opacity: 0; pointer-events: none; }
 /* 15.12 v8: на широких и низких окнах (ноутбук 1000×580, 1920×1080) фото растягивается по ширине и дом крупнее — слово уходило за крышу,
    а подняться не может: точки над Ü упираются в линию. Поэтому опускаем сам дом — кадр от верхнего края (фото и вырезка вместе) */
-@media (min-width: 900px) and (min-aspect-ratio: 8/5) { .hero__ph, .hero__cut img { object-position: 50% 15%; } }
-@media (min-width: 900px) and (min-aspect-ratio: 17/10) { .hero__ph, .hero__cut img { object-position: 50% 0%; } }
+/* 16.12: точное положение кадра считает v7.js (кусты — под первой строкой «ТЕРРАСНАЯ ДОСКА»); здесь — запасной вариант до скрипта */
+@media (min-width: 900px) and (min-aspect-ratio: 17/10) { .hero__ph, .hero__cut img { object-position: 50% 20%; } }
+/* 16.12: на широких окнах нижние строки «Бесплатная доставка / Спецусловия» чуть ниже и плотнее — заголовок опускается на кусты (1440×900 — без изменений) */
+@media (min-width: 900px) and (min-aspect-ratio: 33/20) {
+  .hero__bottom { padding-bottom: max(16px, calc(22 * var(--u))); }
+  .hero__list li { min-height: max(46px, calc(54 * var(--u))); padding: max(8px, calc(11 * var(--u))) 0; }
+  .hero__row { margin-bottom: max(14px, calc(20 * var(--u))); }
+}
 /* 15.12 v8: на ширине 900–1140 пункты меню наезжали на иконки справа (меню по центру экрана, справа блок шире логотипа).
    900–979: прячем три иконки мессенджеров (они есть в «Контактах», подвале и плавающем меню); 980–1139: меню по центру свободного места */
 @media (min-width: 900px) and (max-width: 979px) { .hd .msg { display: none; } }
