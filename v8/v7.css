@@ -1435,3 +1435,39 @@ body.pg { background: var(--milk); }
 .tst__nav { justify-content: center; margin-top: calc(-32 * var(--u, 1px)); padding-bottom: max(24px, calc(32 * var(--u, 1px))); position: relative; z-index: 2; }
 .tst.is-row .tst__nav { display: none; }
 @media (max-width: 899px) { .tst__nav { margin-top: -16px; } }
+
+/* ═════ 17.12 · Статьи: лента на главной — карточки «4 типа компаний»; страница статьи по референсу ═════ */
+.arts .pk h3 { text-wrap: balance; }
+.art { padding-top: calc(56 * var(--u)); }
+.art__top { display: grid; grid-template-columns: 1fr 2fr; gap: var(--pad); padding-bottom: calc(40 * var(--u)); border-bottom: 1px solid var(--line-l); }
+.art__back { display: inline-flex; align-items: center; gap: max(8px, calc(8 * var(--u, 0px))); align-self: start; margin-top: calc(14 * var(--u)); font-size: max(14px, calc(14 * var(--u, 0px))); color: var(--grey); transition: color .2s; }
+.art__back:hover { color: var(--ink); }
+.art__back svg { width: max(16px, calc(16 * var(--u, 0px))); height: max(16px, calc(16 * var(--u, 0px))); }
+.art__h { max-width: 18em; font-size: max(30px, calc(55 * var(--u))); font-weight: 500; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.art__meta { display: flex; flex-wrap: wrap; align-items: center; gap: max(16px, calc(16 * var(--u))) max(32px, calc(56 * var(--u))); margin-top: calc(40 * var(--u)); font-size: max(14px, calc(14 * var(--u, 0px))); }
+.art__meta p { display: flex; gap: max(8px, calc(10 * var(--u, 0px))); }
+.art__meta p span { color: var(--grey); }
+.art__meta b { font-weight: 500; }
+.art__au { display: flex; align-items: center; gap: max(10px, calc(10 * var(--u, 0px))); }
+.art__au img { width: max(32px, calc(32 * var(--u, 0px))); height: max(32px, calc(32 * var(--u, 0px))); border-radius: 50%; object-fit: cover; }
+.art__au small { margin-left: 4px; font-size: inherit; color: var(--grey); }
+.art__ph { margin-top: calc(40 * var(--u)); aspect-ratio: 16 / 7; border-radius: var(--r-out); overflow: hidden; background: var(--line-l); }
+.art__ph img { width: 100%; height: 100%; object-fit: cover; }
+.art__body { max-width: max(320px, calc(680 * var(--u))); margin: calc(64 * var(--u)) auto 0; font-size: max(16px, calc(18 * var(--u))); line-height: 1.6; }
+.art__body p { text-wrap: pretty; }
+.art__body p + p { margin-top: .9em; }
+.art__body h2 { margin: 2em 0 .6em; font-size: max(22px, calc(30 * var(--u))); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.art__body b { font-weight: 500; }
+.art__cta { display: flex; justify-content: center; margin-top: calc(56 * var(--u)); }
+.art__cta .btn { width: max(300px, calc(300 * var(--u, 0px))); gap: 24px; }
+.art + .arts { padding-top: calc(40 * var(--u)); }
+@media (max-width: 899px) {
+  .art { padding-top: 24px; }
+  .art__top { grid-template-columns: 1fr; gap: 20px; padding-bottom: 24px; }
+  .art__back { margin-top: 0; }
+  .art__meta { margin-top: 20px; gap: 10px 20px; }
+  .art__au { flex-basis: 100%; }
+  .art__ph { margin-top: 20px; aspect-ratio: 4 / 3; }
+  .art__body { max-width: none; margin-top: 32px; }
+  .art__cta .btn { width: 100%; }
+}

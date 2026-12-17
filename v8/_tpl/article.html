@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" class="is-desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRÜNDECK · Статьи для партнёров</title>
+<meta name="description" content="Статьи для партнёров GRÜNDECK: как продавать, монтировать и обслуживать террасы из композитной доски.">
+<meta property="og:title" content="GRÜNDECK · Статьи для партнёров">
+<meta property="og:description" content="Как продавать, монтировать и обслуживать террасы из композитной доски.">
+<meta property="og:locale" content="ru_RU">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="v7.css?v={{CSSV}}">
+</head>
+<body class="pg">
+<!-- СОБРАНО v8/_build.py из v8/_tpl/article.html и общих кусков v8/index.html. Правьте шаблон и главную, потом: python3 v8/_build.py
+     17.12: страница статьи по референсу (назад слева, заголовок и данные справа, большое фото, узкая колонка текста). Тексты — articles-data.js, адрес article.html?a=<slug> -->
+{{SPRITE}}
+{{HEADER:article}}
+
+<main>
+  <article class="blk art" aria-labelledby="art-h">
+    <div class="art__top">
+      <a class="art__back" href="index.html#articles"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg>Все статьи</a>
+      <div class="art__head">
+        <h1 class="art__h" id="art-h" data-a="title"></h1>
+        <div class="art__meta">
+          <div class="art__au"><img src="../assets/team/bulat.jpg?v=2" alt="" width="160" height="160"><span>Булат <small>сооснователь&nbsp;GRÜNDECK</small></span></div>
+          <p><span>Категория</span><b data-a="cat"></b></p>
+          <p><span>Дата</span><b data-a="date"></b></p>
+          <p><span>Чтение</span><b data-a="read"></b></p>
+        </div>
+      </div>
+    </div>
+    <figure class="art__ph"><img data-a="img" alt="" width="1600" height="1200" decoding="async" fetchpriority="high"></figure>
+    <div class="art__body" data-a="body"></div>
+    <div class="art__cta"><a class="btn btn--dark" href="#form" data-form="dealer">Стать дилером GRÜNDECK<svg><use href="#arr"/></svg></a></div>
+  </article>
+
+{{SEC:articles}}
+</main>
+
+{{FOOTER}}
+{{FORM}}
+{{MOBILE}}
+<script src="articles-data.js?v=1"></script>
+<script>/* 17.12: статья по ?a=<slug>; без параметра — первая. Короткие слова (предлоги, союзы) склеиваются с следующим — без висячих строк */
+(function () {
+  var all = window.GD_ARTICLES || [], m = /[?&]a=([\w-]+)/.exec(location.search), a = all[0];
+  for (var i = 0; i < all.length; i++) if (m && all[i].slug === m[1]) a = all[i];
+  if (!a) return;
+  var nb = function (s) { for (var k = 0; k < 2; k++) s = s.replace(/(^|[\s(«>—])([а-яёА-ЯЁ]{1,3})\s+(?=[^\s<])/g, '$1$2 '); return s; };
+  var q = function (k) { return document.querySelector('[data-a="' + k + '"]'); };
+  q('title').innerHTML = nb(a.title); q('cat').textContent = a.cat; q('date').textContent = a.date; q('read').textContent = a.read;
+  var im = q('img'); im.src = a.img; im.alt = a.alt; q('body').innerHTML = nb(a.body);
+  document.title = a.title + ' · GRÜNDECK';
+  /* в ленте ниже — остальные статьи, текущую прячем */
+  [].forEach.call(document.querySelectorAll('#articles .pk[href^="article.html"]'), function (c) { if (c.getAttribute('href') === 'article.html?a=' + a.slug) c.remove(); });
+  var h = document.getElementById('arts-h'); if (h) h.innerHTML = 'ЧИТАЙТЕ<br><span>ТАКЖЕ</span>';
+})();
+</script>
+<script src="v7.js?v={{JSV}}" defer></script>
+</body>
+</html>
