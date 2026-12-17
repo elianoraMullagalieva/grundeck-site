@@ -1431,3 +1431,7 @@ body.pg { background: var(--milk); }
   .pl__colors img { width: 40px; height: 40px; }
   .pl__poster { height: 77%; width: auto; }
 }
+/* 17.12: стрелки под каруселью тестов — те же кнопки, что у роликов; по центру, с воздухом */
+.tst__nav { justify-content: center; margin-top: calc(-32 * var(--u, 1px)); padding-bottom: max(24px, calc(32 * var(--u, 1px))); position: relative; z-index: 2; }
+.tst.is-row .tst__nav { display: none; }
+@media (max-width: 899px) { .tst__nav { margin-top: -16px; } }

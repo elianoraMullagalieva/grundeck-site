@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
 <link rel="icon" href="../assets/mark.png">
-<link rel="stylesheet" href="v7.css?v=106">
+<link rel="stylesheet" href="v7.css?v=107">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -181,6 +181,8 @@
       <li data-v="../v7/video/st-boil.mp4" data-p="../v7/img/st-boil.webp" data-t="Кипяток не&nbsp;оставляет&nbsp;следа" data-d="Льём кипяток из&nbsp;чайника&nbsp;— ни&nbsp;пятен, ни&nbsp;вздутия."></li>
     </ul>
   </div>
+  <!-- 17.12: стрелки как у роликов «8 лет на рынке» — не все догадываются, что карусель можно тянуть -->
+  <div class="rl__nav tst__nav"><button class="sq" data-go="-1" aria-label="Предыдущий тест"><svg><use href="#arr"/></svg></button><button class="sq" data-go="1" aria-label="Следующий тест"><svg><use href="#arr"/></svg></button></div>
   <!-- прежние 3 фото-карточки — в истории git (коммит до 11.12 ночь) -->
   <!-- 11.12 ночь: 4 видео-теста, карточки как в «Три типа компаний»: видео сверху, подпись снизу; видно три и край четвёртой. Играет одно видео — с крупной плашкой «Тест: …»; навёл на другое — играет оно (на телефоне — то, что в центре) -->
   <div class="ptn__row tst__row" data-row>
@@ -387,6 +389,6 @@
     <a class="btn btn--light" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
   </div>
 </nav>
-<script src="v7.js?v=77" defer></script>
+<script src="v7.js?v=78" defer></script>
 </body>
 </html>

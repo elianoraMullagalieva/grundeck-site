@@ -402,7 +402,8 @@
       var sec = th.closest('section'), off = sec ? th.getBoundingClientRect().top - sec.getBoundingClientRect().top : 300;
       // 12.12: карточки видны целиком, под каруселью воздух (её просьба: «как будто обрезаются внизу»)
       var air = small ? 40 : Math.round(64 * Math.min(innerWidth / 1440, innerHeight / 900));
-      var fitH = Math.round((innerHeight - off - air) * 3 / 4);
+      var navH = 40 + (small ? 24 : Math.round(32 * Math.min(innerWidth / 1440, innerHeight / 900)));   // 17.12: под каруселью стрелки
+      var fitH = Math.round((innerHeight - off - air - navH) * 3 / 4);
       CW = small ? Math.round(Math.min(innerWidth * .7, 320, Math.max(220, fitH))) : Math.round(Math.max(240, Math.min(620 * Math.max(1, Math.min(innerWidth / 1440, innerHeight / 900)), innerWidth * .31, innerHeight * .64, fitH)) * .94)   // на 4К потолок растёт вместе с экраном;
       CH = Math.round(CW * 4 / 3);
       R = Math.round((CW + CW * (small ? .07 : .06)) / (2 * Math.sin(Math.PI / count)));
@@ -447,8 +448,8 @@
         if (Math.abs(vel) > 15) { rot += vel * dt; vel *= .93; }
         else if (dragged) { dragged = false; vel = 0; snap = rotFor(frontIndex()); }
         else if (snap !== null) { var d = snap - rot; rot += d * Math.min(1, dt * (reduced ? 99 : 2.6)); if (Math.abs(d) < .05) { rot = snap; snap = null; holdT = 0; syncVideo(); } }
-        else if (hover < 0) { holdT += dt; var fv = vids[front]; if (holdT > HOLD && !reduced && (!fv || fv._done || holdT > 30)) {   // 15.12: карусель ждёт, пока ролик на передней карточке досмотрят до конца
- snap = rotFor(front) - step; setMsg(-1); syncVideo(); } }
+        else if (hover < 0 || hover === front) { /* 17.12: курсор на передней карточке больше не держит карусель — ролик досмотрели, хоп, следующий */ holdT += dt; var fv = vids[front]; if (holdT > HOLD && !reduced && (!fv || fv._done || holdT > 30)) {   // 15.12: карусель ждёт, пока ролик на передней карточке досмотрят до конца
+ snap = rotFor(front) - step; setMsg(-1); hover = -1; syncVideo(); } }
       }
       paint();
       if (ptr && now - hitT > 120) { hitT = now; hitTest(); }
@@ -456,7 +457,7 @@
       requestAnimationFrame(tick);
     };
     new IntersectionObserver(function (es) { var was = visible; visible = es[0].isIntersecting; if (visible && !was) { holdT = 0; requestAnimationFrame(tick); } syncVideo(); }, { threshold: .25 }).observe(th);
-    var setHover = function (k) { if (k === hover) return; hover = k; holdT = 0; syncVideo(); };
+    var setHover = function (k) { if (k === hover) return; var keep = (k === front && hover < 0) || (k < 0 && hover === front); hover = k; if (!keep) { holdT = 0; syncVideo(); } };
     th.addEventListener('pointerdown', function (e) { if (e.button) return; grab.on = true; grab.x = grab.x0 = e.clientX; vel = 0; snap = null; dragged = false; setMsg(-1); try { th.setPointerCapture(e.pointerId); } catch (_) {} });
     var ptr = null, hitT = 0;   // 12.12: подпись появляется и когда мышь стоит, а карточка подъезжает под курсор
     var hitTest = function () { if (!ptr || grab.on || !fine) return; var el = document.elementFromPoint(ptr.x, ptr.y), c = el && el.closest('.tq'), k = c ? cards.indexOf(c) : -1; if (k >= 0) { var f = norm(rot + k * step), t = f > 180 ? 360 - f : f; if (t > 40) k = -1; } setHover(k); };
@@ -478,6 +479,8 @@
     th.addEventListener('pointerup', up); th.addEventListener('pointercancel', up);
     th.addEventListener('pointerleave', function () { ptr = null; if (!grab.on) setHover(-1); });
     th.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    var go = function (d) { setHover(-1); var base = snap !== null ? snap : rotFor(front); vel = 0; dragged = false; snap = base - d * step; setMsg(-1); syncVideo(); };
+    th.parentNode.querySelectorAll('.tst__nav [data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
     th.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { setHover(-1); snap = rotFor(front) + (e.key === 'ArrowRight' ? -step : step); setMsg(-1); } });
     var lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; layout(); painted = null; paint(); });
   })();
