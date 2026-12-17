@@ -72,6 +72,6 @@ curl_setopt_array($ch, [
 ]);
 $res = curl_exec($ch);
 $j = json_decode((string)$res, true);
-curl_close($ch);
+
 if (!is_array($j) || empty($j['ok'])) reply(false, 'telegram', 502);
 reply(true);
