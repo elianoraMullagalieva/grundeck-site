@@ -1471,3 +1471,9 @@ body.pg { background: var(--milk); }
   .art__body { max-width: none; margin-top: 32px; }
   .art__cta .btn { width: 100%; }
 }
+
+/* 18.12 · «Под ваш объём»: фото Газели с пачками (Soul 2.0, кадр 7) — машина в правой четверти, под текстом и кнопкой только небо. Без затемнения поверх */
+.dlv .dc--sky { background: url(img/dlv-gazel.jpg) 100% 100% / cover no-repeat, var(--sky); }
+@media (max-width: 899px) {
+  .dlv .dc--sky { padding-bottom: 128px; background-size: auto 100%, auto; }
+}
