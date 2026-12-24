@@ -696,7 +696,7 @@
   var mb = document.querySelector('.mb'), mm = document.getElementById('mm');
   // 22.12: телефон — кнопка меню уходит, пока листаем вниз (не наезжает на заголовки), и возвращается при движении вверх
   if (mb) (function () {
-    var y0 = scrollY, darks = [].slice.call(document.querySelectorAll('.hero, .rl, .tst, .ft')), tone = function () { mb.classList.toggle('is-dark', darks.some(function (s) { var r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; })); };
+    var y0 = scrollY, darks = [].slice.call(document.querySelectorAll('.hero, .rl, .tst, .ft')), tone = function () { var hr = document.querySelector('.hero'); mb.classList.toggle('is-glass', !!hr && hr.getBoundingClientRect().bottom > 60); mb.classList.toggle('is-dark', darks.some(function (s) { var r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; })); };
     tone();
     addEventListener('scroll', function () {
       tone(); var y = scrollY; if (Math.abs(y - y0) < 8) return;
@@ -754,17 +754,23 @@
 // 24.12: партнёры — из таблицы клиента «2026-12-11 Диллеры Grundeck». k — чем занимаются (только то, что указали сами), tags — факты, a — адрес, map — ссылка на карту.
 // 25.12: логотипы (белые), фирменный цвет c, телефоны, адреса и координаты ll — с публичных сайтов партнёров (krovlya-ltd.ru, k2metr.ru) и их страниц на картах; у кого логотипа не нашли — название текстом.
 // Чего нет ни в таблице, ни на сайте партнёра, того нет и на карточке. Имена сотрудников и личные страницы не публикуем. Обложка — img/partners/*.webp: город, вырезанный на доске (3D-рендер).
+// 25.12 (2): часы, рейтинг и телефоны — с карточек партнёров на Яндекс Картах и их сайтов (проверено 25.12.2026). h — [будни, суббота, воскресенье], '?' — источники расходятся; r — [оценка, сколько оценок];
+// s — что здесь можно; o — объекты партнёра. У «Кровли ЛИД» часы на сайте и на картах разные — не показываем, пока не подтвердят. Рейтинг меньше 20 оценок не показываем.
 window.GD_PARTNERS = {
   'Казань': [
-    { n: 'Терраса №1', k: 'Монтаж террас', tags: ['Казань и Татарстан'], a: 'Сибирский тракт, 78', img: 'kazan-1', tel: '+7 917 394‑44‑56', tg: 'https://t.me/terrasa_nomer1', reels: [0, 1, 2, 3], f: ['Регион', 'Казань и Татарстан'],
-      c: '#121212', logo: 'logo-terrasa1.webp', lw: 74, ll: [55.8412, 49.2012], about: 'Строит террасы из доски GRÜNDECK в Казани и по Татарстану. Показывает готовые объекты с ценами и снимает ролики о доске.' },
-    { n: 'Кровля ЛИД', k: 'Кровля и фасад', tags: ['2–3 точки'], a: 'ул. Копылова, 3', img: 'kazan-2', map: 'https://yandex.ru/maps/-/CXbTeV3o', site: 'https://krovlya-ltd.ru/',
+    { n: 'Терраса №1', k: 'Продажа и монтаж террас', tags: ['Казань и Татарстан'], a: 'Сибирский тракт, 78', img: 'kazan-1', tel: '+7 917 394‑44‑56', site: 'https://terrasa1.ru/', tg: 'https://t.me/terrasa_nomer1', reels: [0, 1, 2, 3], f: ['Регион', 'Казань и Татарстан'],
+      c: '#121212', logo: 'logo-terrasa1.webp', lw: 74, ll: [55.841084, 49.201069], h: [[9, 18], '?', 0], r: ['5,0', 75], s: ['Купить доску', 'Заказать монтаж'], ph: '../v7/img/cases/w800/b43143da.jpg',
+      o: [['restoran-leto', 'img/tg/2529-1.jpg', 'Ресторан «Лето»'], ['plitka-na-kryltse', '../v7/img/cases/w800/a5a069d9.jpg', 'Крыльцо вместо плитки'], ['skolko-stoit', '../v7/img/cases/w800/04bf8ca6.jpg', 'Терраса у бани']],
+      about: 'Строит террасы из доски GRÜNDECK в Казани и по Татарстану. Показывает готовые объекты с ценами и снимает ролики о доске.' },
+    { n: 'Кровля ЛИД', k: 'Кровля и фасад', tags: ['2–3 точки'], a: 'ул. Копылова, 3', img: 'kazan-2', map: 'https://yandex.ru/maps/-/CXbTeV3o', site: 'https://krovlya-ltd.ru/', r: ['4,9', 30], s: ['Посмотреть образцы', 'Купить доску'], ph: '../v7/img/cases/w800/1184c498.jpg',
       tel: '+7 987 225‑75‑07', c: '#00192c', logo: 'logo-lid.webp', lw: 62, ll: [55.851995, 49.083597], more: ['ул. Родина, 33А, павильон 34', 'ул. Спартаковская, 12, офис 207'], about: 'Материалы для кровли и фасада, водосточные системы. Образцы доски GRÜNDECK можно посмотреть в шоуруме.' }],
-  'Бугульма': [{ n: 'Двери Эстет', k: 'Магазин', tags: ['2–3 точки'], f: ['Точки', '2–3 в городе'], a: 'Татарстан, Бугульма', img: 'bugulma', map: 'https://2gis.ru/bugulma/firm/70000001046900199', ll: [54.5364, 52.7975], z: 10.5, about: 'Магазин в Бугульме, партнёр GRÜNDECK. Маршрут откроет его страницу в 2ГИС.' }],
-  'Обнинск': [{ n: 'БИАР', k: 'Шоурум с образцами', tags: ['Калужская область'], f: ['Регион', 'Калужская область'], a: 'Киевское шоссе, 59с7', img: 'obninsk', ll: [55.11952, 36.64388], about: 'Шоурум с образцами доски GRÜNDECK для Обнинска и всей Калужской области.' }],
-  'Симферополь': [{ n: 'Квадратный метр', k: 'Полы и паркет', tags: ['Монтаж своей бригадой'], f: ['Монтаж', 'Своей бригадой'], a: 'ул. Генерала Васильева, 22А', img: 'simferopol', map: 'https://yandex.ru/profile/7671334009', site: 'https://k2metr.ru', tg: 'https://t.me/k2metr_ru',
-    tel: '+7 978 209‑11‑10', c: '#e33c3c', logo: 'logo-k2.svg', lw: 30, ll: [44.943482, 34.077419], about: 'Магазин напольных покрытий К2МЕТР: виниловые полы, ламинат, паркет. В шоуруме есть образцы GRÜNDECK, монтирует своя бригада.' }],
-  'Чита': [{ n: 'Сайдинг75', k: 'Работают онлайн', tags: ['Монтаж своей бригадой'], f: ['Монтаж', 'Своей бригадой'], a: 'Забайкальский край', img: 'chita', ll: [52.0336, 113.501], z: 8, online: 1, about: 'Принимают заказы онлайн по всему Забайкальскому краю, монтирует своя бригада.' }]   // сайт сайдинг75.рф отключён хостингом (проверено 24.12.2026) — вернуть site, когда заработает
+  'Бугульма': [{ n: 'Двери Эстет', k: 'Салон дверей', tags: ['2–3 точки'], a: 'ул. Карла Маркса, 32', more: ['ул. Ленина, 145, ТЦ «Эссен»'], img: 'bugulma', site: 'https://bugulma.estetdveri.ru/', tel: '+7 952 032‑87‑77', ll: [54.536014, 52.772424], h: [[9, 19], [9, 19], [9, 19]],
+    c: '#00694f', logo: 'logo-estet.svg', lw: 58, ph: '../v7/img/cases/w800/5a2c43e6.jpg', about: 'Фирменный салон дверей ESTET, два адреса в Бугульме. Партнёр GRÜNDECK в городе.' }],
+  'Обнинск': [{ n: 'БИАР', k: 'Шоурум с образцами', tags: ['Калужская область'], f: ['Регион', 'Калужская область'], a: 'Киевское шоссе, 59с7', img: 'obninsk', tel: '+7 962 173‑00‑08', tg: 'https://t.me/biar_obninsk', ll: [55.119266, 36.645155], h: [[9, 18], [10, 16], 0], r: ['5,0', 78], s: ['Посмотреть образцы'],
+    c: '#f8f7f3', logo: 'logo-biar.png', lw: 30, lt: 1, ph: '../v7/img/cases/w800/a69af6a9.jpg', about: 'Ремонт, инженерия, свет и комплектация интерьеров. В шоуруме есть образцы доски GRÜNDECK для Обнинска и всей Калужской области.' }],
+  'Симферополь': [{ n: 'Квадратный метр', k: 'Полы и паркет', tags: ['Монтаж своей бригадой'], a: 'ул. Генерала Васильева, 22А', img: 'simferopol', map: 'https://yandex.ru/profile/7671334009', site: 'https://k2metr.ru', tg: 'https://t.me/k2metr_ru', h: [[9, 18], [10, 15], 0], r: ['4,8', 78], s: ['Посмотреть образцы', 'Заказать монтаж'],
+    tel: '+7 978 209‑11‑10', c: '#e33c3c', logo: 'logo-k2.svg', lw: 30, ll: [44.943482, 34.077419], ph: '../v7/img/cases/w800/399ef816.jpg', about: 'Магазин напольных покрытий К2МЕТР: виниловые полы, ламинат, паркет. В шоуруме есть образцы GRÜNDECK, монтирует своя бригада.' }],
+  'Чита': [{ n: 'Сайдинг75', k: 'Работают онлайн', tags: ['Монтаж своей бригадой'], a: 'Забайкальский край', img: 'chita', ll: [52.0336, 113.501], z: 8, online: 1, s: ['Заказать онлайн', 'Заказать монтаж'], ph: '../v7/img/cases/w800/f347244f.jpg', about: 'Принимают заказы онлайн по всему Забайкальскому краю, монтирует своя бригада.' }]   // сайт сайдинг75.рф отключён хостингом (проверено 24.12.2026) — вернуть site, когда заработает
 };
 // 25.12 · Ровные строки: браузер сам не следит за последней строкой, поэтому абзац, который кончается коротким хвостом (меньше 60 % ширины),
 // сужается ровно настолько, чтобы строки стали близки по длине. Число строк не растёт. Пересчёт — при смене ширины и после загрузки шрифта.
@@ -827,9 +833,31 @@ window.GD_PARTNERS = {
     if (p.tel) a.push('<a href="' + num(p.tel) + '">' + I.tel + 'Позвонить</a>'); else a.push('<a href="#form" data-form="dealer" data-city="' + city + '">' + I.ask + 'Написать</a>');
     return '<div class="pm__act">' + a.join('') + '</div>';
   };
-  var plate = function (p) { return '<div class="pm__pl' + (p.logo ? '' : ' is-txt') + '" style="--c:' + (p.c || '#dcdcda') + ';--lw:' + (p.lw || 0) + '%">' + (p.logo ? '<img src="img/partners/' + p.logo + '" alt="' + p.n + '">' : '<b>' + p.n + '</b>') + '</div>'; };
+  // 25.12 (2): «Открыто до 18:00» считается по часам партнёра (все, у кого есть часы, живут по Москве). 31 декабря — 8 января молчим: праздничных часов не знаем
+  var hhmm = function (x) { return Math.floor(x) + ':' + ('0' + Math.round(x % 1 * 60)).slice(-2); }, WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var stat = function (p) {
+    if (!p.h) return ''; var d = new Date(Date.now() + 108e5), m = d.getUTCMonth(), dd = d.getUTCDate(), t = d.getUTCHours() + d.getUTCMinutes() / 60, w = d.getUTCDay();
+    if ((m === 11 && dd === 31) || (m === 0 && dd < 9)) return '';
+    var day = function (k) { k %= 7; return p.h[k === 0 ? 2 : k === 6 ? 1 : 0]; }, x = day(w); if (x === '?') return '';
+    if (x && t >= x[0] && t < x[1]) return '<span class="pm__st is-op"><i></i>Открыто до ' + hhmm(x[1]) + '</span>';
+    if (x && t < x[0]) return '<span class="pm__st"><i></i>Откроется в ' + hhmm(x[0]) + '</span>';
+    for (var k = 1; k < 8; k++) { var y = day(w + k); if (y === '?') return '<span class="pm__st"><i></i>Сейчас закрыто</span>'; if (y) return '<span class="pm__st"><i></i>Закрыто до ' + (k === 1 ? hhmm(y[0]) : WD[(w + k) % 7]) + '</span>'; }
+    return '';
+  };
+  var hours = function (h) {
+    var f = function (x) { return hhmm(x[0]) + '–' + hhmm(x[1]); }, s = function (x) { return x ? '' + x : ''; };
+    if (s(h[0]) === s(h[1]) && s(h[1]) === s(h[2])) return 'Ежедневно ' + f(h[0]);
+    return 'Пн–Пт ' + f(h[0]) + (h[1] === '?' ? '<br>Сб — уточняйте по&nbsp;телефону' : h[1] ? '<br>Сб ' + f(h[1]) : '') + (h[2] ? '<br>Вс ' + f(h[2]) : '');
+  };
+  // варианты поля: по умолчанию — фирменный цвет; ?pcard=d — фото объекта и логотип на своей плашке
+  var LOOK = (location.search.match(/[?&]pcard=(d)/) || [0, ''])[1];
+  var plate = function (p) {
+    var mark = p.logo ? '<img src="img/partners/' + p.logo + '" alt="' + p.n + '">' : '<b>' + p.n + '</b>', c = '--c:' + (p.c || '#dcdcda') + ';--lw:' + (p.lw || 0) + '%', cl = p.logo ? '' : ' is-txt';
+    if (LOOK) return '<div class="pm__pl is-ph" style="' + c + '"><img class="pm__ph" src="' + p.ph + '" alt="">' + stat(p) + '<span class="pm__lg' + cl + '">' + mark + '</span></div>';
+    return '<div class="pm__pl' + cl + (p.lt ? ' is-lt' : '') + '" style="' + c + '">' + stat(p) + mark + '</div>';
+  };
   window.gdMini = function (p, city, i) {
-    return '<article class="pm" data-p="' + city + '|' + i + '">' + plate(p) + '<div class="pm__b"><button class="pm__h" type="button" aria-haspopup="dialog"><span><b>' + p.n + '</b><small>' + p.k + ' · ' + city + '</small></span><i>' + I.plus + '</i></button>' + acts(p, city) + '</div></article>';
+    return '<article class="pm" data-p="' + city + '|' + i + '">' + plate(p) + '<div class="pm__b"><button class="pm__h" type="button" aria-haspopup="dialog"><span><b>' + p.n + '</b><small>' + p.k + ' · ' + city + (p.r ? '<em>' + p.r[0] + ' на Яндекс Картах</em>' : '') + '</small></span><i>' + I.plus + '</i></button>' + acts(p, city) + '</div></article>';
   };
   var board = document.querySelector('.dlr__board'), small = matchMedia('(max-width: 899px)'), pd, from, pin, mini;
   var nb = function (t) { return t.replace(/ /g, '\u00a0'); };
@@ -840,8 +868,11 @@ window.GD_PARTNERS = {
     if (p.site) r.push(row('Сайт', '<a href="' + p.site + '"' + ext + '>' + p.site.replace(/^https?:\/\/|\/$/g, '') + '</a>'));
     if (p.tg) r.push(row('Telegram', '<a href="' + p.tg + '"' + ext + '>@' + p.tg.split('/').pop() + '</a>'));
     if (p.f) r.push(row(p.f[0], p.f[1]));
+    if (p.h) r.splice(1, 0, row('Часы', hours(p.h)));
+    if (p.r) r.push(row('Рейтинг', '<a href="https://yandex.ru/maps/?text=' + encodeURIComponent(p.n + ' ' + city + ' ' + p.a) + '"' + ext + '>' + p.r[0] + ' · ' + p.r[1] + ' оценок на&nbsp;Яндекс Картах</a>'));
     var src = p.reels ? [].slice.call(document.querySelectorAll('.ring__src li'), 0, 2) : [];
-    return '<button class="pd__x" type="button" aria-label="Закрыть">' + I.x + '</button>' + plate(p) + '<div class="pd__b"><h3>' + p.n + '</h3><p class="pd__s">' + p.k + ' · ' + city + '</p><p class="pd__t">' + p.about.replace(/(^|\s)([А-Яа-яё]{1,3}) /g, '$1$2\u00a0') + '</p>' + acts(p, city) +
+    return '<button class="pd__x" type="button" aria-label="Закрыть">' + I.x + '</button>' + plate(p) + '<div class="pd__b"><h3>' + p.n + '</h3><p class="pd__s">' + p.k + ' · ' + city + '</p><p class="pd__t">' + p.about.replace(/(^|\s)([А-Яа-яё]{1,3}) /g, '$1$2\u00a0') + '</p>' + (p.s ? '<ul class="pd__do">' + p.s.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + acts(p, city) +
+      (p.o ? '<div class="pd__ob">' + p.o.map(function (x) { return '<a href="article.html?a=' + x[0] + '"><img src="' + x[1] + '" alt="" loading="lazy"><span>' + x[2] + '</span></a>'; }).join('') + '</div>' : '') +
       '<dl class="pd__dl">' + r.join('') + '</dl>' + (src.length ? '<div class="vd">' + src.map(function (li, k) { return '<button type="button" data-vd="' + k + '"><img src="' + li.dataset.p + '" alt="" loading="lazy"><span>' + li.textContent + '<i></i></span></button>'; }).join('') + '</div>' : '') +
       '<div class="pd__map" data-pdmap></div></div>';
   };

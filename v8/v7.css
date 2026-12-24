@@ -689,7 +689,7 @@ html.ov-lock { overflow: hidden; }
 }
 
 /* ═════ Мобилка: закреплена только кнопка меню ═════ */
-.mb, .mm { display: none; }
+.mb, .mbt, .mm { display: none; }
 @media (max-width: 899px) {
   .hd__dealer { display: none; }
   .mb { position: fixed; top: 12px; right: clamp(16px, 5vw, 32px); z-index: 800; display: grid; align-content: center; justify-items: center; gap: 6px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.6), 0 4px 16px rgba(18,18,18,.08); }
@@ -1264,9 +1264,7 @@ body.pg { background: var(--milk); }
 
 /* 12.12 · Отзывы, четыре шага, «Станьте дилером» — из карточек .pk и .dc, новых систем нет */
 @media (min-width: 900px) { .ptn__row--fit .pk { width: calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 4); } }
-.pk--step .pk__ph { display: flex; align-items: flex-end; padding: max(14px, calc(16 * var(--u, 0px))); background: var(--milk); }
 .pk--step .dc__big { margin: 0; }
-.pk--step.pk--ask .pk__ph { background: none; }
 .rv .pk p, .stp .pk p { text-wrap: pretty; }
 .jn__card { display: grid; gap: max(28px, calc(40 * var(--u))); min-height: 0; padding: max(24px, calc(48 * var(--u))); }
 @media (min-width: 900px) { .jn__card { grid-template-columns: 1fr 1fr; align-items: end; } }
@@ -1276,8 +1274,6 @@ body.pg { background: var(--milk); }
 .jn__who a { display: flex; align-items: center; height: max(40px, calc(44 * var(--u, 0px))); padding: 0 max(16px, calc(18 * var(--u, 0px))); border-radius: var(--r-pill); background: var(--glass-d); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); font-size: max(14px, calc(15 * var(--u, 0px))); transition: background .25s, color .25s; }
 .jn__who a:hover { background: var(--white); color: var(--ink); }
 .jn .dc__btn { margin-top: max(8px, calc(10 * var(--u, 0px))); }
-.pk--step .pk__ph { aspect-ratio: 2 / 1; }
-.pk--step:not(.pk--ask) .pk__body { padding-top: max(16px, calc(18 * var(--u, 0px))); }
 
 /* 12.12 · Живая карта MapLibre поверх SVG (SVG — запасной вариант, пока карта грузится) */
 .dlr__map > .dlr__gl, .dlr__map > .dlr__gl.maplibregl-map { position: absolute; inset: 0; border-radius: var(--r-in); opacity: 0; transition: opacity .8s ease; }
@@ -1738,3 +1734,41 @@ body.pg { background: var(--milk); }
 }
 .art__dl + p { margin-top: 1.2em; }
 @media (max-width: 899px) { .art__end { max-width: none; } .lb__act a[href*="t.me"] svg { width: 34px; height: 34px; margin: -8px; } }
+
+/* ═════ 25.12 (2) · Телефон: два кружка рядом — «Позвонить» и меню. На первом блоке оба из прозрачного стекла, дальше — матовые, раскрытое меню белое ═════ */
+@media (max-width: 899px) {
+  .mbt { position: fixed; top: 12px; right: calc(clamp(16px, 5vw, 32px) + 54px); z-index: 800; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--ink);
+    background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.6), 0 4px 16px rgba(18,18,18,.08);
+    transition: translate .5s var(--ease), opacity .3s, background-color .3s, color .3s; }
+  .mbt svg { width: 22px; height: 22px; }
+  .mb i { transition: transform .5s var(--ease), width .5s var(--ease), background-color .3s; }
+  .mb.is-off + .mbt { translate: 0 -72px; opacity: 0; pointer-events: none; }
+  .mb[aria-expanded="true"] + .mbt { translate: 54px 0; opacity: 0; pointer-events: none; }
+  .mb.is-glass[aria-expanded="false"], .mb.is-glass[aria-expanded="false"] + .mbt { color: var(--white); background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(24,72,122,.16) 62%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+  .mb.is-glass[aria-expanded="false"] i { background: var(--white); }
+  .pd-lock .mbt { visibility: hidden; }
+}
+
+/* ═════ 25.12 (2) · Карточка партнёра: «открыто сейчас», рейтинг, что можно сделать, объекты ═════ */
+.pm__pl { position: relative; }
+.pm__st { position: absolute; z-index: 1; left: 8px; top: 8px; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 9px; border-radius: var(--r-pill); background: var(--white); color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+.pm__st i { width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--ink); } .pm__st.is-op i { background: var(--ink); }
+.pm__h em { display: block; margin-top: 3px; font-style: normal; color: var(--ink); }
+.pd .pm__st { left: 12px; top: 12px; height: 32px; padding: 0 14px 0 12px; font-size: 14px; }
+.pd__do { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+.pd__do li { display: flex; align-items: center; gap: 9px; } .pd__do li::before { content: ""; width: 7px; height: 7px; background: var(--ink); }
+.pd__ob { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 8px; margin: 8px -16px 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; } .pd__ob::-webkit-scrollbar { display: none; }
+.pd__ob a { scroll-snap-align: start; } .pd__ob img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; } .pd__ob span { display: block; margin-top: 8px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+.pm__pl.is-ph { overflow: hidden; padding: 0; } .pm__pl .pm__ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pm__lg { position: absolute; left: 0; bottom: 0; display: grid; place-items: center; width: 46%; height: 42%; border-radius: 0 6px 0 0; background: var(--c); } .pm__lg.is-txt { color: var(--ink); }
+.pm__pl.is-ph .pm__lg img { width: calc(var(--lw) * 1.08); max-height: 74%; object-fit: contain; } .pc4__row .pm__pl.is-ph .pm__lg b, .pm__pl.is-ph .pm__lg b { font-size: 18px; }
+@media (max-width: 899px) {
+  .pc4__row .pm__st { left: 10px; top: 10px; height: 30px; padding: 0 13px 0 11px; font-size: 13px; }
+  .pd .pm__st { left: var(--pad); top: 20px; } .pd__ob { margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding: 0 var(--pad); }
+}
+.pm__pl.is-lt .pm__st { box-shadow: inset 0 0 0 1px rgba(18,18,18,.1); }
+@media (max-width: 899px) {   /* 25.12: полоски стоят на целых пикселях — одинаковая толщина на экранах ×2 и ×3 */
+  .mb { display: block; padding: 0; } .mb i { position: absolute; left: 14px; top: 20px; height: 1.34px; } .mb i:last-child { top: 27px; }
+  .mb[aria-expanded="true"] i:first-child { transform: translateY(3.5px) rotate(45deg); } .mb[aria-expanded="true"] i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+}
