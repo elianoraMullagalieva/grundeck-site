@@ -5,7 +5,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   if (/[?&]word=0\b/.test(location.search)) root.classList.add('no-word');   // 16.12: вариант первого экрана без большой надписи GRÜNDECK за домом — ?word=0
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=15';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=18';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // ── 0 · Прелоадер, как в версии 5. Счётчик честный: ждёт фото и вырезку дома, шрифт и 3D-доску (на 99, не дольше 5,5 с).
   // Кривая 50·(1 − cos(π·t/T)); цвет доски меняется сам раз в 1,3 с, пока его не выбрали. Пока доску держат — шторка ждёт (не дольше 12 с)
@@ -125,7 +125,7 @@
     }
     var layout = function () {
       var small = innerWidth < 900, u = Math.min(innerWidth / 1440, innerHeight / 900);
-      CW = small ? Math.round(Math.min(innerWidth * .56, 260)) : Math.round(Math.max(190, Math.min(360, 270 * u)));
+      CW = small ? Math.round(Math.min(innerWidth * .74, innerHeight * .32, 340)) : Math.round(Math.max(190, Math.min(360, 270 * u)));
       CH = Math.round(CW * 5 / 3);
       var gap = Math.round(CW * (small ? .12 : .19));   // 11.12: на ПК кольцо капельку шире по сетке (карточки те же, радиус больше)
       R = Math.round((CW + gap) / (2 * Math.sin(Math.PI / count)));
@@ -404,7 +404,7 @@
       var air = small ? 40 : Math.round(64 * Math.min(innerWidth / 1440, innerHeight / 900));
       var navH = 40 + (small ? 24 : Math.round(32 * Math.min(innerWidth / 1440, innerHeight / 900)));   // 17.12: под каруселью стрелки
       var fitH = Math.round((innerHeight - off - air - navH) * 3 / 4);
-      CW = small ? Math.round(Math.min(innerWidth * .7, 320, Math.max(220, fitH))) : Math.round(Math.max(240, Math.min(620 * Math.max(1, Math.min(innerWidth / 1440, innerHeight / 900)), innerWidth * .31, innerHeight * .64, fitH)) * .94)   // на 4К потолок растёт вместе с экраном;
+      CW = small ? Math.round(Math.min(innerWidth * .8, 400, Math.max(260, innerHeight * .44))) : Math.round(Math.max(240, Math.min(620 * Math.max(1, Math.min(innerWidth / 1440, innerHeight / 900)), innerWidth * .31, innerHeight * .64, fitH)) * .94)   // на 4К потолок растёт вместе с экраном;
       CH = Math.round(CW * 4 / 3);
       R = Math.round((CW + CW * (small ? .07 : .06)) / (2 * Math.sin(Math.PI / count)));
       th.style.height = (CH + air) + 'px';   // 12.12: низ карточек больше не уходит за край — под ними воздух   // 11.12: срез снизу меньше — доска в кадре видна   // низ карточек уходит за край блока
@@ -472,7 +472,7 @@
     });
     var up = function (e) {
       if (!grab.on) return; grab.on = false; try { th.releasePointerCapture(e.pointerId); } catch (_) {}
-      if (!dragged) { var c = e.target.closest && e.target.closest('.tq'), k = c ? cards.indexOf(c) : -1; if (k >= 0 && k !== front && !(fine && k === hover)) { setHover(-1); snap = rotFor(k); } }
+      if (!dragged) { var c = e.target.closest && e.target.closest('.tq'), k = c ? cards.indexOf(c) : -1; if (k >= 0 && k !== front && !(fine && k === hover)) { setHover(-1); snap = rotFor(k); } else if (k >= 0 && window.gdLightbox) { if (vids[k]) vids[k].pause(); window.gdLightbox(k % n, 'test'); return; } }   // 24.12: нажатие на тест — просмотр во весь экран
       else if (Math.abs(vel) <= 15) { dragged = false; snap = rotFor(frontIndex()); }
       syncVideo();
     };
@@ -512,7 +512,7 @@
   var calc = document.querySelector('[data-calc]');
   if (calc) (function () {
     var R = { kzn: { th: 150000, days: 'от 1 дня' }, ru: { th: 300000, days: 'от 3 дней' }, other: { th: 0, days: '' } };
-    var MIN = 50000, MAX = 500000, N = 24, region = 'kzn', shown = 0, raf = 0;
+    var MIN = 50000, MAX = 1500000, N = 24, region = 'kzn', shown = 0, raf = 0;
     var q = function (s) { return calc.querySelector(s); };
     var vol = q('[data-calc-vol]'), out = q('[data-calc-out]'), earn = q('[data-calc-earn]'), ship = q('[data-calc-ship]'), hint = q('[data-calc-hint]'), bar = q('[data-calc-bar]'), mark = q('[data-calc-mark]'), meters = q('[data-calc-m]'), box = vol.closest('.rng');
     if (!/[?&]clc=a\b/.test(location.search)) calc.classList.add('is-b');   // 11.12: выбран вариант Б — пилюли над суммой; прежний (пилюли под табличкой) — ?clc=a
@@ -528,13 +528,18 @@
       (function step(t) { var k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; earn.textContent = '≈ ' + fmt(Math.round(shown / 100) * 100); if (k < 1) raf = requestAnimationFrame(step); })(t0);
       clearTimeout(tween.t); tween.t = setTimeout(function () { cancelAnimationFrame(raf); shown = to; earn.textContent = '≈ ' + fmt(to); }, 600);
     };
+    // 24.12: ступени — из калькулятора клиента (Grundeck_Partner.html): 28 % → 30 % (закупка дошла до 500 000 ₽) → 33 % (1 000 000 ₽) → 35 % (1 500 000 ₽).
+    // У клиента ввод — сумма по РРЦ, у нас — сумма закупки. Порог по РРЦ пересчитан в закупку уже с новой скидкой: 500 000 / 0,72 × 0,70 и т. д.
+    var TIERS = [[0, 28], [500000 / .72 * .70, 30], [1000000 / .70 * .67, 33], [1500000 / .67 * .65, 35]], tier = q('[data-calc-tier]');
+    var rate = function (v) { return TIERS.reduce(function (a, x) { return v >= x[0] ? x[1] : a; }, 28); };
     var update = function () {
-      var v = +vol.value, r = R[region];
+      var v = +vol.value, r = R[region], pc = rate(v), rrp = v / (1 - pc / 100), gain = Math.round((rrp - v) / 100) * 100, nx = TIERS.filter(function (x) { return x[0] > v; })[0];
+      if (tier) tier.textContent = 'Скидка ' + pc + '%' + (nx ? ' · ещё ' + fmt(Math.ceil((nx[0] - v) / 10000) * 10000) + ' ₽ до ' + nx[1] + '%' : ' · максимальная');
       box.style.setProperty('--p', ((v - MIN) / (MAX - MIN)) * 100 + '%');
       out.textContent = fmt(v) + ' ₽';
       meters.textContent = '≈ ' + (ppm ? fmt(v / ppm) : 'ХХ') + ' пог. м доски';
-      tween(Math.round(v * 0.3 / 0.7 / 100) * 100);
-      if (buy) { buy.textContent = fmt(v) + ' ₽'; sell.textContent = '≈ ' + fmt(Math.round(v / 0.7 / 100) * 100) + ' ₽'; earn2.textContent = '≈ ' + fmt(Math.round(v * 0.3 / 0.7 / 100) * 100) + ' ₽'; m2.textContent = meters.textContent.replace(/\s*доски$/, ''); }
+      tween(gain);
+      if (buy) { buy.textContent = fmt(v) + ' ₽'; sell.textContent = '≈ ' + fmt(v + gain) + ' ₽'; earn2.textContent = '≈ ' + fmt(gain) + ' ₽'; m2.textContent = meters.textContent.replace(/\s*доски$/, ''); }
       if (ship2) ship2.textContent = !r.th ? 'Доставка — рассчитаем' : v >= r.th ? 'Доставка ' + r.days + ' · 0 ₽' : 'Доставка ' + r.days + ' · платно';
       if (!r.th) { mark.hidden = true; sq.forEach(function (i) { i.classList.remove('is-on'); }); ship.textContent = 'Рассчитаем индивидуально'; hint.textContent = 'Подберём транспорт и срок под ваш город'; return; }
       mark.hidden = false;
@@ -562,12 +567,28 @@
   var lb = document.getElementById('lb'), src = [].slice.call(document.querySelectorAll('.ring__src li'));
   if (lb && src.length) {
     var v = lb.querySelector('video'), cap = lb.querySelector('[data-lb-t]'), cur = 0;
-    var show = function (k) { cur = (k + src.length) % src.length; var li = src[cur]; v.poster = li.dataset.p; v.src = li.dataset.v; v.muted = false; cap.textContent = 'Партнёр · ' + li.textContent.trim(); var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); }); };   // смена ролика — склейка, без наплыва
-    window.gdLightbox = function (k) { open(lb); show(k); };
+    // 24.12: два набора — ролики партнёра и тесты; на телефоне снизу карточка «чей ролик и как связаться»
+    var P = { ava: 'img/partners/ava-bulat.webp', n: 'Терраса №1', d: 'Партнёр GRÜNDECK · Казань', act: '<a href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener">Написать<svg><use href="#tg"/></svg></a><a href="tel:+79173944456">Позвонить<svg><use href="#out"/></svg></a>' };
+    var SETS = { reel: src.map(function (li) { return { v: li.dataset.v, p: li.dataset.p, t: li.textContent.trim(), w: P }; }),
+      test: [].map.call(document.querySelectorAll('.tring__src li'), function (li) { return { v: li.dataset.v, p: li.dataset.p, t: li.dataset.t, w: P }; }) }, set = SETS.reel;
+    var bar = lb.querySelector('.lb__bar'), snd = lb.querySelector('.lb__snd'), $ = function (s) { return lb.querySelector(s); };
+    var sound = function () { snd.setAttribute('aria-pressed', String(!v.muted)); };
+    var show = function (k) {   // смена ролика — склейка, без наплыва
+      cur = (k + set.length) % set.length; var it = set[cur]; v.poster = it.p; v.src = it.v; v.muted = false;
+      cap.textContent = 'Партнёр · ' + it.t.replace(/\u00a0/g, ' ');
+      $('.lb__t').textContent = it.t; $('.lb__who img').src = it.w.ava; $('.lb__who b').textContent = it.w.n; $('.lb__who small').textContent = it.w.d; $('.lb__act').innerHTML = it.w.act;
+      bar.innerHTML = set.map(function (x, i) { return '<i' + (i < cur ? ' class="is-done"' : '') + '></i>'; }).join('');
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); }); sound();
+    };
+    v.addEventListener('timeupdate', function () { var i = bar.children[cur]; if (i && v.duration) i.style.setProperty('--v', v.currentTime / v.duration); });
+    v.addEventListener('volumechange', sound);
+    snd.addEventListener('click', function () { v.muted = !v.muted; });
+    window.gdLightbox = function (k, name) { set = SETS[name] || SETS.reel; open(lb); show(k); };
     var shut = function () { close(lb, function () { v.pause(); v.removeAttribute('src'); v.load(); }); };
     lb.querySelectorAll('[data-lb]').forEach(function (b) { b.addEventListener('click', function () { show(cur + +b.dataset.lb); }); });
     lb.querySelector('[data-close]').addEventListener('click', shut);
     lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+    var ty0 = 0; lb.addEventListener('touchstart', function (e) { ty0 = e.touches[0].clientY; }, { passive: true }); lb.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientY - ty0 > 110) shut(); });   // смахнуть вниз — закрыть
     v.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
     document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1); });
     var sx = 0; v.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
@@ -673,6 +694,15 @@
 
   // мобильное меню
   var mb = document.querySelector('.mb'), mm = document.getElementById('mm');
+  // 22.12: телефон — кнопка меню уходит, пока листаем вниз (не наезжает на заголовки), и возвращается при движении вверх
+  if (mb) (function () {
+    var y0 = scrollY, darks = [].slice.call(document.querySelectorAll('.hero, .rl, .tst, .ft')), tone = function () { mb.classList.toggle('is-dark', darks.some(function (s) { var r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; })); };
+    tone();
+    addEventListener('scroll', function () {
+      tone(); var y = scrollY; if (Math.abs(y - y0) < 8) return;
+      mb.classList.toggle('is-off', y > y0 && y > 120 && mb.getAttribute('aria-expanded') !== 'true'); y0 = y;
+    }, { passive: true });
+  })();
   if (mb && mm) {
     var tog = function (on) {
       mb.setAttribute('aria-expanded', on ? 'true' : 'false');
@@ -721,48 +751,177 @@
   draw(); var lw = 0; addEventListener('resize', function () { if (box.clientWidth === lw) return; lw = box.clientWidth; draw(); });
 })();
 
-// 11.12: партнёры по городам. Казань — реальный «Терраса №1» (контакты как в карточке роликов). Москва — ДЕМО (ХХ) для варианта «несколько партнёров».
+// 24.12: партнёры — из таблицы клиента «2026-12-11 Диллеры Grundeck». k — чем занимаются (только то, что указали сами), tags — факты, a — адрес, map — ссылка на карту.
+// 25.12: логотипы (белые), фирменный цвет c, телефоны, адреса и координаты ll — с публичных сайтов партнёров (krovlya-ltd.ru, k2metr.ru) и их страниц на картах; у кого логотипа не нашли — название текстом.
+// Чего нет ни в таблице, ни на сайте партнёра, того нет и на карточке. Имена сотрудников и личные страницы не публикуем. Обложка — img/partners/*.webp: город, вырезанный на доске (3D-рендер).
 window.GD_PARTNERS = {
-  // 12.12: превью-карточка партнёра. reels — индексы роликов из кольца (откроются в просмотре); нет роликов — превью сайта (shot) и Instagram (ig: 6 кадров).
-  // soc — какие соцсети есть у партнёра: tg, wa, mx, ig, yt. Пока материалы наши; Москва — ДЕМО (ХХ), чтобы показать второй вид карточки.
-  'Казань': [{ n: 'Терраса №1', d: 'Монтаж террас', loc: 'Казань и Татарстан', ava: '../v7/img/ava-terrasa1-v2.jpg', tel: ['+7 917 394‑44‑56', 'tel:+79173944456'],
-    site: '#', reels: [0, 1, 2, 3], soc: [['tg', 'https://t.me/terrasa_nomer1'], ['wa', 'https://wa.me/79173944456']] }],
-  'Москва': [
-    { n: 'Партнёр ХХ', d: 'Монтаж террас', loc: 'Москва и область', ava: '../v7/img/cases/w800/abb4f539.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-terrace.ru',
-      shot: '../v7/img/hero-terrace-v3.jpg', ig: ['b43143da', 'abb4f539', '1184c498', '79fc5f77', '7f4c8005', '90d21421'], igh: '@xx_terrace', soc: [['ig', '#'], ['tg', '#']] },
-    { n: 'Партнёр ХХ', d: 'Строительный магазин', loc: 'Москва', ava: '../v7/img/blok5-02-magazin-2.jpg', tel: ['+7 XXX XXX‑XX‑XX', '#'], site: '#', host: 'xx-stroy.ru',
-      shot: '../v7/img/blok5-02-magazin-2.jpg', ig: ['a5a069d9', '9de0a7c1', '8a6e6d46', '821cb8a6', '7491f6b3', '6c251aa8'], igh: '@xx_stroy', soc: [['tg', '#'], ['mx', '#'], ['yt', '#']] }
-  ]
+  'Казань': [
+    { n: 'Терраса №1', k: 'Монтаж террас', tags: ['Казань и Татарстан'], a: 'Сибирский тракт, 78', img: 'kazan-1', tel: '+7 917 394‑44‑56', tg: 'https://t.me/terrasa_nomer1', reels: [0, 1, 2, 3], f: ['Регион', 'Казань и Татарстан'],
+      c: '#121212', logo: 'logo-terrasa1.webp', lw: 74, ll: [55.8412, 49.2012], about: 'Строит террасы из доски GRÜNDECK в Казани и по Татарстану. Показывает готовые объекты с ценами и снимает ролики о доске.' },
+    { n: 'Кровля ЛИД', k: 'Кровля и фасад', tags: ['2–3 точки'], a: 'ул. Копылова, 3', img: 'kazan-2', map: 'https://yandex.ru/maps/-/CXbTeV3o', site: 'https://krovlya-ltd.ru/',
+      tel: '+7 987 225‑75‑07', c: '#00192c', logo: 'logo-lid.webp', lw: 62, ll: [55.851995, 49.083597], more: ['ул. Родина, 33А, павильон 34', 'ул. Спартаковская, 12, офис 207'], about: 'Материалы для кровли и фасада, водосточные системы. Образцы доски GRÜNDECK можно посмотреть в шоуруме.' }],
+  'Бугульма': [{ n: 'Двери Эстет', k: 'Магазин', tags: ['2–3 точки'], f: ['Точки', '2–3 в городе'], a: 'Татарстан, Бугульма', img: 'bugulma', map: 'https://2gis.ru/bugulma/firm/70000001046900199', ll: [54.5364, 52.7975], z: 10.5, about: 'Магазин в Бугульме, партнёр GRÜNDECK. Маршрут откроет его страницу в 2ГИС.' }],
+  'Обнинск': [{ n: 'БИАР', k: 'Шоурум с образцами', tags: ['Калужская область'], f: ['Регион', 'Калужская область'], a: 'Киевское шоссе, 59с7', img: 'obninsk', ll: [55.11952, 36.64388], about: 'Шоурум с образцами доски GRÜNDECK для Обнинска и всей Калужской области.' }],
+  'Симферополь': [{ n: 'Квадратный метр', k: 'Полы и паркет', tags: ['Монтаж своей бригадой'], f: ['Монтаж', 'Своей бригадой'], a: 'ул. Генерала Васильева, 22А', img: 'simferopol', map: 'https://yandex.ru/profile/7671334009', site: 'https://k2metr.ru', tg: 'https://t.me/k2metr_ru',
+    tel: '+7 978 209‑11‑10', c: '#e33c3c', logo: 'logo-k2.svg', lw: 30, ll: [44.943482, 34.077419], about: 'Магазин напольных покрытий К2МЕТР: виниловые полы, ламинат, паркет. В шоуруме есть образцы GRÜNDECK, монтирует своя бригада.' }],
+  'Чита': [{ n: 'Сайдинг75', k: 'Работают онлайн', tags: ['Монтаж своей бригадой'], f: ['Монтаж', 'Своей бригадой'], a: 'Забайкальский край', img: 'chita', ll: [52.0336, 113.501], z: 8, online: 1, about: 'Принимают заказы онлайн по всему Забайкальскому краю, монтирует своя бригада.' }]   // сайт сайдинг75.рф отключён хостингом (проверено 24.12.2026) — вернуть site, когда заработает
 };
+// 25.12 · Ровные строки: браузер сам не следит за последней строкой, поэтому абзац, который кончается коротким хвостом (меньше 60 % ширины),
+// сужается ровно настолько, чтобы строки стали близки по длине. Число строк не растёт. Пересчёт — при смене ширины и после загрузки шрифта.
+(function () {
+  var lines = function (el) {
+    var g = document.createRange(), out = []; g.selectNodeContents(el);
+    [].forEach.call(g.getClientRects(), function (q) { if (q.width < 1) return; var l = out[out.length - 1]; if (l && Math.abs(l.t - q.top) < q.height * .6) { l.a = Math.min(l.a, q.left); l.b = Math.max(l.b, q.right); } else out.push({ t: q.top, a: q.left, b: q.right }); });
+    return out.map(function (l) { return l.b - l.a; });
+  };
+  var even = window.gdEven = function (els) {
+    [].forEach.call(els, function (el) {
+      if (!el) return; el.style.maxWidth = ''; var L = lines(el), n = L.length, w0 = el.getBoundingClientRect().width; if (n < 2) return;
+      var tail = function (x) { return x[x.length - 1] / Math.max.apply(null, x); }, best = tail(L), bw = 0; if (best >= .6) return;
+      for (var w = w0 - 6; w > w0 * .6; w -= 6) { el.style.maxWidth = w + 'px'; L = lines(el); if (L.length > n) break; var t = tail(L); if (t > best) { best = t; bw = w; } if (t >= .6) break; }
+      el.style.maxWidth = bw ? bw + 'px' : '';
+    });
+  };
+  var run = function () { even(document.querySelectorAll('.art__lead, .art__body p, .art__body li, .art__body dd, .pd__t')); }, lw = innerWidth;
+  run(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  addEventListener('resize', function () { if (innerWidth !== lw) { lw = innerWidth; run(); } });
+})();
+
+// 25.12 · Страница статьи: полоса чтения, «Поделиться», фото на весь экран (листается пальцем), ролики по два в ряд
+(function () {
+  var art = document.querySelector('.art'); if (!art) return;
+  var bar = document.createElement('i'); bar.className = 'art__bar'; document.body.appendChild(bar);
+  var body = art.querySelector('.art__body'), draw = function () { var b = body.getBoundingClientRect(), k = (innerHeight * .8 - b.top) / b.height; bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, k)) + ')'; };
+  addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw();
+  var sh = art.querySelector('.art__share');
+  if (sh) sh.addEventListener('click', function () {
+    var u = location.href, l = sh.querySelector('span'), done = function () { l.textContent = 'Ссылка скопирована'; setTimeout(function () { l.textContent = 'Поделиться'; }, 2200); };
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: document.title, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () {});
+  });
+  art.addEventListener('click', function (e) { var v = e.target.closest('[data-vd]'); if (v && window.gdLightbox) window.gdLightbox(+v.dataset.vd); });
+  var ph = [].slice.call(art.querySelectorAll('.art__ph img, .art__fig img')); if (!ph.length) return;
+  var pv = document.createElement('div'); pv.className = 'pv'; pv.hidden = true; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-label', 'Фото');
+  pv.innerHTML = '<div class="pv__row">' + ph.map(function (i) { return '<figure><img src="' + i.getAttribute('src') + '" alt="' + i.alt + '" loading="lazy"></figure>'; }).join('') + '</div><span class="pv__n"></span><button class="pv__x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+  document.body.appendChild(pv);
+  var row = pv.firstChild, n = pv.querySelector('.pv__n'), at = 0, last, go = function (k, soft) { row.scrollTo({ left: Math.max(0, Math.min(ph.length - 1, k)) * row.clientWidth, behavior: soft ? 'smooth' : 'instant' }); };
+  row.addEventListener('scroll', function () { at = Math.round(row.scrollLeft / row.clientWidth); n.textContent = (at + 1) + ' / ' + ph.length; }, { passive: true });
+  var shut = function () { pv.hidden = true; document.documentElement.classList.remove('ov-lock'); if (last) last.focus({ preventScroll: true }); };
+  ph.forEach(function (i, k) { i.tabIndex = 0; i.setAttribute('role', 'button'); var f = function () { last = i; pv.hidden = false; document.documentElement.classList.add('ov-lock'); n.textContent = (k + 1) + ' / ' + ph.length; at = k; go(k); pv.querySelector('.pv__x').focus(); }; i.addEventListener('click', f); i.addEventListener('keydown', function (e) { if (e.key === 'Enter') f(); }); });
+  pv.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') shut(); });
+  document.addEventListener('keydown', function (e) { if (pv.hidden) return; if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') go(at + 1, 1); else if (e.key === 'ArrowLeft') go(at - 1, 1); });
+})();
+
+// 25.12 · Партнёр: мини-карточка → подробная. Мини: поле фирменного цвета с логотипом, название и три действия — Сайт, Маршрут, Позвонить.
+// Подробная: телефон — карточка раскрывается на весь экран из своего же места (поле с логотипом едет наверх), внутри карта с точкой;
+// компьютер — выезжает рядом со списком поверх большой карты, а карта летит к адресу партнёра и ставит точку его цвета.
+(function () {
+  var S = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var I = { site: S('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.500 3.600 5.300 3.600 8.500s-1 6-3.600 8.500c-2.600-2.500-3.600-5.300-3.600-8.500s1-6 3.600-8.500Z"/>'), way: S('<path d="M20.500 3.500 3.500 10.700l7 2.800 2.800 7Z"/>'),
+    tel: S('<path d="M8.300 4H5.200C4.500 4 4 4.500 4 5.200 4 13.400 10.600 20 18.800 20c.7 0 1.200-.5 1.200-1.200v-3.100l-4.300-1.500-1.900 1.900a13 13 0 0 1-5.900-5.900l1.900-1.900Z"/>'), ask: S('<path d="M4 5.500h16v11H11l-4.500 3.500v-3.500H4Z"/>'), x: S('<path d="M6 6l12 12M18 6 6 18"/>'), plus: S('<path d="M12 5v14M5 12h14"/>') };
+  var ext = ' target="_blank" rel="noopener"', num = function (t) { return 'tel:' + t.replace(/[^+\d]/g, ''); };
+  var way = function (p) { return p.map && !/yandex/.test(p.map) ? p.map : 'https://yandex.ru/maps/?rtext=~' + p.ll.join(',') + '&rtt=auto'; };
+  var acts = function (p, city) {   // нет сайта или телефона — вместо пустой кнопки «Написать»: заявка уходит нам, мы передаём партнёру
+    var a = [];
+    if (p.site) a.push('<a href="' + p.site + '"' + ext + '>' + I.site + 'Сайт</a>'); else if (p.tg) a.push('<a href="' + p.tg + '"' + ext + '><svg class="is-tg"><use href="#tg"/></svg>Telegram</a>');
+    if (!p.online) a.push('<a href="' + way(p) + '"' + ext + '>' + I.way + 'Маршрут</a>');
+    if (p.tel) a.push('<a href="' + num(p.tel) + '">' + I.tel + 'Позвонить</a>'); else a.push('<a href="#form" data-form="dealer" data-city="' + city + '">' + I.ask + 'Написать</a>');
+    return '<div class="pm__act">' + a.join('') + '</div>';
+  };
+  var plate = function (p) { return '<div class="pm__pl' + (p.logo ? '' : ' is-txt') + '" style="--c:' + (p.c || '#dcdcda') + ';--lw:' + (p.lw || 0) + '%">' + (p.logo ? '<img src="img/partners/' + p.logo + '" alt="' + p.n + '">' : '<b>' + p.n + '</b>') + '</div>'; };
+  window.gdMini = function (p, city, i) {
+    return '<article class="pm" data-p="' + city + '|' + i + '">' + plate(p) + '<div class="pm__b"><button class="pm__h" type="button" aria-haspopup="dialog"><span><b>' + p.n + '</b><small>' + p.k + ' · ' + city + '</small></span><i>' + I.plus + '</i></button>' + acts(p, city) + '</div></article>';
+  };
+  var board = document.querySelector('.dlr__board'), small = matchMedia('(max-width: 899px)'), pd, from, pin, mini;
+  var nb = function (t) { return t.replace(/ /g, '\u00a0'); };
+  var row = function (k, v) { return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>'; };
+  var html = function (p, city) {
+    var r = [row(p.online ? 'Регион' : 'Адрес', (p.a.indexOf(city) < 0 ? city + '<br>' : '') + nb(p.a) + (p.more ? '<br>' + p.more.map(nb).join('<br>') : ''))];
+    if (p.tel) r.push(row('Телефон', '<a href="' + num(p.tel) + '">' + p.tel + '</a>'));
+    if (p.site) r.push(row('Сайт', '<a href="' + p.site + '"' + ext + '>' + p.site.replace(/^https?:\/\/|\/$/g, '') + '</a>'));
+    if (p.tg) r.push(row('Telegram', '<a href="' + p.tg + '"' + ext + '>@' + p.tg.split('/').pop() + '</a>'));
+    if (p.f) r.push(row(p.f[0], p.f[1]));
+    var src = p.reels ? [].slice.call(document.querySelectorAll('.ring__src li'), 0, 2) : [];
+    return '<button class="pd__x" type="button" aria-label="Закрыть">' + I.x + '</button>' + plate(p) + '<div class="pd__b"><h3>' + p.n + '</h3><p class="pd__s">' + p.k + ' · ' + city + '</p><p class="pd__t">' + p.about.replace(/(^|\s)([А-Яа-яё]{1,3}) /g, '$1$2\u00a0') + '</p>' + acts(p, city) +
+      '<dl class="pd__dl">' + r.join('') + '</dl>' + (src.length ? '<div class="vd">' + src.map(function (li, k) { return '<button type="button" data-vd="' + k + '"><img src="' + li.dataset.p + '" alt="" loading="lazy"><span>' + li.textContent + '<i></i></span></button>'; }).join('') + '</div>' : '') +
+      '<div class="pd__map" data-pdmap></div></div>';
+  };
+  var hole = function () {   // откуда раскрывается: прямоугольник мини-карточки в координатах подробной
+    if (!from || !small.matches) return ''; var r = from.getBoundingClientRect(), h = innerHeight;
+    return 'inset(' + Math.max(0, r.top) + 'px ' + Math.max(0, innerWidth - r.right) + 'px ' + Math.max(0, h - r.bottom) + 'px ' + Math.max(0, r.left) + 'px round 12px)';
+  };
+  var pinTo = function (m, p) { var e = document.createElement('div'); e.className = 'pd__pin'; e.style.setProperty('--c', p.c || '#121212'); return new window.maplibregl.Marker({ element: e }).setLngLat([p.ll[1], p.ll[0]]).addTo(m); };
+  var ru = function (m) { m.getStyle().layers.forEach(function (l) { if (l.type === 'symbol' && l.layout && l.layout['text-field']) m.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:ru'], ['get', 'name']]); }); };
+  var names = function (m, v) { ru(m); m.getStyle().layers.forEach(function (l) { if (l.type === 'symbol' && /highway|road|street/i.test(l.id)) m.setLayoutProperty(l.id, 'visibility', v); }); };   // названия улиц — только вблизи
+  var close = function () {
+    if (!pd || !pd.classList.contains('is-on')) return; var el = pd, f = from; pd = null; if (small.matches) el.style.clipPath = hole(); el.classList.remove('is-on');
+    if (f) { f.classList.remove('is-sel'); var b = f.querySelector('.pm__h'); if (b) b.focus({ preventScroll: true }); }
+    if (pin) { pin.remove(); pin = null; names(board.querySelector('[data-map]')._gl, 'none'); } document.documentElement.classList.remove('pd-lock');
+    setTimeout(function () { if (mini) { mini.remove(); mini = null; } el.remove(); }, 560);
+  };
+  window.gdPartner = function (el) {
+    var id = el.dataset.p.split('|'), city = id[0], p = window.GD_PARTNERS[city][+id[1]]; if (pd && from === el) return close();
+    if (pd) close(); from = el; el.classList.add('is-sel');
+    pd = document.createElement('aside'); pd.className = 'pd'; pd.setAttribute('role', 'dialog'); pd.setAttribute('aria-label', p.n); pd.innerHTML = html(p, city);
+    (small.matches ? document.body : board).appendChild(pd);
+    if (small.matches) { document.documentElement.classList.add('pd-lock'); pd.style.clipPath = hole(); }
+    if (window.gdEven) window.gdEven([pd.querySelector('.pd__t')]);
+    var me = pd; pd.offsetWidth; requestAnimationFrame(function () { me.classList.add('is-on'); if (small.matches) me.style.clipPath = 'inset(0px 0px 0px 0px round 0px)'; });
+    pd.querySelector('.pd__x').addEventListener('click', close); pd.querySelector('.pd__x').focus({ preventScroll: true });
+    pd.addEventListener('click', function (e) { var v = e.target.closest('[data-vd]'); if (v && window.gdLightbox) window.gdLightbox(+v.dataset.vd); if (e.target.closest('[data-form]')) close(); });
+    var ML = window.maplibregl, big = board.querySelector('[data-map]')._gl, box = pd.querySelector('[data-pdmap]');
+    if (!small.matches && big && ML) { box.remove(); pin = pinTo(big, p); big.flyTo({ center: [p.ll[1], p.ll[0]], zoom: p.z || 13.500, padding: { left: me.offsetWidth }, speed: 1.4, curve: 1.4, essential: true }); var b = document.querySelector('.dlr__all'); if (b) b.hidden = false; big.once('moveend', function () { if (pin) names(big, 'visible'); }); return; }
+    if (!ML) { box.remove(); return; }
+    setTimeout(function () { if (me !== pd) return;
+      mini = new ML.Map({ container: box, style: 'https://tiles.openfreemap.org/styles/positron', center: [p.ll[1], p.ll[0]], zoom: p.z || 14, interactive: false, attributionControl: { compact: true } });
+      mini.on('load', function () { if (mini) { ru(mini); pinTo(mini, p); var at = box.querySelector('.maplibregl-compact-show'); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); } } });
+      box.addEventListener('click', function (e) { if (!e.target.closest('a, summary')) window.open(way(p), '_blank', 'noopener'); });
+    }, 600);
+  };
+  window.gdPartner.close = close;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.querySelector('.ov.is-on')) close(); });
+  small.addEventListener('change', close);
+})();
+
 // «в Перми», «в Самаре» — для кнопки «Стать партнёром в …»
-window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петербург': 'в&nbsp;Санкт-Петербурге', 'Казань': 'в&nbsp;Казани', 'Нижний Новгород': 'в&nbsp;Нижнем Новгороде', 'Самара': 'в&nbsp;Самаре', 'Уфа': 'в&nbsp;Уфе', 'Екатеринбург': 'в&nbsp;Екатеринбурге', 'Пермь': 'в&nbsp;Перми', 'Чебоксары': 'в&nbsp;Чебоксарах', 'Ульяновск': 'в&nbsp;Ульяновске', 'Набережные Челны': 'в&nbsp;Набережных Челнах', 'Ижевск': 'в&nbsp;Ижевске', 'Йошкар-Ола': 'в&nbsp;Йошкар-Оле', 'Саранск': 'в&nbsp;Саранске', 'Пенза': 'в&nbsp;Пензе', 'Оренбург': 'в&nbsp;Оренбурге', 'Тольятти': 'в&nbsp;Тольятти', 'Краснодар': 'в&nbsp;Краснодаре', 'Ростов-на-Дону': 'в&nbsp;Ростове-на-Дону', 'Воронеж': 'в&nbsp;Воронеже' };
+window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск': 'в&nbsp;Обнинске', 'Симферополь': 'в&nbsp;Симферополе', 'Чита': 'в&nbsp;Чите', 'Москва': 'в&nbsp;Москве', 'Санкт-Петербург': 'в&nbsp;Санкт-Петербурге', 'Казань': 'в&nbsp;Казани', 'Нижний Новгород': 'в&nbsp;Нижнем Новгороде', 'Самара': 'в&nbsp;Самаре', 'Уфа': 'в&nbsp;Уфе', 'Екатеринбург': 'в&nbsp;Екатеринбурге', 'Пермь': 'в&nbsp;Перми', 'Чебоксары': 'в&nbsp;Чебоксарах', 'Ульяновск': 'в&nbsp;Ульяновске', 'Набережные Челны': 'в&nbsp;Набережных Челнах', 'Ижевск': 'в&nbsp;Ижевске', 'Йошкар-Ола': 'в&nbsp;Йошкар-Оле', 'Саранск': 'в&nbsp;Саранске', 'Пенза': 'в&nbsp;Пензе', 'Оренбург': 'в&nbsp;Оренбурге', 'Тольятти': 'в&nbsp;Тольятти', 'Краснодар': 'в&nbsp;Краснодаре', 'Ростов-на-Дону': 'в&nbsp;Ростове-на-Дону', 'Воронеж': 'в&nbsp;Воронеже' };
 (function () {
   var panel = document.querySelector('[data-panel]'), map = document.querySelector('[data-map]'); if (!panel || !map) return;
   var ARR = '<svg><use href="#arr"/></svg>', SLOTS = 3, ext = function (u) { return /^http/.test(u) ? ' target="_blank" rel="noopener"' : ''; };
   var reels = [].slice.call(document.querySelectorAll('.ring__src li'));
-  // превью: ролики партнёра — или превью сайта и Instagram, если роликов нет
-  var media = function (p) {
-    if (p.reels && reels.length) return '<div class="pc3__m pc3__m--reels">' + p.reels.slice(0, 4).map(function (k) { var li = reels[k]; return li ? '<button type="button" class="pc3__reel" data-reel="' + k + '" style="background-image:url(' + li.dataset.p + ')" aria-label="Смотреть ролик"><i></i></button>' : ''; }).join('') + '</div>';
-    if (p.shot) return '<div class="pc3__m"><a class="pc3__site-p" href="' + p.site + '"' + ext(p.site) + '><span class="pc3__bar"><i></i><i></i><i></i><em>' + p.host + '</em></span><img src="' + p.shot + '" alt="" loading="lazy"></a>' +
-      '<a class="pc3__ig" href="' + ((p.soc.filter(function (x) { return x[0] === 'ig'; })[0] || [0, '#'])[1]) + '"><span class="pc3__igh"><svg><use href="#ig"/></svg>' + p.igh + '</span><span class="pc3__igg">' + p.ig.map(function (h) { return '<img src="../v7/img/cases/w800/' + h + '.jpg" alt="" loading="lazy">'; }).join('') + '</span></a></div>';
-    return '';
+  // 25.12: по умолчанию — мини-карточка с логотипом (mini) и подробная (window.gdPartner). Прежние варианты 24.12: ?pcard=a ( город, вырезанный на доске) | b (небо и расстояние от склада) | c (карта города)
+  var V = (location.search.match(/[?&]pcard=([abc])/) || [0, 'n'])[1], KM = { 'Казань': 0, 'Бугульма': 273, 'Обнинск': 791, 'Симферополь': 1601, 'Чита': 4084 };
+  var cover = function (p, city) {
+    if (V === 'b') return '<div class="pc4__ph pc4__ph--sky"><b>' + (KM[city] ? '≈&nbsp;' + String(Math.round(KM[city] / 10) * 10).replace(/\B(?=(\d{3})+$)/g, '&nbsp;') + '&nbsp;км' : 'Склад рядом') + '</b><span class="pc4__way"><em>Казань</em><i></i><em>' + (KM[city] ? city : p.a) + '</em></span></div>';
+    if (V === 'c') return '<div class="pc4__ph"><img src="img/partners/' + p.img + '-map.webp" alt="" loading="lazy"><span class="pc4__pin">' + city + '</span></div>';
+    return '<div class="pc4__ph"><img src="img/partners/' + p.img + '.webp" alt="' + city + ' — название города, вырезанное на доске" width="1440" height="900" loading="lazy"></div>';
   };
-  var card = function (p, i) {
-    return '<article class="pc3"><span class="pc3__k">Партнёр ' + (i + 1) + '</span>' +
-      '<div class="pc3__top"><img class="pc3__ava" src="' + p.ava + '" alt=""><div><b>' + p.n + '</b><small>' + p.d + ' · ' + p.loc + '</small></div><a class="pc3__tel" href="' + p.tel[1] + '">' + p.tel[0] + '</a></div>' +
-      media(p) +
-      '<div class="pc3__links"><a class="pc3__site" href="' + p.site + '"' + ext(p.site) + '>Посетить веб-сайт' + ARR + '</a><span class="pc3__soc">' + p.soc.map(function (x) { return '<a class="msg" href="' + x[1] + '"' + ext(x[1]) + ' aria-label="' + x[0] + '"><svg><use href="#' + x[0] + '"/></svg></a>'; }).join('') + '</span></div></article>';
+  var card = function (p, i, city) {
+    if (V === 'n') return window.gdMini(p, city, i);
+    var act = [];
+    if (p.reels && reels.length) act.push('<button type="button" data-reel="' + p.reels[0] + '">Ролики' + ARR + '</button>');
+    if (p.site) act.push('<a href="' + p.site + '" target="_blank" rel="noopener">Сайт<svg><use href="#out"/></svg></a>');
+    if (p.map) act.push('<a href="' + p.map + '" target="_blank" rel="noopener">Маршрут' + '<svg><use href="#out"/></svg></a>');
+    if (p.tg && act.length < 2) act.push('<a href="' + p.tg + '" target="_blank" rel="noopener">Telegram<svg><use href="#out"/></svg></a>');
+    if (!act.length) act.push('<a href="#form" data-form="dealer" data-city="' + city + '">Связаться через нас' + ARR + '</a>');
+    return '<article class="pc4">' + cover(p, city) + '<div class="pc4__b"><h3>' + p.n + '</h3><p>' + p.k + (p.tags.length ? '<br>' + p.tags.join(' · ') : '') + '</p><p class="pc4__a">' + (V === 'a' ? '' : city + ', ') + p.a + '</p><div class="pc4__act">' + act.slice(0, 2).join('') + '</div></div></article>';
   };
   var free = function (city, i) {
     return '<article class="pc3 pc3--free"><span class="pc3__k">Место ' + (i + 1) + '</span><div class="pc3__top"><span class="pc3__ava pc3__dot" style="background-image:url(../v7/img/dot-' + (i % 2 ? 'sky' : 'pine') + '.jpg)"></span><div><b>Свободное место</b><small>Ваша компания · ' + city + '</small></div>' +
       '<a class="pc3__take" href="#form" data-form="dealer" data-city="' + city + '">Занять место</a></div></article>';
   };
-  var zoomed = null;
+  var zoomed = null, small = matchMedia('(max-width: 899px)');
+  var all = function () {   // 24.12: телефон — все партнёры лентой, последняя карточка — место для новой компании; нажатие на город на карте показывает только его
+    var P = window.GD_PARTNERS, n = 0, out = ''; panel.dataset.city = '';
+    Object.keys(P).forEach(function (c) { P[c].forEach(function (p, i) { n++; out += card(p, i, c); }); });
+    panel.innerHTML = '<div class="pp__head"><b>Партнёры</b><span>' + n + '&nbsp;компаний в&nbsp;' + Object.keys(P).length + '&nbsp;городах</span></div><div class="pc4__row">' + out +
+      '<a class="pc4 pc4--ask" href="#form" data-form="dealer"><h3>Ваш город<br>ещё свободен</h3><span class="btn btn--light">Занять место' + ARR + '</span></a></div>';
+    map.querySelectorAll('.ct').forEach(function (g) { g.classList.remove('is-sel'); });
+  };
   var show = function (city) {
     var list = window.GD_PARTNERS[city] || [], n = list.length, cin = window.GD_IN[city] || ('в&nbsp;' + city), out = [];
     panel.dataset.city = city;
     map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === city); });
-    for (var i = 0; i < Math.max(SLOTS, n); i++) out.push(i < n ? card(list[i], i) : free(city, i));
+    for (var i = 0; i < Math.max(SLOTS, n); i++) out.push(i < n ? card(list[i], i, city) : free(city, i));
     panel.innerHTML = '<div class="pp__head"><b>' + city + '</b><span class="pp__st' + (n ? ' is-busy' : '') + '">' + (n >= SLOTS ? 'Все места заняты' : 'Свободно ' + (SLOTS - n) + ' из&nbsp;' + SLOTS) + '</span></div>' + out.join('') +
       '<a class="btn btn--dark pp__btn" href="#form" data-form="dealer" data-city="' + city + '">' + (n >= SLOTS ? 'В&nbsp;лист ожидания' : 'Стать партнёром ' + cin) + ARR + '</a>';
     [].forEach.call(panel.children, function (el, i) { el.classList.add('pp-in'); el.style.animationDelay = (i * 60 + 40) + 'ms'; });
@@ -780,11 +939,12 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
     var xy = g.dataset.xy.split(',').map(Number), k = 1.7, w = map.clientWidth, h = map.clientHeight;
     svg.style.transformOrigin = '0 0'; svg.style.transform = 'translate(' + (w / 2 - xy[0] * k) + 'px,' + (h / 2 - xy[1] * k) + 'px) scale(' + k + ')';
   };
-  back.addEventListener('click', function () { zoomed = null; zoom(); });
-  map.addEventListener('click', function (e) { var g = e.target.closest('.ct'); if (g) { zoomed = g.dataset.city; show(g.dataset.city); } });
+  back.addEventListener('click', function () { if (window.gdPartner.close) window.gdPartner.close(); zoomed = null; zoom(); if (small.matches) all(); });
+  map.addEventListener('click', function (e) { var g = e.target.closest('.ct'); if (g) { if (window.gdPartner.close) window.gdPartner.close(); zoomed = g.dataset.city; show(g.dataset.city); } });
+  panel.addEventListener('click', function (e) { var c = e.target.closest('.pm'); if (c && !e.target.closest('a')) window.gdPartner(c); });
   panel.addEventListener('click', function (e) { var r = e.target.closest('[data-reel]'); if (r && window.gdLightbox) window.gdLightbox(+r.dataset.reel); });
   new MutationObserver(function () { var sel = panel.dataset.city; map.querySelectorAll('.ct').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); }); }).observe(map, { childList: true });
-  show('Казань');
+  if (small.matches) all(); else show('Казань');
 })();
 
 // 12.12 · Закреплено только одно: маленькая круглая кнопка «две палочки» справа сверху (её решение). Появляется, когда шапка ушла с экрана;
@@ -823,8 +983,8 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
   var init = function () {
     var ML = window.maplibregl; if (!ML) return;
     var el = document.createElement('div'); el.className = 'dlr__gl'; box.appendChild(el);
-    var pts = lis.map(function (li) { var ll = li.dataset.ll.split(',').map(Number), hq = li.textContent === 'Казань'; return { n: li.textContent.replace(/\u00a0/g, ' '), c: [ll[1], ll[0]], busy: li.classList.contains('is-busy'), hq: hq }; });
-    var bounds = pts.reduce(function (b, p) { return b.extend(p.c); }, new ML.LngLatBounds(pts[0].c, pts[0].c));
+    var pts = lis.map(function (li) { var ll = li.dataset.ll.split(',').map(Number), hq = li.textContent === 'Казань'; return { n: li.textContent.replace(/\u00a0/g, ' '), c: [ll[1], ll[0]], busy: li.classList.contains('is-busy'), hq: hq, far: li.hasAttribute('data-far') }; });
+    var bounds = pts.filter(function (p) { return !p.far; }).reduce(function (b, p) { return b.extend(p.c); }, new ML.LngLatBounds(pts[0].c, pts[0].c));
     var m = new ML.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds, fitBoundsOptions: { padding: 48 }, attributionControl: { compact: true },
       dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true,
       locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + колесо — приблизить карту', 'CooperativeGesturesHandler.MacHelpText': '⌘ + колесо — приблизить карту', 'CooperativeGesturesHandler.MobileHelpText': 'Двигайте карту двумя пальцами' } });
@@ -846,7 +1006,7 @@ window.GD_IN = { 'Москва': 'в&nbsp;Москве', 'Санкт-Петер�
       box.querySelectorAll('.ct.mk').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); });
       box._fly = function (city) {
         var p = city && pts.filter(function (x) { return x.n === city; })[0];
-        if (p) m.flyTo({ center: p.c, zoom: 7.2, speed: .9, curve: 1.4, essential: true }); else m.fitBounds(bounds, { padding: 48, duration: 1400 });
+        if (p) m.flyTo({ center: p.c, padding: { left: 0 }, zoom: 7.2, speed: .9, curve: 1.4, essential: true }); else { m.setPadding({ left: 0 }); m.fitBounds(bounds, { padding: 48, duration: 1400 }); }
       };
     });
   };

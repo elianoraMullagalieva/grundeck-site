@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GRÜNDECK · Статьи для партнёров</title>
-<meta name="description" content="Статьи для партнёров GRÜNDECK: как продавать, монтировать и обслуживать террасы из композитной доски.">
+<meta name="description" content="Статьи для партнёров GRÜNDECK: объекты с ценами и советы из практики партнёра.">
 <meta property="og:title" content="GRÜNDECK · Статьи для партнёров">
-<meta property="og:description" content="Как продавать, монтировать и обслуживать террасы из композитной доски.">
+<meta property="og:description" content="Объекты с ценами и советы из практики партнёра.">
 <meta property="og:locale" content="ru_RU">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../assets/mark.png">
@@ -24,16 +24,19 @@
       <a class="art__back" href="index.html#articles"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg>Все статьи</a>
       <div class="art__head">
         <h1 class="art__h" id="art-h" data-a="title"></h1>
+        <p class="art__lead" data-a="lead"></p>
         <div class="art__meta">
-          <div class="art__au"><img src="../assets/team/bulat.jpg?v=2" alt="" width="160" height="160"><span>Булат <small>сооснователь&nbsp;GRÜNDECK</small></span></div>
+          <a class="art__au" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><img src="img/partners/ava-bulat.webp" alt="" width="160" height="160"><span>Терраса&nbsp;№1 <small>партнёр в&nbsp;Казани</small></span></a>
+          <i class="art__brk"></i>
           <p><span>Категория</span><b data-a="cat"></b></p>
           <p><span>Дата</span><b data-a="date"></b></p>
-          <p><span>Чтение</span><b data-a="read"></b></p>
+          <button class="art__share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v8h14v-8"/></svg><span>Поделиться</span></button>
         </div>
       </div>
     </div>
-    <figure class="art__ph"><img data-a="img" alt="" width="1600" height="1200" decoding="async" fetchpriority="high"></figure>
+    <figure class="art__ph"><img data-a="img" alt="" width="1600" height="1200" decoding="async" fetchpriority="high"><span class="chip" data-a="read"></span></figure>
     <div class="art__body" data-a="body"></div>
+    <div class="art__end"><img src="img/partners/ava-bulat.webp" alt="" width="160" height="160"><div><b>Терраса №1</b><small>Автор статьи, партнёр в&nbsp;Казани</small></div><div class="pm__act"><a href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener"><svg class="is-tg"><use href="#tg"/></svg>Написать</a><a href="tel:+79173944456"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.300 4H5.200C4.500 4 4 4.500 4 5.200 4 13.400 10.600 20 18.800 20c.7 0 1.200-.5 1.200-1.200v-3.100l-4.300-1.500-1.900 1.900a13 13 0 0 1-5.900-5.900l1.900-1.900Z"/></svg>Позвонить</a></div></div>
     <div class="art__cta"><a class="btn btn--dark" href="#form" data-form="dealer">Стать дилером GRÜNDECK<svg><use href="#arr"/></svg></a></div>
   </article>
 
@@ -41,18 +44,27 @@
 </main>
 
 {{FOOTER}}
-{{FORM}}
+{{LB}}
+{{FORM}}<ul class="ring__src" hidden></ul>
 {{MOBILE}}
-<script src="articles-data.js?v=1"></script>
+<script src="articles-data.js?v=3"></script>
 <script>/* 17.12: статья по ?a=<slug>; без параметра — первая. Короткие слова (предлоги, союзы) склеиваются с следующим — без висячих строк */
 (function () {
   var all = window.GD_ARTICLES || [], m = /[?&]a=([\w-]+)/.exec(location.search), a = all[0];
   for (var i = 0; i < all.length; i++) if (m && all[i].slug === m[1]) a = all[i];
   if (!a) return;
-  var nb = function (s) { for (var k = 0; k < 2; k++) s = s.replace(/(^|[\s(«>—])([а-яёА-ЯЁ]{1,3})\s+(?=[^\s<])/g, '$1$2 '); return s; };
+  var nb = function (s) { for (var k = 0; k < 2; k++) s = s.replace(/(^|[\s\u00a0(«>—])([а-яёА-ЯЁ]{1,3})\s+(?=[^\s<])/g, '$1$2\u00a0'); return s.replace(/ —/g, '\u00a0—').replace(/(\d) (лет|дней|тонн|мин|м)(?![а-яё])/g, '$1\u00a0$2'); };
   var q = function (k) { return document.querySelector('[data-a="' + k + '"]'); };
-  q('title').innerHTML = nb(a.title); q('cat').textContent = a.cat; q('date').textContent = a.date; q('read').textContent = a.read;
-  var im = q('img'); im.src = a.img; im.alt = a.alt; q('body').innerHTML = nb(a.body);
+  q('title').innerHTML = nb(a.title); q('cat').textContent = a.cat; q('date').textContent = a.date; q('read').textContent = a.read; q('lead').innerHTML = nb(a.lead);
+  var im = q('img'); im.src = a.img; im.alt = a.alt;
+  if (a.imgs) { im.parentNode.className = 'art__ph art__ph--row n' + a.imgs.length; im.parentNode.innerHTML = a.imgs.map(function (s, i) { return '<div><img src="' + s + '" alt="' + a.alt + '" width="600" height="800" decoding="async">' + (i ? '' : '<span class="chip">' + a.read + '</span>') + '</div>'; }).join(''); }
+  /* ролики партнёра по теме: пара превью, открываются на весь экран */
+  var R = '../assets/reels/tg-', V = { '2658': [R + '2658.mp4', R + '2658.jpg', 'Ступени'], '2666': [R + '2666.mp4', R + '2666.jpg', 'Как сэкономить'], '2673': [R + '2673.mp4', R + '2673.jpg', 'Цена ошибки'], '2676': [R + '2676.mp4', R + '2676.jpg', 'Сочетания цветов'], '2657': ['../assets/team/bulat-2657.mp4', 'video/rl-bulat-2657.jpg', 'Реечная стена'],
+    wine: ['../v7/video/st-wine.mp4', '../v7/img/st-wine.webp', 'Тест: вино'], key: ['../v7/video/st-key.mp4', '../v7/img/st-key.webp', 'Тест: ключ'] };
+  var vs = (a.vids || []).map(function (k) { return V[k]; }).filter(Boolean);
+  document.querySelector('.ring__src').innerHTML = vs.map(function (x) { return '<li data-v="' + x[0] + '" data-p="' + x[1] + '">' + x[2] + '</li>'; }).join('');
+  var vd = vs.length ? '<div class="vd">' + vs.map(function (x, i) { return '<button type="button" data-vd="' + i + '"><img src="' + x[1] + '" alt="" loading="lazy"><span>' + x[2] + '<i></i></span></button>'; }).join('') + '</div>' : '';
+  q('body').innerHTML = (a.short ? '<div class="art__short"><b>Коротко</b><ul><li>' + a.short.map(nb).join('</li><li>') + '</li></ul></div>' : '') + nb(a.body).replace('<!--VID-->', vd);
   document.title = a.title + ' · GRÜNDECK';
   /* в ленте ниже — остальные статьи, текущую прячем */
   [].forEach.call(document.querySelectorAll('#articles .pk[href^="article.html"]'), function (c) { if (c.getAttribute('href') === 'article.html?a=' + a.slug) c.remove(); });

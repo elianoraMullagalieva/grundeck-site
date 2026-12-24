@@ -17,6 +17,7 @@ def sec(m):
     return fix(s)
 sprite = idx[idx.index('<svg width="0" height="0"'):idx.index('</svg>', idx.rindex('</symbol>')) + 6]
 footer = cut('<!-- ═════ 11.12 · Подвал', '<!-- ═════ Просмотр ролика')
+lb = cut('<!-- ═════ Просмотр ролика', '<!-- ═════ Форма заявки')   # 25.12: просмотр роликов в статьях
 form = cut('<!-- ═════ Форма заявки', '<!-- ═════ Мобилка')
 mobile = idx[idx.index('<!-- ═════ Мобилка'):idx.index('<script', idx.index('<!-- ═════ Мобилка'))]
 # только ссылки <a> ведут на главную; значки <use href="#tg"> не трогаем (12.12: из-за этого пропадали иконки в подвале)
@@ -39,7 +40,7 @@ def header(m):
 cssv = re.search(r'v7\.css\?v=(\d+)', idx).group(1); jsv = re.search(r'v7\.js\?v=(\d+)', idx).group(1)
 for t in sorted((D / '_tpl').glob('*.html')):
     s = t.read_text()
-    for k, v in dict(SPRITE=sprite, FOOTER=fix(footer), FORM=form, MOBILE=fix(mobile), CSSV=cssv, JSV=jsv).items():
+    for k, v in dict(SPRITE=sprite, FOOTER=fix(footer), FORM=form, LB=lb, MOBILE=fix(mobile), CSSV=cssv, JSV=jsv).items():
         s = s.replace('{{' + k + '}}', v)
     s = re.sub(r'\{\{SEC:([\w-]+)(?:\|(\w+))?\}\}', sec, s)
     s = re.sub(r'\{\{HEADER:(\w+)\}\}', header, s)

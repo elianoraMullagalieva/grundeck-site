@@ -28,8 +28,9 @@ export async function initBoard(root, ui) {
   const grain = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = new URL('../v7/img/grain-photo.jpg', import.meta.url).href; });
 
   const weak = (navigator.deviceMemory && navigator.deviceMemory < 4) || matchMedia('(pointer: coarse)').matches;
-  const renderer = new THREE.WebGLRenderer({ antialias: !weak, alpha: true, powerPreference: 'high-performance' });
-  const maxDpr = Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.5);
+  const sharp = !ui.tumble && matchMedia('(max-width: 599px)').matches;   // 22.12: на телефоне доска в блоке — маленький холст (~0,6 Мп), поэтому чёткий, без зубчатых краёв
+  const renderer = new THREE.WebGLRenderer({ antialias: !weak || sharp, alpha: true, powerPreference: 'high-performance' });
+  const maxDpr = Math.min(devicePixelRatio || 1, sharp ? 2 : weak ? 1.25 : 1.5);
   renderer.setPixelRatio(maxDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
