@@ -605,13 +605,13 @@
   // 12.12: ссылки-заглушки (MAX, политика) пока без адреса — не прыгаем наверх и не сбрасываем карточку каталога
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#"]'); if (a && !a.dataset.form && !a.matches('.hd__logo, .ft__logo')) e.preventDefault(); });
   // ── Куда уходят заявки: 16.12 — через почтальона send.php на сервере (ключ бота в .env рядом с public_html, в коде его нет).
-  // На GitHub Pages сервера нет (POST → 405) — там, как и раньше, человек видит «Спасибо» без отправки (демо).
+  // На GitHub Pages сервера нет (POST → 405) — человек видит ошибку с телефоном и Telegram, чтобы заявка не потерялась молча. Показать экран «Спасибо»: ?demo=1
   var fm = document.getElementById('form');
   if (fm) {
     var O = {
       calc: ['Расчёт', 'Точный расчёт заработка', 'Менеджер посчитает цену, доставку и заработок под ваш объём.'],
       samples: ['Образцы', 'Получить образцы', 'Покажем цвета и фактуры доски вживую — до закупки.'],
-      dealer: ['Дилерам', 'Стать дилером', 'Расскажем условия и цены для вашего города.'],
+      dealer: ['Дилерам', 'Стать дилером', 'Расскажем условия и\u00a0цены для\u00a0вашего города.'],
       other: ['Другой бизнес', 'Подберём условия', 'Расскажите, чем занимаетесь, — подберём условия под вашу задачу.'],
       delivery: ['Доставка', 'Посчитать доставку', 'Подберём транспорт и срок под ваш город и объём.'],
       docs: ['Документы', 'Запросить документы', 'Пришлём сертификаты, технический лист и руководство по монтажу.']
@@ -671,9 +671,10 @@
       var who = fm.querySelector('.fm__seg .is-on'), btn = f.querySelector('.fm__btn'), err = f.querySelector('.fm__err');
       var data = { offer: (O[key] || O.calc)[1], name: f.elements.name.value.trim(), tel: tel.value, city: f.elements.city.value.trim(), who: who ? who.dataset.who : '',
         calc: key === 'calc' && !chip.hidden ? chip.textContent : '', page: location.href.split('#')[0], website: f.elements.website ? f.elements.website.value : '' };
+      var demo = /[?&]demo=1/.test(location.search);
       btn.disabled = true; if (err) err.hidden = true;
       fetch('send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return [404, 405, 501].indexOf(r.status) > -1 ? { demo: true } : r.json(); })   // сервера нет (GitHub Pages) — демо, как раньше
+        .then(function (r) { return demo && [404, 405, 501].indexOf(r.status) > -1 ? { demo: true } : r.json(); })   // 25.12: сервера нет — честная ошибка с телефоном; «Спасибо» без отправки только в показе ?demo=1
         .then(function (j) { btn.disabled = false; if (!j.demo && !j.ok) throw new Error(j.error); done(); })
         .catch(function () {
           btn.disabled = false;

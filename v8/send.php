@@ -6,7 +6,11 @@
 // .env — две строки:
 //   TG_BOT_TOKEN=токен от @BotFather
 //   TG_CHAT_ID=ID чата (для группы — с минусом)
+// 25.12, по желанию ещё две:
+//   MAIL_TO=почта, куда уйдёт заявка, если Telegram не ответил
+//   TG_API=адрес-посредник вместо https://api.telegram.org, если хостинг не достаёт до Telegram
 //
+// Заявка принята, если дошла хотя бы одним путём. Не дошла никуда — форма честно говорит об этом и даёт телефон.
 // Ответ всегда JSON: {"ok":true} или {"ok":false,"error":"…"}.
 
 header('Content-Type: application/json; charset=utf-8');
@@ -39,7 +43,9 @@ function env_keys() {
 $env = env_keys();
 $token = $env['TG_BOT_TOKEN'] ?? '';
 $chat  = $env['TG_CHAT_ID'] ?? '';
-if ($token === '' || $chat === '') reply(false, 'keys', 500);
+$api   = rtrim($env['TG_API'] ?? 'https://api.telegram.org', '/');
+$mail  = filter_var($env['MAIL_TO'] ?? '', FILTER_VALIDATE_EMAIL) ?: '';
+if (($token === '' || $chat === '') && $mail === '') reply(false, 'keys', 500);
 
 // ── Поля формы: обрезаем длину, ловушка для ботов (скрытое поле website должно быть пустым)
 $in = json_decode(file_get_contents('php://input'), true);
@@ -50,10 +56,9 @@ if ($f('website') !== '') reply(true);   // бот заполнил ловушк
 $name = $f('name', 80); $tel = $f('tel', 40);
 if ($name === '' || strlen(preg_replace('/\D/', '', $tel)) < 11) reply(false, 'fields', 422);
 
-// не чаще одной заявки в 20 секунд с одного адреса
+// не чаще одной заявки в 20 секунд с одного адреса; считаем только дошедшие, чтобы после сбоя можно было сразу отправить ещё раз
 $lock = sys_get_temp_dir() . '/gd-send-' . md5($_SERVER['REMOTE_ADDR'] ?? '');
 if (is_file($lock) && time() - filemtime($lock) < 20) reply(false, 'often', 429);
-@touch($lock);
 
 $h = function ($s) { return htmlspecialchars($s === '' ? '—' : $s, ENT_QUOTES, 'UTF-8'); };
 $offer = $f('offer', 80); $calc = $f('calc', 160);
@@ -63,15 +68,28 @@ $text = '<b>Заявка с сайта · ' . $h($offer) . "</b>\n\n"
       . ($calc !== '' ? "\nРасчёт: " . $h($calc) : '')
       . "\n\nСтраница: " . $h($f('page', 300));
 
-$ch = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
-curl_setopt_array($ch, [
-    CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => http_build_query(['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true']),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT => 10,
-]);
-$res = curl_exec($ch);
-$j = json_decode((string)$res, true);
-
-if (!is_array($j) || empty($j['ok'])) reply(false, 'telegram', 502);
+$tg = function () use ($api, $token, $chat, $text) {
+    if ($token === '' || $chat === '') return false;
+    $ch = curl_init($api . '/bot' . $token . '/sendMessage');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query(['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true']),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_TIMEOUT => 8,
+    ]);
+    $j = json_decode((string)curl_exec($ch), true);
+    if (is_array($j) && !empty($j['ok'])) return true;
+    error_log('GRUNDECK send.php: Telegram не принял заявку: ' . (is_array($j) ? ($j['description'] ?? '?') : curl_error($ch)));   // без имени и телефона
+    return false;
+};
+$post = function () use ($mail, $text, $offer) {
+    if ($mail === '') return false;
+    $host = preg_replace('/[^a-z0-9.-]/i', '', preg_replace('/^www\.|:\d+$/', '', $_SERVER['HTTP_HOST'] ?? 'localhost'));
+    $subj = '=?UTF-8?B?' . base64_encode('Заявка с сайта · ' . $offer) . '?=';
+    $body = html_entity_decode(strip_tags($text), ENT_QUOTES, 'UTF-8');
+    return @mail($mail, $subj, $body, "From: GRUNDECK <no-reply@$host>\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit");
+};
+if (!$tg() && !$post()) reply(false, 'telegram', 502);
+@touch($lock);
 reply(true);
