@@ -16,7 +16,7 @@
   };
   var close = function () { if (!el) return; var e = el; el = null; e.classList.remove('is-on', 'is-drag'); e.querySelector('.sh9__p').style.transform = ''; root.style.overflow = ''; setTimeout(function () { e.remove(); }, 520); if (last) last.focus({ preventScroll: true }); };
   var open = function (c) {
-    var cat = c.dataset.cat, im = c.querySelector('.pk__img'), ln = c.querySelector('.ln'), t = CTA[cat], ps = list(cat); last = c;
+    var cat = c.dataset.cat, im = c.querySelector('.pk__img, .po__eve'), ln = c.querySelector('.ln'), t = CTA[cat], ps = list(cat); last = c;
     el = document.createElement('div'); el.className = 'sh9'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', c.querySelector('h3').textContent);
     el.innerHTML = '<div class="sh9__bg"></div><div class="sh9__p"><div class="sh9__ph">' + (im ? '<img src="' + im.getAttribute('src') + '" alt="">' : ln.outerHTML) + '</div><button class="sh9__x" type="button" aria-label="Закрыть"></button><h3>' + c.querySelector('h3').innerHTML.replace('<br>', ' ') + '</h3><p class="sh9__t">' + c.querySelector('p').innerHTML + '</p>' +
       (ps ? '<div class="sh9__l">' + ps + '</div>' : '') + '<a class="btn btn--dark" href="#form" data-form="' + t[1] + '" data-who="' + t[2] + '">' + t[0] + arr + '</a></div>';

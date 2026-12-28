@@ -1,6 +1,6 @@
 /* ═════ GRÜNDECK 9.0 · стекло и пилюли ═════
-   Кнопки, переключатели, поля — пилюли; карточки — крупный радиус; внутри всё концентрично. Высота ряда управления --h-ctl одна на всех, центры совпадают. */
-:root, .hero, .rl, .blk, .ft, .ov, .mm { --r-out: max(26px, calc(28 * var(--u, 0px))); --r-in: max(18px, calc(20 * var(--u, 0px))); }
+   Кнопки и переключатели — пилюли; плашки, карточки и поля — почти квадратные. Высота ряда управления --h-ctl одна на всех, центры совпадают. */
+/* 27.12: углы плашек — прежние, почти квадратные (8 и 4 px из v7.css); круглые только кнопки, переключатели и кружки */
 :root { --h-ctl: max(60px, calc(64 * var(--u, 0px))); --track: rgba(255,255,255,.66); --edge: inset 0 0 0 1px rgba(255,255,255,.9); --lift: 0 10px 34px rgba(20,24,30,.09); --chip: 0 2px 10px rgba(20,24,30,.11); }
 
 /* кнопка: пилюля, стрелка в круге, круг концентричен кнопке */
@@ -29,9 +29,9 @@
 html:not(.is-desk) .bd__colors { width: max-content; margin-inline: auto; }
 
 /* поля, города, шаги скидки, шкала */
-.cty input, .cl2 .cty input { height: var(--h-ctl); padding-inline: max(24px, calc(26 * var(--u))); border-radius: 999px; }
-.stp4 { gap: 4px; } .stp4 button, .stp4 button:first-child, .stp4 button:nth-child(4) { border-radius: max(16px, calc(18 * var(--u))); padding-left: max(14px, calc(16 * var(--u))); }
-.cl2__split > div:first-child { border-radius: var(--r-in) 6px 6px var(--r-in); } .cl2__split > div:last-child { border-radius: 6px var(--r-in) var(--r-in) 6px; }
+.cty input, .cl2 .cty input { height: var(--h-ctl); border-radius: var(--r-out); }
+.stp4 { gap: 4px; } .stp4 button, .stp4 button:first-child, .stp4 button:nth-child(4) { border-radius: var(--r-in); }
+.cl2__split > div:first-child, .cl2__split > div:last-child { border-radius: var(--r-in); }
 .rul input::-webkit-slider-thumb { width: 28px; background: linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat, radial-gradient(circle at 50% 14px, var(--ink) 0 4px, var(--white) 4.5px 12px, rgba(18,18,18,.16) 12.5px 13px, transparent 13.5px); background-position: 50% 26px, 0 0; }
 .rul input::-moz-range-thumb { background: radial-gradient(circle at 50% 14px, var(--ink) 0 4px, var(--white) 4.5px 12px, rgba(18,18,18,.16) 12.5px 13px, transparent 13.5px); }
 
@@ -45,15 +45,15 @@ html:not(.is-desk) .bd__colors { width: max-content; margin-inline: auto; }
 .row__prev, .row__next { display: grid; place-items: center; width: max(52px, calc(56 * var(--u, 0px))); height: max(52px, calc(56 * var(--u, 0px))); border: 0; border-radius: 50%; background: var(--white); color: var(--ink); box-shadow: var(--lift); }
 .row__prev:hover, .row__next:hover { background: var(--ink); color: var(--white); }
 .dlv .dc--box .dc__btn > svg { background: var(--white); color: var(--ink); }
-.pk, .pm, .pc4 { border-radius: var(--r-out); } .pm__pl { border-radius: var(--r-in); } .pd { --r-out: 28px; --r-in: 20px; }
+.pk, .pm, .pc4 { border-radius: var(--r-out); } .pm__pl { border-radius: var(--r-in); }
 
 /* ── «4 типа компаний»: видны все сразу */
 .ty { overflow: visible; cursor: default; } #partners .blk__nav { display: none; }
 .ty .ty__c { width: auto; flex: 1 1 0; min-width: 0; cursor: pointer; transition: transform .35s var(--ease); } .ty .ty__c:active { transform: scale(.97); } .ty__s { display: none; }
 @media (max-width: 899px) {
   .ty { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
-  .ty .ty__c.pk { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: 26px; }
-  .ty .pk__ph.pk__ph { flex: none; aspect-ratio: 4/3; border-radius: 20px; } .ty .pk__img { border-radius: 20px; }
+  .ty .ty__c.pk { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: var(--r-out); }
+  .ty .pk__ph.pk__ph { flex: none; aspect-ratio: 4/3; border-radius: var(--r-in); } .ty .pk__img { border-radius: var(--r-in); }
   .ty .pk__body { display: flex; flex-direction: column; flex: 1; padding: 12px 8px 8px 10px; }
   .ty .pk__n { display: none; } .ty .pk__top { position: absolute; right: 12px; bottom: 12px; margin: 0; } .ty .pk__go { width: 32px; height: 32px; box-shadow: none; background: var(--milk); } .ty .pk__go svg { width: 15px; height: 15px; }
   .ty .pk h3, .ty .ty__c h3 { font-size: clamp(16px, 4.5vw, 20px); line-height: 1.1; letter-spacing: -.025em; } .ty .ty__c p { display: none; }
@@ -66,14 +66,14 @@ html:not(.is-desk) .bd__colors { width: max-content; margin-inline: auto; }
 .sh9 { position: fixed; inset: 0; z-index: 870; display: grid; align-items: end; justify-items: center; visibility: hidden; transition: visibility 0s .5s; }
 .sh9.is-on { visibility: visible; transition: none; }
 .sh9__bg { position: absolute; inset: 0; background: rgba(12,16,24,.34); opacity: 0; transition: opacity .4s; } .sh9.is-on .sh9__bg { opacity: 1; }
-.sh9__p { position: relative; width: calc(100% - 16px); max-height: calc(100svh - 64px); margin-bottom: calc(8px + env(safe-area-inset-bottom)); padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 34px; background: var(--milk); color: var(--ink); transform: translateY(calc(100% + 16px)); transition: transform .55s var(--ease); touch-action: pan-y; }
+.sh9__p { position: relative; width: calc(100% - 16px); max-height: calc(100svh - 64px); margin-bottom: calc(8px + env(safe-area-inset-bottom)); padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 12px; background: var(--milk); color: var(--ink); transform: translateY(calc(100% + 16px)); transition: transform .55s var(--ease); touch-action: pan-y; }
 .sh9.is-on .sh9__p { transform: none; } .sh9.is-drag .sh9__p { transition: none; }
-.sh9__ph { position: relative; height: 176px; overflow: hidden; border-radius: 26px; background: #191919; color: var(--white); } .sh9__ph img { width: 100%; height: 100%; object-fit: cover; } .sh9__ph .ln { position: absolute; right: 20px; bottom: 0; width: 46%; height: 88%; }
+.sh9__ph { position: relative; height: 176px; overflow: hidden; border-radius: 6px; background: #191919; color: var(--white); } .sh9__ph img { width: 100%; height: 100%; object-fit: cover; } .sh9__ph .ln { position: absolute; right: 20px; bottom: 0; width: 46%; height: 88%; }
 .sh9__ph::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 8px; width: 40px; height: 5px; margin-left: -20px; border-radius: 9px; background: rgba(255,255,255,.75); }
 .sh9__x { position: absolute; z-index: 2; right: 20px; top: 20px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } .sh9__x::before, .sh9__x::after { content: ""; grid-area: 1/1; width: 16px; height: 1px; background: var(--ink); rotate: 45deg; } .sh9__x::after { rotate: -45deg; }
 .sh9 h3 { margin: 20px 12px 0; font-size: 28px; font-weight: 500; line-height: 1.02; letter-spacing: -.035em; } .sh9__t { margin: 10px 12px 0; font-size: 16px; line-height: 1.35; color: #6f6f6d; text-wrap: balance; }
-.sh9__l { margin-top: 20px; border-radius: 26px; background: var(--white); } .sh9__l button { display: grid; grid-template-columns: 52px 1fr 20px; align-items: center; gap: 14px; width: 100%; padding: 12px 16px 12px 12px; text-align: left; }
-.sh9__l button + button { box-shadow: inset 0 1px 0 rgba(18,18,18,.07); } .sh9__l i { display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border-radius: 14px; background: var(--c); font: 500 13px/1 "Medeo Sans", sans-serif; } .sh9__l i img { width: 76%; max-height: 60%; object-fit: contain; }
+.sh9__l { margin-top: 20px; border-radius: 6px; background: var(--white); } .sh9__l button { display: grid; grid-template-columns: 52px 1fr 20px; align-items: center; gap: 14px; width: 100%; padding: 12px 16px 12px 12px; text-align: left; }
+.sh9__l button + button { box-shadow: inset 0 1px 0 rgba(18,18,18,.07); } .sh9__l i { display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border-radius: 4px; background: var(--c); font: 500 13px/1 "Medeo Sans", sans-serif; } .sh9__l i img { width: 76%; max-height: 60%; object-fit: contain; }
 .sh9__l b { display: block; font-size: 17px; font-weight: 500; letter-spacing: -.015em; } .sh9__l small { display: block; margin-top: 3px; font-size: 14px; color: var(--grey); } .sh9__l svg { width: 18px; height: 18px; color: var(--grey); }
 .sh9 .btn { position: sticky; z-index: 1; bottom: 0; width: 100%; margin-top: 8px; box-shadow: 0 0 0 8px var(--milk); }
 @media (min-width: 900px) { .sh9 { align-items: center; } .sh9__p { width: 460px; margin: 0; transform: translateY(40px); opacity: 0; transition: transform .5s var(--ease), opacity .25s; } .sh9.is-on .sh9__p { opacity: 1; } .sh9__ph::before { display: none; } }
@@ -82,10 +82,10 @@ html:not(.is-desk) .bd__colors { width: max-content; margin-inline: auto; }
 @media (max-width: 899px) {
   .cl2.clc { position: relative; padding-top: 0; }
   .cl2 .clc__h { position: absolute; z-index: 2; left: var(--pad); top: 26px; color: var(--white); } .cl2 .clc__h span { color: rgba(255,255,255,.72); }
-  .cl2 .clc__ph { flex: 1 0 auto; height: clamp(410px, 51svh, 540px); min-height: 0; max-height: none; margin: 0 calc(-1 * var(--pad)); border-radius: 0 0 34px 34px; overflow: hidden; background: linear-gradient(90deg, #014688, #00468a, #00458b, #00498c, #0a4b88); } .cl2 .clc__ph > img { position: absolute; left: 0; top: 64px; width: 100%; height: 100%; object-position: 60% 0; }
+  .cl2 .clc__ph { flex: 1 0 auto; height: clamp(388px, 45svh, 500px); min-height: 0; max-height: none; margin: 0 calc(-1 * var(--pad)); overflow: hidden; background: linear-gradient(90deg, #014688, #00468a, #00458b, #00498c, #0a4b88); } .cl2 .clc__ph > img { position: absolute; left: 0; top: 64px; width: 100%; height: 100%; object-position: 60% 0; }
   .cl2 .cl2__sky { left: var(--pad); right: var(--pad); top: 108px; } .cl2 .cl2__big { margin-top: 4px; font-size: clamp(52px, 16.4vw, 84px); }
-  .cl2 .cl2__split { gap: 6px; margin-top: 18px; } .cl2 .cl2__split > div { height: 88px; padding: 14px 16px; border-radius: 24px; } .cl2 .cl2__split > div:first-child { flex-basis: calc(var(--pay) - 6px); background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.34); } .cl2 .cl2__split span { font-size: 15px; opacity: 1; } .cl2 .cl2__split b { font-size: 26px; }
-  .cl2 .cl2__top label { max-width: none; } .cl2 .cl2__del { margin-top: 14px; } .cl2 .cty input { height: 52px; } .cl2 .cl2__sum input { width: 4.6em; }
+  .cl2 .cl2__split { gap: 4px; margin-top: 18px; } .cl2 .cl2__split > div { height: 80px; padding: 14px 16px; } .cl2 .cl2__split > div:first-child { flex-basis: calc(var(--pay) - 4px); background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.34); } .cl2 .cl2__split span { font-size: 15px; opacity: 1; } .cl2 .cl2__split b { font-size: 26px; }
+  .cl2 .cty input { height: 52px; } .cl2 .cl2__sum input { width: 4.6em; }
 }
 
 /* ── ползунок. a — тонкая линия и стеклянная фишка (основной), b — линейка без точки, c — капсула */
@@ -97,5 +97,24 @@ html:not([class*="sl-"]) .rul input::-webkit-slider-thumb { width: 52px; height:
 .sl-c .rul { height: 52px; } .sl-c .rul::before { inset: 0; height: auto; border-radius: 99px; background: var(--milk); } .sl-c .rul::after { inset: 0; height: auto; background: #4a83b8; clip-path: inset(0 calc(100% - 52px - var(--p) * .85) 0 0 round 99px); } .sl-c .rul input { width: 100%; margin: 0; } .sl-c .rul input::-webkit-slider-thumb { width: 52px; height: 52px; background: linear-gradient(var(--white), var(--white)) 32px 50% / 4px 22px no-repeat; } .sl-c .rul input::-moz-range-thumb { width: 52px; height: 52px; border: 0; background: linear-gradient(var(--white), var(--white)) 32px 50% / 4px 22px no-repeat; }
 @media (max-width: 899px) { .cl2 .rul { margin-top: 4px; } }
 /* кнопки партнёра и «Поделиться» — тоже скруглены; тень меню не обрезается шапкой */
-.pm__act { gap: 6px; } .pm__act a, .pm__act button { border-radius: var(--r-in); } .art__share, [data-share] { border-radius: 999px; }
+.pm__act { gap: 6px; } .pm__act a, .pm__act button { border-radius: 999px; } .art__share, [data-share] { border-radius: 999px; }
 @media (min-width: 900px) { .hd--light .menu { box-shadow: none; } }
+
+/* ═════ 27.12 · правки ═════ */
+/* «С GRÜNDECK зарабатывают»: заголовок крупнее, сообщение Булата дальше от него */
+@media (max-width: 899px) { #partners .h2r { font-size: clamp(21px, 6.4vw, 46px); letter-spacing: -.04em; } #partners .blk__head--row .bm { margin-top: 14px; } }
+/* углы у сообщения и карточек, где радиус был задан числом */
+.bm figcaption { border-radius: var(--r-out) var(--r-out) var(--r-out) 0; }
+/* «Три места на город» — угол террасы, верхние две трети — чистое небо: заголовок и подпись стоят на нём */
+.po--eve { background: #0f4a78; } .po--eve .po__eve { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; border-radius: inherit; }
+.sh9__ph img[src*="region-nebo"] { object-position: 50% 92%; }
+.po--eve p, .ty .ty__c.po--eve .ty__s { color: var(--white); } .po--eve .pk__n { color: rgba(255,255,255,.8); }
+.po--eve .pk__go { background: rgba(255,255,255,.2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+@media (min-width: 900px) { .po--eve .pk__top { margin-bottom: max(6px, calc(8 * var(--u))); } .po--eve p:not(.ty__s) { margin-top: max(8px, calc(10 * var(--u))); font-size: max(16px, calc(17 * var(--u))); line-height: 1.3; } }
+@media (max-width: 899px) { .ty .ty__c.pk.po--eve .ty__s { margin-top: 0; padding-top: 8px; font-size: clamp(15px, 4vw, 17px); line-height: 1.22; } }
+/* расчёт: шире промежутки между заказом, скидкой и доставкой */
+@media (max-width: 899px) {
+  .cl2 .cl2__row { margin-top: 32px; } .cl2 .clc__r .cl2__row:first-of-type { margin-top: 26px; } .cl2 .cl2__del { margin-top: 34px; } .cl2 .cl2__btn { margin-top: 28px; } .cl2.clc { padding-bottom: 40px; }
+  .cl2 .cl2__sum { font-size: 21px; } .cl2 .cl2__sum input { width: 4.4em; border-bottom-color: rgba(18,18,18,.14); } .cl2 .stp4 { height: 60px; margin-top: 14px; } .cl2 .cty { margin-top: 12px; }
+}
+.blk__nav .row__prev, .blk__nav .row__next { flex: none; width: max(52px, calc(56 * var(--u, 0px))); height: max(52px, calc(56 * var(--u, 0px))); aspect-ratio: 1; padding: 0; border-radius: 50%; }

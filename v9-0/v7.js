@@ -24,7 +24,7 @@
     var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
     var loaded = 0, total = 4, t0 = performance.now(), shownV = -1, manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day', watch: false, tumble: true }, board3d = null;
     var ok = function () { loaded++; };
-    (DOM ? [DOM[0], DOM[2]] : ['../v8/img/hero-house-shigali-tall.jpg', webp ? '../v8/img/house-cutout-shigali.webp' : '../v8/img/house-cutout-shigali.webp']).forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
+    (DOM ? [DOM[0], DOM[2]] : ['../assets/hero-house.jpg', webp ? '../assets/house-cutout.webp' : '../assets/house-cutout.png']).forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
     var ok3 = function () { ok(); ok3 = function () {}; };
     // 11.12: если 3D не поднялось с первого раза — ещё одна попытка через 0,8 с; пока его нет, кадр доски покачивается (не выглядит застывшим)
