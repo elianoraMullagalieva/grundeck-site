@@ -8,7 +8,7 @@ asset = lambda s: re.sub(r'''(?<=["'(\s,])(img|video|files)/(?=[\w-])''', r'../v
 for f in [*V.glob('*.html'), *V.glob('*.js'), V / 'v7.css', V / 'cities.json']:
     s = asset(f.read_text(encoding='utf-8'))
     if f.suffix == '.html':
-        s = re.sub(r'(<link[^>]+href="[^"]*v7\.css[^>]*>)', r'\1\n<link rel="stylesheet" href="glass.css?v=4">', s, count=1)
+        s = re.sub(r'(<link[^>]+href="[^"]*v7\.css[^>]*>)', r'\1\n<link rel="stylesheet" href="glass.css?v=5">', s, count=1)
         s = re.sub(r'<html([^>]*)>', lambda m: '<html%s>' % (m.group(1).replace('class="', 'class="v90 ') if 'class="' in m.group(1) else m.group(1) + ' class="v90"'), s, count=1)
         s = s.replace('</body>', '<script src="glass.js?v=4" defer></script>\n</body>', 1)
     if f.suffix == '.html' and 'data-calc2' in s:   # 28.12: пояснение «Как считаем» — шторкой, чтобы расчёт остался в один экран
@@ -27,3 +27,4 @@ for f in [*V.glob('*.html'), *V.glob('*.js'), V / 'v7.css', V / 'cities.json']:
         if 'noindex' not in s: s = s.replace('</title>', '</title>\n<meta name="robots" content="noindex">', 1)   # черновая версия — не для поиска
     (D / f.name).write_text(s, encoding='utf-8')
 print('v9-0 собрана')
+import runpy; runpy.run_path(str(D / '_idei.py'))   # 28.12: идеи внутренних страниц (404, каталог, документы, контакты, кейсы, расчёт)

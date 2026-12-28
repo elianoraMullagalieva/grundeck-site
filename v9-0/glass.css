@@ -84,7 +84,7 @@ html:not(.is-desk) .bd__colors { width: max-content; margin-inline: auto; }
   .cl2 .clc__h { position: absolute; z-index: 2; left: var(--pad); top: 26px; color: var(--white); } .cl2 .clc__h span { color: rgba(255,255,255,.72); }
   .cl2 .clc__ph { flex: 1 0 auto; height: clamp(388px, 45svh, 500px); min-height: 0; max-height: none; margin: 0 calc(-1 * var(--pad)); overflow: hidden; background: linear-gradient(90deg, #014688, #00468a, #00458b, #00498c, #0a4b88); } .cl2 .clc__ph > img { position: absolute; left: 0; top: 64px; width: 100%; height: 100%; object-position: 60% 0; }
   .cl2 .cl2__sky { left: var(--pad); right: var(--pad); top: 108px; } .cl2 .cl2__big { margin-top: 4px; font-size: clamp(52px, 16.4vw, 84px); }
-  .cl2 .cl2__split { gap: 4px; margin-top: 18px; } .cl2 .cl2__split > div { height: 80px; padding: 14px 16px; } .cl2 .cl2__split > div:first-child { flex-basis: calc(var(--pay) - 4px); background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.34); } .cl2 .cl2__split span { font-size: 15px; opacity: 1; } .cl2 .cl2__split b { font-size: 26px; }
+  .cl2 .cl2__split { gap: 4px; margin-top: 18px; } .cl2 .cl2__split > div { height: 80px; padding: 14px 16px; } .cl2 .cl2__split > div:last-child { flex: 1 0 auto; min-width: max-content; } .cl2 .cl2__split > div:first-child { flex: 0 1 calc(var(--pay) - 4px); background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.34); } .cl2 .cl2__split span { font-size: 15px; opacity: 1; } .cl2 .cl2__split b { font-size: clamp(20px, 6.7vw, 26px); }
   .cl2 .cty input { height: 52px; } .cl2 .cl2__sum input { width: 4.6em; }
 }
 

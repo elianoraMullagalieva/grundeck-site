@@ -11,7 +11,8 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../assets/mark.png">
 <link rel="stylesheet" href="v7.css?v=117">
-<link rel="stylesheet" href="glass.css?v=4">
+<link rel="stylesheet" href="glass.css?v=5">
+<link rel="stylesheet" href="idei.css?v=10">
 </head>
 <body class="pg">
 <!-- СОБРАНО v8/_build.py из v8/_tpl/catalog.html и общих кусков v8/index.html. Правьте шаблон и главную, потом: python3 v8/_build.py -->
@@ -47,22 +48,24 @@
   </section>
 
   <!-- ═════ Комплектация: что с чем заказывать ═════ -->
-  <section class="blk kit" id="kit" data-listview aria-labelledby="kit-h">
-    <div class="blk__head blk__head--row">
-      <h2 class="h2r" id="kit-h">КАЖДАЯ ДЕТАЛЬ<br><span>НА&nbsp;СВОЁМ МЕСТЕ</span></h2>
-      <p class="lead kit__lead">Терраса собирается из&nbsp;трёх позиций. Завершающая доска&nbsp;— в&nbsp;тон лицевой стороны террасной, кляймеры&nbsp;— по&nbsp;площади настила.</p>
+  <section class="blk asm" id="kit" data-listview data-asm aria-labelledby="kit-h">
+    <div class="asm__in">
+      <div class="asm__cv" data-asm-cv aria-hidden="true"></div>
+      <div class="asm__l">
+        <h2 class="h2r" id="kit-h">КАЖДАЯ ДЕТАЛЬ<br><span>НА&nbsp;СВОЁМ МЕСТЕ</span></h2>
+        <ol class="asm__s" data-asm-s>
+          <li class="is-on"><button type="button"><b>Стартовый кляймер</b></button><p>На&nbsp;каждую лагу, под&nbsp;первую доску.</p></li>
+          <li><button type="button"><b>Террасная доска</b></button><p>По&nbsp;площади настила, длина 3 или&nbsp;4&nbsp;м.</p></li>
+          <li><button type="button"><b>Рядовой кляймер</b></button><p>Между досками, расход ХХ&nbsp;шт. на&nbsp;м².</p></li>
+          <li><button type="button"><b>Завершающая доска</b></button><p>По&nbsp;периметру и&nbsp;ступеням, длина 4&nbsp;м.</p></li>
+        </ol>
+      </div>
+      <div class="asm__c"><p data-asm-n>Сверху Графит<br>с&nbsp;обратной стороны Шоколад</p>
+        <div class="asm__sw" role="group" aria-label="Цвет доски" data-asm-sw><button type="button" data-c="graphite" class="is-on" style="background-image:url(../v7/img/sw-graphite.png)" aria-label="Графит"></button><button type="button" data-c="chocolate" style="background-image:url(../v7/img/sw-chocolate.png)" aria-label="Шоколад"></button><button type="button" data-c="ash" style="background-image:url(../v7/img/sw-ash.png)" aria-label="Пепел"></button><button type="button" data-c="walnut" style="background-image:url(../v7/img/sw-walnut.png)" aria-label="Орех"></button></div></div>
     </div>
-    <div class="kit__grid">
-      <div class="kit__card" data-kit></div>
-      <dl class="ptab kit__order">
-        <div><dt>Настил</dt><dd><b>Террасная доска</b>по&nbsp;площади, длина 3 или 4&nbsp;м</dd></div>
-        <div><dt>Край и&nbsp;ступени</dt><dd><b>Завершающая доска</b>по&nbsp;периметру и&nbsp;ступеням, 4&nbsp;м</dd></div>
-        <div><dt>Первая доска</dt><dd><b>Стартовый кляймер</b>на&nbsp;каждую лагу под&nbsp;первой доской</dd></div>
-        <div><dt>Между досками</dt><dd><b>Рядовой кляймер</b>расход ХХ&nbsp;шт. на&nbsp;м²</dd></div>
-      </dl>
-    </div>
-    <div data-cta></div>
-  </section>
+    <div class="kit__card" data-kit hidden></div>
+</section>
+<section class="blk asm__cta" data-listview><div data-cta></div></section>
 
 
   <!-- ═════ Карточка товара (по ссылке #/p/terrace-walnut) ═════ -->
@@ -130,8 +133,9 @@
   </div>
 </nav>
 
-<script src="v7.js?v=87" defer></script>
-<script src="catalog.js?v=87" defer></script>
+<script src="v7.js?v=88" defer></script>
+<script src="catalog.js?v=88" defer></script>
 <script src="glass.js?v=4" defer></script>
+<script src="idei.js?v=10" defer></script>
 </body>
 </html>

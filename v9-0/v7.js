@@ -1151,8 +1151,8 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
       roll(net); q('[data-c-buy]').textContent = fmt(buy) + RUB; q('[data-c-pc]').textContent = String(Math.round(net / v * 1000) / 10).replace('.', ',').replace('-', '−') + '%'; q('[data-c-split]').style.setProperty('--pay', (100 - r) + '%');
       q('[data-c-next]').textContent = nx ? 'ещё ' + fmt(Math.ceil((nx[0] - v) / 10000) * 10000) + RUB + ' до\u00a0' + nx[1] + '%' : 'максимальная';
       steps.forEach(function (b, i) { var p = [28, 30, 33, 35][i]; b.classList.toggle('is-on', p === r); b.classList.toggle('is-past', p < r); b.setAttribute('aria-pressed', p === r ? 'true' : 'false'); });
-      ship.textContent = oth ? 'Укажите ниже' : th === null || isNaN(city[2]) ? 'Рассчитаем' : ok ? 'Бесплатно' : 'Ещё ' + fmt(Math.ceil((th - buy) / 1000) * 1000) + RUB + ' до\u00a0бесплатной';
-      q('[data-calc-out]').textContent = fmt(v) + RUB + ' по рознице, ваши ' + fmt(gain) + RUB; q('[data-c-cn]').textContent = city[0];
+      ship.textContent = oth ? (fee !== null ? 'Учтена в\u00a0прибыли' : 'Укажите ниже') : th === null || isNaN(city[2]) ? 'Рассчитаем' : ok ? 'Бесплатно' : 'Ещё ' + fmt(Math.ceil((th - buy) / 1000) * 1000) + RUB + ' до\u00a0бесплатной';
+      q('[data-calc-out]').textContent = fmt(v) + RUB + ' по рознице, ваши ' + fmt(net) + RUB; q('[data-c-cn]').textContent = city[0];
     };
     var val = 700000;
     rng.addEventListener('input', function () { val = +rng.value; up(val); });
