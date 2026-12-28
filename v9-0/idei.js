@@ -83,21 +83,20 @@
   })();
 
   $$('[data-calc2]').forEach(function (c) {
-    var q = function (s) { return $(s, c); }, big = q('[data-c-gain]'), out = q('[data-calc-out]'), rng = q('[data-c-rng]'), rul = q('[data-c-rul]'), st = $$('[data-c-steps] button', c), ship = q('[data-c-ship]'); if (!big || !out || !rng) return;
+    var q = function (s) { return $(s, c); }, big = q('[data-c-gain]'), out = q('[data-calc-out]'), rng = q('[data-c-rng]'), rul = q('[data-c-rul]'), st = $$('[data-c-steps] button', c); if (!big || !out || !rng) return;
     // барабан: настоящее число остаётся в [data-c-gain] для скриптов и озвучки, рядом — цифры-колонки
     var od = document.createElement('b'); od.className = big.className + ' is-od'; od.setAttribute('aria-hidden', 'true'); big.after(od); big.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'; big.classList.remove('cl2__big');
     var mask = '', draw = function (t) { var m = t.replace(/\d/g, '0'); if (m !== mask) { mask = m; od.innerHTML = t.split('').map(function (ch) { return /\d/.test(ch) ? '<span class="od"><i>' + '0123456789'.split('').map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</i></span>' : '<span class="od' + (/\s/.test(ch) ? ' od--s' : '') + '">' + ch + '</span>'; }).join(''); od.offsetWidth; } var d = t.replace(/\D/g, '').split(''); $$('i', od).forEach(function (i, k) { i.style.setProperty('--dl', (d.length - 1 - k) * .035 + 's'); i.style.transform = 'translateY(' + -d[k] * 10 + '%)'; }); };
-    var MIN = +rng.min, MAX = +rng.max, marks = st.slice(1).map(function (b) { var m = document.createElement('span'); m.className = 'cl2__mk'; m.style.left = (b.dataset.min - MIN) / (MAX - MIN) * 100 + '%'; m.dataset.v = b.dataset.min; rul.appendChild(m); return m; });
+    var MIN = +rng.min, MAX = +rng.max, marks = st.slice(1).map(function (b) { var m = document.createElement('span'); m.className = 'cl2__mk'; m.style.left = 'calc(14px + ' + (b.dataset.min - MIN) / (MAX - MIN) + ' * (100% - 28px))'; m.dataset.v = b.dataset.min; rul.appendChild(m); return m; });
     st.forEach(function (b) { b.innerHTML = '<em>' + b.textContent + '</em>'; });
-    var fr = document.createElement('div'); fr.className = 'cl2__fr'; fr.innerHTML = '<i></i>'; var cty = q('.cty'); cty.after(fr);
+    st.forEach(function (b) { b.style.setProperty('--x', (b.dataset.min - MIN) / (MAX - MIN)); });
     var last = -1, num = function (s) { return +String(s).replace(/\D/g, ''); };
     var up = function () {
       var v = num(out.textContent.split('₽')[0]), gain = out.textContent.split('ваши ')[1]; draw(gain.trim());
-      var k = 0; st.forEach(function (b, i) { if (b.classList.contains('is-on')) k = i; }); var a = +st[k].dataset.min, z = st[k + 1] ? +st[k + 1].dataset.min : MAX; st[k].style.setProperty('--f', Math.min(1, Math.max(0, (v - a) / (z - a))));
+      var k = 0; st.forEach(function (b, i) { if (b.classList.contains('is-on')) k = i; });
       marks.forEach(function (m, i) { m.classList.toggle('is-past', i < k); });
       if (last > -1 && k !== last) { st[k].classList.remove('is-new'); st[k].offsetWidth; st[k].classList.add('is-new'); if (k > last && marks[k - 1]) { marks[k - 1].classList.remove('is-hit'); marks[k - 1].offsetWidth; marks[k - 1].classList.add('is-hit'); if (navigator.vibrate) navigator.vibrate(8); } } last = k;
-      var buy = num(q('[data-c-buy]').textContent), s = ship.textContent, left = /Ещё/.test(s) ? num(s) : 0; fr.hidden = /Рассчитаем|Укажите|Учтена/.test(s); fr.firstChild.style.setProperty('--f', left ? buy / (buy + left) : 1);
     };
-    new MutationObserver(up).observe(out, { childList: true, characterData: true, subtree: true }); new MutationObserver(up).observe(ship, { childList: true, characterData: true, subtree: true }); up();
+    new MutationObserver(up).observe(out, { childList: true, characterData: true, subtree: true }); up();
   });
 })();
