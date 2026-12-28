@@ -24,7 +24,6 @@ for f in [*V.glob('*.html'), *V.glob('*.js'), V / 'v7.css', V / 'cities.json']:
         p = p[:k] + '<img class="po__eve" src="../v8/img/region-nebo-pc.jpg" alt="Угол террасы из доски GRÜNDECK со ступенью, ели и чистое небо" width="1800" height="2245" loading="lazy" decoding="async">' + p[e:]
         p = p.replace('pk po po--ink', 'pk po po--ink po--eve', 1)
         s = s[:a] + p + s[b:]
-        if 'noindex' not in s: s = s.replace('</title>', '</title>\n<meta name="robots" content="noindex">', 1)   # черновая версия — не для поиска
     (D / f.name).write_text(s, encoding='utf-8')
 print('v9-0 собрана')
 import runpy; runpy.run_path(str(D / '_idei.py'))   # 28.12: идеи внутренних страниц (404, каталог, документы, контакты, кейсы, расчёт)
