@@ -1915,3 +1915,9 @@ body.pg { background: var(--milk); }
 /* 26.12 · в заголовке — четыре оттенка голубого без картинок; в форме — фото */
 html:not([class*="ava-"]) .avs.avs--4 i.ob.ob { background-image: none; background-color: #1c619f; } html:not([class*="ava-"]) .avs.avs--4 i.ob.ob + i { background-color: #4a83b8; } html:not([class*="ava-"]) .avs.avs--4 i.ob.ob + i + i { background-color: #8db6db; } html:not([class*="ava-"]) .avs.avs--4 i.ob.ob + i + i + i { background-color: #c6dcef; }
 html:not([class*="ava-"]) .ob--magazin { background-image: url(../v8/img/ava/magazin-c.webp); } html:not([class*="ava-"]) .ob--stroyka { background-image: url(../v8/img/ava/stroyka-c.webp); } html:not([class*="ava-"]) .ob--dizayn { background-image: url(../v8/img/ava/dizayn-c.webp); } html:not([class*="ava-"]) .ob--region { background-image: url(../v8/img/ava/region-c.webp); }
+/* 28.12 · доставка по правилам клиента: в карточках крупно порог, расчёт — строка «Ваши расходы на доставку» */
+.dlv__grid > .dc--sum .dc__big { font-size: max(30px, calc(50 * var(--u))); white-space: nowrap; }
+@media (max-width: 899px) { .dlv__grid > .dc--sum:not(.dc--sky) .dc__big { font-size: clamp(19px, 5.9vw, 30px); } }
+.cl2__fee[hidden] { display: none; }
+@media (max-width: 899px) { .hero__t .w-m { white-space: nowrap; letter-spacing: -.015em; } }
+@media (min-width: 900px) and (max-width: 1279px) { .dlv .dc--box { min-height: 400px; background-size: 100% auto; } .dlv .dc--box .dc__btn { width: 100%; margin-top: 24px; margin-bottom: auto; white-space: nowrap; } }

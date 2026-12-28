@@ -531,7 +531,7 @@
     if (!/[?&]clc=a\b/.test(location.search)) calc.classList.add('is-b');   // 11.12: выбран вариант Б — пилюли над суммой; прежний (пилюли под табличкой) — ?clc=a
     var buy = q('[data-calc-buy]'), sell = q('[data-calc-sell]'), earn2 = q('[data-calc-earn2]'), ship2 = q('[data-calc-ship2]'), m2 = q('[data-calc-m2]');   // 11.12: расшифровка на небе
     var ppm = parseFloat(calc.dataset.ppm) || 0;
-    var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var fmt = function (n) { return String(Math.round(n)).replace('-', '−').replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
     bar.innerHTML = new Array(N + 1).join('<i></i>');
     var sq = [].slice.call(bar.children);
     var tween = function (to) {
@@ -635,7 +635,7 @@
     var M = {
       calc: 'Посчитаем закупку под ваш объём: цену, доставку со&nbsp;склада в&nbsp;Казани и&nbsp;ваш заработок. Пришлём расчёт с&nbsp;вариантами цветов&nbsp;— останется выбрать.',
       samples: 'Соберём образцы всех цветов&nbsp;— Орех, Шоколад, Графит, Пепел&nbsp;— и&nbsp;согласуем доставку. Вживую видно фактуру и&nbsp;торец: так проще показать доску клиенту.',
-      dealer: 'Расскажем дилерские условия для&nbsp;вашего города: цену до&nbsp;−30% к&nbsp;рыночной, доставку и&nbsp;как передаём вам заявки покупателей из&nbsp;региона.',
+      dealer: 'Расскажем дилерские условия для&nbsp;вашего города: цену до&nbsp;−35% к&nbsp;розничной, доставку и&nbsp;как передаём вам заявки покупателей из&nbsp;региона.',
       other: 'Разберём вашу задачу и&nbsp;предложим формат: закупка, образцы, совместные объекты. Подберём то, что выгодно именно вам.',
       delivery: 'Подберём транспорт и&nbsp;срок под&nbsp;ваш город и&nbsp;объём и&nbsp;посчитаем доставку со&nbsp;склада в&nbsp;Казани.',
       docs: 'Соберём документы, которые нужны вам или&nbsp;вашему клиенту: сертификаты, технический лист, руководство по&nbsp;монтажу. Пришлём одним письмом.'
@@ -1097,7 +1097,7 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
   var KZN = ['Казань', 'Татарстан', 55.796, 49.106];
   // список городов — из калькулятора клиента (DaData / Википедия, CC BY-SA 4.0), грузится при первом нажатии на поле
   var load = function () { return list ? Promise.resolve(list) : wait || (wait = fetch('cities.json').then(function (r) { return r.json(); }).then(function (d) { return (list = d); }).catch(function () { wait = null; return []; })); };
-  var cityBox = function (inp, onPick) {
+  var cityBox = function (inp, onPick, other) {   // other — последняя строка «Моего города нет в списке», как у клиента
     var box = inp.closest('[data-city-box]'), dd = document.createElement('div'), act = -1, cur = inp.value, found = [];
     dd.className = 'cty__dd'; dd.hidden = true; dd.setAttribute('role', 'listbox'); dd.id = inp.id + '-dd'; box.appendChild(dd);
     inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', dd.id); inp.setAttribute('aria-autocomplete', 'list');
@@ -1113,6 +1113,7 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
       found.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.setAttribute('role', 'option'); var n = document.createElement('b'), r = document.createElement('span'); n.textContent = c[0]; r.textContent = c[1] === c[0] ? '' : c[1]; b.append(n, r); b.addEventListener('click', function () { take(c); }); dd.appendChild(b); });
       if (!found.length) { var e = document.createElement('p'); e.textContent = 'Не нашли город. Напишите его в заявке — посчитаем.'; dd.appendChild(e); }
       else { var src = document.createElement('small'); src.innerHTML = 'Города: <a href="https://github.com/hflabs/city" target="_blank" rel="noopener">DaData</a>, CC BY-SA 4.0'; dd.appendChild(src); }
+      if (other) { var ob = document.createElement('button'), on = document.createElement('b'); ob.type = 'button'; ob.tabIndex = -1; ob.setAttribute('role', 'option'); on.textContent = 'Моего города нет в списке'; ob.appendChild(on); ob.addEventListener('click', function () { take(other); }); found.push(other); dd.insertBefore(ob, dd.querySelector('small')); if (act < 0) act = 0; }
       dd.hidden = false; inp.setAttribute('aria-expanded', 'true'); mark();
     };
     dd.addEventListener('mousedown', function (e) { e.preventDefault(); });
@@ -1133,22 +1134,24 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
   var c2 = document.querySelector('[data-calc2]');
   if (c2) (function () {
     var q = function (s) { return c2.querySelector(s); }, rng = q('[data-c-rng]'), sum = q('[data-c-sum]'), rul = q('[data-c-rul]'), steps = [].slice.call(c2.querySelectorAll('[data-c-steps] button'));
-    var MIN = +rng.min, MAX = +rng.max, city = KZN, LOW = ['Казань', 'Нижний Новгород', 'Екатеринбург', 'Уфа', 'Самара', 'Пермь', 'Саратов', 'Волгоград', 'Москва'];   // порог 150 000 ₽ — список клиента; Казань добавлена по нашему сайту («от 150 000 ₽») — УТОЧНИТЬ: в его калькуляторе у Казани 300 000 ₽
+    var MIN = +rng.min, MAX = +rng.max, city = KZN, LOW = ['Нижний Новгород', 'Екатеринбург', 'Уфа', 'Самара', 'Пермь', 'Саратов', 'Волгоград', 'Москва'];   // порог 150 000 ₽ — список клиента, 28.12 сверено с Grundeck_Partner (2).html; Казань — по общему правилу, 300 000 ₽
     var buyOf = function (v, r) { return Math.floor((v * 100 * (100 - r) + 50) / 100) / 100; };
     var deal = function (v) { var r = 28; if (buyOf(v, 28) >= 500000) r = 30; if (buyOf(v, 30) >= 1000000) r = 33; if (buyOf(v, 33) >= 1500000) r = 35; return r; };
     var NEED = [[500000 / .72, 30], [1000000 / .70, 33], [1500000 / .67, 35]];
     var km = function (c) { var k = Math.PI / 180, h = Math.pow(Math.sin((c[2] - KZN[2]) * k / 2), 2) + Math.cos(KZN[2] * k) * Math.cos(c[2] * k) * Math.pow(Math.sin((c[3] - KZN[3]) * k / 2), 2); return 12742.0176 * Math.asin(Math.sqrt(Math.min(1, h))); };
     var free = function (c) { return LOW.indexOf(c[0]) > -1 ? 150000 : c[0] === 'Санкт-Петербург' || km(c) <= 1000 ? 300000 : null; };
+    var OTHER = ['Другой город', '', NaN, NaN], feeBox = q('[data-c-feebox]'), feeIn = q('[data-c-fee]'), fee = null;
     var shown = 210000, raf = 0, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, big = q('[data-c-gain]');
     var roll = function (to) { cancelAnimationFrame(raf); if (reduced || document.hidden) { shown = to; big.textContent = fmt(to) + RUB; return; } var from = shown, t0 = 0; raf = requestAnimationFrame(function st(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; big.textContent = fmt(shown) + RUB; if (k < 1) raf = requestAnimationFrame(st); }); };
     var up = function (v, typing) {
-      var r = deal(v), buy = Math.round(buyOf(v, r)), gain = v - buy, nx = NEED.filter(function (x) { return deal(v) < x[1]; })[0], th = free(city), ship = q('[data-c-ship]');
+      var r = deal(v), buy = Math.round(buyOf(v, r)), gain = v - buy, nx = NEED.filter(function (x) { return deal(v) < x[1]; })[0], th = free(city), ship = q('[data-c-ship]'), oth = city === OTHER, ok = th !== null && buy >= th, net = oth && fee !== null ? gain - fee : gain;
+      feeBox.hidden = !oth; q('[data-c-cap]').textContent = ok ? 'С\u00a0этого заказа вам остаётся' : oth && fee !== null ? 'Ваша прибыль после\u00a0доставки' : 'Ваша прибыль до\u00a0вычета доставки';
       if (!typing) sum.value = fmt(v);
       rul.style.setProperty('--p', Math.max(0, Math.min(100, (v - MIN) / (MAX - MIN) * 100)) + '%');
-      roll(gain); q('[data-c-buy]').textContent = fmt(buy) + RUB; q('[data-c-pc]').textContent = r + '%'; q('[data-c-split]').style.setProperty('--pay', (100 - r) + '%');
+      roll(net); q('[data-c-buy]').textContent = fmt(buy) + RUB; q('[data-c-pc]').textContent = String(Math.round(net / v * 1000) / 10).replace('.', ',').replace('-', '−') + '%'; q('[data-c-split]').style.setProperty('--pay', (100 - r) + '%');
       q('[data-c-next]').textContent = nx ? 'ещё ' + fmt(Math.ceil((nx[0] - v) / 10000) * 10000) + RUB + ' до\u00a0' + nx[1] + '%' : 'максимальная';
       steps.forEach(function (b, i) { var p = [28, 30, 33, 35][i]; b.classList.toggle('is-on', p === r); b.classList.toggle('is-past', p < r); b.setAttribute('aria-pressed', p === r ? 'true' : 'false'); });
-      ship.textContent = th === null || isNaN(city[2]) ? 'Рассчитаем' : buy >= th ? 'Бесплатно' : 'Ещё ' + fmt(Math.ceil((th - buy) / 1000) * 1000) + RUB + ' до\u00a0бесплатной';
+      ship.textContent = oth ? 'Укажите ниже' : th === null || isNaN(city[2]) ? 'Рассчитаем' : ok ? 'Бесплатно' : 'Ещё ' + fmt(Math.ceil((th - buy) / 1000) * 1000) + RUB + ' до\u00a0бесплатной';
       q('[data-calc-out]').textContent = fmt(v) + RUB + ' по рознице, ваши ' + fmt(gain) + RUB; q('[data-c-cn]').textContent = city[0];
     };
     var val = 700000;
@@ -1157,7 +1160,8 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
     sum.addEventListener('focus', function () { sum.select(); });
     sum.addEventListener('blur', function () { up(val); }); sum.addEventListener('keydown', function (e) { if (e.key === 'Enter') sum.blur(); });
     steps.forEach(function (b) { b.addEventListener('click', function () { val = +b.dataset.min; rng.value = val; up(val); }); });
-    cityBox(q('[data-c-city]'), function (c) { city = c; up(val); });
+    cityBox(q('[data-c-city]'), function (c) { if (c !== city) { fee = null; feeIn.value = ''; } city = c; up(val); if (c === OTHER) feeIn.focus(); }, OTHER);
+    feeIn.addEventListener('input', function () { var d = feeIn.value.replace(/\D/g, '').slice(0, 9); fee = d ? +d : null; feeIn.value = d ? fmt(d) : ''; up(val, document.activeElement === sum); });
     up(val);
   })();
 

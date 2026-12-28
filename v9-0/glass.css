@@ -118,3 +118,9 @@ html:not([class*="sl-"]) .rul input::-webkit-slider-thumb { width: 52px; height:
   .cl2 .cl2__sum { font-size: 21px; } .cl2 .cl2__sum input { width: 4.4em; border-bottom-color: rgba(18,18,18,.14); } .cl2 .stp4 { height: 60px; margin-top: 14px; } .cl2 .cty { margin-top: 12px; }
 }
 .blk__nav .row__prev, .blk__nav .row__next { flex: none; width: max(52px, calc(56 * var(--u, 0px))); height: max(52px, calc(56 * var(--u, 0px))); aspect-ratio: 1; padding: 0; border-radius: 50%; }
+/* 28.12 · «Как считаем»: ссылка под кнопкой расчёта и шторка с правилами */
+.cl2__how { display: block; margin: max(14px, calc(16 * var(--u))) auto 0; padding: 6px 0; color: var(--grey); font-size: max(15px, calc(15 * var(--u))); letter-spacing: -.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .25s; } .cl2__how:hover { color: var(--ink); }
+.sh9__r { margin-top: 8px; padding: 18px 16px; border-radius: 6px; background: var(--white); } .sh9 h3 + .sh9__r { margin-top: 22px; }
+.sh9__r h4 { margin-bottom: 8px; font-size: 15px; font-weight: 400; color: var(--grey); } .sh9__r div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 17px; letter-spacing: -.015em; } .sh9__r div + div { box-shadow: inset 0 1px 0 rgba(18,18,18,.07); } .sh9__r b { font-weight: 500; }
+.sh9__r p { font-size: 15px; line-height: 1.4; color: #6f6f6d; text-wrap: pretty; } .sh9__r div + p { margin-top: 2px; } .sh9__r p + div { margin-top: 8px; box-shadow: none; }
+@media (max-width: 899px) { .cl2 .cl2__how { order: 5; margin-top: 16px; } }

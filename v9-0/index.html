@@ -14,8 +14,8 @@
 <link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
 <link rel="icon" href="../assets/mark.png">
-<link rel="stylesheet" href="v7.css?v=116">
-<link rel="stylesheet" href="glass.css?v=3">
+<link rel="stylesheet" href="v7.css?v=117">
+<link rel="stylesheet" href="glass.css?v=4">
 <script>
   // блок «Покрутите доску» — в пикселях макета 1440 × масштаб: целиком в экран и по ширине, и по высоте; первый экран и ролики — резиновые 1440 px: блок целиком в экран и по ширине, и по высоте (на телефоне — своя вёрстка, без масштаба)
   (function () {
@@ -110,8 +110,8 @@
         <a class="btn btn--light hero__cta" href="#samples">Получить образцы<svg><use href="#arr"/></svg></a>
       </div>
       <ul class="hero__list">
-        <li><span class="hero__n">01</span><b>Бесплатная доставка</b><span class="hero__t"><span class="w-d">Россия — от 300&nbsp;000&nbsp;₽, от&nbsp;3&nbsp;дней<br>Казань — от 150&nbsp;000&nbsp;₽, от&nbsp;1&nbsp;дня</span><span class="w-m">Казань от&nbsp;150&nbsp;000&nbsp;₽<br>Россия от&nbsp;300&nbsp;000&nbsp;₽</span></span></li>
-        <li><span class="hero__n">02</span><b>Спецусловия дилерам</b><span class="hero__t"><span class="w-d">До −30% к&nbsp;рыночной цене<br>монтажникам, магазинам, дилерам</span><span class="w-m">До&nbsp;−30% к&nbsp;рынку<br>магазинам и&nbsp;монтажникам</span></span></li>
+        <li><span class="hero__n">01</span><b>Бесплатная доставка</b><span class="hero__t"><span class="w-d">От&nbsp;150&nbsp;000&nbsp;₽ в&nbsp;8&nbsp;городах<br>От&nbsp;300&nbsp;000&nbsp;₽ до&nbsp;1&nbsp;000&nbsp;км</span><span class="w-m">От&nbsp;150&nbsp;тыс.&nbsp;₽ в&nbsp;8&nbsp;городах<br>От&nbsp;300&nbsp;тыс.&nbsp;₽ до&nbsp;1000&nbsp;км</span></span></li>
+        <li><span class="hero__n">02</span><b>Спецусловия дилерам</b><span class="hero__t"><span class="w-d">До −35% к&nbsp;розничной цене<br>монтажникам, магазинам, дилерам</span><span class="w-m">До&nbsp;−35% к&nbsp;рознице<br>магазинам и&nbsp;монтажникам</span></span></li>
       </ul>
       <div class="mode" role="group" aria-label="Версия первого экрана"><button type="button" data-mode="photo" aria-pressed="true">фото</button><i>/</i><button type="button" data-mode="video" aria-pressed="false">видео</button></div>
     </div>
@@ -256,7 +256,7 @@
   <figure class="clc__ph">
     <img src="../v8/img/calc-sky.jpg" srcset="../v8/img/calc-sky.jpg 2000w, ../v7/img/calc-sky.jpg 2720w" sizes="(max-width: 899px) 100vw, 66vw" alt="Терраса из доски GRÜNDECK цвета Шоколад у дома с навесом, ели и гортензии под ясным небом" width="2720" height="2833" loading="lazy" decoding="async">
     <figcaption class="cl2__sky">
-      <span class="cl2__cap">С&nbsp;этого заказа вам остаётся</span>
+      <span class="cl2__cap" data-c-cap>С&nbsp;этого заказа вам остаётся</span>
       <b class="cl2__big" data-c-gain>210&nbsp;000&nbsp;₽</b>
       <div class="cl2__split" data-c-split style="--pay:70%">
         <div><span>Платите нам</span><b data-c-buy>490&nbsp;000&nbsp;₽</b></div>
@@ -279,8 +279,12 @@
       <div class="cl2__top"><label for="c-city">Доставка в&nbsp;город</label><b data-c-ship>Бесплатно</b></div>
       <div class="cty" data-city-box><input id="c-city" type="text" value="Казань" autocomplete="off" placeholder="Начните вводить город" data-c-city></div>
     </div>
+    <div class="cl2__row cl2__fee" data-c-feebox hidden>
+      <div class="cl2__top"><label for="c-fee">Ваши расходы на&nbsp;доставку</label><span class="cl2__sum"><input id="c-fee" type="text" inputmode="numeric" placeholder="0" autocomplete="off" data-c-fee><i>₽</i></span></div>
+    </div>
     <span hidden data-calc-region><i class="is-on" data-c-cn>Казань</i></span><span hidden data-calc-out>700 000 ₽</span>
     <a class="btn btn--dark clc__btn cl2__btn" href="#form" data-form="calc">Получить точный расчёт<svg><use href="#arr"/></svg></a>
+    <button class="cl2__how" type="button" aria-haspopup="dialog" data-c-how>Как считаем скидку и&nbsp;доставку</button>
   </div>
 </section>
 
@@ -288,12 +292,12 @@
 <section class="blk dlv" id="delivery" aria-labelledby="dlv-h">
   <div class="blk__head blk__head--row">
     <h2 class="h2r" id="dlv-h">БЕСПЛАТНАЯ ДОСТАВКА<br><span>СО&nbsp;СКЛАДА В&nbsp;КАЗАНИ</span></h2>
-    <p class="lead dlv__lead"><span class="ln2">Отгружаем со&nbsp;склада без&nbsp;предзаказа.</span> <span class="ln2">Порог доставки зависит от&nbsp;региона.</span></p>
+    <p class="lead dlv__lead"><span class="ln2">Отгружаем без&nbsp;предзаказа: по&nbsp;Казани</span> <span class="ln2">от&nbsp;1&nbsp;дня, по&nbsp;России от&nbsp;3&nbsp;дней.</span></p>
   </div>
   <div class="dlv__scale" aria-hidden="true"><i style="--x:0"><b>Казань</b></i><i style="--x:20"><b>200 км</b></i><i style="--x:40"><b>400 км</b></i><i style="--x:60"><b>600 км</b></i><i style="--x:80"><b>Москва · 800 км</b></i><i style="--x:100"><b>1&nbsp;000 км</b></i><span class="dlv__zone"></span></div>
   <div class="dlv__grid">
-    <article class="dc"><span class="dc__n">01</span><h3>По&nbsp;Казани</h3><b class="dc__big">от&nbsp;1&nbsp;дня</b><p>Бесплатно при&nbsp;закупке от&nbsp;150&nbsp;000&nbsp;₽</p></article>
-    <article class="dc"><span class="dc__n">02</span><h3>По&nbsp;России</h3><b class="dc__big">от&nbsp;3&nbsp;дней</b><p>Бесплатно при&nbsp;закупке от&nbsp;300&nbsp;000&nbsp;₽</p></article>
+    <article class="dc dc--sum"><span class="dc__n">01</span><h3>8&nbsp;крупных городов</h3><b class="dc__big">от&nbsp;150&nbsp;000&nbsp;₽</b><p>Москва, Самара, Уфа, Пермь, Саратов, Волгоград, Екатеринбург, Нижний&nbsp;Новгород</p></article>
+    <article class="dc dc--sum"><span class="dc__n">02</span><h3>До&nbsp;1&nbsp;000&nbsp;км</h3><b class="dc__big">от&nbsp;300&nbsp;000&nbsp;₽</b><p>Остальные города в&nbsp;радиусе 1&nbsp;000&nbsp;км от&nbsp;Казани и&nbsp;Санкт-Петербург</p></article>
     <article class="dc dc--sky dc--box"><span class="dc__n">03</span><h3>Ниже порога</h3><b class="dc__big">Под&nbsp;ваш объём</b><p><span class="ln2">Подберём транспорт и&nbsp;срок</span> <span class="ln2">под&nbsp;ваш город и&nbsp;закупку.</span></p><a class="btn btn--light dc__btn" href="#form" data-form="delivery">Посчитать доставку<svg><use href="#arr"/></svg></a></article>
   </div>
 </section>
@@ -455,7 +459,7 @@
     <a class="btn btn--dark" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
   </div>
 </nav>
-<script src="v7.js?v=86" defer></script>
-<script src="glass.js?v=3" defer></script>
+<script src="v7.js?v=87" defer></script>
+<script src="glass.js?v=4" defer></script>
 </body>
 </html>
