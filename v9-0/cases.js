@@ -11,8 +11,8 @@
   // неразрывный пробел после коротких слов — без висячих предлогов
   var nb = function (s) { return String(s).replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|—)\s/g, function (m, a, b) { return a + b + ' '; }); };
   var pic = function (h, sz, extra) { return 'src="../v7/img/cases/w1600/' + h + '.jpg" srcset="../v7/img/cases/w800/' + h + '.jpg 800w, ../v7/img/cases/w1600/' + h + '.jpg 1600w" sizes="' + sz + '" decoding="async" ' + (extra || ''); };
-  var place = function (c) { return c.place === 'ХХ' ? 'Район ХХ' : c.place; };
-  var when = function (c) { return c.month === 'ХХ' ? 'ХХ' : c.month + ' ' + (c.year || '202Х'); };
+  var place = function (c) { return c.place === 'ХХ' ? '' : c.place; };
+  var when = function (c) { return c.month === 'ХХ' ? '' : c.month + (c.year ? ' ' + c.year : ''); };
   var sw = function (x) { return '<i class="sw" style="background-image:url(' + SW[x] + ')"></i>'; };
   var colors = function (c) { return c.colors.map(function (x) { return sw(x) + x; }).join(' + '); };
   var photos = function (c) { return [c.hero].concat(c.gal.filter(function (h) { return h !== c.hero; })); };
@@ -61,13 +61,13 @@
     view.innerHTML =
       '<a class="cv2__back" href="#">' + '<span class="pk__go"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></span>Все кейсы</a>' +
       '<div class="cv2__head"><h1 class="h2r">' + nb(c.title.toUpperCase()) + '<br><span>' + nb(place(c).toUpperCase()) + '</span></h1>' +
-      '<div class="cv2__pills">' + c.colors.map(function (x) { return '<span class="cv2__pill">' + sw(x) + x + '</span>'; }).join('') + '<span class="cv2__pill">' + (c.area || 'ХХ м²') + '</span><span class="cv2__pill">' + when(c) + '</span></div></div>' +
+      '<div class="cv2__pills">' + c.colors.map(function (x) { return '<span class="cv2__pill">' + sw(x) + x + '</span>'; }).join('') + (c.area ? '<span class="cv2__pill">' + c.area + '</span>' : '') + (when(c) ? '<span class="cv2__pill">' + when(c) + '</span>' : '') + '</div></div>' +
       '<button class="cv2__hero" type="button" data-i="0" aria-label="Открыть фото"><img ' + pic(c.hero, '100vw', 'fetchpriority="high"') + ' alt="' + c.title + '"><span class="cv2__n">Кейс ' + c.n + '</span></button>' +
       '<div class="cv2__about"><div class="cv2__txt"><span class="pk__n">О проекте</span><h2>' + nb(cp.h || c.title) + '</h2><p>' + nb(c.text || c.obj || '') + '</p>' +
       (cp.t ? '<div class="cv2__tags">' + cp.t.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' : '') +
       '<div class="cv2__btns"><a class="btn btn--dark" href="#form" data-form="calc">Рассчитать доску на объект' + ARR + '</a><a class="csl__lnk" href="#form" data-form="samples">Получить образцы</a></div></div>' +
-      '<dl class="ptab">' + row('Объект', nb(c.obj || c.title)) + row('Цвет доски', colors(c)) + row(c.areaL ? 'Площадь обшивки' : 'Площадь настила', c.area || 'ХХ м²') +
-      row('Ступени', c.steps) + row('Где', c.place === 'ХХ' ? 'ХХ' : c.place + (c.reg ? ', ' + c.reg : '')) + row('Сдан', when(c)) + '</dl></div>' +
+      '<dl class="ptab">' + row('Объект', nb(c.obj || c.title)) + row('Цвет доски', colors(c)) + row(c.areaL ? 'Площадь обшивки' : 'Площадь настила', c.area) +
+      row('Ступени', c.steps) + row('Где', c.place === 'ХХ' ? '' : c.place + (c.reg ? ', ' + c.reg : '')) + row('Сдан', when(c)) + '</dl></div>' +
       (rest.length ? '<div class="cv2__gal">' + rest.map(function (h, k) { return '<button type="button" data-i="' + (k + 1) + '" style="--c:' + tpl[k][0] + ';--r:' + tpl[k][1] + '"><img ' + pic(h, '(max-width: 899px) 100vw, ' + Math.round(tpl[k][0] / 12 * 100) + 'vw', 'loading="lazy"') + ' alt="' + c.title + ', фото ' + (k + 2) + '">' + (h === c.before ? '<span class="cv2__before">До</span>' : '') + '</button>'; }).join('') + '</div>' : '') +
       // 15.12 v8: внизу соседние кейсы — предыдущий и следующий (клиент: «чтобы назад вернуться»)
       (nx && nx !== c ? '<div class="cv2__pn">' + (pv && pv !== c && pv !== nx ? nbr(pv, 'Предыдущий кейс', true) : '') + nbr(nx, 'Следующий кейс') + '</div>' : '');

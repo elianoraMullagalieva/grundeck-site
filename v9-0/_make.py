@@ -32,3 +32,4 @@ for f in [*V.glob('*.html'), *V.glob('*.js'), V / 'v7.css', V / 'cities.json']:
     (D / f.name).write_text(s, encoding='utf-8')
 print('v9-0 собрана')
 import runpy; runpy.run_path(str(D / '_idei.py'))   # 28.12: идеи внутренних страниц (404, каталог, документы, контакты, кейсы, расчёт)
+runpy.run_path(str(D / '_final.py'))   # 28.12: чистовые тексты перед запуском, без «ХХ»
