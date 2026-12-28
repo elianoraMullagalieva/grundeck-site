@@ -4,7 +4,7 @@
 404, каталог (#kit), документы, контакты, лента в кейсах + idei.css / idei.js на всех страницах. После правок idei.css, idei.js или d3.js поднять V (и ?v= у d3.js внутри idei.js).
 3D (d3.js) собирается из _idei-src командой sh _idei-src/build.sh"""
 import re, pathlib
-D = pathlib.Path(__file__).resolve().parent; V = 12
+D = pathlib.Path(__file__).resolve().parent; V = 13
 ARR = '<svg><use href="#arr"/></svg>'
 def sect(s, sid, new):
     i = s.index('id="%s"' % sid); a = s.rindex('<section', 0, i); b = s.index('</section>', i) + 10; return s[:a] + new + s[b:]

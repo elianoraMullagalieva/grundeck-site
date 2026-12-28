@@ -124,3 +124,32 @@ html:not([class*="sl-"]) .rul input::-webkit-slider-thumb { width: 52px; height:
 .sh9__r h4 { margin-bottom: 8px; font-size: 15px; font-weight: 400; color: var(--grey); } .sh9__r div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 17px; letter-spacing: -.015em; } .sh9__r div + div { box-shadow: inset 0 1px 0 rgba(18,18,18,.07); } .sh9__r b { font-weight: 500; }
 .sh9__r p { font-size: 15px; line-height: 1.4; color: #6f6f6d; text-wrap: pretty; } .sh9__r div + p { margin-top: 2px; } .sh9__r p + div { margin-top: 8px; box-shadow: none; }
 @media (max-width: 899px) { .cl2 .cl2__how { order: 5; margin-top: 16px; } }
+/* 28.12 · «Под ваш объём»: белая карточка в один ряд с соседними — крупная строка на той же линии, справа живое фото досок выходит из края.
+   Фото снято на белом: brightness добирает фон до чистого белого, поэтому рамки у кадра нет */
+.dlv .dc--box.dc--box { position: relative; overflow: hidden; background: var(--white); color: var(--ink); }
+.dlv .dc--box .dc__n, .dlv .dc--box p { color: var(--grey); }
+.dlv .dc--box > * { position: relative; z-index: 1; }
+.dlv .dc--box::after { content: ""; position: absolute; background: url(../v8/img/st-obrazcy.jpg) no-repeat; filter: brightness(1.075); }
+@media (min-width: 900px) {
+  .dlv .dc--box p { order: 1; margin-top: max(10px, calc(10 * var(--u))); } .dlv .dc--box .dc__big { order: 2; margin-top: auto; }
+  .dlv .dc--box .dc__btn { --h: max(52px, calc(56 * var(--u))); order: 3; height: var(--h); margin: max(12px, calc(14 * var(--u))) 0 0; }
+  .dlv .dc--box::after { inset: 0 0 0 auto; width: 38%; background-size: 100% auto; background-position: 100% calc(-62 * var(--u)); }
+}
+/* кнопка занимает место двух строк подписи соседних карточек — поэтому крупные строки стоят на одной линии */
+@media (min-width: 1280px) { .dlv .dc--box .dc__btn { margin-bottom: calc(max(12px, 12 * var(--u)) + max(42px, 42 * var(--u)) - max(12px, 14 * var(--u)) - var(--h)); } }
+@media (max-width: 899px) {
+  .dlv .dc--box.dc--box { min-height: 0; padding-bottom: 20px; }
+  .dlv .dc--box .dc__big { margin-top: 88px; } .dlv .dc--box .dc__btn { margin-top: 22px; }
+  .dlv .dc--box::after { top: 0; right: 0; width: min(43%, 180px); aspect-ratio: 1 / 1.15; background-size: 100% auto; background-position: 100% 70%; }
+}
+/* 28.12 · карта продолжает страницу: тот же фон, края растворяются в нём, справа — до края экрана; промежуток после доставки меньше */
+.dlr__map .maplibregl-map { background: var(--milk); }
+@media (min-width: 900px) {
+  .dlv { padding-bottom: calc(48 * var(--u)); }
+  .dlr__board { margin-right: calc(-1 * var(--pad)); }
+  .dlr__board::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--milk), transparent 10%), linear-gradient(var(--milk), transparent 22%), linear-gradient(0deg, var(--milk), transparent 14%); }
+}
+@media (max-width: 899px) {
+  .dlr__board { margin-inline: calc(-1 * var(--pad)); }
+  .dlr__board::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(var(--milk), transparent 16%), linear-gradient(0deg, var(--milk), transparent 12%); }
+}

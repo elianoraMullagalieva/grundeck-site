@@ -7,8 +7,13 @@ asset = lambda s: re.sub(r'''(?<=["'(\s,])(img|video|files)/(?=[\w-])''', r'../v
 # первый экран — тот же кадр, что в v8 (дом с бассейном): доска ведёт через весь экран. Шигали с настилом отклонены 28.12
 for f in [*V.glob('*.html'), *V.glob('*.js'), V / 'v7.css', V / 'cities.json']:
     s = asset(f.read_text(encoding='utf-8'))
+    if f.name == 'v7.js':   # 28.12: страница сама не доезжает до экранов (вернуть — ?mg=soft); фон карты = фон страницы, подписи городов не режутся краем
+        for x, y in [('if (secs.length > 1 && fine && !reduced && !mg) (function', "if (secs.length > 1 && fine && !reduced && mg === 'soft') (function"), ("['background', 'background-color', '#f7f7f6']", "['background', 'background-color', '#f5f5f4']"), ('fitBoundsOptions: { padding: 48 }', 'fitBoundsOptions: { padding: pad }'), ('m.fitBounds(bounds, { padding: 48, duration: 1400 })', 'm.fitBounds(bounds, { padding: pad, duration: 1400 })'), ('    var m = new ML.Map({ container: el,', '    var pad = innerWidth < 900 ? { top: 56, bottom: 48, left: 64, right: 52 } : { top: 72, bottom: 56, left: Math.max(110, innerWidth * .085), right: Math.max(84, innerWidth * .055) };\n    var m = new ML.Map({ container: el,')]:
+            assert s.count(x) == 1, x
+            s = s.replace(x, y)
+    if f.suffix == '.html': s = re.sub(r'v7\.js\?v=(\d+)"', r'v7.js?v=\1-9"', s)
     if f.suffix == '.html':
-        s = re.sub(r'(<link[^>]+href="[^"]*v7\.css[^>]*>)', r'\1\n<link rel="stylesheet" href="glass.css?v=5">', s, count=1)
+        s = re.sub(r'(<link[^>]+href="[^"]*v7\.css[^>]*>)', r'\1\n<link rel="stylesheet" href="glass.css?v=6">', s, count=1)
         s = re.sub(r'<html([^>]*)>', lambda m: '<html%s>' % (m.group(1).replace('class="', 'class="v90 ') if 'class="' in m.group(1) else m.group(1) + ' class="v90"'), s, count=1)
         s = s.replace('</body>', '<script src="glass.js?v=4" defer></script>\n</body>', 1)
     if f.suffix == '.html' and 'data-calc2' in s:   # 28.12: пояснение «Как считаем» — шторкой, чтобы расчёт остался в один экран

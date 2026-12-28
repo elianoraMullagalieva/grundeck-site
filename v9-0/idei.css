@@ -91,3 +91,5 @@
   .cl2 .clc__ph { height: clamp(420px, 53svh, 540px); } .cl2 .cl2__split { margin-top: 20px; } .cl2 .cl2__split > div { height: 72px; padding: 12px 15px; }
   .cl2 .clc__r .cl2__row:has(> .stp4) { margin-top: 0; } .cl2 .rul { margin-top: 8px; }
 }
+/* 28.12: доставка на телефоне — карточки строго по полям, цена не распирает колонку */
+@media (max-width: 899px) { .dlv .dlv__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dlv .dlv__grid > .dc--sum:not(.dc--sky) { padding-inline: 16px; } .dlv .dlv__grid > .dc--sum:not(.dc--sky) .dc__big { font-size: clamp(16px, 5.3vw, 30px); } }

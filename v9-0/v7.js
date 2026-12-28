@@ -259,7 +259,7 @@
   // 12.12 · Лёгкий доводчик (по умолчанию). Пока человек листает — не вмешиваемся вообще: никаких перехватов колеса, браузер крутит сам.
   // Прокрутка полностью остановилась — если край блока совсем рядом (только по ходу движения, до ¼ экрана; назад — никогда), доезжаем
   // встроенной плавной прокруткой браузера. Далеко не тянем никогда.
-  if (secs.length > 1 && fine && !reduced && !mg) (function () {
+  if (secs.length > 1 && fine && !reduced && mg === 'soft') (function () {
     var desk = matchMedia('(min-width: 1024px)'), lastY = scrollY, dir = 0, t = 0, mine = false;
     var targets = function () {
       var vh = innerHeight, out = [];
@@ -1030,7 +1030,8 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
     var el = document.createElement('div'); el.className = 'dlr__gl'; box.appendChild(el);
     var pts = lis.map(function (li) { var ll = li.dataset.ll.split(',').map(Number), hq = li.textContent === 'Казань'; return { n: li.textContent.replace(/\u00a0/g, ' '), c: [ll[1], ll[0]], busy: li.classList.contains('is-busy'), hq: hq, far: li.hasAttribute('data-far') }; });
     var bounds = pts.filter(function (p) { return !p.far; }).reduce(function (b, p) { return b.extend(p.c); }, new ML.LngLatBounds(pts[0].c, pts[0].c));
-    var m = new ML.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds, fitBoundsOptions: { padding: 48 }, attributionControl: { compact: true },
+    var pad = innerWidth < 900 ? { top: 56, bottom: 48, left: 64, right: 52 } : { top: 72, bottom: 56, left: Math.max(110, innerWidth * .085), right: Math.max(84, innerWidth * .055) };
+    var m = new ML.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds, fitBoundsOptions: { padding: pad }, attributionControl: { compact: true },
       dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true,
       locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + колесо — приблизить карту', 'CooperativeGesturesHandler.MacHelpText': '⌘ + колесо — приблизить карту', 'CooperativeGesturesHandler.MobileHelpText': 'Двигайте карту двумя пальцами' } });
     var fail = setTimeout(function () { m.remove(); el.remove(); }, 10000);
@@ -1038,7 +1039,7 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
       clearTimeout(fail);
       // монохром сайта: без подписей и значков подложки, вода и земля тоном фона
       m.getStyle().layers.forEach(function (l) { if (l.type === 'symbol') m.setLayoutProperty(l.id, 'visibility', 'none'); });
-      [['background', 'background-color', '#f7f7f6'], ['water', 'fill-color', '#e6e9ec']].forEach(function (x) { if (m.getLayer(x[0])) m.setPaintProperty(x[0], x[1], x[2]); });
+      [['background', 'background-color', '#f5f5f4'], ['water', 'fill-color', '#e6e9ec']].forEach(function (x) { if (m.getLayer(x[0])) m.setPaintProperty(x[0], x[1], x[2]); });
       pts.forEach(function (p) {
         var quiet = /Чебоксары|Йошкар|Ульяновск|Тольятти|Саранск|Пенза|Набережные|Ижевск|Самара|Нижний/.test(p.n);   // плотно у Казани — подпись по наведению или при приближении
         var k = document.createElement('div'); k.className = 'ct mk' + (p.busy ? ' is-busy' : '') + (p.hq ? ' hq is-busy' : '') + (quiet ? ' is-q' : ''); k.dataset.city = p.n;
@@ -1051,7 +1052,7 @@ window.GD_IN = { 'Бугульма': 'в&nbsp;Бугульме', 'Обнинск
       box.querySelectorAll('.ct.mk').forEach(function (g) { g.classList.toggle('is-sel', g.dataset.city === sel); });
       box._fly = function (city) {
         var p = city && pts.filter(function (x) { return x.n === city; })[0];
-        if (p) m.flyTo({ center: p.c, padding: { left: 0 }, zoom: 7.2, speed: .9, curve: 1.4, essential: true }); else { m.setPadding({ left: 0 }); m.fitBounds(bounds, { padding: 48, duration: 1400 }); }
+        if (p) m.flyTo({ center: p.c, padding: { left: 0 }, zoom: 7.2, speed: .9, curve: 1.4, essential: true }); else { m.setPadding({ left: 0 }); m.fitBounds(bounds, { padding: pad, duration: 1400 }); }
       };
     });
   };
