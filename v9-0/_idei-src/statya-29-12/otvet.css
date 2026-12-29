@@ -1,0 +1,13 @@
+/* ═════ 29.12 · кнопка заявки отвечает ═════ */
+.fm__btn { position: relative; justify-self: center; width: 100%; overflow: hidden; transition: width .5s var(--ease), background-color .25s, color .25s, box-shadow .3s; }
+.fm__btn > span, .fm__btn > svg:not(.fm__run) { transition: transform .4s var(--ease); } .fm__btn > span { white-space: nowrap; }
+.fm__btn .fm__run { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; padding: 0; background: none; box-shadow: none; visibility: hidden; fill: none; stroke: var(--white); stroke-width: 1.7; stroke-linecap: round; }
+.fm__btn.is-run, .fm__btn.is-run:disabled { width: var(--m); padding-inline: 0; opacity: 1; background: var(--ink); } .fm__btn.is-run > span, .fm__btn.is-ok > span { transform: translateY(-300%); } .fm__btn.is-run > svg:not(.fm__run), .fm__btn.is-ok > svg:not(.fm__run) { transform: translateY(300%); }
+.fm__btn.is-run .fm__run { visibility: visible; animation: fm-run .8s linear infinite; } @keyframes fm-run { to { transform: rotate(360deg); } }
+.fm__btn em { position: absolute; top: 8px; right: 8px; bottom: 8px; left: max(26px, calc(28 * var(--u, 0px))); display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; font-style: normal; white-space: nowrap; color: var(--ink); transform: translateY(130%); transition: transform .55s var(--ease) .1s; } .fm__btn em u { text-decoration: none; }
+.fm__btn em i { display: grid; place-items: center; height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); } .fm__btn em svg { width: 24px; height: 24px; padding: 0; background: none; box-shadow: none; fill: none; stroke: var(--white); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+.fm__btn.is-ok, .fm__btn.is-ok:hover { width: 100%; background: var(--white); box-shadow: var(--sel); } .fm__btn.is-ok em { transform: none; } .fm__btn.is-ok em svg { stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease .45s; }
+/* ── одна белая плашка на ряд: передний край быстрее заднего */
+.sl { position: relative; isolation: isolate; } .sl > .sl__p { position: absolute; z-index: -1; border-radius: 999px; background: var(--white); box-shadow: var(--sel); pointer-events: none; }
+.sl.sl.sl > button { background: rgba(18,18,18,.045); } .sl.sl.sl > button.is-on, .sl.sl.sl > button.is-on:hover { background: transparent; box-shadow: none; } @media (hover: hover) { .sl.sl.sl > button:not(.is-on):hover { background: rgba(18,18,18,.085); } }
+@media (max-width: 899px) { .seg--auto.fm__seg { grid-template-columns: 1fr 1fr; } }

@@ -1,0 +1,5 @@
+/* ═════ 10.0 · правки поверх 9.0 ═════ */
+/* кейс: кнопка «Рассчитать доску на объект» растёт по тексту, а не прижимает его к краю и стрелке */
+@media (min-width: 900px) { .cv2__btns .btn { width: max-content; min-width: max(280px, calc(280 * var(--u))); gap: max(22px, calc(22 * var(--u))); } }
+/* статья на телефоне: значок слева от слова, а не над ним */
+@media (max-width: 899px) { .art__end .pm__act a { display: flex; align-items: center; justify-content: center; gap: 8px; } .art__end .pm__act a svg { flex: none; margin: 0; } .art__end .pm__act a:first-child svg { margin: 0 -8px; } }
