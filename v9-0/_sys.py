@@ -2,7 +2,7 @@
 """GRÜNDECK · система 29.12: цвета доски, пилюля прелоадера, расчёт, кнопки S и M, капс в подписях, блоки «4 типа», «Доска в цифрах», «Станьте дилером», единый тон фото.
 Запускает v9-0/_make.py самым последним. Стили — sys.css, поведение — sys.js, картинки — img/. Прежние картинки лежат на месте в v7 и v8."""
 import re, pathlib
-D = pathlib.Path(__file__).resolve().parent; V = 2
+D = pathlib.Path(__file__).resolve().parent; V = 4
 def sub(s, pairs, name=''):
     for a, b in pairs:
         assert s.count(a) == 1, (name, s.count(a), a[:90]); s = s.replace(a, b)
@@ -53,7 +53,7 @@ i = s.index('<div class="jn2__l">'); a = s.index('<svg class="ln ln--pl"', i); e
 s = s[:a] + '<img class="jn2__bg" src="img/poster-korobki.jpg" alt="Коробки с доской GRÜNDECK на террасе" width="1122" height="1402" loading="lazy" decoding="async">' + s[e:]
 # «Доска в цифрах»: небо и настоящая доска вместо чёрного чертежа
 i = s.index('po po--ink po--doc'); a = s.index('<svg class="ln ln--dr"', i); e = s.index('</svg>', a) + 6
-s = s[:a] + '<img class="po__kino" src="img/board-zakat.jpg" alt="" width="984" height="1188" loading="lazy" decoding="async"><div class="dg"><b>142&nbsp;×&nbsp;22&nbsp;мм</b></div>' + s[e:]
+s = s[:a] + '<img class="po__kino" src="img/board-vecher.jpg" alt="" width="984" height="1188" loading="lazy" decoding="async"><div class="dg"><b>142&nbsp;×&nbsp;22&nbsp;мм</b></div>' + s[e:]
 # доставка: слева погрузка, справа два порога крупно; «меньше порога» — строка с кнопкой (совет GPT, вариант 1)
 i = s.index('<section class="blk dlv" id="delivery"'); a = s.index('<div class="dlv__scale"', i); e = s.index('</section>', a)
 s = s[:a] + '''<div class="dv3">
