@@ -7,7 +7,7 @@
 }
 
 /* ── 404 ── */
-.i4 { min-height: calc(100svh - max(80px, calc(90 * var(--u)))); display: flex; align-items: center; overflow: hidden; padding-block: calc(40 * var(--u)); }
+.i4 { min-height: calc(calc(var(--svh) * 100) - max(80px, calc(90 * var(--u)))); display: flex; align-items: center; overflow: hidden; padding-block: calc(40 * var(--u)); }
 .i4__cv { position: absolute; inset: 0; } .i4__cv canvas, .asm__cv canvas { display: block; width: 100%; height: 100%; }
 .i4__t { position: relative; z-index: 1; width: calc(560 * var(--u)); pointer-events: none; } .i4__t a, .i4__t button { pointer-events: auto; }
 .i4__t .lead { margin-top: calc(28 * var(--u)); max-width: 23em; font-size: max(16px, calc(18 * var(--u))); color: #4a4a49; }
@@ -17,8 +17,8 @@
 .i4 .rise { display: inline-block; animation: rise .7s var(--ease) both; } @keyframes rise { from { transform: translateY(.5em); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(-.2em 0 -.2em 0); } }
 
 /* ── каталог: сборка по скроллу ── */
-.asm { height: 420vh; height: 420svh; padding-block: 0; }
-.asm__in { position: sticky; top: 0; height: 100vh; height: 100svh; margin-inline: calc(var(--pad) * -1); padding: calc(104 * var(--u)) var(--pad) calc(48 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.asm { height: 420vh; height: calc(var(--svh) * 420); padding-block: 0; }
+.asm__in { position: sticky; top: 0; height: 100vh; height: calc(var(--svh) * 100); margin-inline: calc(var(--pad) * -1); padding: calc(104 * var(--u)) var(--pad) calc(48 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .asm__cv { position: absolute; inset: 0; } .asm__l { position: relative; z-index: 1; width: calc(470 * var(--u)); }
 .asm__l .h2r { white-space: nowrap; } .asm__s { list-style: none; margin-top: calc(48 * var(--u)); }
 .asm__s li { border-top: 1px solid var(--line-l); } .asm__s li:last-child { border-bottom: 1px solid var(--line-l); }
@@ -79,8 +79,8 @@
 .rul input { z-index: 4; }
 
 @media (max-width: 899px) {
-  .i4 { min-height: calc(100svh - 70px); align-items: flex-start; padding-block: 36px 24px; } .i4__cv { top: 34%; } .i4__t { width: 100%; } .i4__t .lead { margin-top: 14px; } .i4__b { margin-top: 20px; gap: 20px; } .i4__b .btn { width: 210px; padding-left: 24px; } .i4__n { bottom: 18px; }
-  .asm { height: 380svh; } .asm__in { padding: 84px var(--pad) 22px; } .asm__cv { top: 20%; bottom: 25%; } .asm__l { width: auto; display: contents; } .asm__l .h2r { position: relative; z-index: 1; } .asm__s { position: relative; z-index: 1; order: 3; margin: auto 0 16px; } .asm__s li { border: 0 !important; display: none; } .asm__s li.is-on { display: block; } .asm__s button { padding: 0 0 6px; } .asm__s b { font-size: 22px; } .asm__s li.is-on p { margin: 0; height: auto; } .asm__c { order: 4; } .asm__c p { line-height: 1.3; font-size: 14px; } .asm__sw { gap: 0; } .asm__sw button { width: 40px; margin: 4px; }
+  .i4 { min-height: calc(calc(var(--svh) * 100) - 70px); align-items: flex-start; padding-block: 36px 24px; } .i4__cv { top: 34%; } .i4__t { width: 100%; } .i4__t .lead { margin-top: 14px; } .i4__b { margin-top: 20px; gap: 20px; } .i4__b .btn { width: 210px; padding-left: 24px; } .i4__n { bottom: 18px; }
+  .asm { height: calc(var(--svh) * 380); } .asm__in { padding: 84px var(--pad) 22px; } .asm__cv { top: 20%; bottom: 25%; } .asm__l { width: auto; display: contents; } .asm__l .h2r { position: relative; z-index: 1; } .asm__s { position: relative; z-index: 1; order: 3; margin: auto 0 16px; } .asm__s li { border: 0 !important; display: none; } .asm__s li.is-on { display: block; } .asm__s button { padding: 0 0 6px; } .asm__s b { font-size: 22px; } .asm__s li.is-on p { margin: 0; height: auto; } .asm__c { order: 4; } .asm__c p { line-height: 1.3; font-size: 14px; } .asm__sw { gap: 0; } .asm__sw button { width: 40px; margin: 4px; }
   .dcs { grid-template-columns: 1fr; gap: 20px; } .dcs__v { order: -1; position: sticky; z-index: 2; top: 0; height: auto; aspect-ratio: 760 / 600; margin-inline: calc(var(--pad) * -1); border-radius: 0; } .dcs__i h2 button { padding: 20px 0; } .dcs__b .cv2__tags { margin-top: 16px; } .dcs__b .btn { width: 100%; margin: 20px 0 28px; }
   .dcs__v text { font-size: 25px; } .dcs__v text.g { font-size: 23px; } .dcs__v text.b { font-size: 56px; }
   .cnt { grid-template-columns: 1fr; gap: 8px; } .cnt__log .bm__name span { display: none; } .cl2 .cl2__sum input { width: 5.2em; } .cnt__chat { height: 580px; min-height: 0; padding: 16px; } .cnt__log .bm { max-width: 100%; } .cnt__q { padding-top: 16px; } .cnt__q > * { height: 44px; padding: 0 16px; font-size: 15px; } .cnt__r { gap: 8px; } .cnt__tel { padding: 20px; } .cnt__tel > a { margin-top: 10px; } .cnt__cp { margin-top: 18px; } .cnt__wh div { padding: 20px; } .cnt__wh { min-height: 330px; } .cnt__rq { margin-top: 8px; } .cnt__rq summary { padding: 18px 20px; } .cnt__rq .ptab { padding: 0 20px 16px; }
@@ -88,7 +88,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .dcs__v *, .cnt *, .i4 *, .od i { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; } .dcs__v .dr { animation: none !important; } }
 @media (max-width: 899px) {
-  .cl2 .clc__ph { height: clamp(420px, 53svh, 540px); } .cl2 .cl2__split { margin-top: 20px; } .cl2 .cl2__split > div { height: 72px; padding: 12px 15px; }
+  .cl2 .clc__ph { height: clamp(420px, calc(var(--svh) * 53), 540px); } .cl2 .cl2__split { margin-top: 20px; } .cl2 .cl2__split > div { height: 72px; padding: 12px 15px; }
   .cl2 .clc__r .cl2__row:has(> .stp4) { margin-top: 0; } .cl2 .rul { margin-top: 8px; }
 }
 /* 28.12: доставка на телефоне — карточки строго по полям, цена не распирает колонку */

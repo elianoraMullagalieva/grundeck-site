@@ -8,10 +8,10 @@
 // Лицевая сторона — выбранный цвет, обратная — парный, тоже с текстурой. Граница цветов — посередине паза.
 // base — тон под тиснением (подогнан рендером к верху доски на снимках фотосессии), film — срез плёнки, g — сила рисунка (по контрасту на снимках)
 const COLORS = {
-  walnut:    { base: '#8e796c', film: '#b09684', pair: 'ash',       g: 0.7 },
-  chocolate: { base: '#745f5a', film: '#937a70', pair: 'graphite',  g: 1.6 },
-  graphite:  { base: '#6a696e', film: '#857e82', pair: 'chocolate', g: 1.7 },
-  ash:       { base: '#938e8e', film: '#c4bab2', pair: 'walnut',    g: 0.4 },
+  walnut:    { base: '#74502e', film: '#b98a58', pair: 'ash',       g: 1.3 },
+  chocolate: { base: '#46362c', film: '#765747', pair: 'graphite',  g: 1.3 },
+  graphite:  { base: '#363536', film: '#6b6564', pair: 'chocolate', g: 1.7 },
+  ash:       { base: '#978a7b', film: '#c6b7a4', pair: 'walnut',    g: 1.1 },
 };
 // ядро ДПК одно на все цвета: серовато-коричневое, с частичками древесной муки и следами пилы на срезе
 const CORE = { core: '#857a6e', dark: '#5f554b', light: '#b3a796' };
@@ -34,7 +34,7 @@ export async function initBoard(root, ui) {
 
   const weak = (navigator.deviceMemory && navigator.deviceMemory < 4) || matchMedia('(pointer: coarse)').matches;
   const sharp = !ui.tumble && matchMedia('(max-width: 599px)').matches;   // 22.12: на телефоне доска в блоке — маленький холст (~0,6 Мп), поэтому чёткий, без зубчатых краёв
-  const renderer = new THREE.WebGLRenderer({ antialias: !weak || sharp, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: !weak || sharp || !!ui.tumble, alpha: true, powerPreference: 'high-performance' });
   const maxDpr = Math.min(devicePixelRatio || 1, sharp ? 2 : weak ? 1.25 : 1.5);
   renderer.setPixelRatio(maxDpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;

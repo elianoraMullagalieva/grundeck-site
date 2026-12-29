@@ -10,8 +10,8 @@
 <!-- 11.12: importmap — самым первым, до любой предзагрузки модулей: иначе часть браузеров (Яндекс, старый Chrome, Safari) его игнорирует и 3D-доска не запускается -->
 <script type="importmap">{ "imports": { "three": "../assets/vendor/three/build/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
 <link rel="preload" href="../assets/fonts/medeo-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/hero-house.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="../assets/house-cutout.webp" as="image" type="image/webp">
+<link rel="preload" href="img/house29.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="img/house29-cut.webp" as="image" type="image/webp">
 <link rel="icon" href="../assets/mark.png">
 <link rel="stylesheet" href="v7.css?v=117">
 <link rel="stylesheet" href="glass.css?v=6">
@@ -37,11 +37,14 @@
   })(document.documentElement);
 </script>
 <link rel="modulepreload" href="../assets/vendor/three/build/three.module.min.js">
-<link rel="modulepreload" href="board.js?v=18">
+<link rel="modulepreload" href="board.js?v=30">
 <link rel="modulepreload" href="../assets/vendor/three/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="../assets/vendor/three/addons/environments/RoomEnvironment.js">
 <link rel="preload" href="../v7/img/grain-photo.jpg" as="image">
-<link rel="preload" href="../v8/img/board-graphite-v8.webp" as="image"><!-- 16.12: заглушка до 3D — снимок нынешней модели (4 камеры); прежний снимок старой модели v7/img/board-graphite.webp остаётся для v7 -->
+<link rel="preload" href="img/board-pl.webp" as="image"><!-- 16.12: заглушка до 3D — снимок нынешней модели (4 камеры); прежний снимок старой модели v7/img/board-graphite.webp остаётся для v7 -->
+<link rel="stylesheet" href="sys.css?v=2">
+<link rel="stylesheet" href="tokens.css?v=2">
+<script src="live.js?v=2"></script>
 </head>
 <body>
 <!-- прелоадер: та же 3D-доска, что в блоке «Покрутите доску» (подсказка с пальчиком слева, точки цветов), счётчик загрузки -->
@@ -49,16 +52,16 @@
   <div class="pl__top"><img class="pl__logo" src="../assets/logo.png" alt="" width="1832" height="510"><span class="pl__about">Надёжный поставщик<br>террасной доски</span></div>
   <div class="pl__stage">
     <div class="pl__3d"></div>
-    <img class="pl__poster" src="../v8/img/board-graphite-v8.webp" alt="" width="660" height="600">
+    <img class="pl__poster" src="img/board-pl.webp" alt="" width="1200" height="1200">
     <p class="pl__hint"><i><img src="../assets/finger.svg" alt="" width="9" height="11"></i>Потяните,<br>чтобы повернуть</p>
   </div>
   <div class="pl__bot">
     <div class="pl__num"><span>0</span><small>%</small></div>
     <div class="pl__colors">
-      <button type="button" data-k="walnut"><img src="../v7/img/sw-walnut.png" alt="" width="48" height="48">Орех</button>
-      <button type="button" data-k="chocolate"><img src="../v7/img/sw-chocolate.png" alt="" width="48" height="48">Шоколад</button>
-      <button type="button" data-k="graphite" class="is-on"><img src="../v7/img/sw-graphite.png" alt="" width="48" height="48">Графит</button>
-      <button type="button" data-k="ash"><img src="../v7/img/sw-ash.png" alt="" width="48" height="48">Пепел</button>
+      <button type="button" data-k="walnut"><img src="img/sw-walnut.webp" alt="" width="48" height="48"><span>Орех</span></button>
+      <button type="button" data-k="chocolate"><img src="img/sw-chocolate.webp" alt="" width="48" height="48"><span>Шоколад</span></button>
+      <button type="button" data-k="graphite" class="is-on"><img src="img/sw-graphite.webp" alt="" width="48" height="48"><span>Графит</span></button>
+      <button type="button" data-k="ash"><img src="img/sw-ash.webp" alt="" width="48" height="48"><span>Пепел</span></button>
     </div>
   </div>
   <div class="pl__bar"><i></i></div>
@@ -78,9 +81,9 @@
 <!-- ═════ 1 · Первый экран ═════ -->
 <section class="hero" data-mode="photo" aria-label="Первый экран">
   <div class="hero__media" aria-hidden="true">
-    <picture><source media="(max-width: 899px) and (orientation: portrait)" srcset="../v8/img/hero-house-tall.jpg"><img class="hero__ph" src="../assets/hero-house.jpg" alt="" width="1280" height="960" fetchpriority="high" decoding="async"></picture>
+    <picture><source media="(max-width: 899px) and (orientation: portrait)" srcset="img/house29-tall.jpg"><img class="hero__ph" src="img/house29.jpg" alt="" width="1448" height="1086" fetchpriority="high" decoding="async"></picture>
     <div class="hero__word"><span class="ch" style="--d:-3.5">G</span><span class="ch" style="--d:-2.5">R</span><span class="ch" style="--d:-1.5">Ü</span><span class="ch" style="--d:-0.5">N</span><span class="ch" style="--d:0.5">D</span><span class="ch" style="--d:1.5">E</span><span class="ch" style="--d:2.5">C</span><span class="ch" style="--d:3.5">K</span></div>
-    <picture class="hero__cut"><source srcset="../assets/house-cutout.webp" type="image/webp"><img src="../assets/house-cutout.png" alt="" width="1280" height="960" decoding="async"></picture>
+    <picture class="hero__cut"><source srcset="img/house29-cut.webp" type="image/webp"><img src="img/house29-cut.webp" alt="" width="1448" height="1086" decoding="async"></picture>
   </div>
   <!-- 11.12: «видео» — кадр с правильным направлением доски (фото 2), цвет как у прежнего кадра. Прежний кадр video-poster-378.jpg — архив, ?reel=old -->
   <div class="hero__reel" aria-hidden="true"><img data-src="../v7/img/hero-terrace-v4.jpg" data-old="../assets/video-poster-378.jpg" data-v3="../v7/img/hero-terrace-v3.jpg" alt="" width="2560" height="1440"><img data-src="../assets/hero-stairs-v3.jpg" alt="" width="1920" height="1085"></div>
@@ -113,7 +116,6 @@
         <li><span class="hero__n">01</span><b>Бесплатная доставка</b><span class="hero__t"><span class="w-d">От&nbsp;150&nbsp;000&nbsp;₽ в&nbsp;8&nbsp;городах<br>От&nbsp;300&nbsp;000&nbsp;₽ до&nbsp;1&nbsp;000&nbsp;км</span><span class="w-m">От&nbsp;150&nbsp;тыс.&nbsp;₽ в&nbsp;8&nbsp;городах<br>От&nbsp;300&nbsp;тыс.&nbsp;₽ до&nbsp;1000&nbsp;км</span></span></li>
         <li><span class="hero__n">02</span><b>Спецусловия дилерам</b><span class="hero__t"><span class="w-d">До −35% к&nbsp;розничной цене<br>монтажникам, магазинам, дилерам</span><span class="w-m">До&nbsp;−35% к&nbsp;рознице<br>магазинам и&nbsp;монтажникам</span></span></li>
       </ul>
-      <div class="mode" role="group" aria-label="Версия первого экрана"><button type="button" data-mode="photo" aria-pressed="true">фото</button><i>/</i><button type="button" data-mode="video" aria-pressed="false">видео</button></div>
     </div>
   </div>
 </section>
@@ -147,7 +149,7 @@
   <div class="bd__3d" data-board aria-label="3D-модель доски: потяните, чтобы повернуть"></div>
   <div class="st">
     <h2 class="bd__h" id="bd-h">ПОКРУТИТЕ ДОСКУ.<br><span>И ПОЛУЧИТЕ ОБРАЗЦЫ</span></h2>
-    <img class="bd__poster" src="../v8/img/board-graphite-v8.webp" alt="" width="660" height="600" loading="lazy" decoding="async">
+    <img class="bd__poster" src="img/board-graphite.webp" alt="" width="660" height="600" loading="lazy" decoding="async">
     <p class="bd__hint"><i><img src="../assets/finger.svg" alt="" width="9" height="11"></i>Потяните, чтобы<br>повернуть</p>
     <dl class="bd__spec">
       <div><dt>Профиль</dt><dd>22 × 142 мм</dd></div>
@@ -157,10 +159,10 @@
     </dl>
     <div class="bd__light"><span class="kick">СВЕТ</span><div class="seg" role="group" aria-label="Свет"><button class="is-on" data-light="day">День</button><button data-light="evening">Вечер</button><button data-light="shade">Тень</button></div></div>
     <div class="bd__colors" role="group" aria-label="Цвет доски">
-      <button data-color="walnut"><img src="../v7/img/sw-walnut.png" alt="" width="48" height="48" loading="lazy">Орех</button>
-      <button data-color="chocolate"><img src="../v7/img/sw-chocolate.png" alt="" width="48" height="48" loading="lazy">Шоколад</button>
-      <button data-color="graphite" class="is-on"><img src="../v7/img/sw-graphite.png" alt="" width="48" height="48" loading="lazy">Графит</button>
-      <button data-color="ash"><img src="../v7/img/sw-ash.png" alt="" width="48" height="48" loading="lazy">Пепел</button>
+      <button data-color="walnut"><img src="img/sw-walnut.webp" alt="" width="48" height="48" loading="lazy">Орех</button>
+      <button data-color="chocolate"><img src="img/sw-chocolate.webp" alt="" width="48" height="48" loading="lazy">Шоколад</button>
+      <button data-color="graphite" class="is-on"><img src="img/sw-graphite.webp" alt="" width="48" height="48" loading="lazy">Графит</button>
+      <button data-color="ash"><img src="img/sw-ash.webp" alt="" width="48" height="48" loading="lazy">Пепел</button>
     </div>
     <a class="btn btn--dark bd__cta" href="#form" data-form="samples">Получить образцы<svg><use href="#arr"/></svg></a>
   </div>
@@ -206,11 +208,11 @@
   </div>
   <div class="ptn__row ty">
     <!-- 15.12 v8: типы компаний — как у клиента (их список с прошлого сайта): магазины и дилеры, строительные компании, дизайнеры и архитекторы, региональные партнёры. Прежние 3 типа + «Другой бизнес?» — в v7 -->
-    <a data-cat="shop" aria-haspopup="dialog" class="ty__c pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="../v8/img/pk-magazin.jpg" alt="Полки строительного магазина с вёдрами краски и кистями у синей стены" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Магазины и&nbsp;дилеры</h3><p>Расширяйте ассортимент и&nbsp;увеличивайте прибыль.</p><p class="ty__s">Ассортимент<br>и&nbsp;прибыль</p></div></a>
-    <a data-cat="build" aria-haspopup="dialog" class="ty__c pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="../v8/img/pk-montazhniki.jpg" alt="Строители на объекте у дома с террасой из доски GRÜNDECK" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Строительные компании</h3><p>Комплектуйте объекты надёжными материалами и&nbsp;экономьте время.</p><p class="ty__s">Материалы<br>на&nbsp;объект</p></div></a>
-    <a data-cat="design" aria-haspopup="dialog" class="ty__c pk" href="#form" data-form="samples"><div class="pk__ph"><img class="pk__img" src="../v8/img/pk-dizajner.jpg" alt="Дизайнер с планом на участке у дома" width="2352" height="1760" loading="lazy" decoding="async" style="object-position:60% 60%"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Дизайнеры и&nbsp;архитекторы</h3><p>Получайте образцы, консультации и&nbsp;техническую поддержку.</p><p class="ty__s">Образцы<br>и&nbsp;консультации</p></div></a>
+    <a data-cat="shop" aria-haspopup="dialog" class="ty__c pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="img/biz-magazin.jpg" alt="Продавец показывает образец террасной доски, рядом коробки GRÜNDECK" width="1448" height="1086" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Магазины и&nbsp;дилеры</h3><p>Расширяйте ассортимент и&nbsp;увеличивайте прибыль.</p><p class="ty__s">Ассортимент<br>и&nbsp;прибыль</p></div></a>
+    <a data-cat="build" aria-haspopup="dialog" class="ty__c pk" href="#calc"><div class="pk__ph"><img class="pk__img" src="img/t/pk-montazhniki.jpg" alt="Строители на объекте у дома с террасой из доски GRÜNDECK" width="2352" height="1760" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Строительные компании</h3><p>Комплектуйте объекты надёжными материалами и&nbsp;экономьте время.</p><p class="ty__s">Материалы<br>на&nbsp;объект</p></div></a>
+    <a data-cat="design" aria-haspopup="dialog" class="ty__c pk" href="#form" data-form="samples"><div class="pk__ph"><img class="pk__img" src="img/biz-dizajner.jpg" alt="Дизайнер с планом на участке у дома" width="784" height="588" loading="lazy" decoding="async" style="object-position:60% 60%"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Дизайнеры и&nbsp;архитекторы</h3><p>Получайте образцы, консультации и&nbsp;техническую поддержку.</p><p class="ty__s">Образцы<br>и&nbsp;консультации</p></div></a>
     <!-- 26.12: вместо синей карточки — постер: линейный рисунок доски с их коробки, три доски = три места на город -->
-    <a data-cat="region" aria-haspopup="dialog" class="ty__c pk po po--ink po--eve" href="#dealers"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3 class="po__h">Три места<br>на&nbsp;город</h3><p>Станьте региональным партнёром и&nbsp;получайте заявки своего города.</p><p class="ty__s">Заявки<br>вашего города</p><img class="po__eve" src="../v8/img/region-nebo-pc.jpg" alt="Угол террасы из доски GRÜNDECK со ступенью, ели и чистое небо" width="1800" height="2245" loading="lazy" decoding="async"></a>
+    <a data-cat="region" aria-haspopup="dialog" class="ty__c pk po po--ink po--eve" href="#dealers"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3 class="po__h">Три места<br>на&nbsp;город</h3><p>Станьте региональным партнёром и&nbsp;получайте заявки своего города.</p><p class="ty__s">Заявки<br>вашего города</p><img class="po__eve" src="img/t/region-nebo-pc.jpg" alt="Угол террасы из доски GRÜNDECK со ступенью, ели и чистое небо" width="1800" height="2245" loading="lazy" decoding="async"></a>
   </div>
   <div class="blk__nav"><button class="row__prev ptn__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next ptn__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
 </section>
@@ -284,7 +286,7 @@
     </div>
     <span hidden data-calc-region><i class="is-on" data-c-cn>Казань</i></span><span hidden data-calc-out>700 000 ₽</span>
     <a class="btn btn--dark clc__btn cl2__btn" href="#form" data-form="calc">Получить точный расчёт<svg><use href="#arr"/></svg></a>
-    <button class="cl2__how" type="button" aria-haspopup="dialog" data-c-how>Как считаем скидку и&nbsp;доставку</button>
+    <button class="cl2__how" type="button" aria-haspopup="dialog" data-c-how><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 9.2v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6" r="1" fill="currentColor"/></svg></i>Как считаем скидку и&nbsp;доставку</button>
   </div>
 </section>
 
@@ -294,11 +296,13 @@
     <h2 class="h2r" id="dlv-h">БЕСПЛАТНАЯ ДОСТАВКА<br><span>СО&nbsp;СКЛАДА В&nbsp;КАЗАНИ</span></h2>
     <p class="lead dlv__lead"><span class="ln2">Отгружаем без&nbsp;предзаказа: по&nbsp;Казани</span> <span class="ln2">от&nbsp;1&nbsp;дня, по&nbsp;России от&nbsp;3&nbsp;дней.</span></p>
   </div>
-  <div class="dlv__scale" aria-hidden="true"><i style="--x:0"><b>Казань</b></i><i style="--x:20"><b>200 км</b></i><i style="--x:40"><b>400 км</b></i><i style="--x:60"><b>600 км</b></i><i style="--x:80"><b>Москва · 800 км</b></i><i style="--x:100"><b>1&nbsp;000 км</b></i><span class="dlv__zone"></span></div>
-  <div class="dlv__grid">
-    <article class="dc dc--sum"><span class="dc__n">01</span><h3>8&nbsp;крупных городов</h3><b class="dc__big">от&nbsp;150&nbsp;000&nbsp;₽</b><p>Москва, Самара, Уфа, Пермь, Саратов, Волгоград, Екатеринбург, Нижний&nbsp;Новгород</p></article>
-    <article class="dc dc--sum"><span class="dc__n">02</span><h3>До&nbsp;1&nbsp;000&nbsp;км</h3><b class="dc__big">от&nbsp;300&nbsp;000&nbsp;₽</b><p>Остальные города в&nbsp;радиусе 1&nbsp;000&nbsp;км от&nbsp;Казани и&nbsp;Санкт-Петербург</p></article>
-    <article class="dc dc--sky dc--box"><span class="dc__n">03</span><h3>Ниже порога</h3><b class="dc__big">Под&nbsp;ваш объём</b><p><span class="ln2">Подберём транспорт и&nbsp;срок</span> <span class="ln2">под&nbsp;ваш город и&nbsp;закупку.</span></p><a class="btn btn--light dc__btn" href="#form" data-form="delivery">Посчитать доставку<svg><use href="#arr"/></svg></a></article>
+  <div class="dv3">
+    <div class="dv3__ph"><img src="img/dlv-pogruzka.jpg" alt="Двое сотрудников грузят коробку GRÜNDECK в фургон у склада" width="1448" height="1086" loading="lazy" decoding="async"></div>
+    <div class="dv3__c">
+      <article class="dv3__i"><h3 class="cap">8&nbsp;крупных городов</h3><b class="dc__big">от&nbsp;150&nbsp;000&nbsp;₽</b><p>Москва, Самара, Уфа, Пермь, Саратов, Волгоград, Екатеринбург, Нижний&nbsp;Новгород</p></article>
+      <article class="dv3__i"><h3 class="cap">До&nbsp;1&nbsp;000&nbsp;<i>км</i></h3><b class="dc__big">от&nbsp;300&nbsp;000&nbsp;₽</b><p>Остальные города в&nbsp;радиусе 1&nbsp;000&nbsp;км от&nbsp;Казани и&nbsp;Санкт-Петербург</p></article>
+      <div class="dv3__f"><p><b>Заказ меньше?</b> Подберём транспорт и&nbsp;срок под&nbsp;ваш город.</p><a class="btn dv3__btn" href="#form" data-form="delivery">Посчитать доставку<svg><use href="#arr"/></svg></a></div>
+    </div>
   </div>
 </section>
 
@@ -329,22 +333,22 @@
     <p class="lead dlv__lead"><span class="ln2">Готовые террасы из&nbsp;доски GRÜNDECK</span> <span class="ln2">и&nbsp;документы для&nbsp;ваших клиентов.</span></p>
   </div>
   <div class="ptn__row ptn__row--fit" data-row>
-    <a class="pk" href="cases.html#/case-07" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/b43143da.jpg" alt="Входные группы и терраса из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Курманаково · 38&nbsp;м²</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Входные группы и&nbsp;терраса</h3><p>Графит и&nbsp;Пепел, 92&nbsp;погонных метра ступеней.</p></div></a>
-    <a class="pk" href="cases.html#/case-06" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/abb4f539.jpg" alt="Входная группа и две террасы из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Усады · 24&nbsp;м²</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Вход и&nbsp;две террасы</h3><p>Орех, 48&nbsp;погонных метров ступеней и&nbsp;ограждения.</p></div></a>
-    <a class="pk" href="cases.html#/case-04" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/1184c498.jpg" alt="Терраса из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Шигали · 19&nbsp;м²</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Терраса со&nbsp;ступенями</h3><p>Шоколад, собрали за&nbsp;4&nbsp;дня.</p></div></a>
-    <a class="pk po po--ink po--doc" href="docs.html"><div class="pk__top"><span class="pk__n">PDF</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3 class="po__h">Доска<br>в&nbsp;цифрах</h3><p>Технический лист и&nbsp;руководство по&nbsp;монтажу.</p><svg class="ln ln--dr" viewBox="-74 -14 182 56" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M-70.0 11.0L70.0 11.0L70.0 3.8L64.0 3.8L64.0 -2.8L71.0 -2.8L71.0 -8.0L68.0 -11.0L-68.0 -11.0L-71.0 -8.0L-71.0 -2.8L-64.0 -2.8L-64.0 3.8L-70.0 3.8Z" stroke-width=".9"/><path d="M-33.5 -3.0L-33.7 -4.0L-34.2 -4.8L-35.0 -5.3L-36.0 -5.5L-57.0 -5.5L-58.0 -5.3L-58.8 -4.8L-59.3 -4.0L-59.5 -3.0L-59.5 3.0L-59.3 4.0L-58.8 4.8L-58.0 5.3L-57.0 5.5L-36.0 5.5L-35.0 5.3L-34.2 4.8L-33.7 4.0L-33.5 3.0Z" stroke-width=".55"/><path d="M-2.5 -3.0L-2.7 -4.0L-3.2 -4.8L-4.0 -5.3L-5.0 -5.5L-26.0 -5.5L-27.0 -5.3L-27.8 -4.8L-28.3 -4.0L-28.5 -3.0L-28.5 3.0L-28.3 4.0L-27.8 4.8L-27.0 5.3L-26.0 5.5L-5.0 5.5L-4.0 5.3L-3.2 4.8L-2.7 4.0L-2.5 3.0Z" stroke-width=".55"/><path d="M28.5 -3.0L28.3 -4.0L27.8 -4.8L27.0 -5.3L26.0 -5.5L5.0 -5.5L4.0 -5.3L3.2 -4.8L2.7 -4.0L2.5 -3.0L2.5 3.0L2.7 4.0L3.2 4.8L4.0 5.3L5.0 5.5L26.0 5.5L27.0 5.3L27.8 4.8L28.3 4.0L28.5 3.0Z" stroke-width=".55"/><path d="M59.5 -3.0L59.3 -4.0L58.8 -4.8L58.0 -5.3L57.0 -5.5L36.0 -5.5L35.0 -5.3L34.2 -4.8L33.7 -4.0L33.5 -3.0L33.5 3.0L33.7 4.0L34.2 4.8L35.0 5.3L36.0 5.5L57.0 5.5L58.0 5.3L58.8 4.8L59.3 4.0L59.5 3.0Z" stroke-width=".55"/><g stroke-width=".35"><path d="M-71 14V30M71 14V30M-71 26H71M78 -11H92M78 11H92M88 -11V11M-90 0H-76M76 0H84"/><path d="M-71 26l3-1.2v2.4zM71 26l-3-1.2v2.4zM88 -11l-1.2 3h2.4zM88 11l-1.2-3h2.4z" fill="currentColor"/></g><g fill="currentColor" stroke="none" font-size="8.4" letter-spacing="-.2"><text x="0" y="37" text-anchor="middle">142 мм</text><text transform="translate(99 0) rotate(90)" text-anchor="middle">22 мм</text></g></svg></a>
+    <a class="pk" href="cases.html#/case-07" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="img/t/b43143da.jpg" alt="Входные группы и терраса из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Курманаково · <i>38&nbsp;м²</i></span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Входные группы и&nbsp;терраса</h3><p>Графит и&nbsp;Пепел, 92&nbsp;погонных метра ступеней.</p></div></a>
+    <a class="pk" href="cases.html#/case-06" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="img/t/abb4f539.jpg" alt="Входная группа и две террасы из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Усады · <i>24&nbsp;м²</i></span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Вход и&nbsp;две террасы</h3><p>Орех, 48&nbsp;погонных метров ступеней и&nbsp;ограждения.</p></div></a>
+    <a class="pk" href="cases.html#/case-04" target="_blank" rel="noopener"><div class="pk__ph"><img class="pk__img" src="img/t/1184c498.jpg" alt="Терраса из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Шигали · <i>19&nbsp;м²</i></span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Терраса со&nbsp;ступенями</h3><p>Шоколад, собрали за&nbsp;4&nbsp;дня.</p></div></a>
+    <a class="pk po po--ink po--doc" href="docs.html"><div class="pk__top"><span class="pk__n">PDF</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3 class="po__h">Доска<br>в&nbsp;цифрах</h3><p>Технический лист и&nbsp;монтаж</p><img class="po__kino" src="img/board-zakat.jpg" alt="" width="984" height="1188" loading="lazy" decoding="async"><div class="dg"><b>142&nbsp;×&nbsp;22&nbsp;мм</b></div></a>
   </div>
 </section>
 
 <section class="blk ptn stp" id="steps" aria-labelledby="st-h">
   <div class="blk__head blk__head--row">
     <h2 class="h2r" id="st-h">ЧЕТЫРЕ ШАГА<br><span>ДО&nbsp;ПЕРВОЙ ОТГРУЗКИ</span></h2>
-    <p class="lead dlv__lead">От&nbsp;заявки до&nbsp;машины с&nbsp;доской у&nbsp;вашего склада.</p>
+    <p class="lead dlv__lead">От&nbsp;заявки до&nbsp;машины с&nbsp;доской у&nbsp;вашего&nbsp;склада.</p>
   </div>
   <div class="ptn__row ptn__row--fit" data-row>
-    <article class="pk pk--step"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w1600/5a2c43e6.jpg" alt="Терраса из доски GRÜNDECK у дома с большими окнами" width="1600" height="902" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span></div><h3>Оставьте заявку</h3><p>Укажите город и&nbsp;примерный объём. Менеджер свяжется с&nbsp;вами.</p></div></article>
-    <article class="pk pk--step"><div class="pk__ph"><img class="pk__img" src="../v8/img/st-obrazcy.jpg" alt="Четыре цвета доски GRÜNDECK: Орех, Шоколад, Пепел, Графит" width="1200" height="1800" loading="lazy" decoding="async" style="object-position:50% 48%"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span></div><h3>Получите образцы</h3><p>Четыре цвета доски у&nbsp;вас на&nbsp;столе. Тесты на&nbsp;прочность повторите сами.</p></div></article>
-    <article class="pk pk--step"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w1600/156a9182.jpg" alt="Терраса из доски GRÜNDECK у дома с навесом" width="1600" height="903" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Подпишите договор</h3><p>Фиксируем условия и&nbsp;закрепляем ваш город на&nbsp;карте дилеров.</p></div></article>
+    <article class="pk pk--step"><div class="pk__ph"><img class="pk__img" src="img/t/5a2c43e6.jpg" alt="Терраса из доски GRÜNDECK у дома с большими окнами" width="1600" height="902" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">01</span></div><h3>Оставьте заявку</h3><p>Укажите город и&nbsp;примерный объём. Менеджер свяжется с&nbsp;вами.</p></div></article>
+    <article class="pk pk--step"><div class="pk__ph pk__ph--box"><img class="pk__img" src="img/box-obrazcy.webp" alt="Открытая коробка GRÜNDECK с образцами четырёх цветов" width="1400" height="1360" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">02</span></div><h3>Получите образцы</h3><p>Четыре цвета доски у&nbsp;вас на&nbsp;столе. Тесты на&nbsp;прочность повторите сами.</p></div></article>
+    <article class="pk pk--step"><div class="pk__ph"><img class="pk__img" src="img/t/156a9182.jpg" alt="Терраса из доски GRÜNDECK у дома с навесом" width="1600" height="903" loading="lazy" decoding="async"></div><div class="pk__body"><div class="pk__top"><span class="pk__n">03</span></div><h3>Подпишите договор</h3><p>Фиксируем условия и&nbsp;закрепляем ваш город на&nbsp;карте дилеров.</p></div></article>
     <a class="pk po po--ph" href="#form" data-form="dealer"><img class="po__img" src="../v8/img/box-terrasa.jpg?v=2" alt="Коробка GRÜNDECK в небесном цвете на террасе" width="900" height="1329" loading="lazy" decoding="async"><div class="pk__top"><span class="pk__n">04</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3 class="po__h">Первая<br>отгрузка</h3><p>Со&nbsp;склада в&nbsp;Казани. Бесплатно от&nbsp;порога закупки.</p></a>
   </div>
 </section>
@@ -354,13 +358,13 @@
   <div class="jn2" data-join>
     <div class="jn2__l">
       <h2 class="jn2__h" id="jn-h">СТАНЬТЕ ДИЛЕРОМ<br>GRÜNDECK</h2>
-      <p>Закрепим за&nbsp;вами город и&nbsp;будем передавать заявки покупателей.</p>
-      <svg class="ln ln--pl" viewBox="-84 -272 262 470" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M-70.1 29.5L51.1 -40.5L63.9 -34.1L68.4 -31.5L68.4 1371.5L-49.4 1439.5L-54.6 1439.5L-59.1 1436.9L-70.1 1429.5Z" fill="var(--pb,#191919)" stroke-width="1.1"/><path d="M-70.1 29.5L-70.1 1429.5" stroke-width="1.1"/><path d="M52.1 -33.9L52.1 1366.1" stroke-width="1.1"/><path d="M63.9 -34.1L63.9 1365.9" stroke-width="1.1"/><path d="M68.4 -31.5L68.4 1368.5" stroke-width="1.1"/><path d="M-70.1 29.5L51.1 -40.5L57.3 -36.9L52.1 -33.9L57.9 -30.6L63.9 -34.1L68.4 -31.5L68.4 -28.5L-49.4 39.5L-54.6 39.5L-59.1 36.9L-53.0 33.4L-58.7 30.1L-63.9 33.1Z" fill="var(--pb,#191919)" stroke-width="2.2"/><path d="M-26.4 18.2L-25.8 18.8L-25.5 19.5L-25.8 20.2L-26.4 20.8L-44.6 31.2L-45.6 31.6L-46.8 31.8L-47.9 31.6L-48.9 31.2L-54.1 28.2L-54.8 27.7L-55.0 27.0L-54.8 26.3L-54.1 25.8L-35.9 15.2L-34.9 14.9L-33.8 14.7L-32.6 14.9L-31.6 15.2Z" stroke-width="1.43"/><path d="M0.4 2.8L1.1 3.3L1.3 4.0L1.1 4.7L0.4 5.2L-17.8 15.8L-18.7 16.1L-19.9 16.3L-21.1 16.1L-22.1 15.8L-27.3 12.8L-27.9 12.2L-28.2 11.5L-27.9 10.8L-27.3 10.2L-9.1 -0.2L-8.1 -0.6L-6.9 -0.8L-5.8 -0.6L-4.8 -0.3Z" stroke-width="1.43"/><path d="M27.3 -12.8L27.9 -12.2L28.2 -11.5L27.9 -10.8L27.3 -10.2L9.1 0.2L8.1 0.6L6.9 0.8L5.8 0.6L4.8 0.3L-0.4 -2.8L-1.1 -3.3L-1.3 -4.0L-1.1 -4.7L-0.4 -5.2L17.8 -15.8L18.7 -16.1L19.9 -16.3L21.1 -16.1L22.1 -15.8Z" stroke-width="1.43"/><path d="M54.1 -28.2L54.8 -27.7L55.0 -27.0L54.8 -26.3L54.1 -25.8L35.9 -15.2L34.9 -14.9L33.8 -14.7L32.6 -14.9L31.6 -15.2L26.4 -18.2L25.8 -18.8L25.5 -19.5L25.8 -20.2L26.4 -20.8L44.6 -31.2L45.6 -31.6L46.8 -31.8L47.9 -31.6L48.9 -31.2Z" stroke-width="1.43"/><path d="M-14.7 -48.5L106.5 -118.5L119.3 -112.1L123.8 -109.5L123.8 1293.5L6.1 1361.5L0.9 1361.5L-3.6 1358.9L-14.7 1351.5Z" fill="var(--pb,#191919)" stroke-width="1.1"/><path d="M-14.7 -48.5L-14.7 1351.5" stroke-width="1.1"/><path d="M107.6 -111.9L107.6 1288.1" stroke-width="1.1"/><path d="M119.3 -112.1L119.3 1287.9" stroke-width="1.1"/><path d="M123.8 -109.5L123.8 1290.5" stroke-width="1.1"/><path d="M-14.7 -48.5L106.5 -118.5L112.8 -114.9L107.6 -111.9L113.3 -108.6L119.3 -112.1L123.8 -109.5L123.8 -106.5L6.1 -38.5L0.9 -38.5L-3.6 -41.1L2.4 -44.6L-3.3 -47.9L-8.5 -44.9Z" fill="var(--pb,#191919)" stroke-width="2.2"/><path d="M29.0 -59.8L29.7 -59.2L29.9 -58.5L29.7 -57.8L29.0 -57.2L10.8 -46.8L9.8 -46.4L8.7 -46.2L7.5 -46.4L6.5 -46.8L1.3 -49.8L0.6 -50.3L0.4 -51.0L0.6 -51.7L1.3 -52.2L19.5 -62.8L20.5 -63.1L21.7 -63.3L22.8 -63.1L23.8 -62.8Z" stroke-width="1.43"/><path d="M55.9 -75.2L56.5 -74.7L56.8 -74.0L56.5 -73.3L55.9 -72.8L37.7 -62.2L36.7 -61.9L35.5 -61.7L34.3 -61.9L33.3 -62.2L28.1 -65.2L27.5 -65.8L27.2 -66.5L27.5 -67.2L28.1 -67.8L46.3 -78.2L47.3 -78.6L48.5 -78.8L49.7 -78.6L50.7 -78.2Z" stroke-width="1.43"/><path d="M82.7 -90.8L83.4 -90.2L83.6 -89.5L83.4 -88.8L82.7 -88.2L64.5 -77.8L63.5 -77.4L62.4 -77.2L61.2 -77.4L60.2 -77.8L55.0 -80.8L54.3 -81.3L54.1 -82.0L54.3 -82.7L55.0 -83.2L73.2 -93.8L74.2 -94.1L75.3 -94.3L76.5 -94.1L77.5 -93.8Z" stroke-width="1.43"/><path d="M109.6 -106.2L110.2 -105.7L110.4 -105.0L110.2 -104.3L109.6 -103.8L91.4 -93.2L90.4 -92.9L89.2 -92.7L88.0 -92.9L87.0 -93.2L81.8 -96.2L81.2 -96.8L80.9 -97.5L81.2 -98.2L81.8 -98.8L100.0 -109.2L101.0 -109.6L102.2 -109.8L103.4 -109.6L104.4 -109.2Z" stroke-width="1.43"/><path d="M40.7 -126.5L161.9 -196.5L174.8 -190.1L179.3 -187.5L179.3 1215.5L61.5 1283.5L56.3 1283.5L51.8 1280.9L40.7 1273.5Z" fill="var(--pb,#191919)" stroke-width="1.1"/><path d="M40.7 -126.5L40.7 1273.5" stroke-width="1.1"/><path d="M163.0 -189.9L163.0 1210.1" stroke-width="1.1"/><path d="M174.8 -190.1L174.8 1209.9" stroke-width="1.1"/><path d="M179.3 -187.5L179.3 1212.5" stroke-width="1.1"/><path d="M40.7 -126.5L161.9 -196.5L168.2 -192.9L163.0 -189.9L168.7 -186.6L174.8 -190.1L179.3 -187.5L179.3 -184.5L61.5 -116.5L56.3 -116.5L51.8 -119.1L57.9 -122.6L52.1 -125.9L46.9 -122.9Z" fill="var(--pb,#191919)" stroke-width="2.2"/><path d="M84.4 -137.8L85.1 -137.2L85.3 -136.5L85.1 -135.8L84.4 -135.2L66.3 -124.8L65.3 -124.4L64.1 -124.2L62.9 -124.4L61.9 -124.8L56.7 -127.8L56.1 -128.3L55.8 -129.0L56.1 -129.7L56.7 -130.2L74.9 -140.8L75.9 -141.1L77.1 -141.3L78.2 -141.1L79.2 -140.8Z" stroke-width="1.43"/><path d="M111.3 -153.2L111.9 -152.7L112.2 -152.0L111.9 -151.3L111.3 -150.8L93.1 -140.2L92.1 -139.9L90.9 -139.7L89.8 -139.9L88.8 -140.2L83.6 -143.2L82.9 -143.8L82.7 -144.5L82.9 -145.2L83.6 -145.8L101.8 -156.2L102.8 -156.6L103.9 -156.8L105.1 -156.6L106.1 -156.2Z" stroke-width="1.43"/><path d="M138.1 -168.8L138.8 -168.2L139.0 -167.5L138.8 -166.8L138.1 -166.2L119.9 -155.8L119.0 -155.4L117.8 -155.2L116.6 -155.4L115.6 -155.8L110.4 -158.8L109.8 -159.3L109.5 -160.0L109.8 -160.7L110.4 -161.2L128.6 -171.8L129.6 -172.1L130.8 -172.3L131.9 -172.1L132.9 -171.8Z" stroke-width="1.43"/><path d="M165.0 -184.2L165.6 -183.7L165.9 -183.0L165.6 -182.3L165.0 -181.8L146.8 -171.2L145.8 -170.9L144.6 -170.7L143.5 -170.9L142.5 -171.2L137.3 -174.2L136.6 -174.8L136.4 -175.5L136.6 -176.2L137.3 -176.8L155.5 -187.2L156.4 -187.6L157.6 -187.8L158.8 -187.6L159.8 -187.2Z" stroke-width="1.43"/></svg>
+      <p>Передаём вам заявки<br>из&nbsp;вашего города</p>
+      <img class="jn2__bg" src="img/poster-korobki.jpg" alt="Коробки с доской GRÜNDECK на террасе" width="1122" height="1402" loading="lazy" decoding="async">
       <div class="jn2__me" aria-live="polite"><span class="ob ob--magazin" data-jn-ava></span><span><b data-jn-t>Ваш магазин</b><small data-jn-c>Казань · свободно 1&nbsp;из&nbsp;3</small></span></div>
     </div>
     <div class="jn2__r">
       <b class="jn2__q">Кто вы</b>
-      <div class="jn2__who" role="group" aria-label="Ваш бизнес"><button type="button" class="is-on" data-who="Магазин" data-ob="magazin"><img src="../v8/img/jn-magazin.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"><span>Магазин<br>или&nbsp;дилер</span></button><button type="button" class="" data-who="Стройка" data-ob="stroyka"><img src="../v8/img/jn-stroyka.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"><span>Строительная<br>компания</span></button><button type="button" class="" data-who="Дизайн" data-ob="dizayn"><img src="../v8/img/jn-dizayn.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"><span>Дизайнер<br>или&nbsp;архитектор</span></button><button type="button" class="" data-who="Другое" data-ob="region"><img src="../v8/img/jn-region.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"><span>Другой<br>бизнес</span></button></div>
+      <div class="jn2__who" role="group" aria-label="Ваш бизнес"><button type="button" class="is-on" data-who="Магазин" data-ob="magazin"><img src="img/biz-magazin.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async"><span>Магазин<br>или&nbsp;дилер</span></button><button type="button" class="" data-who="Стройка" data-ob="stroyka"><img src="img/t/jn-stroyka.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"><span>Строительная<br>компания</span></button><button type="button" class="" data-who="Дизайн" data-ob="dizayn"><img src="img/biz-dizajner.jpg" alt="" width="784" height="588" loading="lazy" decoding="async"><span>Дизайнер<br>или&nbsp;архитектор</span></button><button type="button" class="" data-who="Другое" data-ob="region"><img src="img/biz-drugoe.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async"><span>Другой<br>бизнес</span></button></div>
       <label class="jn2__q" for="jn-city">Ваш город</label>
       <div class="cty" data-city-box><input id="jn-city" type="text" value="Казань" autocomplete="off" placeholder="Начните вводить город" data-jn-city></div>
       <div class="jn2__ch"><button type="button" class="is-on">Казань</button><button type="button" class="">Москва</button><button type="button" class="">Уфа</button><button type="button" class="">Самара</button><button type="button" class="">Пермь</button></div>
@@ -377,12 +381,12 @@
     <div class="arts__by"><span class="avp" aria-hidden="true"><img src="../v8/img/partners/ava-bulat.webp" alt="" width="160" height="160"><img src="../v8/img/partners/ava-1.webp" alt="" width="160" height="160"><img src="../v8/img/partners/ava-2.webp" alt="" width="160" height="160"><i><img src="../v8/img/partners/logo-k2.svg" alt=""></i></span><p class="lead dlv__lead"><span class="ln2">Объекты, цены и&nbsp;советы от&nbsp;тех,</span> <span class="ln2">кто работает с&nbsp;доской каждый день.</span></p></div>
   </div>
   <div class="ptn__row" data-row>
-    <a class="pk" href="article.html?a=skolko-stoit"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/04bf8ca6.jpg" alt="Терраса из доски GRÜNDECK у бани с чаном" width="800" height="600" loading="lazy" decoding="async"><span class="chip">2&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Цены</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Сколько стоит терраса: два объекта с ценами</h3><p>Баня с чаном и дом с бассейном. Что вошло в каждую сумму.</p></div></a>
+    <a class="pk" href="article.html?a=skolko-stoit"><div class="pk__ph"><img class="pk__img" src="img/t/04bf8ca6.jpg" alt="Терраса из доски GRÜNDECK у бани с чаном" width="800" height="600" loading="lazy" decoding="async"><span class="chip">2&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Цены</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Сколько стоит терраса: два объекта с ценами</h3><p>Баня с чаном и дом с бассейном. Что вошло в каждую сумму.</p></div></a>
     <a class="pk" href="article.html?a=kabel"><div class="pk__ph"><img class="pk__img" src="../v8/img/tg/2673-2.jpg" alt="Участок до монтажа террасы" width="800" height="600" loading="lazy" decoding="async"><span class="chip">2&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Монтаж</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Ошибка на объекте: кабель за 200 000 ₽</h3><p>Пробили кабель на террасе 350 м² и честно об этом рассказали.</p></div></a>
     <a class="pk" href="article.html?a=restoran-leto"><div class="pk__ph"><img class="pk__img" src="../v8/img/tg/2529-1.jpg" alt="Терраса ресторана «Лето»" width="800" height="600" loading="lazy" decoding="async"><span class="chip">1&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Объект</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>500 м² в ресторане: доска после целого сезона</h3><p>Старый настил сняли и собрали новые террасы из композита.</p></div></a>
-    <a class="pk" href="article.html?a=plitka-na-kryltse"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/a5a069d9.jpg" alt="Крыльцо из доски GRÜNDECK цвета Графит" width="800" height="600" loading="lazy" decoding="async"><span class="chip">1&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Объект</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Плитка на крыльце крошится: чем её заменить</h3><p>Старую облицовку сняли, входы собрали из террасной доски.</p></div></a>
-    <a class="pk" href="article.html?a=cvet"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/90d21421.jpg" alt="Терраса из доски GRÜNDECK цвета Орех" width="800" height="600" loading="lazy" decoding="async"><span class="chip">1&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Выбор</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Как выбрать цвет, который не надоест с годами</h3><p>Три правила для клиента, который не может выбрать образец.</p></div></a>
-    <a class="pk" href="article.html?a=horoshaya-doska"><div class="pk__ph"><img class="pk__img" src="../v7/img/cases/w800/ebe06db4.jpg" alt="Настил из доски GRÜNDECK вокруг бассейна" width="800" height="600" loading="lazy" decoding="async"><span class="chip">2&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Выбор</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Как узнать хорошую доску: три признака</h3><p>Что проверить руками до покупки и чего не класть на улице.</p></div></a>
+    <a class="pk" href="article.html?a=plitka-na-kryltse"><div class="pk__ph"><img class="pk__img" src="img/t/a5a069d9.jpg" alt="Крыльцо из доски GRÜNDECK цвета Графит" width="800" height="600" loading="lazy" decoding="async"><span class="chip">1&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Объект</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Плитка на крыльце крошится: чем её заменить</h3><p>Старую облицовку сняли, входы собрали из террасной доски.</p></div></a>
+    <a class="pk" href="article.html?a=cvet"><div class="pk__ph"><img class="pk__img" src="img/t/90d21421.jpg" alt="Терраса из доски GRÜNDECK цвета Орех" width="800" height="600" loading="lazy" decoding="async"><span class="chip">1&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Выбор</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Как выбрать цвет, который не надоест с годами</h3><p>Три правила для клиента, который не может выбрать образец.</p></div></a>
+    <a class="pk" href="article.html?a=horoshaya-doska"><div class="pk__ph"><img class="pk__img" src="img/t/ebe06db4.jpg" alt="Настил из доски GRÜNDECK вокруг бассейна" width="800" height="600" loading="lazy" decoding="async"><span class="chip">2&nbsp;мин</span></div><div class="pk__body"><div class="pk__top"><span class="pk__n">Выбор</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3>Как узнать хорошую доску: три признака</h3><p>Что проверить руками до покупки и чего не класть на улице.</p></div></a>
     <a class="pk po po--q" href="#form" data-form="other"><div class="pk__top"><span class="pk__n">Ваша тема</span><span class="pk__go"><svg><use href="#arr"/></svg></span></div><h3 class="po__h">О&nbsp;чём спросил<br>ваш клиент?</h3><p>Напишите вопрос&nbsp;— разберём его в&nbsp;следующей статье.</p><svg class="po__q" viewBox="0 0 200 300" aria-hidden="true"><path d="M34 92a66 66 0 1 1 104 54c-24 17-38 32-38 62" fill="none" stroke="currentColor" stroke-width="37"/><clipPath id="qd"><circle cx="100" cy="263" r="25"/></clipPath><image href="../v7/img/dot-sky.jpg?v=2" x="75" y="238" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#qd)"/></svg></a>
   </div>
   <div class="blk__nav"><button class="row__prev" type="button" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#arr"/></svg></button><button class="row__next" type="button" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div>
@@ -459,8 +463,9 @@
     <a class="btn btn--dark" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a>
   </div>
 </nav>
-<script src="v7.js?v=88-9" defer></script>
+<script src="v7.js?v=88-9-s2" defer></script>
 <script src="glass.js?v=4" defer></script>
 <script src="idei.js?v=14" defer></script>
+<script src="sys.js?v=2" defer></script>
 </body>
 </html>

@@ -33,3 +33,4 @@ for f in [*V.glob('*.html'), *V.glob('*.js'), V / 'v7.css', V / 'cities.json']:
 print('v9-0 собрана')
 import runpy; runpy.run_path(str(D / '_idei.py'))   # 28.12: идеи внутренних страниц (404, каталог, документы, контакты, кейсы, расчёт)
 runpy.run_path(str(D / '_final.py'))   # 28.12: чистовые тексты перед запуском, без «ХХ»
+runpy.run_path(str(D / '_sys.py'))   # 29.12: система — цвета доски, кнопки S и M, капс, расчёт, новые кадры

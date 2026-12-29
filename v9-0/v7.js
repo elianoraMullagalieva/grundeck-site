@@ -5,7 +5,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   if (/[?&]word=0\b/.test(location.search)) root.classList.add('no-word');   // 16.12: вариант первого экрана без большой надписи GRÜNDECK за домом — ?word=0
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=20';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=30';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // 26.12: дом первого экрана на выбор — ?dom=a (нынешний дом, доска со стыками), ?dom=b (реальный объект, Большие Кабаны)
   var DOM = { a: ['../v8/img/hero-house-styki.jpg', '../v8/img/hero-house-styki-tall.jpg', '../v8/img/house-cutout-styki.webp'], b: ['../v8/img/hero-house-kabany-tall.jpg', '../v8/img/hero-house-kabany-tall.jpg', '../v8/img/house-cutout-kabany.webp'], c: ['../v8/img/hero-house-shigali-tall.jpg', '../v8/img/hero-house-shigali-tall.jpg', '../v8/img/house-cutout-shigali.webp'] }[(location.search.match(/[?&]dom=([abc])\b/) || [])[1]];
@@ -24,7 +24,7 @@
     var webp = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
     var loaded = 0, total = 4, t0 = performance.now(), shownV = -1, manual = false, pressed = false, lastTouch = -1e9, done = false, ui = { color: 'graphite', light: 'day', watch: false, tumble: true }, board3d = null;
     var ok = function () { loaded++; };
-    (DOM ? [DOM[0], DOM[2]] : ['../assets/hero-house.jpg', webp ? '../assets/house-cutout.webp' : '../assets/house-cutout.png']).forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
+    (DOM ? [DOM[0], DOM[2]] : ['img/house29.jpg', webp ? 'img/house29-cut.webp' : '../assets/house-cutout.png']).forEach(function (u) { var im = new Image(); im.onload = im.onerror = ok; im.src = u; });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ok, ok);
     var ok3 = function () { ok(); ok3 = function () {}; };
     // 11.12: если 3D не поднялось с первого раза — ещё одна попытка через 0,8 с; пока его нет, кадр доски покачивается (не выглядит застывшим)
