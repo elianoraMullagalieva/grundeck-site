@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="idei.css?v=14">
 <link rel="stylesheet" href="sys.css?v=4">
 <link rel="stylesheet" href="tokens.css?v=4">
-<script src="d10.js?v=2"></script>
+<script src="d10.js?v=3"></script>
 <script src="live.js?v=4"></script>
-<link rel="stylesheet" href="v10.css?v=2">
-<link rel="stylesheet" href="otvet.css?v=2">
-<link rel="stylesheet" href="tab.css?v=2">
+<link rel="stylesheet" href="v10.css?v=3">
+<link rel="stylesheet" href="otvet.css?v=3">
+<link rel="stylesheet" href="tab.css?v=3">
 </head>
 <body class="pg">
 <!-- СОБРАНО v8/_build.py из v8/_tpl/docs.html и общих кусков v8/index.html. Правьте шаблон и главную, потом: python3 v8/_build.py -->
@@ -112,12 +112,12 @@
   </div>
 </nav>
 
-<script src="v7.js?v=88-9-s4-t2" defer></script>
+<script src="v7.js?v=88-9-s4-t3" defer></script>
 <script>/* 15.12 v8: документы — свободное скачивание. Пока PDF не положили в v8/files/ — кнопка «Файл скоро» без перехода (клиент: файлов пока нет) */
 document.querySelectorAll('[data-file]').forEach(function (a) { fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { a.removeAttribute('download'); a.href = '#form'; a.dataset.form = 'docs'; a.firstChild.nodeValue = 'Запросить файл'; }); });</script>
 <script src="glass.js?v=4" defer></script>
 <script src="idei.js?v=14" defer></script>
-<script src="otvet.js?v=2" defer></script>
-<script src="sys.js?v=4" defer></script>
+<script src="otvet.js?v=3" defer></script>
+<script src="sys.js?v=4-t3" defer></script>
 </body>
 </html>

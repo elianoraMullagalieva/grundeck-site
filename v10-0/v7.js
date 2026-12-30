@@ -5,7 +5,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   if (/[?&]word=0\b/.test(location.search)) root.classList.add('no-word');   // 16.12: вариант первого экрана без большой надписи GRÜNDECK за домом — ?word=0
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=30-t2';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=30-t3';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // 26.12: дом первого экрана на выбор — ?dom=a (нынешний дом, доска со стыками), ?dom=b (реальный объект, Большие Кабаны)
   var DOM = { a: ['../v8/img/hero-house-styki.jpg', '../v8/img/hero-house-styki-tall.jpg', '../v8/img/house-cutout-styki.webp'], b: ['../v8/img/hero-house-kabany-tall.jpg', '../v8/img/hero-house-kabany-tall.jpg', '../v8/img/house-cutout-kabany.webp'], c: ['../v8/img/hero-house-shigali-tall.jpg', '../v8/img/hero-house-shigali-tall.jpg', '../v8/img/house-cutout-shigali.webp'] }[(location.search.match(/[?&]dom=([abc])\b/) || [])[1]];

@@ -1,0 +1,19 @@
+/* ═════ 10.0 · 30.12 вечер: расчёт по группам, «Доска в цифрах» с живой 3D-доской ═════ */
+/* сумма заказа: поле с запасом, цифры не режутся ни в одном браузере */
+.cl2 .cl2__sum input[data-c-sum] { width: 5.6em !important; }
+/* скидка отходит от процентов */
+.cl2 .cl2__row:has(> .stp4) .cl2__top { margin-top: 16px; }
+@media (min-width: 900px) {
+  /* заголовок наверху, заказ со скидкой – в середине, город с кнопкой – внизу */
+  .cl2 .clc__r { justify-content: flex-start; padding-block: calc(60 * var(--u)) calc(44 * var(--u)); }
+  .cl2 .clc__h { margin-bottom: auto; }
+  .cl2 .clc__r .cl2__row:first-of-type { margin-top: calc(36 * var(--u)); }
+  .cl2 .cl2__row:has(> .stp4) .cl2__top { margin-top: max(20px, calc(24 * var(--u))); }
+  .cl2 .cl2__del { margin-top: auto; padding-top: calc(44 * var(--u)); }
+  .cl2 .cl2__btn { margin-top: calc(24 * var(--u)); }
+  .cl2__how { margin-top: calc(14 * var(--u)); }
+}
+/* доска в цифрах: снятый по кадрам полный оборот доски над газоном */
+.po.po--doc:not(.is-old) { background: #1f5590; isolation: isolate; }
+.po__3d { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.po .po__3d video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; object-position: 50% 62%; }

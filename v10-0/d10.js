@@ -1,7 +1,7 @@
 /* GRÜNDECK 10.0 · варианты от 30.12. Посетитель видит выбранное (DEF), «Было» и другие варианты включаются в пульте guide.html и хранятся только в этом браузере.
    ldp – загрузка на ПК, ldm – на телефоне: 0 как было, 1 полукруг, 2 кольцо, 3 настил, 4 пирог, 5 А, 6 Б, 7 В, 8 Г; посмотреть любой: index.html?ld=6&pl=hold&pct=64 */
 (function () {
-  var K = 'gd10', DEF = { ldp: 8, ldm: 5, col: 1, cc: 1, as: 1 }, r = document.documentElement, s = {}, g = {}, q;
+  var K = 'gd10', DEF = { ldp: 8, ldm: 5, col: 1, cc: 1, as: 1, dc: 1 }, r = document.documentElement, s = {}, g = {}, q;
   try { s = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
   Object.keys(DEF).forEach(function (k) { g[k] = s[k] != null ? s[k] : DEF[k]; });
   window.GD10 = { now: g, save: function (k, v) { g[k] = v; try { localStorage.setItem(K, JSON.stringify(g)); } catch (e) {} } };

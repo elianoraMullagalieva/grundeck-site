@@ -3,8 +3,8 @@
 Порядок: python3 v9-0/_make.py → python3 v9-0/_guide.py → python3 v10-0/_make.py. Папку v9-0 не меняет. Фото берутся из ../v9-0/img, свои файлы 10.0 – stat.*, otvet.*, v10.css.
 30.12: загрузка с кольцом (ld.*), новые орех и шоколад, мягкие фото (img/cc, рецепт – _foto/foto.py), асимметрия статей (as.css). Прежний вид и все варианты включаются в пульте (d10.js, pult10.js)."""
 import re, json, pathlib
-D = pathlib.Path(__file__).resolve().parent; S = D.parent / 'v9-0'; V = 2
-OWN = {'stat.css', 'stat.js', 'otvet.css', 'otvet.js', 'v10.css', 'd10.js', 'pult10.js', 'ld.css', 'ld.js', 'as.css', 'tab.css'}
+D = pathlib.Path(__file__).resolve().parent; S = D.parent / 'v9-0'; V = 3
+OWN = {'stat.css', 'stat.js', 'otvet.css', 'otvet.js', 'v10.css', 'd10.js', 'pult10.js', 'ld.css', 'ld.js', 'as.css', 'tab.css', 'b10.css', 'b10.js'}
 def one(s, a, b, name):
     assert s.count(a) == 1, (name, s.count(a), a[:80]); return s.replace(a, b)
 CC = {f'{p.parent.name}/{p.stem}': 1 for p in sorted((D / 'img/cc').rglob('*.jpg'))}
@@ -14,7 +14,7 @@ def foto(s):   # мягкие фото и новые кружки цвета
     return re.sub(r'\.\./v9-0/(img/sw-(?:walnut|chocolate)\.webp)', r'\1', s)
 row = lambda t, k, o: f'<p class="cap">{t}</p><div class="jn2__ch g-ch g-pu__f" role="group" aria-label="{t}">' + ''.join(f'<button type="button" data-k="{k}" data-v="{v}">{n}</button>' for n, v in o) + '</div>'
 LD = [('Было', 0), ('А', 5), ('Б', 6), ('В', 7), ('Г', 8)]
-ROWS = '<div data-d10>' + row('Загрузка, ПК', 'ldp', LD) + row('Загрузка, телефон', 'ldm', LD) + row('Цвет доски', 'col', [('Было', 0), ('Стало', 1)]) + row('Фото', 'cc', [('Было', 0), ('Мягче', 1)]) + row('Статьи', 'as', [('Ровно', 0), ('Асимметрия', 1)]) + '</div>'
+ROWS = '<div data-d10>' + row('Загрузка, ПК', 'ldp', LD) + row('Загрузка, телефон', 'ldm', LD) + row('Цвет доски', 'col', [('Было', 0), ('Стало', 1)]) + row('Фото', 'cc', [('Было', 0), ('Мягче', 1)]) + row('Статьи', 'as', [('Ровно', 0), ('Асимметрия', 1)]) + row('Доска в цифрах', 'dc', [('Было', 0), ('Над газоном', 1)]) + '</div>'
 def swap(s, name, *rs):
     for a, b in rs: s = one(s, a, b, name)
     return s
@@ -52,6 +52,15 @@ for f in sorted(S.iterdir()):
     if f.suffix == '.html' and '<script src="live.js' in s: s = one(s, '<script src="live.js', '<script src="d10.js?v=%d"></script>\n<script src="live.js' % V, f.name)
     if f.name == 'index.html': s = swap(s, f.name, ('</head>', '<link rel="stylesheet" href="ld.css?v=%d">\n</head>' % V), ('</body>', '<script src="ld.js?v=%d"></script>\n</body>' % V))
     if f.suffix == '.html' and f.name not in ('guide.html', 'kit.html'): s = one(s, '</head>', '<link rel="stylesheet" href="tab.css?v=%d">\n</head>' % V, f.name)   # широкие телефоны и планшеты
+    if f.name == 'index.html':   # расчёт по группам, живая доска над газоном
+        s = swap(s, f.name, ('<img class="po__kino" src="../v9-0/img/board-vecher.jpg" alt="" width="984" height="1188" loading="lazy" decoding="async">', '<span class="po__3d" data-b10="img/doska-gazon.mp4?v=%d" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/doska-gazon.jpg?v=%d" width="810" height="974" tabindex="-1"></video></span>' % (V, V)),
+            ('</head>', '<link rel="stylesheet" href="b10.css?v=%d">\n</head>' % V), ('</body>', '<script src="b10.js?v=%d"></script>\n</body>' % V))
+    if f.name == 'sys.js':   # линия и ширина суммы пересчитываются, когда шрифт догрузился
+        s = swap(s, f.name, ("key = v + cs.font + inp.offsetWidth; if (key === last) return; last = key;", "key; if (sp.style.font !== cs.font) sp.style.font = cs.font;"),
+            ("sp.textContent = v; sp.style.font = cs.font;", "if (sp.textContent !== v) sp.textContent = v;"),
+            ("var w = sp.getBoundingClientRect().width,", "var w = sp.getBoundingClientRect().width; key = v + '|' + w + '|' + inp.offsetWidth + '|' + inp.offsetLeft; if (key === last) return; last = key; var"),
+            ("inp.addEventListener('input', fit);", "if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(sp); inp.addEventListener('input', fit);"))
+    if f.suffix == '.html': s = re.sub(r'(sys\.js\?v=\d+)(?=")', r'\1-t%d' % V, s)
     if f.name == 'article.html': s = one(s, '</head>', '<link rel="stylesheet" href="as.css?v=%d">\n<script>if (!GD10.now.as) document.querySelector(\'link[href^="as.css"]\').disabled = true;</script>\n</head>' % V, f.name)
     if f.suffix in ('.html', '.js'): s = re.sub(r'\b((?:board|articles-data|cases-data|cases|catalog|pult)\.js\?v=[\w-]+?)(?=["\'])', r'\1-t%d' % V, s)
     (D / f.name).write_text(s, encoding='utf-8')
