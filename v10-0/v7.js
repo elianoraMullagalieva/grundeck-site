@@ -5,7 +5,7 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   if (/[?&]word=0\b/.test(location.search)) root.classList.add('no-word');   // 16.12: вариант первого экрана без большой надписи GRÜNDECK за домом — ?word=0
-  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=30';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
+  var BOARD = /[?&]board=old\b/.test(location.search) ? './board-v1.js?v=6' : /[?&]board=grav\b/.test(location.search) ? './board-grav.js?v=4' : './board.js?v=30-t2';   // 16.12: ?board=grav — доска с гравировкой GRÜNDECK (новый файл)   // 11.12: доска по фотосессии; прежняя — ?board=old
 
   // 26.12: дом первого экрана на выбор — ?dom=a (нынешний дом, доска со стыками), ?dom=b (реальный объект, Большие Кабаны)
   var DOM = { a: ['../v8/img/hero-house-styki.jpg', '../v8/img/hero-house-styki-tall.jpg', '../v8/img/house-cutout-styki.webp'], b: ['../v8/img/hero-house-kabany-tall.jpg', '../v8/img/hero-house-kabany-tall.jpg', '../v8/img/house-cutout-kabany.webp'], c: ['../v8/img/hero-house-shigali-tall.jpg', '../v8/img/hero-house-shigali-tall.jpg', '../v8/img/house-cutout-shigali.webp'] }[(location.search.match(/[?&]dom=([abc])\b/) || [])[1]];
@@ -53,8 +53,9 @@
     function tick(now) {
       var el = Math.max(0, now - t0), p = Math.min(1, el / 3400), v = Math.round(50 * (1 - Math.cos(Math.PI * p)));
       if (v >= 100 && loaded < total && el < 5500) v = 99;
+      var cap = /[?&]pct=(\d+)/.exec(location.search); if (cap) v = Math.min(v, +cap[1]);
       if (v !== shownV) { shownV = v; num.textContent = String(v); bar.style.setProperty('--p', v); }
-      if (!manual && !holding(now)) setColor(KEYS[Math.floor(el / 1300) % 4]);   // 11.12: пока доску держат, цвет сам не меняется — иначе она дёргалась в руке
+      if (!manual && !holding(now) && !cap) setColor(KEYS[Math.floor(el / 1300) % 4]);   // 11.12: пока доску держат, цвет сам не меняется — иначе она дёргалась в руке
       if (v >= 100 && !done) { done = true; setTimeout(finish, 320); }
       if (!finish.ran) requestAnimationFrame(tick);
     }
@@ -773,13 +774,13 @@
 window.GD_PARTNERS = {
   'Казань': [
     { n: 'Терраса №1', k: 'Продажа и монтаж террас', tags: ['Казань и Татарстан'], a: 'Сибирский тракт, 78', img: 'kazan-1', tel: '+7 917 394‑44‑56', site: 'https://terrasa1.ru/', tg: 'https://t.me/terrasa_nomer1', reels: [0, 1, 2, 3], f: ['Регион', 'Казань и Татарстан'],
-      c: '#121212', logo: 'logo-terrasa1.webp', lw: 74, ll: [55.841084, 49.201069], h: [[9, 18], '?', 0], r: ['5,0', 75], s: ['Купить доску', 'Заказать монтаж'], ph: '../v7/img/cases/w800/b43143da.jpg',
-      o: [['restoran-leto', '../v8/img/tg/2529-1.jpg', 'Ресторан «Лето»'], ['plitka-na-kryltse', '../v7/img/cases/w800/a5a069d9.jpg', 'Крыльцо вместо плитки'], ['skolko-stoit', '../v7/img/cases/w800/04bf8ca6.jpg', 'Терраса у бани']],
+      c: '#121212', logo: 'logo-terrasa1.webp', lw: 74, ll: [55.841084, 49.201069], h: [[9, 18], '?', 0], r: ['5,0', 75], s: ['Купить доску', 'Заказать монтаж'], ph: 'img/cc/w800/b43143da.jpg',
+      o: [['restoran-leto', 'img/cc/tg/2529-1.jpg', 'Ресторан «Лето»'], ['plitka-na-kryltse', 'img/cc/w800/a5a069d9.jpg', 'Крыльцо вместо плитки'], ['skolko-stoit', 'img/cc/w800/04bf8ca6.jpg', 'Терраса у бани']],
       about: 'Строит террасы из доски GRÜNDECK в Казани и по Татарстану. Показывает готовые объекты с ценами и снимает ролики о доске.' },
-    { n: 'Кровля ЛИД', k: 'Кровля и фасад', tags: ['2–3 точки'], a: 'ул. Копылова, 3', img: 'kazan-2', map: 'https://yandex.ru/maps/-/CXbTeV3o', site: 'https://krovlya-ltd.ru/', r: ['4,9', 30], s: ['Посмотреть образцы', 'Купить доску'], ph: '../v7/img/cases/w800/1184c498.jpg',
+    { n: 'Кровля ЛИД', k: 'Кровля и фасад', tags: ['2–3 точки'], a: 'ул. Копылова, 3', img: 'kazan-2', map: 'https://yandex.ru/maps/-/CXbTeV3o', site: 'https://krovlya-ltd.ru/', r: ['4,9', 30], s: ['Посмотреть образцы', 'Купить доску'], ph: 'img/cc/w800/1184c498.jpg',
       tel: '+7 987 225‑75‑07', c: '#00192c', logo: 'logo-lid.webp', lw: 62, ll: [55.851995, 49.083597], more: ['ул. Родина, 33А, павильон 34', 'ул. Спартаковская, 12, офис 207'], about: 'Материалы для кровли и фасада, водосточные системы. Образцы доски GRÜNDECK можно посмотреть в шоуруме.' }],
   'Бугульма': [{ n: 'Двери Эстет', k: 'Салон дверей', tags: ['2–3 точки'], a: 'ул. Карла Маркса, 32', more: ['ул. Ленина, 145, ТЦ «Эссен»'], img: 'bugulma', site: 'https://bugulma.estetdveri.ru/', tel: '+7 952 032‑87‑77', ll: [54.536014, 52.772424], h: [[9, 19], [9, 19], [9, 19]],
-    c: '#00694f', logo: 'logo-estet.svg', lw: 58, ph: '../v7/img/cases/w800/5a2c43e6.jpg', about: 'Фирменный салон дверей ESTET, два адреса в Бугульме. Партнёр GRÜNDECK в городе.' }],
+    c: '#00694f', logo: 'logo-estet.svg', lw: 58, ph: 'img/cc/w800/5a2c43e6.jpg', about: 'Фирменный салон дверей ESTET, два адреса в Бугульме. Партнёр GRÜNDECK в городе.' }],
   'Обнинск': [{ n: 'БИАР', k: 'Шоурум с образцами', tags: ['Калужская область'], f: ['Регион', 'Калужская область'], a: 'Киевское шоссе, 59с7', img: 'obninsk', tel: '+7 962 173‑00‑08', tg: 'https://t.me/biar_obninsk', ll: [55.119266, 36.645155], h: [[9, 18], [10, 16], 0], r: ['5,0', 78], s: ['Посмотреть образцы'],
     c: '#f8f7f3', logo: 'logo-biar.png', lw: 30, lt: 1, ph: '../v7/img/cases/w800/a69af6a9.jpg', about: 'Ремонт, инженерия, свет и комплектация интерьеров. В шоуруме есть образцы доски GRÜNDECK для Обнинска и всей Калужской области.' }],
   'Симферополь': [{ n: 'Квадратный метр', k: 'Полы и паркет', tags: ['Монтаж своей бригадой'], a: 'ул. Генерала Васильева, 22А', img: 'simferopol', map: 'https://yandex.ru/profile/7671334009', site: 'https://k2metr.ru', tg: 'https://t.me/k2metr_ru', h: [[9, 18], [10, 15], 0], r: ['4,8', 78], s: ['Посмотреть образцы', 'Заказать монтаж'],

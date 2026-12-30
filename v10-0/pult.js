@@ -19,8 +19,8 @@
   $('[data-save]').addEventListener('click', function () { var a = d.createElement('a'); a.href = URL.createObjectURL(new Blob(['/* GRÜNDECK · общие настройки сайта, из пульта гайдлайна. Положить в папку v9-0 вместо прежнего tokens.css */\n' + L.css(t) + '\n'], { type: 'text/css' })); a.download = 'tokens.css'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); });
 
   /* живая страница в масштабе */
-  var fit = function () { var s = SZ[dev], w = frame.clientWidth, h = frame.clientHeight, k = Math.min(w / s[0], dev === 'ph' ? h / s[1] : 9); fr.style.width = s[0] + 'px'; fr.style.height = (dev === 'pc' ? Math.max(s[1], h / k) : s[1]) + 'px'; fr.style.transform = 'translateX(-50%) scale(' + k + ')'; box.dataset.dev = dev; };
-  var load = function (p, cb) { page = p; $$('[data-pages] button').forEach(function (b) { b.classList.toggle('is-on', b.dataset.p === p); }); fr.onload = function () { var D = fr.contentDocument; if (D && fr.contentWindow && !fr.contentWindow.gdLive) { var x = D.createElement('script'); x.src = 'live.js?v=3'; D.head.appendChild(x); } setTimeout(function () { audit(); if (cb) cb(); }, 1200); }; fr.src = p + '.html?pult'; };
+  var fit = function () { var s = SZ[dev], w = frame.clientWidth, h = frame.clientHeight, k = Math.min(w / s[0], dev === 'ph' ? h / s[1] : 9); fr.style.width = s[0] + 'px'; fr.style.height = (dev === 'pc' && page !== 'loader' ? Math.max(s[1], h / k) : s[1]) + 'px'; fr.style.transform = 'translateX(-50%) scale(' + k + ')'; box.dataset.dev = dev; };
+  var load = function (p, cb) { page = p; frame.style.background = p === 'loader' ? '#f5f5f4' : ''; fit(); $$('[data-pages] button').forEach(function (b) { b.classList.toggle('is-on', b.dataset.p === p); }); fr.onload = function () { var D = fr.contentDocument; if (D && fr.contentWindow && !fr.contentWindow.gdLive) { var x = D.createElement('script'); x.src = 'live.js?v=3'; D.head.appendChild(x); } setTimeout(function () { audit(); if (cb) cb(); }, 1200); }; fr.src = p === 'loader' ? 'index.html?pl=hold&pct=64&t=' + Date.now() : p + '.html?pult&t=' + Date.now(); };
   $('[data-pages]').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) load(b.dataset.p); });
   $('[data-dev]').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dev = b.dataset.d; devs(); load(page); });
   var devs = function () { $$('[data-dev] button').forEach(function (b) { b.classList.toggle('is-on', b.dataset.d === dev); }); fit(); };
@@ -30,9 +30,9 @@
   var hex = function (c) { var m = c.match(/[\d.]+/g); if (!m || (m[3] != null && +m[3] < .99)) return null; return '#' + m.slice(0, 3).map(function (n) { return ('0' + (+n).toString(16)).slice(-2); }).join(''); };
   var NAME = { c: 'Цвет текста', b: 'Цвет плашки', r: 'Скругление', h: 'Высота кнопки', f: 'Мелкий текст' };
   function audit() {
-    var w = fr.contentWindow, D = fr.contentDocument; if (!D || !D.body) return;
+    var w = fr.contentWindow, D = fr.contentDocument; if (!D || !D.body) return; if (page === 'loader') { found = []; $('[data-list]').textContent = ''; $('[data-cnt]').textContent = '64'; $('[data-cnt-t]').textContent = 'на экране загрузки'; return; }
     $$('[data-gd-x]', D).forEach(function (e) { e.removeAttribute('data-gd-x'); });
-    var ok = ['ink', 'milk', 'white', 'grey', 'text', 'sky', 'sky2'].map(cur).concat('#ffffff', '#efefed', '#ececea', '#b98859', '#715b4d', '#666261', '#ddc8b4'), map = {}, order = [];
+    var ok = ['ink', 'milk', 'white', 'grey', 'text', 'sky', 'sky2'].map(cur).concat('#ffffff', '#efefed', '#ececea', '#bc966f', '#805e4e', '#b98859', '#715b4d', '#666261', '#ddc8b4'), map = {}, order = [];
     var put = function (k, v, e) { var key = k + v; if (!map[key]) { map[key] = { k: k, v: v, els: [] }; order.push(map[key]); } map[key].els.push(e); };
     var rs = [0, +cur('rOut'), +cur('rIn')], hs = [+cur('m'), +cur('s'), cur('m') - 16];
     $$('body *', D).forEach(function (e) {
@@ -59,7 +59,7 @@
   var clear = function () { found.forEach(function (g) { g.els.forEach(function (e) { e.removeAttribute('data-gd-x'); }); }); };
   var step = {}; var focus = function (i) { var g = found[i]; clear(); if (marked) mark(); g.els.forEach(function (e) { e.setAttribute('data-gd-x', 'on'); }); step[i] = ((step[i] == null ? -1 : step[i]) + 1) % g.els.length; g.els[step[i]].scrollIntoView({ block: 'center', behavior: 'instant' }); $$('[data-list] button').forEach(function (b, n) { b.classList.toggle('is-on', n === i); }); if (innerWidth < 900) $('[data-frame]').scrollIntoView({ block: 'center' }); };
   $('[data-mark]').addEventListener('click', function () { marked = !marked; this.classList.toggle('is-on', marked); clear(); if (marked) mark(); });
-  $('[data-all]').addEventListener('click', function () { var b = this, q = $$('[data-pages] button').map(function (x) { return x.dataset.p; }), first = page; b.classList.add('is-on'); (function next() { var p = q.shift(); if (p) load(p, next); else { b.classList.remove('is-on'); load(first); } })(); });
+  $('[data-all]').addEventListener('click', function () { var b = this, q = $$('[data-pages] button').map(function (x) { return x.dataset.p; }).filter(function (p) { return p !== 'loader'; }), first = page; b.classList.add('is-on'); (function next() { var p = q.shift(); if (p) load(p, next); else { b.classList.remove('is-on'); load(first); } })(); });
 
   paint(); devs();
   new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); fit(); load(page); } }, { rootMargin: '400px' }).observe(box);

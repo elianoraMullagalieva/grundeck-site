@@ -10,7 +10,7 @@
   var ARR = '<svg><use href="#arr"/></svg>';
   // неразрывный пробел после коротких слов — без висячих предлогов
   var nb = function (s) { return String(s).replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|—)\s/g, function (m, a, b) { return a + b + ' '; }); };
-  var pic = function (h, sz, extra) { return 'src="../v7/img/cases/w1600/' + h + '.jpg" srcset="../v7/img/cases/w800/' + h + '.jpg 800w, ../v7/img/cases/w1600/' + h + '.jpg 1600w" sizes="' + sz + '" decoding="async" ' + (extra || ''); };
+  var pic = function (h, sz, extra) { return 'src="' + GDP('w1600', h) + '" srcset="' + GDP('w800', h) + ' 800w, ' + GDP('w1600', h) + ' 1600w" sizes="' + sz + '" decoding="async" ' + (extra || ''); };
   var place = function (c) { return c.place === 'ХХ' ? '' : c.place; };
   var when = function (c) { return c.month === 'ХХ' ? '' : c.month + (c.year ? ' ' + c.year : ''); };
   var sw = function (x) { return '<i class="sw" style="background-image:url(' + SW[x] + ')"></i>'; };
@@ -86,7 +86,7 @@
 
   // ── просмотр фото: смена кадра склейкой, стрелки, клавиши, свайп ──
   var lb = $('#plb'), li = lb && $('img', lb), cap = lb && $('.plb__cap', lb), k = 0, set = [];
-  var show = function (n) { k = (n + set.length) % set.length; li.src = '../v7/img/cases/w1600/' + set[k] + '.jpg'; cap.textContent = cur.title + ' · ' + (k + 1) + ' из ' + set.length; };
+  var show = function (n) { k = (n + set.length) % set.length; li.src = GDP('w1600', set[k]); cap.textContent = cur.title + ' · ' + (k + 1) + ' из ' + set.length; };
   var openLb = function (n) {
     if (!lb || !cur) return; set = photos(cur); show(n);
     lb.hidden = false; document.documentElement.classList.add('ov-lock'); requestAnimationFrame(function () { requestAnimationFrame(function () { lb.classList.add('is-on'); }); });

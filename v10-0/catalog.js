@@ -135,7 +135,7 @@
       '<div class="cv2__about"><dl class="ptab" data-side></dl>' +
       '<dl class="ptab">' + row('Тип', p.title) + (c ? row('Цвета', p.colors.map(function (x) { return COL[x].n; }).join(', ')) + row('Сечение', '22 × 142 мм') + row('Длина', p.len) + row('Технология', 'Co&#8209;Extrusion') : row('Состав', p.spec[0])) + '</dl></div>' +
       (CASE[id] ? '<div class="cv2__more"><h2 class="h2r">НА&nbsp;ОБЪЕКТАХ<br><span>ПАРТНЁРОВ</span></h2><div class="csl__grid">' + p.colors.map(function (x) {
-        return '<figure class="cc cc--obj" style="--s:3"><span class="cc__ph"><img src="../v7/img/cases/w800/' + CASE[id][x] + '.jpg" loading="lazy" decoding="async" alt="' + p.title + ' ' + COL[x].n + ' на объекте"></span>' +
+        return '<figure class="cc cc--obj" style="--s:3"><span class="cc__ph"><img src="' + GDP('w800', CASE[id][x]) + '" loading="lazy" decoding="async" alt="' + p.title + ' ' + COL[x].n + ' на объекте"></span>' +
           '<figcaption class="cc__b"><small class="cc__c"><i class="sw" style="background-image:url(../v7/img/sw-' + x + '.png)"></i>' + COL[x].n + '</small></figcaption></figure>';
       }).join('') + '</div></div>' : '') +
       '<div class="cv2__more"><h2 class="h2r">В&nbsp;КОМПЛЕКТ<br><span>К&nbsp;ЭТОЙ ПОЗИЦИИ</span></h2><div class="csl__grid">' +

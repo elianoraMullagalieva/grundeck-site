@@ -10,8 +10,8 @@ window.GD_ARTICLES = [
   read: '2 мин',
   title: 'Сколько стоит терраса: два объекта с ценами',
   lead: 'Баня с чаном и дом с бассейном. Что вошло в каждую сумму.',
-  img: '../v7/img/cases/w1600/04bf8ca6.jpg',
-  card: '../v7/img/cases/w800/04bf8ca6.jpg',
+  img: 'img/cc/w1600/04bf8ca6.jpg',
+  card: 'img/cc/w800/04bf8ca6.jpg',
   alt: 'Терраса из доски GRÜNDECK у бани с чаном',
   short: ['Баня с чаном — 942 000 ₽', 'Дом с бассейном — 1 047 000 ₽', 'В цене и материалы, и монтаж'],
   vids: ['2666', '2658'],
@@ -22,13 +22,13 @@ window.GD_ARTICLES = [
 <dl class="art__dl"><div><dt>Где</dt><dd>Нагорный</dd></div><div><dt>Цвет доски</dt><dd>Орех</dd></div><div><dt>Срок</dt><dd>5 дней</dd></div></dl>
 <p>Что сделали за эту сумму:</p>
 <ul><li>Доварили каркас, добавили профили</li><li>Поставили чан и купель с окантовкой</li><li>Приварили крепления под ограждение</li></ul>
-<figure class="art__fig art__fig--2"><img src="../v8/img/tg/2667-1.jpg" alt="Терраса с купелью и ограждением" width="600" height="800" loading="lazy" decoding="async"><img src="../v8/img/tg/2667-5.jpg" alt="Лестница и терраса с чаном" width="600" height="800" loading="lazy" decoding="async"></figure>
+<figure class="art__fig art__fig--2"><img src="img/cc/tg/2667-1.jpg" alt="Терраса с купелью и ограждением" width="600" height="800" loading="lazy" decoding="async"><img src="img/cc/tg/2667-5.jpg" alt="Лестница и терраса с чаном" width="600" height="800" loading="lazy" decoding="async"></figure>
 <!--VID-->
 <h2>Дом с бассейном</h2>
 <p class="art__sum"><b>1 047 000 ₽</b><span>Под ключ: материалы и монтаж</span></p>
 <p>Одной доской закрыли несколько зон:</p>
 <ul><li>Терраса вокруг бассейна</li><li>Входное крыльцо и ступени</li><li>Два балкона и подшивка под ними</li></ul>
-<figure class="art__fig art__fig--2"><img src="../v8/img/tg/2677-3.jpg" alt="Дом с террасой из доски GRÜNDECK" width="600" height="800" loading="lazy" decoding="async"><img src="../v8/img/tg/2677-4.jpg" alt="Доска вокруг чаши бассейна" width="600" height="800" loading="lazy" decoding="async"></figure>
+<figure class="art__fig art__fig--2"><img src="img/cc/tg/2677-3.jpg" alt="Дом с террасой из доски GRÜNDECK" width="600" height="800" loading="lazy" decoding="async"><img src="img/cc/tg/2677-4.jpg" alt="Доска вокруг чаши бассейна" width="600" height="800" loading="lazy" decoding="async"></figure>
 <h2>Как этим пользоваться</h2>
 <p>Держите под рукой два-три своих объекта с ценой и списком работ. Клиент сразу видит, за что платит, и сравнивает со своим участком.</p>
 `},
@@ -39,10 +39,10 @@ window.GD_ARTICLES = [
   read: '2 мин',
   title: 'Ошибка на объекте: кабель за 200 000 ₽',
   lead: 'Пробили кабель на террасе 350 м² и честно об этом рассказали.',
-  img: '../v8/img/tg/2673-1.jpg',
-  card: '../v8/img/tg/2673-2.jpg',
+  img: 'img/cc/tg/2673-1.jpg',
+  card: 'img/cc/tg/2673-2.jpg',
   alt: 'Участок до монтажа террасы',
-  imgs: ['../v8/img/tg/2673-1.jpg', '../v8/img/tg/2673-2.jpg'],
+  imgs: ['img/cc/tg/2673-1.jpg', 'img/cc/tg/2673-2.jpg'],
   short: ['Свая задела силовой кабель', 'Ремонт за свой счёт — 200 000 ₽', 'Схему кабелей берите до работ'],
   vids: ['2673', '2666'],
   body: `
@@ -62,16 +62,16 @@ window.GD_ARTICLES = [
   read: '1 мин',
   title: '500 м² в ресторане: доска после целого сезона',
   lead: 'Старый настил сняли и собрали новые террасы из композита.',
-  img: '../v8/img/tg/2529-1.jpg',
-  card: '../v8/img/tg/2529-1.jpg',
+  img: 'img/cc/tg/2529-1.jpg',
+  card: 'img/cc/tg/2529-1.jpg',
   alt: 'Терраса ресторана «Лето»',
-  imgs: ['../v8/img/tg/2529-9.jpg', '../v8/img/tg/2529-6.jpg', '../v8/img/tg/2529-2.jpg'],
+  imgs: ['img/cc/tg/2529-9.jpg', 'img/cc/tg/2529-6.jpg', 'img/cc/tg/2529-2.jpg'],
   short: ['500 м² вместо старого дерева', 'За сезон доска не выцвела', 'Объект работает как шоурум'],
   vids: ['2658', '2676'],
   body: `
 <p>На террасах ресторана «Лето» лежал настил из натуральной доски. Его сняли и сделали новые террасы на 500 м².</p>
 <p>Летняя площадка — жёсткая проверка: гости, стулья, дождь и солнце. Прошёл целый сезон: доска не скрипит, её не повело, цвет на месте.</p>
-<figure class="art__fig"><img src="../v8/img/tg/2529-1.jpg" alt="Вход на террасу ресторана «Лето»" width="800" height="600" loading="lazy" decoding="async"></figure>
+<figure class="art__fig"><img src="img/cc/tg/2529-1.jpg" alt="Вход на террасу ресторана «Лето»" width="800" height="600" loading="lazy" decoding="async"></figure>
 <!--VID-->
 <h2>Почему это важно партнёру</h2>
 <p>Рестораны, базы отдыха и гостиницы закрывают доской сразу большую площадь. Один такой объект в вашем городе работает как открытый шоурум: на него можно привезти следующего клиента.</p>
@@ -83,8 +83,8 @@ window.GD_ARTICLES = [
   read: '1 мин',
   title: 'Плитка на крыльце крошится: чем её заменить',
   lead: 'Старую облицовку сняли, входы собрали из террасной доски.',
-  img: '../v7/img/cases/w1600/a5a069d9.jpg',
-  card: '../v7/img/cases/w800/a5a069d9.jpg',
+  img: 'img/cc/w1600/a5a069d9.jpg',
+  card: 'img/cc/w800/a5a069d9.jpg',
   alt: 'Крыльцо из доски GRÜNDECK цвета Графит',
   short: ['Плитка на улице трескается', 'Старое основание убрали', 'Крыльцо — Графит, сад — Пепел'],
   vids: ['2658', '2657'],
@@ -93,7 +93,7 @@ window.GD_ARTICLES = [
 <ul><li>О сколы легко споткнуться.</li><li>После дождя стоят лужи.</li><li>Ремонт повторяется снова и снова.</li></ul>
 <h2>Что сделали</h2>
 <p>Партнёр «Терраса №1» полностью убрал старое основание и собрал входы из доски GRÜNDECK. Крыльцо — в цвете Графит, отдельная площадка в саду — в цвете Пепел.</p>
-<figure class="art__fig"><img src="../v8/img/tg/2562-4.jpg" alt="Широкие ступени из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></figure>
+<figure class="art__fig"><img src="img/cc/tg/2562-4.jpg" alt="Широкие ступени из доски GRÜNDECK" width="800" height="600" loading="lazy" decoding="async"></figure>
 <!--VID-->
 <h2>Где искать таких клиентов</h2>
 <p>Треснувшее крыльцо видно с улицы. Покажите хозяину фото до и после — это самый короткий разговор о доске.</p>
@@ -105,8 +105,8 @@ window.GD_ARTICLES = [
   read: '1 мин',
   title: 'Как выбрать цвет, который не надоест с годами',
   lead: 'Три правила для клиента, который не может выбрать образец.',
-  img: '../v7/img/cases/w1600/90d21421.jpg',
-  card: '../v7/img/cases/w800/90d21421.jpg',
+  img: 'img/cc/w1600/90d21421.jpg',
+  card: 'img/cc/w800/90d21421.jpg',
   alt: 'Терраса из доски GRÜNDECK цвета Орех',
   short: ['Природный цвет дольше моды', 'На большой площади он заметнее', 'Образец смотрите на улице'],
   vids: ['2676', '2657'],
@@ -129,8 +129,8 @@ window.GD_ARTICLES = [
   read: '2 мин',
   title: 'Как узнать хорошую доску: три признака',
   lead: 'Что проверить руками до покупки и чего не класть на улице.',
-  img: '../v7/img/cases/w1600/ebe06db4.jpg',
-  card: '../v7/img/cases/w800/ebe06db4.jpg',
+  img: 'img/cc/w1600/ebe06db4.jpg',
+  card: 'img/cc/w800/ebe06db4.jpg',
   alt: 'Настил из доски GRÜNDECK вокруг бассейна',
   short: ['Ровная, плотная, без пятен', 'Видно на образце за минуту', 'Композит служит от 20 лет'],
   vids: ['wine', 'key'],

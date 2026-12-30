@@ -1,0 +1,35 @@
+/* GRÜNDECK 10.0 · 30.12 · широкие телефоны и планшеты (480–899): больше воздуха, ничего не наезжает и не сжимается.
+   Подключается последним. Обычные телефоны и компьютер не трогает. */
+@media (min-width: 480px) and (max-width: 899px) and (min-height: 561px) {
+  .blk, .art { --pad: clamp(24px, 4.6vw, 40px); }
+  .blk:not(.clc):not(.sh) { padding-top: clamp(54px, 8.2vw, 70px); padding-bottom: clamp(54px, 8.2vw, 70px); }
+  /* карточки: промежуток виден */
+  .ty, .jn2, .jn2__g, .dl__g, .csl__grid, .cat__g { gap: clamp(12px, 2vw, 16px); }
+  /* сообщение Булата во всю ширину, текст идёт строкой */
+  .blk__head--row .bm, .bm { flex: 1 1 100%; width: 100%; max-width: none; }
+  .cnt__log .bm { flex: none; width: auto; max-width: 86%; }
+  .bm figcaption { flex: 1; padding: 18px 24px 20px; }
+  .cnt__log .bm figcaption { flex: none; }
+  .bm__m span, .ptn .bm__d > span { display: inline; white-space: normal; } .bm__m span::after { content: " "; }
+  .bm__txt, .ptn .bm__txt { font-size: clamp(16px, 2.3vw, 18px); line-height: 1.42; text-wrap: balance; } .bm__name { font-size: clamp(15px, 2.1vw, 17px); margin-bottom: 4px; }
+  .bm__ava { width: 48px; height: 48px; }
+  /* расчёт: заголовок, сумма и дом – каждый на своём месте */
+  .cl2 { --hf: clamp(28px, 5.95vw, 46px); }
+  .cl2 .rl__h.clc__h { top: 40px; font-size: var(--hf); line-height: 1.02; }
+  .cl2 .cl2__sky { top: calc(40px + var(--hf) * 2.04 + 26px); }
+  .cl2 .cl2__big { margin-top: 6px; font-size: clamp(72px, 12vw, 100px); }
+  .cl2 .cl2__cap { font-size: clamp(16px, 2.3vw, 18px); }
+  .cl2 .cl2__split { margin-top: 22px; }
+  .cl2 .clc__ph { height: calc(345px + 41vw); }
+  .cl2 .clc__ph > img { top: auto; bottom: -12vw; width: 100%; height: 104.2vw; object-position: 50% 0; }
+  .cl2.clc { padding-bottom: 64px; }
+  .lead { font-size: clamp(16px, 2.3vw, 18px); }
+  .ft__nav a { padding-left: 12px; padding-right: 12px; }
+  /* «Станьте дилером» */
+  .jn2__l { min-height: calc(250px + 54vw); padding: clamp(28px, 4.6vw, 40px); }
+  .jn2__l > p { margin-top: 20px; font-size: clamp(22px, 3.4vw, 27px); }
+  .jn2__me { width: 100%; max-width: 440px; }
+}
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 561px) {
+  .ty .pk__t, .ty h3 { font-size: clamp(20px, 3vw, 25px); }
+}

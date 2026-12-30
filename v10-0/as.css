@@ -1,0 +1,10 @@
+.art__fig img[src*="2529-6"]{object-position:50% 82%}.art__fig img[src*="2529-2"]{object-position:40% 80%}.art__ph img[src*="2529-9"]{object-position:50% 72%}.art__fig img[src*="2529-1"]{object-position:62% 60%}
+.art__fig img[src*="2667-1"]{object-position:50% 60%}.art__fig img[src*="2667-5"]{object-position:60% 55%}.art__fig img[src*="2677-3"]{object-position:55% 60%}.art__fig img[src*="2677-4"]{object-position:50% 85%}
+@media(min-width:900px){
+.aw .aw__hd{grid-template-columns:5fr 7fr}.aw .aw__hd .art__ph{min-height:calc(760*var(--u))}
+.aw .aw__r.is-mix{min-height:calc(640*var(--u));grid-template-columns:5fr 7fr}.aw .aw__r.is-mix:has(>.aw__m:first-child){grid-template-columns:7fr 5fr}
+.aw .aw__r.is-mix:has(.vd){grid-template-columns:7fr 5fr;min-height:calc(600*var(--u))}.aw .aw__r.is-mix:has(>.aw__m:first-child .vd){grid-template-columns:5fr 7fr}
+.aw .art__fig--2{grid-template-columns:1.62fr 1fr!important}.aw__r.is-mix:has(>.aw__t:first-child) .art__fig--2{grid-template-columns:1fr 1.62fr!important}
+.aw .aw__m--g{grid-template-columns:7fr 5fr!important;height:calc(700*var(--u))!important}}
+@media(max-width:899px){.aw .art__fig--2,.aw .aw__m--g{grid-template-columns:1.62fr 1fr!important}.aw .art__fig--2 img,.aw .aw__m--g img{aspect-ratio:auto!important;height:74vw!important}
+.aw__r.is-mix:has(>.aw__t:first-child) .art__fig--2{grid-template-columns:1fr 1.62fr!important}}

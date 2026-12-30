@@ -15,9 +15,11 @@
 <link rel="stylesheet" href="idei.css?v=14">
 <link rel="stylesheet" href="sys.css?v=4">
 <link rel="stylesheet" href="tokens.css?v=4">
+<script src="d10.js?v=2"></script>
 <script src="live.js?v=4"></script>
-<link rel="stylesheet" href="v10.css?v=1">
-<link rel="stylesheet" href="otvet.css?v=1">
+<link rel="stylesheet" href="v10.css?v=2">
+<link rel="stylesheet" href="otvet.css?v=2">
+<link rel="stylesheet" href="tab.css?v=2">
 </head>
 <body class="pg">
 <!-- СОБРАНО v8/_build.py из v8/_tpl/dealers.html и общих кусков v8/index.html. Правьте шаблон и главную, потом: python3 v8/_build.py -->
@@ -69,7 +71,7 @@
     </div>
     <div class="dlv__grid">
       <article class="dc"><span class="dc__n">01</span><h3>Дилерская цена</h3><b class="dc__big">до&nbsp;−35%</b><p>к&nbsp;розничной цене&nbsp;— разница остаётся вам</p></article>
-      <article class="dc dc--sw"><span class="dc__n">02</span><h3>Образцы</h3><b class="dc__big">4&nbsp;цвета</b><div class="dc__sw" aria-label="Цвета доски"><button type="button" class="is-on" data-n="Орех" style="background-image:url(../v9-0/img/sw-walnut.webp)" aria-label="Орех"></button><button type="button" data-n="Шоколад" style="background-image:url(../v9-0/img/sw-chocolate.webp)" aria-label="Шоколад"></button><button type="button" data-n="Графит" style="background-image:url(../v9-0/img/sw-graphite.webp)" aria-label="Графит"></button><button type="button" data-n="Пепел" style="background-image:url(../v9-0/img/sw-ash.webp)" aria-label="Пепел"></button></div><p><b class="dc__swn">Орех</b>Для&nbsp;вас и&nbsp;ваших&nbsp;клиентов</p></article>
+      <article class="dc dc--sw"><span class="dc__n">02</span><h3>Образцы</h3><b class="dc__big">4&nbsp;цвета</b><div class="dc__sw" aria-label="Цвета доски"><button type="button" class="is-on" data-n="Орех" style="background-image:url(img/sw-walnut.webp)" aria-label="Орех"></button><button type="button" data-n="Шоколад" style="background-image:url(img/sw-chocolate.webp)" aria-label="Шоколад"></button><button type="button" data-n="Графит" style="background-image:url(../v9-0/img/sw-graphite.webp)" aria-label="Графит"></button><button type="button" data-n="Пепел" style="background-image:url(../v9-0/img/sw-ash.webp)" aria-label="Пепел"></button></div><p><b class="dc__swn">Орех</b>Для&nbsp;вас и&nbsp;ваших&nbsp;клиентов</p></article>
       <article class="dc dc--sky dc--box"><span class="dc__n">03</span><h3>Заявки покупателей</h3><b class="dc__big">Из&nbsp;вашего региона</b><p>Передаём вам, даём фото и&nbsp;видео для&nbsp;рекламы</p><a class="btn btn--light dc__btn" href="#form" data-form="dealer">Стать дилером<svg><use href="#arr"/></svg></a></article>
     </div>
   </section>
@@ -179,7 +181,7 @@
       <div class="fm__thx" hidden>
         <!-- 11.12: «двойной» экран — слева сообщение Булата, справа кейсы, чтобы человек догревался, пока ждёт ответа. Кейсы — с сайта кейсов (видимые 01/04/06/07) -->
         <div class="fm__thx-h"><span class="fm__k">Пока ждёте ответа</span><h3>Доска на&nbsp;реальных объектах</h3></div>
-        <div class="cv"><a class="cv__i" href="cases.html#/case-01" target="_blank" rel="noopener"><span class="cv__ph"><img src="../v7/img/cases/dc3c34ac.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></span><span class="cv__b"><b>Терраса с&nbsp;чаном и&nbsp;купелью</b><small>Нагорный · 34&nbsp;м² · Орех</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a><a class="cv__i" href="cases.html#/case-04" target="_blank" rel="noopener"><span class="cv__ph"><img src="../v7/img/cases/1184c498.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></span><span class="cv__b"><b>Терраса со&nbsp;ступенями</b><small>Шигали · 19&nbsp;м² · Шоколад</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a><a class="cv__i" href="cases.html#/case-06" target="_blank" rel="noopener"><span class="cv__ph"><img src="../v7/img/cases/abb4f539.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="cv__b"><b>Входная группа и&nbsp;две террасы</b><small>Усады · 24&nbsp;м² · Орех</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a><a class="cv__i" href="cases.html#/case-07" target="_blank" rel="noopener"><span class="cv__ph"><img src="../v7/img/cases/b43143da.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></span><span class="cv__b"><b>Входные группы и&nbsp;терраса</b><small>Курманаково · 38&nbsp;м² · Графит</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a></div>
+        <div class="cv"><a class="cv__i" href="cases.html#/case-01" target="_blank" rel="noopener"><span class="cv__ph"><img src="../v7/img/cases/dc3c34ac.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></span><span class="cv__b"><b>Терраса с&nbsp;чаном и&nbsp;купелью</b><small>Нагорный · 34&nbsp;м² · Орех</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a><a class="cv__i" href="cases.html#/case-04" target="_blank" rel="noopener"><span class="cv__ph"><img src="img/cc/cases/1184c498.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></span><span class="cv__b"><b>Терраса со&nbsp;ступенями</b><small>Шигали · 19&nbsp;м² · Шоколад</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a><a class="cv__i" href="cases.html#/case-06" target="_blank" rel="noopener"><span class="cv__ph"><img src="img/cc/cases/abb4f539.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="cv__b"><b>Входная группа и&nbsp;две террасы</b><small>Усады · 24&nbsp;м² · Орех</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a><a class="cv__i" href="cases.html#/case-07" target="_blank" rel="noopener"><span class="cv__ph"><img src="img/cc/cases/b43143da.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></span><span class="cv__b"><b>Входные группы и&nbsp;терраса</b><small>Курманаково · 38&nbsp;м² · Графит</small></span><i class="cv__go"><svg><use href="#out"/></svg></i></a></div>
         <div class="fm__thx-row"><a class="btn btn--dark" href="cases.html">Смотреть все кейсы<svg><use href="#arr"/></svg></a><div class="fm__soc" aria-label="Написать нам"><a class="msg" href="https://t.me/terrasa_nomer1" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#tg"/></svg></a><a class="msg" href="https://wa.me/79173944456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a><a class="msg" href="https://max.ru/u/f9LHodD0cOKIiK2LAZ_2sROJSHrQ4u09eY2ycP9wgOiXxtcWrkpPKWDcokU" target="_blank" rel="noopener" aria-label="MAX"><svg><use href="#mx"/></svg></a></div></div>
       </div>
     </div>
@@ -201,10 +203,10 @@
   </div>
 </nav>
 
-<script src="v7.js?v=88-9-s4-t1" defer></script>
+<script src="v7.js?v=88-9-s4-t2" defer></script>
 <script src="glass.js?v=4" defer></script>
 <script src="idei.js?v=14" defer></script>
-<script src="otvet.js?v=1" defer></script>
+<script src="otvet.js?v=2" defer></script>
 <script src="sys.js?v=4" defer></script>
 </body>
 </html>
