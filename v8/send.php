@@ -27,8 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(false, 'method', 405);
 // ── Ключи: сначала .env рядом с public_html (вне сайта), запасной вариант — в корне сайта (закрыт .htaccess)
 function env_keys() {
     $root = rtrim($_SERVER['DOCUMENT_ROOT'] ?? __DIR__, '/');
-    foreach ([dirname($root) . '/.env', $root . '/.env'] as $file) {
-        if (!is_readable($file)) continue;
+    // 01.01: на iPipe рядом с папкой сайта писать нельзя, там .env лежит в домашней папке аккаунта, тремя уровнями выше
+    foreach ([dirname($root) . '/.env', dirname($root, 3) . '/.env', $root . '/.env'] as $file) {
+        if (!@is_readable($file)) continue;
         $out = [];
         foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
             $line = trim($line);
